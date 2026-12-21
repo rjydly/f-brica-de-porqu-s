@@ -1,0 +1,58 @@
+{
+  "titulo": "Las palomitas",
+  "idioma": "es",
+  "estilo": "casa",
+  "subtitulos": "arriba",
+  "frases": [
+    {
+      "dice": "¿Por qué el maíz de palomitas explota y el de la mazorca no?",
+      "resalta": "explota",
+      "gancho": true
+    },
+    {
+      "dice": "Los dos son maíz, pero solo uno salta.",
+      "resalta": "salta",
+      "gancho": true
+    },
+    {
+      "dice": "Dentro de cada grano hay una gotita de agua.",
+      "resalta": "agua"
+    },
+    {
+      "dice": "Al calentarlo, esa agua se convierte en vapor y quiere salir.",
+      "resalta": "vapor"
+    },
+    {
+      "dice": "En el maíz normal, la cáscara tiene poros, y el vapor se escapa poco a poco.",
+      "resalta": "escapa"
+    },
+    {
+      "dice": "Pero la del maíz de palomitas es dura y no deja salir nada, como una olla a presión.",
+      "resalta": "olla"
+    },
+    {
+      "dice": "A unos ciento ochenta grados, la presión dentro es nueve veces la del aire, y la cáscara revienta.",
+      "resalta": "revienta"
+    },
+    {
+      "dice": "El almidón de dentro se hincha como una espuma, hasta cuarenta veces su tamaño.",
+      "resalta": "espuma"
+    },
+    {
+      "dice": "Y salta porque le sale una patita de espuma que empuja contra la sartén.",
+      "resalta": "patita"
+    },
+    {
+      "dice": "Lo que suena no es la cáscara: es el vapor saliendo de golpe.",
+      "resalta": "vapor"
+    },
+    {
+      "dice": "Así que el secreto no está dentro del grano: está en su cáscara.",
+      "resalta": "cáscara"
+    },
+    {
+      "dice": "Envíaselo a quien siempre quema las palomitas.",
+      "resalta": "quema"
+    }
+  ]
+}

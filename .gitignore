@@ -1,0 +1,15 @@
+node_modules/
+.env.local
+salida/
+voz-muestra.mp3
+voz-muestra.wav
+voces/
+.cache/
+maquina.md
+tendencias/
+__pycache__/
+
+# de cada vídeo se guarda lo que se escribe y la voz en mp3; lo demás se vuelve a hacer
+videos/*/revisar/
+videos/*/sonidos/
+videos/*/voz/*.wav

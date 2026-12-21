@@ -1,0 +1,107 @@
+name: Vídeo diari
+
+on:
+  schedule:
+    # 10:37 UTC, cada dia (11:37 a l'hivern i 12:37 a l'estiu a Barcelona). La quota gratuïta de Gemini es renova a
+    # mitjanit a Califòrnia (07:00-08:00 UTC): a aquesta hora sempre és nova.
+    - cron: "37 10 * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "video = vídeo nou (o continua el que va quedar a mitges) · prova = comprova la clau i renderitza l'exemple, sense gastar quota"
+        type: choice
+        options: [video, prova]
+        default: video
+      idea:
+        description: "Idea o pregunta (opcional). Exemple: per què les palomitas exploten"
+        required: false
+      nou:
+        description: "Comença un vídeo nou encara que n'hi hagi un a mitges"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: video-diari
+  cancel-in-progress: false
+
+jobs:
+  video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    env:
+      TE_CLAU: ${{ secrets.GEMINI_API_KEY != '' }}
+      MODE: ${{ inputs.mode || 'video' }}
+    steps:
+      - name: Hi ha clau?
+        if: env.TE_CLAU != 'true' && env.MODE == 'video'
+        run: |
+          echo "::warning::Falta el secret GEMINI_API_KEY (Settings → Secrets and variables → Actions). És gratis: https://aistudio.google.com/apikey"
+          [ "${{ github.event_name }}" = "schedule" ] || exit 1
+
+      - uses: actions/checkout@v4
+        if: env.TE_CLAU == 'true' || env.MODE == 'prova'
+        with:
+          persist-credentials: false # el codi que escriu Gemini s'executa en aquesta màquina: sense cap credencial a mà
+
+      - uses: ./.github/actions/prepara
+        if: env.TE_CLAU == 'true' || env.MODE == 'prova'
+
+      - name: Fer el vídeo
+        id: fes
+        if: env.TE_CLAU == 'true' || env.MODE == 'prova'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          IDEA: ${{ inputs.idea }}
+          NOU: ${{ inputs.nou }}
+          IDIOMA: ${{ vars.IDIOMA }}
+          ESTILO: ${{ vars.ESTILO }}
+          NICHO: ${{ vars.NICHO }}
+          CIERRE: ${{ vars.CIERRE }}
+          EFECTOS: ${{ vars.EFECTOS }}
+          RONDAS: ${{ vars.RONDAS || '2' }}
+          VOZ_MOTOR: ${{ vars.VOZ_MOTOR }}
+          GEMINI_VOZ: ${{ vars.GEMINI_VOZ }}
+          GEMINI_TONO: ${{ vars.GEMINI_TONO }}
+          GEMINI_MODELOS: ${{ vars.GEMINI_MODELOS }}
+          GEMINI_MODELOS_VOZ: ${{ vars.GEMINI_MODELOS_VOZ }}
+          GEMINI_PENSAMIENTO: ${{ vars.GEMINI_PENSAMIENTO }}
+          GEMINI_LLAMADAS: ${{ vars.GEMINI_LLAMADAS }}
+          GEMINI_RPM: ${{ vars.GEMINI_RPM }}
+          WHISPER_MODELO: ${{ vars.WHISPER_MODELO }}
+        run: |
+          if [ "$MODE" = "prova" ]; then node fabrica.mjs auto --muestra
+          elif [ "$NOU" = "true" ]; then node fabrica.mjs auto --nuevo
+          else node fabrica.mjs auto; fi
+
+      # també si ha fallat: el que ja està fet es desa i la pròxima execució continua des d'allà
+      - name: Desar-lo al repositori
+        if: always() && env.MODE == 'video' && steps.fes.outcome != 'skipped'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add videos
+          git diff --cached --quiet && exit 0
+          git commit -m "Vídeo automàtic $(date -u +%F) [skip ci]"
+          remot="https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
+          for i in 1 2 3; do
+            git pull --rebase "$remot" "${{ github.ref_name }}" && git push "$remot" "HEAD:${{ github.ref_name }}" && exit 0
+            sleep 5
+          done
+          exit 1
+
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.fes.outcome != 'skipped'
+        with:
+          name: video-${{ github.run_id }}
+          path: |
+            salida/
+            videos/*/revisar/*.jpg
+          if-no-files-found: ignore
+          retention-days: 14

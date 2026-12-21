@@ -1,0 +1,454 @@
+// auto: el vídeo entero sin nadie delante. Gemini (gratis, con la clave de Google AI Studio) busca el tema, escribe el
+// guion, pone la voz, dibuja las escenas y las corrige mirando sus láminas; el motor prueba todo y hace el render.
+import { appendFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { basename, dirname, join } from "node:path";
+import { CASA, Parada, config, ff, hoy, json, para, secretos, sinTildes } from "../nucleo/base.mjs";
+import { normal } from "../nucleo/voz-viva.js";
+import { aparte, fabrica, separa, vigila } from "../automatico/archivos.mjs";
+import { Gemini } from "../automatico/gemini.mjs";
+import * as P from "../automatico/prompts.mjs";
+import * as telegram from "../automatico/telegram.mjs";
+import { fuentes } from "../automatico/wikipedia.mjs";
+import { corre as guion } from "./guion.mjs";
+import { creaVideo } from "./nuevo.mjs";
+import { corre as voz } from "./voz.mjs";
+
+export const ayuda = `
+node fabrica.mjs auto ["la idea"] [--nuevo] [--hasta guion|voz|dibujo] [--muestra]
+
+Hace un vídeo entero sin preguntar nada: tema, guion con fuentes, voz, dibujos, revisión, efectos y render. Queda en
+salida/<video>/ y, si hay TELEGRAM_BOT_TOKEN y TELEGRAM_CHAT_ID, lo manda por Telegram con su informe.
+Necesita GEMINI_API_KEY (gratis: https://aistudio.google.com/apikey).
+Sin idea, sigue el vídeo que se quedara a medias (por ejemplo, porque se acabó la cuota del día) y, si no hay ninguno,
+elige un tema que no se haya hecho. --nuevo: empieza otro aunque haya uno a medias.
+--hasta: se para después de ese paso; la siguiente vez sigue desde ahí.
+--muestra: no gasta cuota; mira la clave, hace el render del vídeo de ejemplo y lo manda.
+Se ajusta con variables: IDIOMA, ESTILO, NICHO, CIERRE, EFECTOS, RONDAS, GEMINI_VOZ, GEMINI_MODELOS, GEMINI_PENSAMIENTO,
+GEMINI_LLAMADAS (README.md).
+`;
+
+const PASOS = ["tema", "guion", "voz", "plan", "escenas", "repaso", "efectos", "render"];
+const DIAS_SIN_REPETIR = 120, INTENTOS = 4, POR_TANDA = 3;
+const VIDEOS = join(CASA, "videos");
+const CIERRE = "«Envíaselo a quien...», adaptado al tema, en una frase corta con algo de humor.";
+
+export async function corre({ libres, marcas }) {
+  secretos();
+  if (marcas.muestra) return muestra();
+  if (marcas.hasta && !PASOS.includes(marcas.hasta) && marcas.hasta !== "dibujo") para(`--hasta: ${PASOS.join(", ")} o dibujo.`);
+  const idea = ([...libres, marcas.nuevo].filter((x) => typeof x === "string").join(" ") || process.env.IDEA || "").trim();
+  const g = new Gemini(process.env.GEMINI_API_KEY);
+  const v = (!idea && !marcas.nuevo && aMedias()) || { dir: null, estado: { idea, creado: hoy(), hechos: [], intentos: 0, notas: [], uso: [] } };
+  const e = v.estado;
+  e.intentos++;
+  if (v.dir) console.log(`Sigo con ${basename(v.dir)} (ya está: ${e.hechos.join(", ") || "nada"})`);
+  const t = new Trabajo(g, v);
+  const hasta = marcas.hasta === "dibujo" ? "repaso" : marcas.hasta || "render";
+  try {
+    for (const paso of PASOS) {
+      if (!e.hechos.includes(paso)) {
+        console.log(`\n── ${paso} ──`);
+        await t[paso]();
+        e.hechos.push(paso);
+        t.guarda();
+      }
+      if (paso === hasta) break;
+    }
+  } catch (err) {
+    e.error = String(err.message || err).slice(0, 1500);
+    t.guarda();
+    const queda = t.dir && e.intentos < INTENTOS;
+    t.informe(`✗ El vídeo no ha sortit.\n${e.error}\n${queda ? "El que ja està fet queda desat: la pròxima execució continua des d'aquí." : ""}`);
+    await telegram.mensaje(t.resumen);
+    throw err instanceof Parada ? err : Object.assign(new Parada(e.error), { cause: err, stack: err.stack });
+  }
+  delete e.error;
+  t.guarda();
+  if (hasta !== "render") return;
+  t.informe("✓ Vídeo fet.");
+  const pie = readFileSync(join(t.dir, "pie.txt"), "utf8").trim();
+  await telegram.video(join(CASA, "salida", basename(t.dir), `${basename(t.dir)}.mp4`), pie).catch((err) => console.log(`[telegram] ${err.message}`));
+  await telegram.mensaje(t.resumen);
+}
+
+// El último vídeo que se quedó a medias, si no se ha intentado ya demasiadas veces.
+function todos() {
+  if (!existsSync(VIDEOS)) return [];
+  return readdirSync(VIDEOS).sort().map((x) => join(VIDEOS, x)).filter((d) => existsSync(join(d, "auto.json"))).map((dir) => ({ dir, estado: json.lee(join(dir, "auto.json")) }));
+}
+const aMedias = () => todos().filter(({ estado }) => !estado.hechos.includes("render") && estado.intentos < INTENTOS).pop();
+const hechosAntes = () => {
+  const limite = Date.now() - DIAS_SIN_REPETIR * 864e5;
+  return todos().filter(({ estado }) => Date.parse(estado.creado) > limite && estado.pregunta).map(({ estado }) => estado.pregunta);
+};
+
+class Trabajo {
+  constructor(g, { dir, estado }) {
+    this.g = g; this.dir = dir; this.e = estado;
+    this.usoPrevio = estado.uso || [];
+    const cfg = config();
+    this.idioma = process.env.IDIOMA || cfg.voz?.idioma || "es";
+    this.estilo = process.env.ESTILO || cfg.estilo;
+    if (!existsSync(join(CASA, "estilos", this.estilo, "estilo.js"))) para(`No existe el estilo «${this.estilo}» (estilos/).`);
+    const pref = join(CASA, "preferencias.md");
+    this.preferencias = existsSync(pref) ? readFileSync(pref, "utf8").trim() : "";
+  }
+
+  guarda() {
+    if (!this.dir) return;
+    this.e.uso = [...this.usoPrevio, ...this.g.uso];
+    json.escribe(join(this.dir, "auto.json"), this.e);
+  }
+  nota(texto) { console.log(`  nota: ${texto}`); this.e.notas.push(texto); }
+  ruta(...r) { return join(this.dir, ...r); }
+
+  // ---------------------------------------------------------------- 1 · tema y guion
+  async tema() {
+    this.chatGuion = this.g.chat(P.sistemaGuion(this));
+    const r = this.lee(await this.chatGuion.di("tema", P.pideTema({
+      idea: this.e.idea, nicho: process.env.NICHO || config().nicho || "curiosidades y ciencia de las cosas de casa", hechos: hechosAntes(), idioma: this.idioma,
+    }), { esquema: P.ESQUEMA_TEMA }));
+    Object.assign(this.e, { pregunta: r.elegido, busquedas: r.busquedas });
+    console.log(`  ${r.elegido}`);
+    const nombre = sinTildes(r.nombre || r.elegido).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 32) || "video";
+    let libre = nombre;
+    for (let i = 2; existsSync(join(VIDEOS, `${hoy()}-${libre}`)); i++) libre = `${nombre}-${i}`;
+    this.dir = creaVideo(r.elegido, { nombre: libre, estilo: this.estilo });
+    for (const f of ["video/escenas/01-gancho.js", "video/comun.js", "efectos.js", "plan.md", "notas.md"]) rmSync(this.ruta(f)); // las plantillas son para quien lo hace a mano
+  }
+
+  async guion() {
+    const f = await fuentes(this.e.busquedas || []);
+    console.log(f.length ? `  fuentes: ${f.map((x) => x.titulo).join(", ")}` : "  sin fuentes");
+    if (!f.length) this.nota("Wikipedia no ha contestat: el guió va sense fonts, repassa les dades abans de publicar-lo.");
+    const chat = this.chatGuion || this.g.chat(P.sistemaGuion(this)), esquema = { esquema: P.ESQUEMA_GUION };
+    let r = this.lee(await chat.di("guion", P.pideGuion({ pregunta: this.e.pregunta, fuentes: f, cierre: process.env.CIERRE || CIERRE }), esquema));
+    r = this.lee(await chat.di("guion · repaso", P.repasaGuion(problemasGuion(r, f)), esquema));
+    let quedan = problemasGuion(r, f);
+    if (quedan.length && this.g.quedan() > 14) {
+      console.log(quedan.map((x) => `  - ${x}`).join("\n"));
+      r = this.lee(await chat.di("guion · arreglo", P.repasaGuion(quedan), esquema));
+      quedan = problemasGuion(r, f);
+    }
+    for (const q of quedan) this.nota(`Guió: ${q}`);
+    if (r.frases.length < 5) para("El guion ha salido con menos de 5 frases.");
+    for (const x of r.frases) x.resalta = palabraDe(x);
+    this.escribeGuion(r, f);
+    const nGancho = Math.max(1, Math.min(4, r.frases.findIndex((x) => !x.gancho)));
+    await guion({ libres: [this.dir], marcas: { gancho: nGancho, idioma: this.idioma, estilo: this.estilo } });
+    rmSync(this.ruta("plan.md"), { force: true }); // el plan lo escribe quien dibuja, con los segundos de la voz
+  }
+
+  escribeGuion(r, f) {
+    const celda = (s) => String(s).replace(/\|/g, "/").replace(/\s+/g, " ").trim(), [a, b] = r.ganchos;
+    const cita = (x, letra) => x ? `**${letra}${r.elegido === letra ? " (el elegido)" : ""}**\n> ${x.frases.join(" ")}\n\nPrimer segundo: ${x.primer_segundo}\n` : "";
+    writeFileSync(this.ruta("guion.md"), `# ${celda(r.titulo)}
+
+**En una frase:** ${celda(r.en_una_frase)}
+
+## Los dos ganchos
+
+${cita(a, "A")}
+${cita(b, "B")}
+## Frase a frase
+
+| # | Frase | Resalta | Lo que se ve |
+|---|---|---|---|
+${r.frases.map((x, i) => `| ${i + 1} | ${celda(x.dice)} | ${celda(x.resalta)} | ${celda(x.se_ve)} |`).join("\n")}
+
+## Los sitios
+
+${r.sitios.map((x) => `- ${celda(x)}`).join("\n")}
+
+## Para leer de corrido
+
+${r.frases.map((x) => x.dice.trim()).join(" ")}
+`);
+    writeFileSync(this.ruta("pie.txt"), r.pie.slice(0, 2).map((x) => x.trim()).join("\n") + "\n");
+    writeFileSync(this.ruta("idea.md"), `# ${this.e.pregunta}\n\nHecho el ${this.e.creado}.\n\n## En una frase\n${r.en_una_frase}\n\n## Los datos y de dónde salen\n${r.datos.map((d) => `- ${d.dato} «${d.cita}» (${d.fuente})`).join("\n")}\n\n## Fuentes\n${f.map((x) => `- ${x.titulo}: ${x.url}`).join("\n") || "- Ninguna"}\n`);
+  }
+
+  lee(r) {
+    try { return JSON.parse(r.texto.replace(/^\s*```(?:json)?|```\s*$/g, "")); } catch (err) { para(`Gemini no ha devuelto un JSON válido (${err.message}): ${r.texto.slice(0, 200)}`); }
+  }
+
+  // ---------------------------------------------------------------- 2 · la voz
+  async voz() {
+    const g = json.lee(this.ruta("guion.json")), motor = process.env.VOZ_MOTOR || "gemini";
+    g.voz = { ...(g.voz || {}), idioma: this.idioma, ...(process.env.GEMINI_VOZ ? { gemini: process.env.GEMINI_VOZ } : {}), ...(process.env.GEMINI_TONO ? { tono: process.env.GEMINI_TONO } : {}) };
+    json.escribe(this.ruta("guion.json"), g);
+    try { await voz({ libres: [this.dir], marcas: { motor } }, { gemini: this.g }); }
+    catch (err) {
+      if (motor === "kokoro") throw err;
+      this.nota(`La veu de Gemini ha fallat (${String(err.message).slice(0, 200)}); parla Kokoro.`);
+      await voz({ libres: [this.dir], marcas: { motor: "kokoro" } });
+    }
+    ff(["-i", this.ruta("voz", "voz.wav"), "-c:a", "libmp3lame", "-b:a", "128k", this.ruta("voz", "voz.mp3")]); // la que se guarda en el repositorio
+  }
+
+  // ---------------------------------------------------------------- 3 · el dibujo
+  // La conversación del dibujo. Si se sigue otro día, empieza con lo que ya estaba escrito.
+  chat() {
+    if (!this.chatDibujo) {
+      if (!existsSync(this.ruta("voz", "voz.wav"))) ff(["-i", this.ruta("voz", "voz.mp3"), "-ar", "48000", "-ac", "1", this.ruta("voz", "voz.wav")]);
+      this.chatDibujo = this.g.chat(P.sistemaDibujo(this));
+      this.delante = [P.encargo(this.dir), ...(existsSync(this.ruta("escenas.json")) ? [P.yaHecho(this.dir)] : [])];
+    }
+    return this.chatDibujo;
+  }
+
+  // Pide archivos y los guarda. Si la respuesta se corta por el límite de salida, sigue en otro mensaje.
+  // Devuelve { rutas, errores } (errores: lo que no se ha guardado y por qué).
+  async archivos(etapa, partes, permite) {
+    const chat = this.chat(), errores = [], rutas = [], completos = new Map();
+    let pide = [...(this.delante || []), ...[].concat(partes)];
+    for (let i = 0; i < 4; i++) {
+      if (this.g.quedan() <= 0) para(`Se han gastado las ${this.g.tope} peticiones de esta vez (GEMINI_LLAMADAS).`);
+      const r = await chat.di(i ? `${etapa} · sigue` : etapa, pide);
+      this.delante = null;
+      const { archivos, aMedias } = separa(r.texto, r);
+      for (const [k, x] of archivos) completos.set(ruta(k), x);
+      if (r.cortado) { pide = [P.seCorto([...completos.keys()], aMedias && ruta(aMedias))]; continue; }
+      if (!completos.size && !/^\W*NADA\W*$/i.test(r.texto.trim()) && i < 2) { pide = [P.sinArchivos]; continue; }
+      break;
+    }
+    for (const [k, x] of completos) {
+      if (!permite(k)) { console.log(`  no pedido, no se guarda: ${k}`); continue; }
+      const mal = vigila(k, x);
+      if (mal.length) { errores.push({ archivo: k, error: mal.join("\n") }); continue; }
+      mkdirSync(dirname(this.ruta(k)), { recursive: true });
+      writeFileSync(this.ruta(k), x);
+      rutas.push(k);
+    }
+    console.log(`  ${rutas.length ? rutas.join(", ") : "sin cambios"}`);
+    return { rutas, errores };
+  }
+
+  async prueba(...args) {
+    const r = await aparte([join(CASA, "automatico", "prueba.mjs"), this.dir, ...args], { minutos: 10, callado: true });
+    const linea = r.salida.trim().split("\n").pop();
+    try { return JSON.parse(linea); } catch {
+      const que = r.tarde ? "Tarda demasiado en dibujarse: ¿un bucle que no acaba o miles de piezas por fotograma?" : (r.errores || r.salida).trim().split("\n").slice(-12).join("\n");
+      return { errores: [{ archivo: "video/", error: que }], avisos: [], escenas: [] };
+    }
+  }
+
+  foto() {
+    const m = new Map(), mira = (r) => { if (existsSync(this.ruta(r))) m.set(r, readFileSync(this.ruta(r), "utf8")); };
+    ["video/comun.js", "efectos.js"].forEach(mira);
+    if (existsSync(this.ruta("video", "escenas"))) for (const f of readdirSync(this.ruta("video", "escenas"))) mira(`video/escenas/${f}`);
+    return m;
+  }
+  vuelve(foto) { for (const [k, x] of foto) writeFileSync(this.ruta(k), x); }
+  jpg(...r) { return { jpg: readFileSync(this.ruta(...r)) }; }
+  plan_() { return json.lee(this.ruta("escenas.json")); }
+
+  async plan() {
+    const permite = (r) => ["plan.md", "escenas.json", "video/comun.js"].includes(r);
+    const mira = async (mal) => {
+      const faltan = ["plan.md", "escenas.json", "video/comun.js"].filter((r) => !existsSync(this.ruta(r)) && !mal.some((x) => x.archivo === r));
+      const errores = [...mal, ...faltan.map((archivo) => ({ archivo, error: "Falta este archivo." }))];
+      return errores.length ? { errores } : this.prueba("plan");
+    };
+    let r = await this.archivos("plan", [P.pidePlan(), { jpg: readFileSync(join(CASA, "ejemplo", "palomitas", "revisar", "escenas.jpg")) }], permite), p = await mira(r.errores);
+    for (let i = 0; p.errores.length && i < 3; i++) {
+      this.dice(p.errores);
+      r = await this.archivos("plan · arreglo", P.pideArreglo(p.errores), permite);
+      p = await mira(r.errores);
+    }
+    if (p.errores.length && p.sobran?.length === p.errores.length && !p.sobran.includes(this.plan_()[0].archivo)) { // escenas demasiado cortas: la de antes sigue en su lugar
+      json.escribe(this.ruta("escenas.json"), this.plan_().filter((s) => !p.sobran.includes(s.archivo)).map((s, i) => ({ ...s, archivo: s.archivo.replace(/^\d\d/, String(i + 1).padStart(2, "0")) })));
+      p = await this.prueba("plan");
+    }
+    if (p.errores.length) { rmSync(this.ruta("escenas.json"), { force: true }); para(`El plan no ha salido bien: ${p.errores[0].error}`); }
+    json.escribe(this.ruta("escenas.json"), this.plan_().map((s, i) => ({ ...s, empieza: i ? s.empieza : 0, desde: p.escenas[i].empieza, hasta: p.escenas[i].acaba })));
+  }
+  dice(errores) { for (const x of errores) console.log(`  ✗ ${x.archivo}: ${x.error.split("\n")[0]}`); }
+
+  async escenas() {
+    mkdirSync(this.ruta("video", "escenas"), { recursive: true });
+    const permite = (r) => r === "video/comun.js" || this.plan_().some((s) => r === `video/escenas/${s.archivo}`);
+    const falta = (s) => !existsSync(this.ruta("video", "escenas", s.archivo));
+    let hoja = null;
+    for (;;) {
+      const tanda = this.plan_().filter(falta).slice(0, POR_TANDA);
+      if (!tanda.length) break;
+      const antes = this.foto(), nombre = tanda.map((s) => s.archivo.slice(0, 2)).join("-");
+      let r = await this.archivos(`escenas ${nombre}`, [P.pideEscenas(tanda, !hoja), ...(hoja ? [{ jpg: readFileSync(hoja) }] : [])], permite);
+      let p = await this.compruebaTanda(tanda, r.errores);
+      for (let i = 0; p.errores.length && i < 2; i++) {
+        this.dice(p.errores);
+        r = await this.archivos(`escenas ${nombre} · arreglo`, P.pideArreglo(p.errores), permite);
+        p = await this.compruebaTanda(tanda, r.errores);
+      }
+      if (p.errores.length) p = await this.salva(tanda, antes, p);
+      hoja = p.hoja || null;
+      this.guarda();
+    }
+  }
+
+  async compruebaTanda(tanda, mal) {
+    const faltan = tanda.filter((s) => !existsSync(this.ruta("video", "escenas", s.archivo)) && !mal.some((x) => x.archivo.endsWith(s.archivo)));
+    const errores = [...mal, ...faltan.map((s) => ({ archivo: `video/escenas/${s.archivo}`, error: "Falta este archivo." }))];
+    // aunque falte uno, se prueban los demás: todos los errores de una vez
+    const p = readdirSync(this.ruta("video", "escenas")).length ? await this.prueba("escenas", tanda.map((s) => s.archivo.replace(".js", "")).join(",")) : { errores: [], avisos: [] };
+    return { ...p, errores: [...errores, ...p.errores] };
+  }
+
+  // Lo que no hay forma de arreglar: se vuelve a lo que funcionaba y las escenas rotas se quitan (la de antes se alarga).
+  async salva(tanda, antes, p) {
+    const rotas = tanda.filter((s) => p.errores.some((x) => x.archivo.endsWith(s.archivo)));
+    if (p.errores.some((x) => !x.archivo.startsWith("video/escenas/")) || !rotas.length) {
+      for (const s of tanda) rmSync(this.ruta("video", "escenas", s.archivo), { force: true });
+      this.vuelve(antes);
+      para(`Las escenas ${tanda.map((s) => s.archivo).join(", ")} no funcionan:\n${p.errores[0].archivo}: ${p.errores[0].error}`);
+    }
+    for (const s of rotas) {
+      rmSync(this.ruta("video", "escenas", s.archivo), { force: true });
+      if (s === this.plan_()[0] || s.archivo.startsWith("01-")) para(`El gancho (${s.archivo}) no funciona: ${p.errores[0].error}`);
+      this.nota(`L'escena ${s.archivo} no funcionava i s'ha tret: l'anterior dura més.`);
+    }
+    const plan = this.plan_().filter((s) => !rotas.some((r) => r.archivo === s.archivo));
+    plan.forEach((s, i) => { if (plan[i + 1]) s.hasta = plan[i + 1].desde; });
+    json.escribe(this.ruta("escenas.json"), plan);
+    const q = await this.compruebaTanda(tanda.filter((s) => !rotas.includes(s)), []);
+    if (q.errores.length) para(`${q.errores[0].archivo}: ${q.errores[0].error}`);
+    return q;
+  }
+
+  // ---------------------------------------------------------------- 4 · mirarlo entero y arreglarlo
+  async repaso() {
+    const rondas = Number(process.env.RONDAS ?? 2);
+    const permite = (r) => r === "video/comun.js" || (r.startsWith("video/escenas/") && existsSync(this.ruta(r)));
+    for (let ronda = 1; ronda <= rondas; ronda++) {
+      if (this.g.quedan() < 4) { this.nota("Sense peticions per a més repassos."); break; }
+      const m = await fabrica("repaso", this.dir), p = await this.prueba("escenas");
+      if (!m.ok) para(`El repaso ha fallado: ${(m.errores || m.salida).slice(-600)}`);
+      const texto = m.salida.split("\nLáminas:")[0].trim() + (p.avisos.length ? "\n" + p.avisos.map((x) => `  - ${x}`).join("\n") : "");
+      const antes = this.foto();
+      let r;
+      try { r = await this.archivos(`repaso ${ronda}`, [P.pideRepaso(texto, ronda), this.jpg("revisar", "frases.jpg"), this.jpg("revisar", "cambios.jpg")], permite); }
+      catch (err) { this.nota(`Repàs ${ronda} no fet: ${String(err.message).split("\n")[0]}`); break; } // el vídeo ya funciona: se queda como está
+      if (!r.rutas.length && !r.errores.length) break;
+      if (!await this.oVuelve(`repaso ${ronda}`, r, antes, permite)) this.nota(`Els canvis del repàs ${ronda} trencaven el vídeo i s'han desfet.`);
+      this.guarda();
+    }
+  }
+
+  // Prueba unos cambios; si rompen algo, una oportunidad de arreglarlos y, si no, todo como estaba.
+  async oVuelve(etapa, r, antes, permite) {
+    const mira = async (mal) => { const p = await this.prueba("escenas"); return [...mal, ...p.errores]; };
+    let errores = await mira(r.errores);
+    if (errores.length && this.g.quedan() > 2) {
+      this.dice(errores);
+      try { errores = await mira((await this.archivos(`${etapa} · arreglo`, P.pideArreglo(errores), permite)).errores); } catch (err) { console.log(`  ${err.message}`); }
+    }
+    if (errores.length) { this.dice(errores); this.vuelve(antes); }
+    return !errores.length;
+  }
+
+  async efectos() {
+    if (/^(no|0|false)$/i.test(process.env.EFECTOS || "")) return;
+    const permite = (r) => r === "efectos.js";
+    try {
+      let r = await this.archivos("efectos", P.pideEfectos(), permite);
+      for (let i = 0; ; i++) {
+        const m = r.errores.length || !r.rutas.length ? { ok: false, errores: r.errores[0]?.error || "Falta efectos.js" } : await fabrica("efectos", this.dir);
+        const avisos = m.ok ? m.salida.split("\n").filter((l) => /^Más de 2 s sin|^  aviso:/.test(l)) : [];
+        if (m.ok && (i || avisos.length < 2)) return;
+        if (i >= 2) throw new Error(m.errores.slice(-300));
+        r = await this.archivos("efectos · arreglo", P.pideArreglo([{ archivo: "efectos.js", error: m.ok ? avisos.join("\n") : (m.errores || m.salida).trim().split("\n").slice(0, 12).join("\n") }]), permite);
+        if (m.ok && !r.rutas.length && !r.errores.length) return; // los avisos no son un error
+      }
+    } catch (err) {
+      rmSync(this.ruta("efectos.js"), { force: true });
+      this.nota(`Sense efectes de so: ${String(err.message).trim().split("\n").pop().slice(0, 200)}`);
+    }
+  }
+
+  // ---------------------------------------------------------------- 5 · el vídeo
+  async render() {
+    this.chat(); // la voz en wav, si se sigue otro día
+    if (existsSync(this.ruta("efectos.js"))) { const m = await fabrica("efectos", this.dir); if (!m.ok) { rmSync(this.ruta("efectos.js")); this.nota("Els efectes de so fallaven i s'han tret."); } }
+    let m = await fabrica("render", this.dir);
+    if (!m.ok) { // un fotograma que la prueba no miró
+      const permite = (r) => r === "video/comun.js" || (r.startsWith("video/escenas/") && existsSync(this.ruta(r)));
+      const error = (m.errores || m.salida).trim().split("\n").slice(0, 14).join("\n");
+      console.log(error);
+      const r = await this.archivos("render · arreglo", P.pideArreglo([{ archivo: "(el render, en un fotograma que no se había probado)", error }]), permite);
+      const p = await this.prueba("escenas");
+      if (r.errores.length || p.errores.length) para(`El render falla: ${error}`);
+      m = await fabrica("render", this.dir);
+      if (!m.ok) para(`El render falla: ${(m.errores || m.salida).trim().slice(-600)}`);
+    }
+    const saltos = /^Saltos de imagen.*: ([\d., ]+) s$/m.exec(m.salida);
+    if (saltos) this.nota(`Possibles salts d'imatge als segons ${saltos[1]}.`);
+  }
+
+  // ---------------------------------------------------------------- el informe, en catalán: es para quien lleva el repositorio
+  informe(cabecera) {
+    const uso = [...this.usoPrevio, ...this.g.uso], miles = (n) => `${(n / 1000).toFixed(1)}k`;
+    const suma = (k) => uso.reduce((s, x) => s + (x[k] || 0), 0);
+    const mas = uso.reduce((a, x) => Math.max(a, (x.salida || 0) + (x.piensa || 0)), 0);
+    this.resumen = [
+      cabecera, this.e.pregunta ? `«${this.e.pregunta}»` : "", this.dir ? basename(this.dir) : "", "",
+      ...(this.e.notas.length ? ["Per revisar:", ...this.e.notas.map((x) => `- ${x}`), ""] : []),
+      ...uso.map((x) => `${x.etapa} · ${x.modelo} · ${miles(x.entrada)} entrada, ${miles(x.salida)} sortida, ${miles(x.piensa)} pensant${x.fin === "STOP" ? "" : ` · ${x.fin}`}`),
+      uso.length ? `Total: ${uso.length} respostes · ${miles(suma("entrada"))} entrada · ${miles(suma("salida") + suma("piensa"))} sortida. La més llarga: ${miles(mas)} de 65,5k.` : "",
+    ].join("\n").replace(/\n{3,}/g, "\n\n").trim();
+    console.log(`\n${this.resumen}`);
+    if (this.dir) writeFileSync(this.ruta("informe.md"), this.resumen.replace(/\n/g, "  \n") + "\n");
+    if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, this.resumen.replace(/\n/g, "  \n") + "\n");
+  }
+}
+
+// La ruta que ha escrito Gemini, con su carpeta si se la ha dejado.
+function ruta(r) {
+  if (/^(comun\.js|escenas\/)/.test(r)) return `video/${r}`;
+  return /^\d\d-[\w-]+\.js$/.test(r) ? `video/escenas/${r}` : r;
+}
+
+const palabras = (s) => String(s).trim().split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w));
+const suelta = (w) => w.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, "");
+// La palabra que se marca, tal como está en la frase; si no está, la más larga.
+function palabraDe({ dice, resalta }) {
+  const w = palabras(dice), buena = w.find((x) => normal(x) === normal(resalta));
+  return suelta(buena || [...w].sort((a, b) => suelta(b).length - suelta(a).length)[0]);
+}
+
+// Lo que se puede comprobar de un guion sin leerlo con criterio.
+export function problemasGuion(r, f) {
+  const mal = [], total = r.frases.reduce((n, x) => n + palabras(x.dice).length, 0);
+  if (total < 85 || total > 165) mal.push(`Tiene ${total} palabras: tienen que ser de 100 a 150.`);
+  const g = r.frases.findIndex((x) => !x.gancho);
+  if (g < 1 || g > 4 || r.frases.slice(g).some((x) => x.gancho)) mal.push("«gancho» tiene que ser true en las dos o tres primeras frases, y en ninguna más.");
+  r.frases.forEach((x, i) => {
+    if (/\d/.test(x.dice)) mal.push(`Frase ${i + 1}: los números, en letra («${x.dice}»).`);
+    if (/[—–"«»()[\]*_|#]/.test(x.dice)) mal.push(`Frase ${i + 1}: sin rayas, comillas, paréntesis ni símbolos.`);
+    if (/\s/.test(x.resalta.trim()) || !palabras(x.dice).some((w) => normal(w) === normal(x.resalta))) mal.push(`Frase ${i + 1}: «resalta» tiene que ser una sola palabra de la frase, no «${x.resalta}».`);
+    if (palabras(x.dice).length > 24) mal.push(`Frase ${i + 1}: es larga (${palabras(x.dice).length} palabras); pártela o recórtala.`);
+  });
+  if (r.pie.length < 2 || /#/.test(r.pie.join(""))) mal.push("«pie» son dos líneas sin hashtags.");
+  const llano = (s) => normal(String(s).replace(/\s+/g, "")), textos = new Map(f.map((x) => [x.url, llano(x.texto)]));
+  if (f.length) for (const d of r.datos) {
+    const de = textos.get(d.fuente);
+    if (!de) mal.push(`El dato «${d.dato}» no dice de qué fuente sale (tiene que ser una de las url que te he dado).`);
+    else if (!String(d.cita).split(/\.{3}|…|\[.*?\]/).every((c) => de.includes(llano(c)))) mal.push(`La cita del dato «${d.dato}» no está en ${d.fuente}: o la copias letra por letra, o ese dato no se cuenta.`);
+  }
+  return mal;
+}
+
+async function muestra() {
+  const lineas = ["✓ Prova de la Fábrica de Porqués: el motor funciona."];
+  if (process.env.GEMINI_API_KEY) {
+    const g = new Gemini(process.env.GEMINI_API_KEY), nombres = async (x) => (await g.elige(x)).map((m) => m.name.split("/").pop()).join(", ");
+    lineas.push(`La clau de Gemini va bé. Text: ${await nombres(g.modelos)}. Veu: ${await nombres(g.modelosVoz)}.`);
+  } else lineas.push("Falta el secret GEMINI_API_KEY: sense ell no es poden fer vídeos nous.");
+  const m = await fabrica("render", "ejemplo/palomitas");
+  if (!m.ok) para(`El render del ejemplo falla: ${m.errores.slice(-600)}`);
+  const mp4 = join(CASA, "salida", "palomitas", "palomitas.mp4");
+  lineas.push(`Vídeo d'exemple: ${(statSync(mp4).size / 1e6).toFixed(1)} MB.`);
+  console.log(`\n${lineas.join("\n")}`);
+  if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, lineas.join("  \n") + "\n");
+  await telegram.video(mp4, lineas.join("\n"));
+}

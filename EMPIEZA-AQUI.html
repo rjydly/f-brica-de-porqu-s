@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Empieza aquí · Fábrica de Porqués</title>
+<style>
+  /* Funciona sin internet: letras del sistema, nada se carga de fuera. */
+  :root {
+    --fondo: #f5f5f7; --tarjeta: #ffffff; --texto: #1d1d1f; --suave: #6e6e73; --linea: #d2d2d7;
+    --acento: #e8603c; --ok: #1f9d55; --codigo: #f0f0f3;
+    color-scheme: light dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --fondo: #000000; --tarjeta: #1c1c1e; --texto: #f5f5f7; --suave: #a1a1a6; --linea: #38383a; --acento: #ff7a59; --ok: #30d158; --codigo: #2c2c2e; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fondo); color: var(--texto); font: 17px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  main { max-width: 720px; margin: 0 auto; padding: 64px 20px 96px; }
+  .marca { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 17px; }
+  .marca svg { width: 28px; height: 28px; }
+  h1 { font-size: clamp(36px, 7vw, 56px); line-height: 1.05; letter-spacing: -0.03em; margin: 28px 0 14px; }
+  .intro { font-size: 21px; color: var(--suave); margin: 0 0 40px; }
+  ol { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; counter-reset: paso; }
+  li { background: var(--tarjeta); border-radius: 20px; padding: 24px 24px 24px 76px; position: relative; counter-increment: paso; }
+  li::before { content: counter(paso); position: absolute; left: 24px; top: 24px; width: 34px; height: 34px; border-radius: 50%; background: var(--texto); color: var(--fondo); display: grid; place-items: center; font-weight: 700; font-size: 16px; }
+  li.opcional::before { background: transparent; border: 1.5px dashed var(--suave); color: var(--suave); }
+  h2 { font-size: 21px; letter-spacing: -0.01em; margin: 2px 0 6px; }
+  li p { margin: 0; color: var(--suave); }
+  li p + p { margin-top: 8px; }
+  .etiqueta { display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: .02em; text-transform: uppercase; color: var(--suave); border: 1px solid var(--linea); border-radius: 999px; padding: 1px 9px; margin-left: 8px; vertical-align: 3px; }
+  .di { display: flex; align-items: center; gap: 10px; margin-top: 12px; background: var(--codigo); border-radius: 12px; padding: 10px 10px 10px 16px; }
+  .di code { flex: 1; font: 15px ui-monospace, "SF Mono", Consolas, monospace; overflow-wrap: anywhere; }
+  .di button { border: 0; border-radius: 999px; background: var(--texto); color: var(--fondo); font: 600 14px inherit; font-family: inherit; padding: 8px 14px; cursor: pointer; }
+  .di button.hecho { background: var(--ok); color: #fff; }
+  .nota { margin-top: 40px; background: var(--tarjeta); border-radius: 20px; padding: 24px; }
+  .nota h2 { margin-top: 0; }
+  .nota ul { margin: 8px 0 0; padding-left: 20px; color: var(--suave); }
+  strong { color: var(--texto); }
+  a { color: var(--acento); }
+</style>
+</head>
+<body>
+<main>
+  <div class="marca">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#e8603c"/><path d="M11.2 12.2a4.8 4.8 0 1 1 7 4.3c-1.5.8-2.2 1.7-2.2 3.3" stroke="#fff" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="24.6" r="2.1" fill="#fff"/></svg>
+    Fábrica de Porqués
+  </div>
+  <h1>Empieza aquí.</h1>
+  <p class="intro">Tres minutos de preparación y ya puedes pedir vídeos. Claude Code hace el resto.</p>
+
+  <ol>
+    <li>
+      <h2>Ten a mano Claude Code</h2>
+      <p>Claude Code con un plan de Claude (Pro o Max). La voz corre en tu ordenador (<strong>Kokoro</strong>): no necesitas cuenta de voz ni pagar por ella. Fábrica de Porqués está pensada y probada para Claude Code: con otras IA el resultado no es el mismo.</p>
+    </li>
+    <li>
+      <h2>Abre esta carpeta en Claude Code</h2>
+      <p>En la app de Claude, pestaña <strong>Code</strong>, elige esta carpeta. O en una terminal, dentro de la carpeta, escribe <strong>claude</strong>.</p>
+    </li>
+    <li>
+      <h2>Escríbele esto</h2>
+      <div class="di"><code>Configúrame</code><button data-copia="Configúrame">Copiar</button></div>
+      <p>Claude instala lo que falte. La voz es local: no hay clave que pegar ni cuenta que crear. La primera vez descarga el modelo (unos 90 MB) y ya está.</p>
+    </li>
+    <li>
+      <h2>Contesta tres preguntas</h2>
+      <p>En qué idioma y para quién son tus vídeos, cómo quieres cerrarlos y si quieres efectos de sonido. Se guarda para siempre.</p>
+    </li>
+    <li class="opcional">
+      <h2>Elige un estilo <span class="etiqueta">Opcional</span></h2>
+      <p>Claude te enseña los estilos: <strong>casa</strong> (el de los vídeos de Un minuto de porqués), pegatina, tinta, medianoche, arcilla, grafito, neón, pizarra y papel (el único con fondo claro). También puedes describirle uno tuyo con tus colores. Si no eliges, se usa casa. Puedes cambiarlo cuando quieras.</p>
+    </li>
+    <li class="opcional">
+      <h2>Elige la voz <span class="etiqueta">Opcional</span></h2>
+      <p>Por defecto habla <strong>em_alex</strong>, un hombre en español de España. También hay <strong>ef_dora</strong> (mujer) y <strong>em_santa</strong> (hombre más grave). Si quieres español de América, pídelo con «en español de América». Si prefieres una voz de ElevenLabs, dale su ID (elevenlabs.io → Voices → la voz → ID) y su clave por la página que abre <code>node fabrica.mjs clave</code>.</p>
+      <div class="di"><code>Cambia la voz a ef_dora</code><button data-copia="Cambia la voz a ef_dora">Copiar</button></div>
+    </li>
+    <li>
+      <h2>Pide tu primer vídeo</h2>
+      <div class="di"><code>Hazme un vídeo de por qué el cielo es azul</code><button data-copia="Hazme un vídeo de por qué el cielo es azul">Copiar</button></div>
+      <p>Investiga, escribe el guion, pone la voz, te enseña dos comienzos para que elijas, dibuja, anima, revisa y te deja en <strong>salida/</strong> el vídeo, la portada y el texto del post. Tú lo publicas.</p>
+    </li>
+  </ol>
+
+  <section class="nota">
+    <h2>Para que salga bien</h2>
+    <ul>
+      <li><strong>Un vídeo por conversación.</strong> Para el siguiente, escribe <strong>/clear</strong> o abre una conversación nueva.</li>
+      <li>Si no tienes tema, pídele: «Dame cinco ideas para vídeos».</li>
+      <li>Si algo se rompe, escríbele «Doctor».</li>
+      <li>Mira el ejemplo en <strong>ejemplo/palomitas/</strong>: es el nivel que buscamos.</li>
+      <li>Lee los <a href="TIPS.pdf">tips</a> (TIPS.pdf): el modelo que uso, cómo corregir una ilustración, cómo elegir tu estilo y cómo usar Blender.</li>
+      <li>¿Dudas? Escríbenos y te responde una persona.</li>
+    </ul>
+  </section>
+</main>
+<script>
+  for (const b of document.querySelectorAll("[data-copia]")) b.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(b.dataset.copia); } catch {}
+    b.textContent = "Copiado"; b.classList.add("hecho");
+    setTimeout(() => { b.textContent = "Copiar"; b.classList.remove("hecho"); }, 1600);
+  });
+</script>
+</body>
+</html>
