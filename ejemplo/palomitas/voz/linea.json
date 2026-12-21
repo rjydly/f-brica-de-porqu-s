@@ -1,0 +1,1182 @@
+{
+  "firma": "259bf6a929ad5b9c",
+  "dura": 51.86,
+  "frases": [
+    {
+      "n": 1,
+      "dice": "¿Por qué el maíz de palomitas explota y el de la mazorca no?",
+      "resalta": "explota",
+      "gancho": true,
+      "desde": 0,
+      "hasta": 3.76
+    },
+    {
+      "n": 2,
+      "dice": "Los dos son maíz, pero solo uno salta.",
+      "resalta": "salta",
+      "gancho": true,
+      "desde": 3.84,
+      "hasta": 7.04
+    },
+    {
+      "n": 3,
+      "dice": "Dentro de cada grano hay una gotita de agua.",
+      "resalta": "agua",
+      "gancho": false,
+      "desde": 7.12,
+      "hasta": 9.92
+    },
+    {
+      "n": 4,
+      "dice": "Al calentarlo, esa agua se convierte en vapor y quiere salir.",
+      "resalta": "vapor",
+      "gancho": false,
+      "desde": 10,
+      "hasta": 13.92
+    },
+    {
+      "n": 5,
+      "dice": "En el maíz normal, la cáscara tiene poros, y el vapor se escapa poco a poco.",
+      "resalta": "escapa",
+      "gancho": false,
+      "desde": 14,
+      "hasta": 18.88
+    },
+    {
+      "n": 6,
+      "dice": "Pero la del maíz de palomitas es dura y no deja salir nada, como una olla a presión.",
+      "resalta": "olla",
+      "gancho": false,
+      "desde": 18.92,
+      "hasta": 24.16
+    },
+    {
+      "n": 7,
+      "dice": "A unos ciento ochenta grados, la presión dentro es nueve veces la del aire, y la cáscara revienta.",
+      "resalta": "revienta",
+      "gancho": false,
+      "desde": 24.2,
+      "hasta": 30.72
+    },
+    {
+      "n": 8,
+      "dice": "El almidón de dentro se hincha como una espuma, hasta cuarenta veces su tamaño.",
+      "resalta": "espuma",
+      "gancho": false,
+      "desde": 30.76,
+      "hasta": 35.36
+    },
+    {
+      "n": 9,
+      "dice": "Y salta porque le sale una patita de espuma que empuja contra la sartén.",
+      "resalta": "patita",
+      "gancho": false,
+      "desde": 35.4,
+      "hasta": 39.68
+    },
+    {
+      "n": 10,
+      "dice": "Lo que suena no es la cáscara: es el vapor saliendo de golpe.",
+      "resalta": "vapor",
+      "gancho": false,
+      "desde": 39.76,
+      "hasta": 43.84
+    },
+    {
+      "n": 11,
+      "dice": "Así que el secreto no está dentro del grano: está en su cáscara.",
+      "resalta": "cáscara",
+      "gancho": false,
+      "desde": 43.92,
+      "hasta": 48.56
+    },
+    {
+      "n": 12,
+      "dice": "Envíaselo a quien siempre quema las palomitas.",
+      "resalta": "quema",
+      "gancho": false,
+      "desde": 48.64,
+      "hasta": 50.96
+    }
+  ],
+  "palabras": [
+    {
+      "dice": "¿Por",
+      "desde": 0,
+      "hasta": 0.24,
+      "frase": 1,
+      "resaltada": false
+    },
+    {
+      "dice": "qué",
+      "desde": 0.28,
+      "hasta": 0.32,
+      "frase": 1,
+      "resaltada": false
+    },
+    {
+      "dice": "el",
+      "desde": 0.36,
+      "hasta": 0.4,
+      "frase": 1,
+      "resaltada": false
+    },
+    {
+      "dice": "maíz",
+      "desde": 0.48,
+      "hasta": 0.72,
+      "frase": 1,
+      "resaltada": false
+    },
+    {
+      "dice": "de",
+      "desde": 0.8,
+      "hasta": 0.88,
+      "frase": 1,
+      "resaltada": false
+    },
+    {
+      "dice": "palomitas",
+      "desde": 0.96,
+      "hasta": 1.44,
+      "frase": 1,
+      "resaltada": false
+    },
+    {
+      "dice": "explota",
+      "desde": 1.56,
+      "hasta": 2,
+      "frase": 1,
+      "resaltada": true
+    },
+    {
+      "dice": "y",
+      "desde": 2.16,
+      "hasta": 2.24,
+      "frase": 1,
+      "resaltada": false
+    },
+    {
+      "dice": "el",
+      "desde": 2.32,
+      "hasta": 2.4,
+      "frase": 1,
+      "resaltada": false
+    },
+    {
+      "dice": "de",
+      "desde": 2.44,
+      "hasta": 2.48,
+      "frase": 1,
+      "resaltada": false
+    },
+    {
+      "dice": "la",
+      "desde": 2.52,
+      "hasta": 2.56,
+      "frase": 1,
+      "resaltada": false
+    },
+    {
+      "dice": "mazorca",
+      "desde": 2.64,
+      "hasta": 3.04,
+      "frase": 1,
+      "resaltada": false
+    },
+    {
+      "dice": "no?",
+      "desde": 3.12,
+      "hasta": 3.76,
+      "frase": 1,
+      "resaltada": false
+    },
+    {
+      "dice": "Los",
+      "desde": 3.84,
+      "hasta": 4,
+      "frase": 2,
+      "resaltada": false
+    },
+    {
+      "dice": "dos",
+      "desde": 4.08,
+      "hasta": 4.16,
+      "frase": 2,
+      "resaltada": false
+    },
+    {
+      "dice": "son",
+      "desde": 4.24,
+      "hasta": 4.32,
+      "frase": 2,
+      "resaltada": false
+    },
+    {
+      "dice": "maíz,",
+      "desde": 4.4,
+      "hasta": 4.96,
+      "frase": 2,
+      "resaltada": false
+    },
+    {
+      "dice": "pero",
+      "desde": 5.04,
+      "hasta": 5.28,
+      "frase": 2,
+      "resaltada": false
+    },
+    {
+      "dice": "solo",
+      "desde": 5.44,
+      "hasta": 5.6,
+      "frase": 2,
+      "resaltada": false
+    },
+    {
+      "dice": "uno",
+      "desde": 5.68,
+      "hasta": 5.84,
+      "frase": 2,
+      "resaltada": false
+    },
+    {
+      "dice": "salta.",
+      "desde": 5.96,
+      "hasta": 7.04,
+      "frase": 2,
+      "resaltada": true
+    },
+    {
+      "dice": "Dentro",
+      "desde": 7.12,
+      "hasta": 7.36,
+      "frase": 3,
+      "resaltada": false
+    },
+    {
+      "dice": "de",
+      "desde": 7.44,
+      "hasta": 7.52,
+      "frase": 3,
+      "resaltada": false
+    },
+    {
+      "dice": "cada",
+      "desde": 7.56,
+      "hasta": 7.76,
+      "frase": 3,
+      "resaltada": false
+    },
+    {
+      "dice": "grano",
+      "desde": 7.8,
+      "hasta": 8.24,
+      "frase": 3,
+      "resaltada": false
+    },
+    {
+      "dice": "hay",
+      "desde": 8.32,
+      "hasta": 8.4,
+      "frase": 3,
+      "resaltada": false
+    },
+    {
+      "dice": "una",
+      "desde": 8.48,
+      "hasta": 8.56,
+      "frase": 3,
+      "resaltada": false
+    },
+    {
+      "dice": "gotita",
+      "desde": 8.68,
+      "hasta": 8.96,
+      "frase": 3,
+      "resaltada": false
+    },
+    {
+      "dice": "de",
+      "desde": 9.04,
+      "hasta": 9.12,
+      "frase": 3,
+      "resaltada": false
+    },
+    {
+      "dice": "agua.",
+      "desde": 9.2,
+      "hasta": 9.92,
+      "frase": 3,
+      "resaltada": true
+    },
+    {
+      "dice": "Al",
+      "desde": 10,
+      "hasta": 10.08,
+      "frase": 4,
+      "resaltada": false
+    },
+    {
+      "dice": "calentarlo,",
+      "desde": 10.16,
+      "hasta": 10.88,
+      "frase": 4,
+      "resaltada": false
+    },
+    {
+      "dice": "esa",
+      "desde": 11,
+      "hasta": 11.12,
+      "frase": 4,
+      "resaltada": false
+    },
+    {
+      "dice": "agua",
+      "desde": 11.2,
+      "hasta": 11.44,
+      "frase": 4,
+      "resaltada": false
+    },
+    {
+      "dice": "se",
+      "desde": 11.52,
+      "hasta": 11.6,
+      "frase": 4,
+      "resaltada": false
+    },
+    {
+      "dice": "convierte",
+      "desde": 11.68,
+      "hasta": 12,
+      "frase": 4,
+      "resaltada": false
+    },
+    {
+      "dice": "en",
+      "desde": 12.04,
+      "hasta": 12.08,
+      "frase": 4,
+      "resaltada": false
+    },
+    {
+      "dice": "vapor",
+      "desde": 12.16,
+      "hasta": 12.48,
+      "frase": 4,
+      "resaltada": true
+    },
+    {
+      "dice": "y",
+      "desde": 12.64,
+      "hasta": 12.72,
+      "frase": 4,
+      "resaltada": false
+    },
+    {
+      "dice": "quiere",
+      "desde": 12.8,
+      "hasta": 13.04,
+      "frase": 4,
+      "resaltada": false
+    },
+    {
+      "dice": "salir.",
+      "desde": 13.16,
+      "hasta": 13.92,
+      "frase": 4,
+      "resaltada": false
+    },
+    {
+      "dice": "En",
+      "desde": 14,
+      "hasta": 14.08,
+      "frase": 5,
+      "resaltada": false
+    },
+    {
+      "dice": "el",
+      "desde": 14.12,
+      "hasta": 14.16,
+      "frase": 5,
+      "resaltada": false
+    },
+    {
+      "dice": "maíz",
+      "desde": 14.24,
+      "hasta": 14.4,
+      "frase": 5,
+      "resaltada": false
+    },
+    {
+      "dice": "normal,",
+      "desde": 14.48,
+      "hasta": 15.04,
+      "frase": 5,
+      "resaltada": false
+    },
+    {
+      "dice": "la",
+      "desde": 15.08,
+      "hasta": 15.12,
+      "frase": 5,
+      "resaltada": false
+    },
+    {
+      "dice": "cáscara",
+      "desde": 15.2,
+      "hasta": 15.6,
+      "frase": 5,
+      "resaltada": false
+    },
+    {
+      "dice": "tiene",
+      "desde": 15.68,
+      "hasta": 15.92,
+      "frase": 5,
+      "resaltada": false
+    },
+    {
+      "dice": "poros,",
+      "desde": 16,
+      "hasta": 16.48,
+      "frase": 5,
+      "resaltada": false
+    },
+    {
+      "dice": "y",
+      "desde": 16.52,
+      "hasta": 16.56,
+      "frase": 5,
+      "resaltada": false
+    },
+    {
+      "dice": "el",
+      "desde": 16.6,
+      "hasta": 16.64,
+      "frase": 5,
+      "resaltada": false
+    },
+    {
+      "dice": "vapor",
+      "desde": 16.68,
+      "hasta": 17.04,
+      "frase": 5,
+      "resaltada": false
+    },
+    {
+      "dice": "se",
+      "desde": 17.12,
+      "hasta": 17.2,
+      "frase": 5,
+      "resaltada": false
+    },
+    {
+      "dice": "escapa",
+      "desde": 17.28,
+      "hasta": 17.68,
+      "frase": 5,
+      "resaltada": true
+    },
+    {
+      "dice": "poco",
+      "desde": 17.72,
+      "hasta": 17.92,
+      "frase": 5,
+      "resaltada": false
+    },
+    {
+      "dice": "a",
+      "desde": 18,
+      "hasta": 18.08,
+      "frase": 5,
+      "resaltada": false
+    },
+    {
+      "dice": "poco.",
+      "desde": 18.12,
+      "hasta": 18.88,
+      "frase": 5,
+      "resaltada": false
+    },
+    {
+      "dice": "Pero",
+      "desde": 18.92,
+      "hasta": 19.04,
+      "frase": 6,
+      "resaltada": false
+    },
+    {
+      "dice": "la",
+      "desde": 19.12,
+      "hasta": 19.2,
+      "frase": 6,
+      "resaltada": false
+    },
+    {
+      "dice": "del",
+      "desde": 19.28,
+      "hasta": 19.36,
+      "frase": 6,
+      "resaltada": false
+    },
+    {
+      "dice": "maíz",
+      "desde": 19.44,
+      "hasta": 19.6,
+      "frase": 6,
+      "resaltada": false
+    },
+    {
+      "dice": "de",
+      "desde": 19.68,
+      "hasta": 19.76,
+      "frase": 6,
+      "resaltada": false
+    },
+    {
+      "dice": "palomitas",
+      "desde": 19.84,
+      "hasta": 20.4,
+      "frase": 6,
+      "resaltada": false
+    },
+    {
+      "dice": "es",
+      "desde": 20.52,
+      "hasta": 20.64,
+      "frase": 6,
+      "resaltada": false
+    },
+    {
+      "dice": "dura",
+      "desde": 20.773,
+      "hasta": 21.04,
+      "frase": 6,
+      "resaltada": false
+    },
+    {
+      "dice": "y",
+      "desde": 21.12,
+      "hasta": 21.16,
+      "frase": 6,
+      "resaltada": false
+    },
+    {
+      "dice": "no",
+      "desde": 21.2,
+      "hasta": 21.28,
+      "frase": 6,
+      "resaltada": false
+    },
+    {
+      "dice": "deja",
+      "desde": 21.36,
+      "hasta": 21.52,
+      "frase": 6,
+      "resaltada": false
+    },
+    {
+      "dice": "salir",
+      "desde": 21.6,
+      "hasta": 21.84,
+      "frase": 6,
+      "resaltada": false
+    },
+    {
+      "dice": "nada,",
+      "desde": 21.92,
+      "hasta": 22.4,
+      "frase": 6,
+      "resaltada": false
+    },
+    {
+      "dice": "como",
+      "desde": 22.48,
+      "hasta": 22.56,
+      "frase": 6,
+      "resaltada": false
+    },
+    {
+      "dice": "una",
+      "desde": 22.64,
+      "hasta": 22.8,
+      "frase": 6,
+      "resaltada": false
+    },
+    {
+      "dice": "olla",
+      "desde": 22.92,
+      "hasta": 23.04,
+      "frase": 6,
+      "resaltada": true
+    },
+    {
+      "dice": "a",
+      "desde": 23.08,
+      "hasta": 23.12,
+      "frase": 6,
+      "resaltada": false
+    },
+    {
+      "dice": "presión.",
+      "desde": 23.36,
+      "hasta": 24.16,
+      "frase": 6,
+      "resaltada": false
+    },
+    {
+      "dice": "A",
+      "desde": 24.2,
+      "hasta": 24.24,
+      "frase": 7,
+      "resaltada": false
+    },
+    {
+      "dice": "unos",
+      "desde": 24.32,
+      "hasta": 24.56,
+      "frase": 7,
+      "resaltada": false
+    },
+    {
+      "dice": "ciento",
+      "desde": 24.6,
+      "hasta": 24.8,
+      "frase": 7,
+      "resaltada": false
+    },
+    {
+      "dice": "ochenta",
+      "desde": 24.88,
+      "hasta": 25.2,
+      "frase": 7,
+      "resaltada": false
+    },
+    {
+      "dice": "grados,",
+      "desde": 25.28,
+      "hasta": 25.76,
+      "frase": 7,
+      "resaltada": false
+    },
+    {
+      "dice": "la",
+      "desde": 25.84,
+      "hasta": 25.88,
+      "frase": 7,
+      "resaltada": false
+    },
+    {
+      "dice": "presión",
+      "desde": 25.92,
+      "hasta": 26.32,
+      "frase": 7,
+      "resaltada": false
+    },
+    {
+      "dice": "dentro",
+      "desde": 26.44,
+      "hasta": 26.64,
+      "frase": 7,
+      "resaltada": false
+    },
+    {
+      "dice": "es",
+      "desde": 26.72,
+      "hasta": 26.96,
+      "frase": 7,
+      "resaltada": false
+    },
+    {
+      "dice": "nueve",
+      "desde": 27.04,
+      "hasta": 27.28,
+      "frase": 7,
+      "resaltada": false
+    },
+    {
+      "dice": "veces",
+      "desde": 27.36,
+      "hasta": 27.68,
+      "frase": 7,
+      "resaltada": false
+    },
+    {
+      "dice": "la",
+      "desde": 27.76,
+      "hasta": 27.84,
+      "frase": 7,
+      "resaltada": false
+    },
+    {
+      "dice": "del",
+      "desde": 27.92,
+      "hasta": 28,
+      "frase": 7,
+      "resaltada": false
+    },
+    {
+      "dice": "aire,",
+      "desde": 28.12,
+      "hasta": 28.56,
+      "frase": 7,
+      "resaltada": false
+    },
+    {
+      "dice": "y",
+      "desde": 28.6,
+      "hasta": 28.64,
+      "frase": 7,
+      "resaltada": false
+    },
+    {
+      "dice": "la",
+      "desde": 28.72,
+      "hasta": 28.8,
+      "frase": 7,
+      "resaltada": false
+    },
+    {
+      "dice": "cáscara",
+      "desde": 28.88,
+      "hasta": 29.44,
+      "frase": 7,
+      "resaltada": false
+    },
+    {
+      "dice": "revienta.",
+      "desde": 29.52,
+      "hasta": 30.72,
+      "frase": 7,
+      "resaltada": true
+    },
+    {
+      "dice": "El",
+      "desde": 30.76,
+      "hasta": 30.8,
+      "frase": 8,
+      "resaltada": false
+    },
+    {
+      "dice": "almidón",
+      "desde": 30.88,
+      "hasta": 31.2,
+      "frase": 8,
+      "resaltada": false
+    },
+    {
+      "dice": "de",
+      "desde": 31.24,
+      "hasta": 31.28,
+      "frase": 8,
+      "resaltada": false
+    },
+    {
+      "dice": "dentro",
+      "desde": 31.36,
+      "hasta": 31.68,
+      "frase": 8,
+      "resaltada": false
+    },
+    {
+      "dice": "se",
+      "desde": 31.76,
+      "hasta": 31.84,
+      "frase": 8,
+      "resaltada": false
+    },
+    {
+      "dice": "hincha",
+      "desde": 31.96,
+      "hasta": 32.16,
+      "frase": 8,
+      "resaltada": false
+    },
+    {
+      "dice": "como",
+      "desde": 32.24,
+      "hasta": 32.4,
+      "frase": 8,
+      "resaltada": false
+    },
+    {
+      "dice": "una",
+      "desde": 32.48,
+      "hasta": 32.56,
+      "frase": 8,
+      "resaltada": false
+    },
+    {
+      "dice": "espuma,",
+      "desde": 32.68,
+      "hasta": 33.2,
+      "frase": 8,
+      "resaltada": true
+    },
+    {
+      "dice": "hasta",
+      "desde": 33.24,
+      "hasta": 33.52,
+      "frase": 8,
+      "resaltada": false
+    },
+    {
+      "dice": "cuarenta",
+      "desde": 33.6,
+      "hasta": 34.04,
+      "frase": 8,
+      "resaltada": false
+    },
+    {
+      "dice": "veces",
+      "desde": 34.08,
+      "hasta": 34.32,
+      "frase": 8,
+      "resaltada": false
+    },
+    {
+      "dice": "su",
+      "desde": 34.4,
+      "hasta": 34.48,
+      "frase": 8,
+      "resaltada": false
+    },
+    {
+      "dice": "tamaño.",
+      "desde": 34.56,
+      "hasta": 35.36,
+      "frase": 8,
+      "resaltada": false
+    },
+    {
+      "dice": "Y",
+      "desde": 35.4,
+      "hasta": 35.44,
+      "frase": 9,
+      "resaltada": false
+    },
+    {
+      "dice": "salta",
+      "desde": 35.52,
+      "hasta": 35.92,
+      "frase": 9,
+      "resaltada": false
+    },
+    {
+      "dice": "porque",
+      "desde": 36,
+      "hasta": 36.24,
+      "frase": 9,
+      "resaltada": false
+    },
+    {
+      "dice": "le",
+      "desde": 36.28,
+      "hasta": 36.32,
+      "frase": 9,
+      "resaltada": false
+    },
+    {
+      "dice": "sale",
+      "desde": 36.4,
+      "hasta": 36.56,
+      "frase": 9,
+      "resaltada": false
+    },
+    {
+      "dice": "una",
+      "desde": 36.64,
+      "hasta": 36.72,
+      "frase": 9,
+      "resaltada": false
+    },
+    {
+      "dice": "patita",
+      "desde": 36.8,
+      "hasta": 37.12,
+      "frase": 9,
+      "resaltada": true
+    },
+    {
+      "dice": "de",
+      "desde": 37.16,
+      "hasta": 37.2,
+      "frase": 9,
+      "resaltada": false
+    },
+    {
+      "dice": "espuma",
+      "desde": 37.32,
+      "hasta": 37.6,
+      "frase": 9,
+      "resaltada": false
+    },
+    {
+      "dice": "que",
+      "desde": 37.68,
+      "hasta": 37.76,
+      "frase": 9,
+      "resaltada": false
+    },
+    {
+      "dice": "empuja",
+      "desde": 37.84,
+      "hasta": 38.24,
+      "frase": 9,
+      "resaltada": false
+    },
+    {
+      "dice": "contra",
+      "desde": 38.32,
+      "hasta": 38.56,
+      "frase": 9,
+      "resaltada": false
+    },
+    {
+      "dice": "la",
+      "desde": 38.64,
+      "hasta": 38.68,
+      "frase": 9,
+      "resaltada": false
+    },
+    {
+      "dice": "sartén.",
+      "desde": 38.72,
+      "hasta": 39.68,
+      "frase": 9,
+      "resaltada": false
+    },
+    {
+      "dice": "Lo",
+      "desde": 39.76,
+      "hasta": 39.84,
+      "frase": 10,
+      "resaltada": false
+    },
+    {
+      "dice": "que",
+      "desde": 39.88,
+      "hasta": 39.92,
+      "frase": 10,
+      "resaltada": false
+    },
+    {
+      "dice": "suena",
+      "desde": 40,
+      "hasta": 40.4,
+      "frase": 10,
+      "resaltada": false
+    },
+    {
+      "dice": "no",
+      "desde": 40.48,
+      "hasta": 40.56,
+      "frase": 10,
+      "resaltada": false
+    },
+    {
+      "dice": "es",
+      "desde": 40.64,
+      "hasta": 40.72,
+      "frase": 10,
+      "resaltada": false
+    },
+    {
+      "dice": "la",
+      "desde": 40.8,
+      "hasta": 40.88,
+      "frase": 10,
+      "resaltada": false
+    },
+    {
+      "dice": "cáscara:",
+      "desde": 40.96,
+      "hasta": 41.6,
+      "frase": 10,
+      "resaltada": false
+    },
+    {
+      "dice": "es",
+      "desde": 41.68,
+      "hasta": 41.76,
+      "frase": 10,
+      "resaltada": false
+    },
+    {
+      "dice": "el",
+      "desde": 41.84,
+      "hasta": 41.92,
+      "frase": 10,
+      "resaltada": false
+    },
+    {
+      "dice": "vapor",
+      "desde": 41.96,
+      "hasta": 42.32,
+      "frase": 10,
+      "resaltada": true
+    },
+    {
+      "dice": "saliendo",
+      "desde": 42.4,
+      "hasta": 42.88,
+      "frase": 10,
+      "resaltada": false
+    },
+    {
+      "dice": "de",
+      "desde": 42.92,
+      "hasta": 42.96,
+      "frase": 10,
+      "resaltada": false
+    },
+    {
+      "dice": "golpe.",
+      "desde": 43,
+      "hasta": 43.84,
+      "frase": 10,
+      "resaltada": false
+    },
+    {
+      "dice": "Así",
+      "desde": 43.92,
+      "hasta": 44.08,
+      "frase": 11,
+      "resaltada": false
+    },
+    {
+      "dice": "que",
+      "desde": 44.2,
+      "hasta": 44.32,
+      "frase": 11,
+      "resaltada": false
+    },
+    {
+      "dice": "el",
+      "desde": 44.4,
+      "hasta": 44.48,
+      "frase": 11,
+      "resaltada": false
+    },
+    {
+      "dice": "secreto",
+      "desde": 44.56,
+      "hasta": 44.96,
+      "frase": 11,
+      "resaltada": false
+    },
+    {
+      "dice": "no",
+      "desde": 45.12,
+      "hasta": 45.2,
+      "frase": 11,
+      "resaltada": false
+    },
+    {
+      "dice": "está",
+      "desde": 45.28,
+      "hasta": 45.52,
+      "frase": 11,
+      "resaltada": false
+    },
+    {
+      "dice": "dentro",
+      "desde": 45.64,
+      "hasta": 45.84,
+      "frase": 11,
+      "resaltada": false
+    },
+    {
+      "dice": "del",
+      "desde": 45.92,
+      "hasta": 46,
+      "frase": 11,
+      "resaltada": false
+    },
+    {
+      "dice": "grano:",
+      "desde": 46.04,
+      "hasta": 46.64,
+      "frase": 11,
+      "resaltada": false
+    },
+    {
+      "dice": "está",
+      "desde": 46.76,
+      "hasta": 47.12,
+      "frase": 11,
+      "resaltada": false
+    },
+    {
+      "dice": "en",
+      "desde": 47.2,
+      "hasta": 47.36,
+      "frase": 11,
+      "resaltada": false
+    },
+    {
+      "dice": "su",
+      "desde": 47.44,
+      "hasta": 47.6,
+      "frase": 11,
+      "resaltada": false
+    },
+    {
+      "dice": "cáscara.",
+      "desde": 47.64,
+      "hasta": 48.56,
+      "frase": 11,
+      "resaltada": true
+    },
+    {
+      "dice": "Envíaselo",
+      "desde": 48.64,
+      "hasta": 49.12,
+      "frase": 12,
+      "resaltada": false
+    },
+    {
+      "dice": "a",
+      "desde": 49.16,
+      "hasta": 49.2,
+      "frase": 12,
+      "resaltada": false
+    },
+    {
+      "dice": "quien",
+      "desde": 49.24,
+      "hasta": 49.36,
+      "frase": 12,
+      "resaltada": false
+    },
+    {
+      "dice": "siempre",
+      "desde": 49.44,
+      "hasta": 49.68,
+      "frase": 12,
+      "resaltada": false
+    },
+    {
+      "dice": "quema",
+      "desde": 49.76,
+      "hasta": 49.92,
+      "frase": 12,
+      "resaltada": true
+    },
+    {
+      "dice": "las",
+      "desde": 50,
+      "hasta": 50.08,
+      "frase": 12,
+      "resaltada": false
+    },
+    {
+      "dice": "palomitas.",
+      "desde": 50.16,
+      "hasta": 50.96,
+      "frase": 12,
+      "resaltada": false
+    }
+  ]
+}

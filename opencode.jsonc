@@ -1,0 +1,13 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  // Las instrucciones del proyecto valen para Claude Code y OpenCode: se cargan tal cual.
+  "instructions": ["CLAUDE.md"],
+  // Lo mismo que permite .claude/settings.json, para no preguntar en cada orden del motor.
+  "permissions": [
+    { "action": "shell", "resource": "node fabrica.mjs *", "effect": "allow" },
+    { "action": "shell", "resource": "node herramientas/fabrica-sonidos.mjs *", "effect": "allow" },
+    { "action": "shell", "resource": "npm install *", "effect": "allow" },
+    { "action": "shell", "resource": "ffmpeg *", "effect": "allow" },
+    { "action": "shell", "resource": "ffprobe *", "effect": "allow" }
+  ]
+}

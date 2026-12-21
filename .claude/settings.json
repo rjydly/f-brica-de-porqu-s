@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node fabrica.mjs:*)",
+      "Bash(node herramientas/fabrica-sonidos.mjs:*)",
+      "Bash(npm install)",
+      "Bash(ffmpeg:*)",
+      "Bash(ffprobe:*)",
+      "Read(videos/**)",
+      "Read(salida/**)",
+      "Read(guia/**)",
+      "Read(ejemplo/**)"
+    ]
+  }
+}
