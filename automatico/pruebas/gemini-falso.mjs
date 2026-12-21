@@ -54,10 +54,18 @@ function contesta(texto, todo) {
 }
 
 createServer((req, res) => {
-  let b = "";
-  req.on("data", (d) => { b += d; });
+  const trozos = [];
+  req.on("data", (d) => trozos.push(d));
   req.on("end", () => {
+    const b = Buffer.concat(trozos).toString();
     const manda = (x, status = 200) => { res.writeHead(status, { "content-type": "application/json" }); res.end(JSON.stringify(x)); };
+    const tg = /^\/botfalso\/(\w+)$/.exec(req.url)?.[1]; // y un Telegram, que falla la primera vez
+    if (tg) {
+      if (tg === "sendVideo" && vez(tg) === 1) return manda({ ok: false, description: "Bad Gateway" }, 502);
+      const bien = b.includes('name="chat_id"') && (tg === "sendMessage" ? b.includes("Vídeo fet") : b.includes("ftyp") && b.includes(lee("pie.txt").trim().split("\n")[0]));
+      console.error(`TELEGRAM ${tg} ${bien ? "bien" : "mal"}`);
+      return manda({ ok: bien }, bien ? 200 : 400);
+    }
     if (req.headers["x-goog-api-key"] !== "falsa") return manda({ error: { message: "API key not valid" } }, 400);
     if (req.url.startsWith("/models?")) return manda({ models: ["gemini-4-hydrogen", "gemini-helium", "gemini-3.8-flash-tts"].map((x) => ({ name: `models/${x}`, outputTokenLimit: 65536, supportedGenerationMethods: ["generateContent"] })) });
     const modelo = /models\/(.+):/.exec(req.url)[1], j = JSON.parse(b);

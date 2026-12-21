@@ -11,8 +11,9 @@ També es pot continuar fent servir a l'ordinador amb Claude Code, com abans: ai
 1. **Clau de Gemini (gratis):** crea-la a <https://aistudio.google.com/apikey>, sense activar la facturació.
 2. **Secrets:** al repositori, *Settings → Secrets and variables → Actions → New repository secret*:
    - `GEMINI_API_KEY`: la clau.
-   - `TELEGRAM_BOT_TOKEN` i `TELEGRAM_CHAT_ID`: opcionals, els mateixos que a Oops History. Sense ells, el vídeo queda a
-     la pàgina de l'execució, a *Artifacts* (14 dies).
+   - `TELEGRAM_BOT_TOKEN` i `TELEGRAM_CHAT_ID`: per rebre cada vídeo en acabar, amb el text del post i, en un altre
+     missatge, l'informe. Serveixen els mateixos que a Oops History. Sense ells, l'execució t'avisa i el vídeo queda a
+     la seva pàgina, a *Artifacts* (14 dies).
 3. **Prova-ho:** *Actions → Vídeo diari → Run workflow*, amb el mode `prova`. Comprova la clau i renderitza l'exemple
    sense gastar quota. Després, el mode `video`, amb una idea si vols.
 

@@ -67,7 +67,7 @@ export async function corre({ libres, marcas }) {
   if (hasta !== "render") return;
   t.informe("✓ Vídeo fet.");
   const pie = readFileSync(join(t.dir, "pie.txt"), "utf8").trim();
-  await telegram.video(join(CASA, "salida", basename(t.dir), `${basename(t.dir)}.mp4`), pie).catch((err) => console.log(`[telegram] ${err.message}`));
+  await telegram.video(join(CASA, "salida", basename(t.dir), `${basename(t.dir)}.mp4`), pie);
   await telegram.mensaje(t.resumen);
 }
 

@@ -17,9 +17,11 @@ for (const malo of ['import fs from "node:fs";', 'import "net";', 'export * from
 
 // ---- lo entero
 const antes = existsSync(join(CASA, "videos")) ? readdirSync(join(CASA, "videos")) : [];
-const puerto = 8790 + (process.pid % 100), env = { ...process.env, GEMINI_API_KEY: "falsa", GEMINI_API_BASE: `http://127.0.0.1:${puerto}`, GEMINI_ESPERA: "0", NO_PROXY: "127.0.0.1", no_proxy: "127.0.0.1", IDEA: "", ESTILO: "casa", IDIOMA: "es" };
-delete env.TELEGRAM_BOT_TOKEN;
-const falso = spawn(process.execPath, [join(CASA, "automatico", "pruebas", "gemini-falso.mjs"), String(puerto)], { stdio: ["ignore", "pipe", "inherit"] });
+const puerto = 8790 + (process.pid % 100), env = { ...process.env, GEMINI_API_KEY: "falsa", GEMINI_API_BASE: `http://127.0.0.1:${puerto}`, GEMINI_ESPERA: "0", NO_PROXY: "127.0.0.1", no_proxy: "127.0.0.1", IDEA: "", ESTILO: "casa", IDIOMA: "es",
+  TELEGRAM_BOT_TOKEN: "falso", TELEGRAM_CHAT_ID: "1", TELEGRAM_API_BASE: `http://127.0.0.1:${puerto}` };
+const falso = spawn(process.execPath, [join(CASA, "automatico", "pruebas", "gemini-falso.mjs"), String(puerto)], { stdio: ["ignore", "pipe", "pipe"] });
+let telegram = "";
+falso.stderr.on("data", (d) => { telegram += d; process.stderr.write(d); });
 await new Promise((ok) => falso.stdout.once("data", ok));
 const corre = (...a) => { const x = spawnSync(process.execPath, [join(CASA, "fabrica.mjs"), "auto", ...a], { env, stdio: "inherit" }); assert.equal(x.status, 0, `auto ${a.join(" ")}`); };
 try {
@@ -42,6 +44,8 @@ try {
   assert.ok(statSync(mp4).size > 5e6);
   const dura = Number(spawnSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", mp4], { encoding: "utf8" }).stdout);
   assert.ok(Math.abs(dura - json.lee(join(dir, "voz", "linea.json")).dura) < 0.2, `dura ${dura}`);
+  await new Promise((ok) => setTimeout(ok, 200));
+  assert.match(telegram, /sendVideo bien[\s\S]*sendMessage bien/, "el vídeo y el informe llegan por Telegram");
   if (!process.env.GITHUB_ACTIONS) for (const x of [dir, join(CASA, "salida", nombre)]) rmSync(x, { recursive: true });
   console.log("\n✓ todo bien");
 } finally { falso.kill(); }
