@@ -8,22 +8,23 @@ import { aparte, fabrica, separa, vigila } from "../automatico/archivos.mjs";
 import { Gemini } from "../automatico/gemini.mjs";
 import * as P from "../automatico/prompts.mjs";
 import * as telegram from "../automatico/telegram.mjs";
-import { fuentes } from "../automatico/wikipedia.mjs";
+import { referente } from "../automatico/referente.mjs";
+import { fuentes, oficiales } from "../automatico/wikipedia.mjs";
 import { corre as guion } from "./guion.mjs";
 import { creaVideo } from "./nuevo.mjs";
 import { corre as voz } from "./voz.mjs";
 
 export const ayuda = `
-node fabrica.mjs auto ["la idea"] [--nuevo] [--hasta guion|voz|dibujo] [--muestra]
+node fabrica.mjs auto ["la idea"] [--red youtube|instagram] [--nuevo] [--hasta guion|voz|dibujo] [--muestra]
 
 Hace un vídeo entero sin preguntar nada: tema, guion con fuentes, voz, dibujos, revisión, efectos y render. Queda en
 salida/<video>/ y, si hay TELEGRAM_BOT_TOKEN y TELEGRAM_CHAT_ID, lo manda por Telegram con su informe.
 Necesita GEMINI_API_KEY (gratis: https://aistudio.google.com/apikey).
 Sin idea, sigue el vídeo que se quedara a medias (por ejemplo, porque se acabó la cuota del día) y, si no hay ninguno,
-elige un tema que no se haya hecho. --nuevo: empieza otro aunque haya uno a medias.
+elige un tema que no se haya hecho. --red: para qué red es (sus temas, en temas/; sin decirlo, youtube). --nuevo: empieza otro aunque haya uno a medias.
 --hasta: se para después de ese paso; la siguiente vez sigue desde ahí.
 --muestra: no gasta cuota; mira la clave, hace el render del vídeo de ejemplo y lo manda.
-Se ajusta con variables: IDIOMA, ESTILO, NICHO, CIERRE, EFECTOS, RONDAS, GEMINI_VOZ, GEMINI_MODELOS, GEMINI_PENSAMIENTO,
+Se ajusta con variables: XARXA, REFERENT, IDIOMA, ESTILO, NICHO, CIERRE, EFECTOS, RONDAS, GEMINI_VOZ, GEMINI_MODELOS, GEMINI_PENSAMIENTO,
 GEMINI_LLAMADAS (README.md).
 `;
 
@@ -38,7 +39,8 @@ export async function corre({ libres, marcas }) {
   if (marcas.hasta && !PASOS.includes(marcas.hasta) && marcas.hasta !== "dibujo") para(`--hasta: ${PASOS.join(", ")} o dibujo.`);
   const idea = ([...libres, marcas.nuevo].filter((x) => typeof x === "string").join(" ") || process.env.IDEA || "").trim();
   const g = new Gemini(process.env.GEMINI_API_KEY);
-  const v = (!idea && !marcas.nuevo && aMedias()) || { dir: null, estado: { idea, creado: hoy(), hechos: [], intentos: 0, notas: [], uso: [] } };
+  const red = redDe(marcas);
+  const v = (!idea && !marcas.nuevo && aMedias(red)) || { dir: null, estado: { idea, red, creado: hoy(), hechos: [], intentos: 0, notas: [], uso: [] } };
   const e = v.estado;
   e.intentos++;
   if (v.dir) console.log(`Sigo con ${basename(v.dir)} (ya está: ${e.hechos.join(", ") || "nada"})`);
@@ -66,9 +68,17 @@ export async function corre({ libres, marcas }) {
   t.guarda();
   if (hasta !== "render") return;
   t.informe("✓ Vídeo fet.");
-  const pie = readFileSync(join(t.dir, "pie.txt"), "utf8").trim();
+  const dudas = e.dudas ? "⚠️ Hi ha dades que no he pogut comprovar amb la font: mira el missatge següent abans de publicar-lo.\n\n" : "";
+  const pie = `${dudas}Per a ${P.REDES[t.red]}${e.titulo ? `\n${e.titulo}` : ""}\n\n${readFileSync(join(t.dir, "pie.txt"), "utf8").trim()}`;
   await telegram.video(join(CASA, "salida", basename(t.dir), `${basename(t.dir)}.mp4`), pie);
   await telegram.mensaje(t.resumen);
+}
+
+// Para qué red es el vídeo de hoy: --red instagram, o la variable XARXA. Cada una tiene sus temas en temas/.
+function redDe(marcas) {
+  const red = String(marcas.red || process.env.XARXA || "youtube").toLowerCase();
+  if (!P.REDES[red]) para(`No hay temas para «${red}» (temas/). Están: ${Object.keys(P.REDES).join(", ")}.`);
+  return red;
 }
 
 // El último vídeo que se quedó a medias, si no se ha intentado ya demasiadas veces.
@@ -76,7 +86,7 @@ function todos() {
   if (!existsSync(VIDEOS)) return [];
   return readdirSync(VIDEOS).sort().map((x) => join(VIDEOS, x)).filter((d) => existsSync(join(d, "auto.json"))).map((dir) => ({ dir, estado: json.lee(join(dir, "auto.json")) }));
 }
-const aMedias = () => todos().filter(({ estado }) => !estado.hechos.includes("render") && estado.intentos < INTENTOS).pop();
+const aMedias = (red) => todos().filter(({ estado }) => (estado.red || "youtube") === red && !estado.hechos.includes("render") && estado.intentos < INTENTOS).pop();
 const hechosAntes = () => {
   const limite = Date.now() - DIAS_SIN_REPETIR * 864e5;
   return todos().filter(({ estado }) => Date.parse(estado.creado) > limite && estado.pregunta).map(({ estado }) => estado.pregunta);
@@ -88,7 +98,8 @@ class Trabajo {
     this.usoPrevio = estado.uso || [];
     const cfg = config();
     this.idioma = process.env.IDIOMA || cfg.voz?.idioma || "en";
-    this.estilo = process.env.ESTILO || cfg.estilo;
+    this.red = estado.red || "youtube";
+    this.estilo = process.env.ESTILO || "viva";
     if (!existsSync(join(CASA, "estilos", this.estilo, "estilo.js"))) para(`No existe el estilo «${this.estilo}» (estilos/).`);
     const pref = join(CASA, "preferencias.md");
     this.preferencias = existsSync(pref) ? readFileSync(pref, "utf8").trim() : "";
@@ -105,10 +116,11 @@ class Trabajo {
   // ---------------------------------------------------------------- 1 · tema y guion
   async tema() {
     this.chatGuion = this.g.chat(P.sistemaGuion(this));
+    const refs = this.red === "youtube" && !this.e.idea ? await referente(process.env.REFERENT || undefined) : [];
     const r = this.lee(await this.chatGuion.di("tema", P.pideTema({
-      idea: this.e.idea, nicho: process.env.NICHO || config().nicho || "curiosidades y ciencia de las cosas de casa", hechos: hechosAntes(), idioma: this.idioma,
+      idea: this.e.idea, nicho: process.env.NICHO, hechos: hechosAntes(), idioma: this.idioma, refs,
     }), { esquema: P.ESQUEMA_TEMA }));
-    Object.assign(this.e, { pregunta: r.elegido, busquedas: r.busquedas });
+    Object.assign(this.e, { pregunta: r.elegido, titulo: r.titulo, busquedas: r.busquedas, paginas: r.paginas });
     console.log(`  ${r.elegido}`);
     const nombre = sinTildes(r.nombre || r.elegido).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 32) || "video";
     let libre = nombre;
@@ -118,11 +130,12 @@ class Trabajo {
   }
 
   async guion() {
-    const f = await fuentes(this.e.busquedas || []);
+    const f = [...await oficiales(this.e.paginas || [], this.e.pregunta), ...await fuentes(this.e.busquedas || [])];
     console.log(f.length ? `  fuentes: ${f.map((x) => x.titulo).join(", ")}` : "  sin fuentes");
+    if (!f.length && this.red === "youtube") para("Sin fuentes no se cuenta qué hacer en una emergencia. Se intenta otra vez en la próxima ejecución.");
     if (!f.length) this.nota("Wikipedia no ha contestat: el guió va sense fonts, repassa les dades abans de publicar-lo.");
     const chat = this.chatGuion || this.g.chat(P.sistemaGuion(this)), esquema = { esquema: P.ESQUEMA_GUION };
-    let r = this.lee(await chat.di("guion", P.pideGuion({ pregunta: this.e.pregunta, fuentes: f, cierre: process.env.CIERRE || CIERRE, idioma: this.idioma }), esquema));
+    let r = this.lee(await chat.di("guion", P.pideGuion({ pregunta: this.e.pregunta, titulo: this.e.titulo, fuentes: f, cierre: process.env.CIERRE || CIERRE, idioma: this.idioma }), esquema));
     r = this.lee(await chat.di("guion · repaso", P.repasaGuion(problemasGuion(r, f, this.idioma)), esquema));
     let quedan = problemasGuion(r, f, this.idioma);
     if (quedan.length && this.g.quedan() > 14) {
@@ -131,6 +144,7 @@ class Trabajo {
       quedan = problemasGuion(r, f, this.idioma);
     }
     for (const q of quedan) this.nota(`Guió: ${q}`);
+    this.e.dudas = quedan.some((q) => /^(El dato|La cita)/.test(q));
     if (r.frases.length < 5) para("El guion ha salido con menos de 5 frases.");
     for (const x of r.frases) x.resalta = palabraDe(x);
     this.escribeGuion(r, f);
@@ -244,10 +258,15 @@ ${r.frases.map((x) => x.dice.trim()).join(" ")}
   vuelve(foto) { for (const [k, x] of foto) writeFileSync(this.ruta(k), x); }
   plan_() { return json.lee(this.ruta("escenas.json")); }
 
+  // Lo que se le enseña antes de dibujar: el ejemplo terminado y las personas que hay, con sus posturas y sus caras.
+  laminas() {
+    return ["EL EJEMPLO (el principio, el medio y el final de cada escena):", { jpg: readFileSync(join(CASA, P.ejemploDe(this.estilo), "revisar", "escenas.jpg")) },
+      "LAS PERSONAS de p.persona, con el nombre de cada postura y de cada cara:", { jpg: readFileSync(join(CASA, "guia", "personas.jpg")) }];
+  }
+
   async plan() {
-    const ejemplo = { jpg: readFileSync(join(CASA, "ejemplo", "palomitas", "revisar", "escenas.jpg")) };
     // primero se piensa el vídeo entero y después, en otro mensaje, se dibujan sus piezas
-    if (!existsSync(this.ruta("escenas.json"))) await this.pideHasta("plan", [P.pidePlan(), ejemplo], ["plan.md", "escenas.json"]);
+    if (!existsSync(this.ruta("escenas.json"))) await this.pideHasta("plan", [P.pidePlan(), ...this.laminas()], ["plan.md", "escenas.json"]);
     const p = await this.pideHasta("piezas", P.pideComun(), ["video/comun.js"], ["plan.md", "escenas.json"]);
     json.escribe(this.ruta("escenas.json"), this.plan_().map((s, i) => ({ ...s, empieza: i ? s.empieza : 0, desde: p.escenas[i].empieza, hasta: p.escenas[i].acaba })));
   }
@@ -337,7 +356,7 @@ ${r.frases.map((x) => x.dice.trim()).join(" ")}
       const texto = m.salida.split("\nLáminas:")[0].trim() + (p.avisos.length ? "\n" + p.avisos.map((x) => `  - ${x}`).join("\n") : "");
       const antes = this.foto();
       const { capturas = [] } = await this.prueba("capturas");
-      const fotos = ["EL EJEMPLO (el principio, el medio y el final de cada escena):", { jpg: readFileSync(join(CASA, "ejemplo", "palomitas", "revisar", "escenas.jpg")) }, ...capturas.flatMap((x) => [`${x.t} s · ${x.escena}`, { jpg: readFileSync(x.ruta) }])];
+      const fotos = [...this.laminas().slice(0, 2), ...capturas.flatMap((x) => [`${x.t} s · ${x.escena}`, { jpg: readFileSync(x.ruta) }])];
       let r;
       try { r = await this.archivos(`repaso ${ronda}`, [...fotos, P.pideRepaso(texto, [...antes.keys()].filter((k) => k !== "efectos.js").join(", "))], permite, { repaso: true }); }
       catch (err) { this.nota(`Repàs ${ronda} no fet: ${String(err.message).split("\n")[0]}`); break; } // el vídeo ya funciona: se queda como está
@@ -405,7 +424,7 @@ ${r.frases.map((x) => x.dice.trim()).join(" ")}
     const suma = (k) => uso.reduce((s, x) => s + (x[k] || 0), 0);
     const mas = uso.reduce((a, x) => Math.max(a, (x.salida || 0) + (x.piensa || 0)), 0);
     this.resumen = [
-      cabecera, this.e.pregunta ? `«${this.e.pregunta}»` : "", this.dir ? basename(this.dir) : "", "",
+      cabecera, `Per a ${P.REDES[this.red]}`, this.e.pregunta ? `«${this.e.pregunta}»` : "", this.dir ? basename(this.dir) : "", "",
       ...(this.e.notas.length ? ["Per revisar:", ...this.e.notas.map((x) => `- ${x}`), ""] : []),
       ...uso.map((x) => `${x.etapa} · ${x.modelo} · ${miles(x.entrada)} entrada, ${miles(x.salida)} sortida, ${miles(x.piensa)} pensant${x.fin === "STOP" ? "" : ` · ${x.fin}`}`),
       uso.length ? `Total: ${uso.length} respostes · ${miles(suma("entrada"))} entrada · ${miles(suma("salida") + suma("piensa"))} sortida. La més llarga: ${miles(mas)} de 65,5k.` : "",
@@ -458,9 +477,9 @@ async function muestra() {
     const g = new Gemini(process.env.GEMINI_API_KEY), nombres = async (x) => (await g.elige(x)).map((m) => m.name.split("/").pop()).join(", ");
     lineas.push(`La clau de Gemini va bé. Text: ${await nombres(g.modelos)}. Veu: ${await nombres(g.modelosVoz)}.`);
   } else lineas.push("Falta el secret GEMINI_API_KEY: sense ell no es poden fer vídeos nous.");
-  const m = await fabrica("render", "ejemplo/palomitas");
+  const m = await fabrica("render", "ejemplo/aceite");
   if (!m.ok) para(`El render del ejemplo falla: ${m.errores.slice(-600)}`);
-  const mp4 = join(CASA, "salida", "palomitas", "palomitas.mp4");
+  const mp4 = join(CASA, "salida", "aceite", "aceite.mp4");
   lineas.push(`Vídeo d'exemple: ${(statSync(mp4).size / 1e6).toFixed(1)} MB.`);
   console.log(`\n${lineas.join("\n")}`);
   if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, lineas.join("  \n") + "\n");

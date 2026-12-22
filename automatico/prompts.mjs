@@ -24,6 +24,8 @@ export const ESQUEMA_TEMA = objeto({
   candidatos: listaDe(objeto({ pregunta: texto("la pregunta, como la diría la gente"), sorpresa: texto("por qué sorprende, en una línea"), se_ve: texto("qué pasa en pantalla en el primer segundo") }), "cinco temas distintos"),
   elegido: texto("la pregunta del mejor candidato: sorpresa, imagen y mecanismo que se puede dibujar"),
   nombre: texto("dos o tres palabras cortas para la carpeta, sin tildes, con guiones"),
+  titulo: texto("el título para publicarlo, con la forma que piden los temas"),
+  paginas: listaDe(texto("https://..."), "solo si el tema es una emergencia: de cuatro a seis páginas oficiales en inglés donde esté el consejo (ready.gov, weather.gov, cdc.gov, medlineplus.gov, nhs.uk, redcross.org, usgs.gov, nps.gov, rnli.org). Las que recuerdes bien; si no lo es, vacía"),
   busquedas: listaDe(objeto({ idioma: texto("es o en"), texto: texto("el título más probable del artículo de Wikipedia") }), "de tres a cinco artículos de Wikipedia de donde sacar el mecanismo y las cifras; al menos dos en inglés"),
 });
 
@@ -38,11 +40,16 @@ export const ESQUEMA_GUION = objeto({
   pie: listaDe(texto("una línea"), "el texto del post: dos líneas, sin hashtags"),
 });
 
-export const sistemaGuion = ({ idioma, preferencias }) => `Escribes los guiones de Fábrica de Porqués: reels verticales de 30 a 60 segundos, dibujados, que contestan una pregunta que sorprende. Trabajas solo: no hay nadie a quien preguntar, así que donde el método dice que elige el creador, eliges tú con sus mismos criterios. Contestas siempre con el JSON que se te pide y nada más.
+export const REDES = { youtube: "YouTube", instagram: "Instagram" };
+export const temasDe = (red) => lee("temas", `${red}.md`);
+export const sistemaGuion = ({ idioma, preferencias, red = "youtube" }) => `Escribes los guiones de Fábrica de Porqués: reels verticales de 30 a 60 segundos, dibujados, que contestan una pregunta que sorprende. Trabajas solo: no hay nadie a quien preguntar, así que donde el método dice que elige el creador, eliges tú con sus mismos criterios. Contestas siempre con el JSON que se te pide y nada más.
 
 El guion se escribe en ${idiomaDe(idioma)}. ${enSuIdioma(idioma)}
 También van en ese idioma la pregunta, el título, los ganchos y el texto del post. «se_ve», «sitios» y «primer_segundo», en español.
 ${preferencias ? `\nLo que quiere el creador para todos sus vídeos (manda sobre lo demás):\n${preferencias}\n` : ""}
+# Para qué red es: ${REDES[red]}. Qué temas, qué forma tiene el guion y qué límites (manda sobre el método y la guía)
+${temasDe(red)}
+
 # El método
 ${pasos(1, 2)}
 
@@ -51,12 +58,15 @@ ${lee("guia", "guion.md")}
 # Un guion terminado, para ver el nivel (su tema y sus frases no se copian)
 ${lee("ejemplo", "palomitas", "guion.md")}`;
 
-export const pideTema = ({ idea, nicho, hechos, idioma }) => idea
-  ? `El vídeo es sobre esto: «${idea}». La pregunta, en ${idiomaDe(idioma)}. Conviértelo en la mejor pregunta (los cinco candidatos son cinco formas de enfocarlo) y dime qué artículos de Wikipedia hacen falta para contarlo con datos ciertos.`
-  : `Elige el tema del vídeo de hoy. El nicho: ${nicho}. Cinco candidatos muy distintos entre sí y el mejor. Un buen tema: algo que quien mira tiene en casa o ha visto mil veces, con una causa física que casi nadie sabe, que se puede dibujar pasando (cosas que explotan, se llenan, chocan, crecen, se deshacen) y que es ciencia firme, sin discusión. Nada de salud, política, sucesos ni personas reales.
-${hechos.length ? `Ya están hechos, y ni estos ni nada parecido vale:\n${hechos.map((x) => `- ${x}`).join("\n")}\n` : ""}La pregunta, en ${idiomaDe(idioma)}.`;
+const lista = (l) => l.map((x) => `- ${x}`).join("\n");
+const vistas = (n) => (n >= 1e6 ? `${(n / 1e6).toFixed(1)} M` : `${Math.round(n / 1e3)} mil`);
+export const pideTema = ({ idea, nicho, hechos, idioma, refs = [] }) => idea
+  ? `El vídeo es sobre esto: «${idea}». La pregunta, en ${idiomaDe(idioma)}. Conviértelo en la mejor pregunta para esta red (los cinco candidatos son cinco formas de enfocarlo) y dime qué artículos de Wikipedia hacen falta para contarlo con datos ciertos.`
+  : `Elige el tema del vídeo de hoy, siguiendo «El tema» y «Los límites» de esta red. Cinco candidatos muy distintos entre sí y el mejor: el que antes pararía el pulgar de alguien, con una causa que se puede dibujar pasando y ciencia firme, sin discusión.${nicho ? ` El nicho, además: ${nicho}.` : ""}
+${refs.length ? `\nLo último del canal de referencia, de más a menos vistas. Sirve para ver qué clase de situación engancha; no hagas ninguno de estos vídeos ni uno casi igual:\n${lista([...refs].sort((a, b) => b.vistas - a.vistas).slice(0, 24).map((x) => `${vistas(x.vistas)} · ${x.titulo}`))}\n` : ""}
+${hechos.length ? `Ya están hechos, y ni estos ni nada parecido vale:\n${lista(hechos)}\n` : ""}La pregunta y el título, en ${idiomaDe(idioma)}.`;
 
-export const pideGuion = ({ pregunta, fuentes, cierre, idioma }) => `La pregunta del vídeo: «${pregunta}».
+export const pideGuion = ({ pregunta, titulo, fuentes, cierre, idioma }) => `La pregunta del vídeo: «${pregunta}».${titulo ? ` Su título: «${titulo}».` : ""}
 
 ${fuentes.length ? `Las fuentes. Todo dato del guion sale de aquí; lo que no esté, no se cuenta:\n\n${fuentes.map((f) => `### ${f.titulo}\n${f.url}\n${f.texto}`).join("\n\n")}` : "Hoy no hay fuentes: cuenta solo lo que está en cualquier libro de texto y sin cifras que puedan discutirse. En «fuente» y «cita» pon «sin fuente»."}
 
@@ -65,14 +75,16 @@ Escribe el guion entero. Además de lo que dice la guía:
 - Las primeras frases son, palabra por palabra, las del gancho elegido.
 - ${idioma === "en" ? "Los números, con cifras («20,000», «193 degrees»); las unidades y los símbolos, con su palabra («degrees», «percent»)" : "Los números, siempre en letra («ciento ochenta grados»)"}. Sin abreviaturas ni siglas: lo lee una voz. Puntuación limpia: puntos, comas y signos de pregunta o exclamación.
 - Sin rayas largas, comillas, paréntesis ni emojis dentro de las frases.
-- «se_ve» lo va a dibujar un programa con formas planas: cosas concretas, grandes y con su movimiento; nada de caras ni de gestos finos, que salen mal.
+- «se_ve» lo va a dibujar un programa con formas planas: cosas concretas, grandes y con su movimiento. Hay personajes de cuerpo entero con cara, que corren, se agachan, señalan, se asustan, tiemblan, se llevan las manos al cuello o a la cabeza o cogen cosas: que haya uno (o dos) a quien le pase la historia y que HAGA lo que dice la frase, en un sitio reconocible. Nada de gestos finos de los dedos.
+- Sigue «El guió» de los temas de esta red: su orden y su tono.
 - El cierre: ${cierre}`;
 
 export const repasaGuion = (problemas) => `Ahora repásalo como quien no lo ha escrito y devuelve el JSON entero, ya corregido.
 1. Dato a dato: ¿lo dice su fuente así, con esa cifra y para ese caso? Si no, cámbialo o quítalo. Mira que la cadena de causas sea correcta y no falte un paso.
-2. El gancho: las cinco pruebas y la lista de «Nunca». ¿Se entiende a la primera? ¿Contesta demasiado pronto?
+2. El gancho: la forma que piden los temas de esta red, las cinco pruebas y la lista de «Nunca». ¿Se entiende a la primera? ¿Contesta demasiado pronto?
 3. Cada frase: ¿se ve pasar algo distinto de la anterior? ¿Sobra? ¿La entiende un niño de diez años? ¿Suena a persona al leerla en voz alta?
-4. ¿Hay un segundo «¡anda!» hacia la mitad y el final contesta del todo la pregunta?${problemas.length ? `\n\nY además hay que arreglar esto:\n${problemas.map((x) => `- ${x}`).join("\n")}` : ""}`;
+4. Cada consejo (lo que hay que hacer y lo que no) ¿está en una fuente, con su cita en «datos»? Si no, fuera. ¿Se respetan «Els límits»?
+5. ¿Hay un segundo «¡anda!» hacia la mitad y el final contesta del todo la pregunta?${problemas.length ? `\n\nY además hay que arreglar esto:\n${problemas.map((x) => `- ${x}`).join("\n")}` : ""}`;
 
 // ---------------------------------------------------------------- el dibujo
 const FORMATO = `# Cómo contestas
@@ -89,13 +101,19 @@ const LIMITES = `# Lo que puede y no puede hacer el código
 - Nada de Math.random, Date, imágenes, tomas de Blender, red ni archivos: todo se dibuja con caminos.
 - Los radios y los tamaños nunca negativos (\`Math.max(0, r)\`), y nada de NaN: cada fotograma, desde el primero de la escena hasta el último, se tiene que poder dibujar solo.
 - Cada fotograma, en menos de 0,1 s: muchas partículas van juntas dentro de un solo \`e.objeto\`, no una por objeto.
-- Las palabras de \`voz.en()\`, \`voz.frase(n).en()\` y \`empieza\` tienen que estar en el guion, escritas igual (sin tildes ni signos). En una frase concreta: \`voz.frase(5).en("vapor")\`, \`"vapor@5"\`.
+- Las palabras de \`voz.en()\`, \`voz.frase(n).en()\` y \`empieza\` tienen que estar en el guion, escritas igual (sin tildes, signos ni apóstrofos: «Here's» es "heres", «don't» es "dont", «1,700» es "1700"). En una frase concreta: \`voz.frase(5).en("vapor")\`, \`"vapor@5"\`.
 - Los subtítulos los pone el motor. En pantalla, solo rótulos de una a tres palabras y cifras, en el idioma del vídeo.`;
 
 const jsDe = (dir) => readdirSync(join(CASA, dir)).filter((f) => f.endsWith(".js")).sort();
 
+// El ejemplo que se enseña: con «viva», el de personas en sitios; con los demás estilos, el de las palomitas.
+export const ejemploDe = (estilo) => join("ejemplo", estilo === "viva" ? "aceite" : "palomitas");
+// De las personas basta con saber usarlas: su explicación, quién hay y qué saben hacer.
+const personas = () => { const s = lee("pinceles", "persona.js"), nombres = (de, a) => [...s.slice(s.indexOf(de), s.indexOf(a)).matchAll(/^  (\w+): [({](.*)$/gm)].map(([l, n]) => `${n}${/ \/\/ (.+)$/.exec(l) ? ` (${/ \/\/ (.+)$/.exec(l)[1]})` : ""}`).join(", ");
+  return `${s.slice(0, s.indexOf("import "))}\n${s.slice(s.indexOf("export const GENTE"), s.indexOf("// Medidas de un cuerpo"))}\n// Los pelos: largo, corto, rizado, mono (moño), afro, punta, calvo. La piel: clara, media, morena, oscura. Además, si hace falta: gorro (gorra, lana, casco) con colorGorro, gafas: true, barba: true, mochila: true o un color.\n// p.POSES: ${nombres("export const POSES", "// ojo: cuánto")}\n// p.CARAS: ${nombres("export const CARAS", "const mez")}`; };
+
 export function sistemaDibujo({ estilo, preferencias }) {
-  const ej = join("ejemplo", "palomitas");
+  const ej = ejemploDe(estilo);
   return `Dibujas con código los vídeos de Fábrica de Porqués. Trabajas solo y por mensajes: primero el plan y lo que comparten las escenas; luego las escenas, de pocas en pocas; luego los arreglos, mirando láminas de lo que has dibujado; al final, los sonidos. Lo que escribes se ejecuta tal cual, así que cada archivo va entero y sin errores. El nivel es el del ejemplo: cosas grandes, con sus piezas de verdad, moviéndose todo el rato porque lo dice la voz.
 ${preferencias ? `\nLo que quiere el creador para todos sus vídeos (manda sobre lo demás):\n${preferencias}\n` : ""}
 ${FORMATO}
@@ -110,7 +128,9 @@ ${pasos(4, 7)}
 ${lee("guia", "dibujo.md").split("## Mirar lo que se dibuja")[0]}
 
 # El código de los pinceles (#pincel): estas funciones y ninguna más
-${jsDe("pinceles").filter((f) => f !== "toma.js").map((f) => archivo(`pinceles/${f}`, lee("pinceles", f))).join("\n\n")}
+${jsDe("pinceles").filter((f) => !["toma.js", "persona.js"].includes(f)).map((f) => archivo(`pinceles/${f}`, lee("pinceles", f))).join("\n\n")}
+
+${archivo("pinceles/persona.js (solo cómo se usa)", personas())}
 
 # El código de los estilos (#estilo): lo común y el de este vídeo, «${estilo}»
 ${archivo("estilos/comun.js", lee("estilos", "comun.js"))}
@@ -145,10 +165,10 @@ const LISTA = `# La lista de calidad
 2. ACCIÓN: las cosas HACEN algo (se llenan, empujan, chocan, se parten, caen) durante toda la frase, y lo más fuerte cae en su palabra.
 3. CAPAS: más abajo en la pantalla = más cerca = se pinta después. Orden: cielo o fondo → lo lejano → lo que está en el suelo, de lejos a cerca (\`p.porProfundidad\` o en ese orden) → humo y polvo → rótulos y cifras. Nada atraviesa lo que tiene delante, y lo que va dentro de algo se pinta entre su parte de atrás y la de delante.
 4. SUELO: lo que se apoya toca el suelo, con su sombra. Nada flota ni se hunde.
-5. MANOS: solo si hacen falta. Van delante de lo que tocan, y lo que sujetan está pegado a ellas y se mueve con ellas.
+5. PERSONAS: siempre con \`p.persona\`, nunca un muñeco dibujado a mano. En casi todas las escenas hay alguien a quien le pasa lo que dice la frase, grande (de 900 a 1100 px de cuerpo entero, 1600 en primer plano) y con la cara y la postura de ese momento, que cambian con la voz. Quien sale en varias escenas lleva siempre la misma ropa. Lo que coge va en \`delante\`, pegado a \`r.manoD\` o \`r.manoI\`, y la mano se lleva a su sitio con \`manoD\` o \`manoI\`. Su cabeza no se mete en la franja de los subtítulos.
 6. ENCUADRE: la cosa principal, media pantalla o más. Lo importante llena de y 540 a 1440, no una franja estrecha en medio. Nada importante cortado por el borde ni metido en la franja de los subtítulos (y 330-510). Al comparar dos cosas, mejor una encima de otra, cada una a todo lo ancho, o primero una y luego la otra, que dos pequeñas de lado a lado.
 7. TEXTO: cada rótulo y cada cifra se lee en un móvil, cabe en su caja, no tapa la cosa principal y nada lo tapa.
-8. VARIEDAD: dos escenas seguidas cambian de sitio, de colores o de distancia (general, media, primer plano). El fondo liso con un disco, como mucho en dos escenas de todo el vídeo: las demás tienen su sitio (la cocina con sus azulejos y su estante, la calle con su cielo, el interior de la cosa llenando la pantalla) y sus colores de fondo.
+8. VARIEDAD: dos escenas seguidas cambian de sitio, de colores o de distancia (general, media, primer plano). Un fondo sin sitio (liso, con disco o con rayos), como mucho en dos escenas de todo el vídeo: las demás tienen su sitio dibujado de arriba abajo (la cocina con sus azulejos y su campana, la calle con su cielo y sus casas, el interior de la cosa llenando la pantalla) y sus colores.
 9. CONTINUIDAD: la misma cosa tiene siempre la misma forma, los mismos colores y las mismas piezas.
 10. DETALLE: el sitio está dibujado, con lo de lejos y lo de cerca. Ninguna zona grande vacía.
 11. RECONOCIBLE: cada cosa se reconoce sin rótulo, por sus piezas y sus proporciones de verdad.

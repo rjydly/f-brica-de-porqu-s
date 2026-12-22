@@ -27,7 +27,7 @@ function guion(todo, bien) {
 
 function contesta(texto, todo) {
   if (texto.includes("### video/escenas/02")) return "NADA"; // no lo arregla: se deshace
-  if (texto.includes("Cinco candidatos") || texto.includes("El vídeo es sobre esto")) return JSON.stringify({ candidatos: [], elegido: g.frases[0].dice, nombre: "palomitas", busquedas: [{ idioma: "en", texto: "Popcorn" }] });
+  if (texto.includes("Cinco candidatos") || texto.includes("El vídeo es sobre esto")) return JSON.stringify({ candidatos: [], elegido: g.frases[0].dice, nombre: "palomitas", titulo: "LAS PALOMITAS", paginas: ["https://example.com/no-es-oficial"], busquedas: [{ idioma: "en", texto: "Popcorn" }] });
   if (texto.includes("Escribe el guion entero")) return guion(todo, false);
   if (texto.includes("Ahora repásalo")) return guion(todo, true);
   if (texto.includes("Escribe dos archivos")) return pone("plan.md", lee("plan.md")) + pone("escenas.json", JSON.stringify(archivos.map((archivo, i) => ({ archivo, empieza: i === 3 ? "nada@99" : empieza(archivo), frases: [i + 1], que: "algo" }))));

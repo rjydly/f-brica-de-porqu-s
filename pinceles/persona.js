@@ -8,11 +8,11 @@
 //   cara       una de p.CARAS     mira: de -1 (izquierda) a 1 (derecha), hacia dónde mira y camina; miraY: de -1 (arriba) a 1 (abajo)
 //   t          el segundo: respira, parpadea, corre o tiembla solo       ritmo: 1 normal, 2 el doble de rápido
 //   habla: true mueve la boca · sudor: true · tinte: ["#6fa8ff", 0.4] tiñe la piel (frío, rojo, humo) · giro: gira el cuerpo entero, en radianes
-//   manoI, manoD: [x, y] de la pantalla   lleva esa mano ahí (la I es la de la izquierda de la pantalla), si el brazo llega
-//   delante: (c, r) => {}   dibuja algo por encima del cuerpo y por debajo de las manos: lo que sujetan
+//   manoI, manoD: [x, y] de la pantalla   lleva esa mano ahí (la I es la de la izquierda de la pantalla), si el brazo llega (0,28 · alto desde el hombro)
+//   delante: (c, r) => {}   dibuja lo que sujeta, por encima del cuerpo y por debajo de sus dedos: en r.manoD o r.manoI
 // Devuelve { cabeza, boca, pecho, manoI, manoD, pieI, pieD, radio } en la pantalla: para pegarle cosas (radio: el de la cabeza).
 // Va dentro de e.objeto. Varias personas: de lejos (suelo más arriba, más pequeñas) a cerca.
-import { mezclaColor, oscurece } from "./color.js";
+import { luminancia, mezclaColor, oscurece } from "./color.js";
 import { rectRedondo, circulo, ovalo, gota } from "./formas.js";
 
 const PIEL = { clara: "#ffd2b0", media: "#eeb083", morena: "#b97a50", oscura: "#7d4b32" };
@@ -28,25 +28,25 @@ export const GENTE = {
 };
 
 // Medidas de un cuerpo de 1000 de alto, con el suelo en 0 y hacia arriba en negativo.
-const M = { cadera: 300, hombro: 535, cabeza: 765, rx: 190, ry: 198, ancho: 118, brazo: 128, pierna: 148, gb: 60, gp: 82 };
+const M = { cadera: 300, hombro: 535, cabeza: 765, rx: 190, ry: 198, ancho: 118, brazo: 146, pierna: 135, gb: 60, gp: 82 };
 const S = Math.sin, C = Math.cos, TAU = Math.PI * 2;
 
 // Cada pose: manos y pies respecto a su sitio (los hombros y el suelo). cx, cy mueven la cadera; ladea, el tronco; cab, la cabeza.
-const base = (f) => ({ cx: 0, cy: 7 * S(f * 2.2), ladea: 0, cab: 0.02 * S(f * 1.3), giro: 0, sube: 0, manoI: [-70, 215 + 5 * S(f * 2.2)], manoD: [70, 215 + 5 * S(f * 2.2)], pieI: [-66, 0], pieD: [66, 0], codo: 1, perfil: 0 });
+const base = (f) => ({ cx: 0, cy: 7 * S(f * 2.2), ladea: 0, cab: 0.02 * S(f * 1.3), giro: 0, sube: 0, manoI: [-62, 252 + 5 * S(f * 2.2)], manoD: [62, 252 + 5 * S(f * 2.2)], pieI: [-66, 0], pieD: [66, 0], codo: 1, perfil: 0 });
 export const POSES = {
   quieto: (f) => base(f),
-  camina: (f, m) => { const w = f * 6.5, z = (k) => [S(w + k) * 105 * m, -Math.max(0, C(w + k)) * 55]; return { ...base(f), cy: -10 * Math.abs(C(w)), ladea: 0.04 * m, manoI: [-20 - S(w) * 110 * m, 195], manoD: [20 + S(w) * 110 * m, 195], pieI: z(0), pieD: z(Math.PI), perfil: 0.7 }; },
+  camina: (f, m) => { const w = f * 6.5, z = (k) => [S(w + k) * 105 * m, -Math.max(0, C(w + k)) * 55]; return { ...base(f), cy: -10 * Math.abs(C(w)), ladea: 0.04 * m, manoI: [-20 - S(w) * 125 * m, 235], manoD: [20 + S(w) * 125 * m, 235], pieI: z(0), pieD: z(Math.PI), perfil: 0.7 }; },
   corre: (f, m) => { const w = f * 12.5, z = (k) => [(S(w + k) * 175 - 10) * m, -Math.max(0, C(w + k)) * 135]; return { ...base(f), cy: -26 * Math.abs(C(w)), ladea: 0.17 * m, cab: 0.05 * m, manoI: [(60 - S(w) * 170) * m, 75 - S(w) * 50], manoD: [(60 + S(w) * 170) * m, 75 + S(w) * 50], pieI: z(0), pieD: z(Math.PI), codo: -m, perfil: 1 }; },
   agachado: (f, m) => ({ ...base(f), cy: 165, ladea: 0.16 * m, manoI: [-15, 190], manoD: [55, 190], pieI: [-105, 0], pieD: [105, 0] }),
-  cubierto: (f) => ({ ...base(f), cy: 178 + 3 * S(f * 21), ladea: 0, cab: 0.03 * S(f * 23), manoI: [-52, -235], manoD: [52, -235], pieI: [-115, 0], pieD: [115, 0], codo: -1, encima: true }), // de rodillas, con las manos sobre la cabeza
-  sentado: (f) => ({ ...base(f), cy: 235, manoI: [-65, 215], manoD: [65, 215], pieI: [-150, 0], pieD: [150, 0], rodilla: 1.6 }),
+  cubierto: (f) => ({ ...base(f), cy: 178 + 3 * S(f * 21), ladea: 0, cab: 0.03 * S(f * 23), manoI: [10, -272], manoD: [-10, -272], pieI: [-115, 0], pieD: [115, 0], codo: -1, encima: true, hunde: 128 }), // de rodillas, con las manos sobre la cabeza
+  sentado: (f) => ({ ...base(f), cy: 232 + 3 * S(f * 2.2), manoI: [-6, 255], manoD: [6, 255], pieI: [-92, 0], pieD: [92, 0], rodillas: true }),
   tumbado: (f, m) => ({ ...base(f), giro: (-Math.PI / 2) * m, manoI: [-60, 200], manoD: [60, 200], pieI: [-60, 0], pieD: [60, 0] }),
-  senala: (f, m) => ({ ...base(f), cab: 0.05 * m, ...(m >= 0 ? { manoD: [225, 5 + 6 * S(f * 3)] } : { manoI: [-225, 5 + 6 * S(f * 3)] }) }),
-  arriba: (f) => ({ ...base(f), manoI: [-120, -215 + 10 * S(f * 9)], manoD: [120, -215 - 10 * S(f * 9)], codo: -1 }),
-  saluda: (f) => ({ ...base(f), manoD: [135 + 38 * S(f * 9), -195], codo: 1, codoD: -1 }),
+  senala: (f, m) => ({ ...base(f), cab: 0.05 * m, ...(m >= 0 ? { manoD: [262, 5 + 6 * S(f * 3)] } : { manoI: [-262, 5 + 6 * S(f * 3)] }) }),
+  arriba: (f) => ({ ...base(f), manoI: [-150, -242 + 10 * S(f * 9)], manoD: [150, -242 - 10 * S(f * 9)], codo: -1 }),
+  saluda: (f) => ({ ...base(f), manoD: [178 + 38 * S(f * 9), -215], codo: 1, codoD: -1 }),
   cuello: (f) => ({ ...base(f), cy: 14 + 5 * S(f * 14), ladea: 0.05 * S(f * 3), cab: 0.05 * S(f * 11), manoI: [72, 6], manoD: [-72, 6], codo: 1, encima: true }), // se lleva las manos a la garganta
-  cabeza: (f) => ({ ...base(f), cab: 0.05 * S(f * 9), manoI: [-70, -165], manoD: [70, -165], codo: -1, encima: true }), // las manos a la cabeza
-  boca: (f) => ({ ...base(f), manoI: [88, -85], manoD: [-88, -85], encima: true }), // se tapa la boca
+  cabeza: (f) => ({ ...base(f), cab: 0.05 * S(f * 9), manoI: [-108, -205], manoD: [108, -205], codo: -1, encima: true }), // las manos a la cabeza
+  boca: (f) => ({ ...base(f), manoI: [92, -108], manoD: [-92, -108], encima: true }), // se tapa la boca
   piensa: (f) => ({ ...base(f), cab: 0.07, manoI: [90, 95], manoD: [-62, -48], encima: true }),
   jarras: (f) => ({ ...base(f), manoI: [8, 175], manoD: [-8, 175], abre: 1 }),
   tiembla: (f) => ({ ...base(f), cx: 5 * S(f * 47), cy: 12, cab: 0.03 * S(f * 41), manoI: [150, 85], manoD: [-150, 110], pieI: [-48, 0], pieD: [48, 0], encima: true }), // abrazado a sí mismo
@@ -120,12 +120,13 @@ export function persona(c, e, { x = 540, suelo = 1400, alto = 800, quien = "nora
   const cad = [P.cx, -M.cadera + P.cy], tron = M.hombro - M.cadera;
   const gira = ([dx, dy], a) => [cad[0] + dx * C(a) - dy * S(a), cad[1] + dx * S(a) + dy * C(a)];
   const estrecha = 1 - 0.3 * P.perfil, homI = gira([-(M.ancho - 14) * estrecha, -tron + 28], P.ladea), homD = gira([(M.ancho - 14) * estrecha, -tron + 28], P.ladea);
-  const cuello = gira([0, -tron], P.ladea), cen = gira([0, -tron - (M.cabeza - M.hombro)], P.ladea * 0.6);
+  const cuello = gira([0, -tron], P.ladea), cen = gira([0, -tron - (M.cabeza - M.hombro) + (P.hunde || 0)], P.ladea * 0.6);
   const dI = manoI ? aCuerpo(manoI) : [homI[0] + P.manoI[0], homI[1] + P.manoI[1]], dD = manoD ? aCuerpo(manoD) : [homD[0] + P.manoD[0], homD[1] + P.manoD[1]];
-  const [coI, maI] = dobla(homI, dI, M.brazo, P.codo), [coD, maD] = dobla(homD, dD, M.brazo, -(P.codoD ?? P.codo));
+  const cuelga = (h, m, si, l) => (si ? (m[0] > h[0] ? 1 : -1) : l); // con la mano en un sitio, el codo cae hacia abajo
+  const [coI, maI] = dobla(homI, dI, M.brazo, cuelga(homI, dI, manoI, P.codo)), [coD, maD] = dobla(homD, dD, M.brazo, cuelga(homD, dD, manoD, -(P.codoD ?? P.codo)));
   const pi = [P.pieI[0], P.pieI[1] - 26], pd = [P.pieD[0], P.pieD[1] - 26];
   const caI = [cad[0] - 54 * estrecha, cad[1] - 10], caD = [cad[0] + 54 * estrecha, cad[1] - 10], ml = P.perfil > 0.5 ? (mira < 0 ? 1 : -1) : 0;
-  const [roI, toI] = dobla(caI, pi, M.pierna, ml || 1), [roD, toD] = dobla(caD, pd, M.pierna, ml || -1);
+  const [roI, toI] = P.rodillas ? [[-128, -188], pi] : dobla(caI, pi, M.pierna, ml || 1), [roD, toD] = P.rodillas ? [[128, -188], pd] : dobla(caD, pd, M.pierna, ml || -1);
 
   // ---- las piernas
   const pierna = (ca, ro, to, lejos) => {
@@ -144,17 +145,20 @@ export function persona(c, e, { x = 540, suelo = 1400, alto = 800, quien = "nora
     raya([[ma[0] + C(d - 1.9) * 12, ma[1] + S(d - 1.9) * 12], [ma[0] + C(d - 1.1) * 34, ma[1] + S(d - 1.1) * 34]], g * 0.6, pielS);
   };
   const detras = P.perfil > 0.5;
+  // los brazos, una vez cada uno: el lejano, detrás del cuerpo; el que lleva la mano a un sitio, delante de todo
+  const hechos = new Set(), pon = (l, lejos) => { if (hechos.has(l)) return; hechos.add(l); l === "I" ? brazo(homI, coI, maI, lejos) : brazo(homD, coD, maD, lejos); };
+  const fijo = { I: !!manoI, D: !!manoD };
 
   // ---- lo de detrás: el pelo largo, la mochila, el brazo lejano
-  const cabG = P.cab + P.ladea * 0.5, mx = Math.max(-1, Math.min(1, mira)) * 62, my = Math.max(-1, Math.min(1, miraY)) * 34;
+  const cabG = P.cab + P.ladea * 0.5, mx = Math.max(-1, Math.min(1, mira)) * 50, my = Math.max(-1, Math.min(1, miraY)) * 34;
   const conCabeza = (pinta) => { c.save(); c.translate(...cen); c.rotate(cabG); pinta(); c.restore(); };
   const { rx, ry } = M;
   if (q.mochila) { const a = cuello, w = q.mochila === true ? "#5b6bd6" : q.mochila; rel((h) => rectRedondo(h, a[0] - 142 - mx * 0.8, a[1] - 5, 284, 262, 60), w); }
   if (q.pelo === "largo") conCabeza(() => rel((h) => { h.beginPath(); h.moveTo(-rx - 22, -30); h.bezierCurveTo(-rx - 30, -ry * 1.45, rx + 30, -ry * 1.45, rx + 22, -30); h.lineTo(rx + 14, 205); h.quadraticCurveTo(rx - 10, 238, rx - 60, 226); h.lineTo(-rx + 60, 226); h.quadraticCurveTo(-rx + 10, 238, -rx - 14, 205); h.closePath(); }, oscurece(pelo, 0.12)));
   if (q.pelo === "afro") conCabeza(() => { const b = (h, k) => { h.beginPath(); for (let i = 0; i < 11; i++) { const a = Math.PI * (0.86 + (1.28 * i) / 10), px = C(a) * 172, py = S(a) * 172 - 24; h.moveTo(px + 92 * k, py); h.arc(px, py, 92 * k, 0, TAU); } }; rel((h) => b(h, 1), pelo); });
   if (q.pelo === "mono") conCabeza(() => rel((h) => circulo(h, -mx * 0.35, -ry - 62, 66), pelo));
-  if (detras) { mira < 0 ? brazo(homD, coD, maD, true) : brazo(homI, coI, maI, true); mira < 0 ? pierna(caD, roD, toD, true) : pierna(caI, roI, toI, true); mira < 0 ? pierna(caI, roI, toI) : pierna(caD, roD, toD); }
-  else { pierna(caI, roI, toI); pierna(caD, roD, toD); }
+  if (detras) { { const l = mira < 0 ? "D" : "I"; if (!fijo[l]) pon(l, true); } mira < 0 ? pierna(caD, roD, toD, true) : pierna(caI, roI, toI, true); mira < 0 ? pierna(caI, roI, toI) : pierna(caD, roD, toD); }
+  else if (!P.rodillas) { pierna(caI, roI, toI); pierna(caD, roD, toD); }
 
   // ---- el cuello y el tronco
   hueso([[cuello[0], cuello[1] + 24], [cen[0], cen[1] + 120]], 74 + g * 2, tinta); hueso([[cuello[0], cuello[1] + 24], [cen[0], cen[1] + 120]], 74, pielS);
@@ -168,7 +172,8 @@ export function persona(c, e, { x = 540, suelo = 1400, alto = 800, quien = "nora
     if (q.mochila) { const w = q.mochila === true ? "#5b6bd6" : q.mochila; c.fillStyle = w; c.fillRect(-an + 14, -tron - 10, 34, 210); c.fillRect(an - 48, -tron - 10, 34, 210); }
   });
   c.restore();
-  if (!P.encima && !detras) { brazo(homI, coI, maI); brazo(homD, coD, maD); }
+  if (P.rodillas) { pierna(caI, roI, toI); pierna(caD, roD, toD); }
+  if (!P.encima && !detras) for (const l of ["I", "D"]) if (!fijo[l]) pon(l);
 
   // ---- la cabeza
   conCabeza(() => {
@@ -179,7 +184,7 @@ export function persona(c, e, { x = 540, suelo = 1400, alto = 800, quien = "nora
     // mejillas
     c.globalAlpha *= 0.5; for (const l of [-1, 1]) plano((h) => ovalo(h, l * 108 + mx * 0.75, 72 + my * 0.5, 34, 24), "#ff7d7d"); c.globalAlpha /= 0.5;
     // ojos
-    const cierra = K.ojo > 0 && (t * 0.31 + (q.ropa.charCodeAt(2) % 7) / 7) % 1 > 0.965 ? 0.08 : 1, oy = 8 + my * 0.7;
+    const cierra = K.ojo > 0 && K.ojo < 1.2 && (t * 0.31 + (q.ropa.charCodeAt(2) % 7) / 7) % 1 > 0.965 ? 0.08 : 1, oy = 8 + my * 0.7;
     for (const l of [-1, 1]) {
       const ox = l * 76 + mx, ab = K.ojo * cierra;
       if (K.risa) raya([[ox - 36, oy + 10], [ox, oy - 40], [ox + 36, oy + 10]], 15, tinta);
@@ -190,13 +195,11 @@ export function persona(c, e, { x = 540, suelo = 1400, alto = 800, quien = "nora
         rel(rr, "#ffffff");
         dentro(rr, () => { const px = ox + mx * 0.24, py = oy + my * 0.42, r = 27 * K.pupila; plano((h) => ovalo(h, px, py, r, r * 1.12), "#2a1c2e"); plano((h) => circulo(h, px - r * 0.32, py - r * 0.4, r * 0.34), "#ffffff"); });
       }
-      const [alt, inc] = K.ceja, cy = oy - 62 - 22 * Math.min(1, ab) - alt - (K.tuerce && l > 0 ? 24 : 0), a = l * inc;
-      raya([[ox - 38 * C(a), cy - 38 * S(a)], [ox + 38 * C(a), cy + 38 * S(a)]], 18, mezclaColor(pelo, "#2a1c2e", 0.35));
     }
     // nariz
     raya([[mx * 1.3 - 12, 56 + my * 0.6], [mx * 1.3, 70 + my * 0.6], [mx * 1.3 + 12, 56 + my * 0.6]], 10, oscurece(piel, 0.3));
     // barba, por debajo de la boca
-    if (q.barba) dentro(cab, () => { plano((h) => { h.beginPath(); h.moveTo(-rx - 10, 60); h.quadraticCurveTo(-110 + mx * 0.6, 92, -72 + mx * 0.8, 88); h.quadraticCurveTo(mx * 0.8, 70, 72 + mx * 0.8, 88); h.quadraticCurveTo(110 + mx * 0.6, 92, rx + 10, 60); h.lineTo(rx + 10, 260); h.lineTo(-rx - 10, 260); h.closePath(); }, pelo); });
+    if (q.barba) dentro(cab, () => { plano((h) => { h.beginPath(); h.moveTo(-rx - 10, 60); h.quadraticCurveTo(-110 + mx * 0.6, 92, -72 + mx * 0.8, 88); h.quadraticCurveTo(mx * 0.8, 70, 72 + mx * 0.8, 88); h.quadraticCurveTo(110 + mx * 0.6, 92, rx + 10, 60); h.lineTo(rx + 10, 260); h.lineTo(-rx - 10, 260); h.closePath(); }, pelo); plano((h) => ovalo(h, mx, 122 + my * 0.6, 74, 46), piel); });
     // boca
     let [tipo, z] = K.boca; const bx = mx, by = 118 + my * 0.6;
     if (habla) { tipo = "habla"; z = 0.35 + 0.65 * Math.abs(S(t * 17) * C(t * 7.3)); }
@@ -222,11 +225,16 @@ export function persona(c, e, { x = 540, suelo = 1400, alto = 800, quien = "nora
     const fle = (h, bajo) => { h.beginPath(); h.moveTo(-rx - 12, 6); h.bezierCurveTo(-rx - 26, -ry * 1.46, rx + 26, -ry * 1.46, rx + 12, 6); h.quadraticCurveTo(rx - 4, -58, rx - 34, -78); bajo(h); h.quadraticCurveTo(-rx + 4, -58, -rx - 12, 6); h.closePath(); };
     const lado = mira < 0 ? -1 : 1;
     if (q.pelo === "largo" || q.pelo === "mono") rel((h) => fle(h, (k) => { k.quadraticCurveTo(70 * lado + 20, -96, 34 * lado, -150); k.quadraticCurveTo(-60, -84, -rx + 34, -78); }), pelo);
-    else if (q.pelo === "corto") rel((h) => fle(h, (k) => { k.quadraticCurveTo(100, -128, 60, -104); k.quadraticCurveTo(10, -140, -30, -102); k.quadraticCurveTo(-80, -132, -rx + 34, -78); }), pelo);
+    else if (q.pelo === "corto" || (q.pelo === "punta" && q.gorro)) rel((h) => fle(h, (k) => { k.quadraticCurveTo(100, -128, 60, -104); k.quadraticCurveTo(10, -140, -30, -102); k.quadraticCurveTo(-80, -132, -rx + 34, -78); }), pelo);
     else if (q.pelo === "afro") rel((h) => fle(h, (k) => { k.quadraticCurveTo(80, -130, 0, -126); k.quadraticCurveTo(-80, -130, -rx + 34, -78); }), pelo);
-    else if (q.pelo === "rizado") rel((h) => { h.beginPath(); for (const [a, b, r] of [[-172, -52, 48], [-150, -124, 58], [-92, -178, 64], [-18, -200, 66], [60, -192, 64], [122, -150, 60], [168, -88, 52], [178, -36, 40], [-60, -128, 46], [20, -136, 46], [92, -116, 42]]) { h.moveTo(a + r, b); h.arc(a, b, r, 0, TAU); } }, pelo);
-    else if (q.pelo === "punta") rel((h) => { h.beginPath(); h.moveTo(-rx - 8, 0); h.lineTo(-rx - 30, -104); h.lineTo(-rx + 14, -96); h.lineTo(-150, -226); h.lineTo(-86, -186); h.lineTo(-48, -276); h.lineTo(4, -204); h.lineTo(66, -280); h.lineTo(92, -186); h.lineTo(164, -218); h.lineTo(rx - 8, -96); h.lineTo(rx + 32, -96); h.lineTo(rx + 8, 0); h.quadraticCurveTo(rx - 8, -70, rx - 44, -88); h.lineTo(76, -118); h.lineTo(30, -86); h.lineTo(-24, -122); h.lineTo(-74, -88); h.lineTo(-rx + 40, -96); h.closePath(); }, pelo);
+    else if (q.pelo === "rizado") rel((h) => { h.beginPath(); for (const [a, b, r] of [[-182, -56, 40], [-150, -124, 58], [-92, -178, 64], [-18, -200, 66], [60, -192, 64], [122, -150, 60], [172, -92, 46], [186, -44, 32], [-60, -128, 46], [20, -136, 46], [92, -116, 42]]) { h.moveTo(a + r, b); h.arc(a, b, r, 0, TAU); } }, pelo);
+    else if (q.pelo === "punta" && !q.gorro) rel((h) => { h.beginPath(); h.moveTo(-rx - 8, 0); h.lineTo(-rx - 30, -104); h.lineTo(-rx + 14, -96); h.lineTo(-150, -226); h.lineTo(-86, -186); h.lineTo(-48, -276); h.lineTo(4, -204); h.lineTo(66, -280); h.lineTo(92, -186); h.lineTo(164, -218); h.lineTo(rx - 8, -96); h.lineTo(rx + 32, -96); h.lineTo(rx + 8, 0); h.quadraticCurveTo(rx - 8, -70, rx - 44, -88); h.lineTo(76, -118); h.lineTo(30, -86); h.lineTo(-24, -122); h.lineTo(-74, -88); h.lineTo(-rx + 40, -96); h.closePath(); }, pelo);
     else if (q.pelo === "calvo") for (const l of [-1, 1]) if (l * mira < 0.75) rel((h) => { h.beginPath(); for (const [a, b, r] of [[rx - 6, -34, 34], [rx + 6, 2, 28]]) { h.moveTo(l * a + r, b); h.arc(l * a, b, r, 0, TAU); } }, pelo);
+    // las cejas, por encima del pelo: la cara se lee siempre
+    for (const l of [-1, 1]) {
+      const [alt, inc] = K.ceja, ox = l * 76 + mx, cy = oy - 62 - 22 * Math.min(1, K.ojo) - alt - (K.tuerce && l > 0 ? 24 : 0), a = l * inc;
+      raya([[ox - 36 * C(a), cy - 36 * S(a)], [ox + 36 * C(a), cy + 36 * S(a)]], 19, luminancia(pelo) < 0.2 ? "#0f0b18" : mezclaColor(pelo, "#2a1c2e", 0.45));
+    }
     // lo que lleva puesto
     const casq = (h, y0 = -58) => { h.beginPath(); h.moveTo(-rx - 22, y0); h.bezierCurveTo(-rx - 30, -ry * 1.62, rx + 30, -ry * 1.62, rx + 22, y0); h.closePath(); }, colG = q.colorGorro || "#e8503a";
     if (q.gorro === "gorra") { rel((h) => casq(h, -76), colG); rel((h) => rectRedondo(h, lado > 0 ? -40 : -rx - 110, -104, rx + 150, 42, 21), oscurece(colG, 0.15)); rel((h) => circulo(h, 0, -ry - 48, 16), colG); }
@@ -237,8 +245,7 @@ export function persona(c, e, { x = 540, suelo = 1400, alto = 800, quien = "nora
   });
   const pts = { cabeza: aPantalla(cen), boca: aPantalla([cen[0] + mx, cen[1] + 118]), pecho: aPantalla(par(cad, cuello, 0.6)), manoI: aPantalla(maI), manoD: aPantalla(maD), pieI: aPantalla(toI), pieD: aPantalla(toD), radio: rx * s };
   if (delante) { c.restore(); c.save(); delante(c, pts); c.restore(); c.save(); c.setTransform(m0); c.lineJoin = c.lineCap = "round"; }
-  if (P.encima) { brazo(homI, coI, maI); brazo(homD, coD, maD); }
-  else if (detras) mira < 0 ? brazo(homI, coI, maI) : brazo(homD, coD, maD);
+  pon("I"); pon("D");
   c.restore();
   return pts;
 }

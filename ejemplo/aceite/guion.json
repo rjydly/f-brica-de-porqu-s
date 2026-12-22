@@ -1,0 +1,19 @@
+{
+  "titulo": "Oil fire? Never use water",
+  "idioma": "en",
+  "estilo": "viva",
+  "subtitulos": "arriba",
+  "frases": [
+    { "dice": "Your pan is on fire. Never throw water on it.", "resalta": "Never", "gancho": true },
+    { "dice": "It feels like the smart move, but watch what happens.", "resalta": "watch", "gancho": true },
+    { "dice": "Oil floats, so the water sinks straight to the bottom of the pan.", "resalta": "sinks" },
+    { "dice": "Down there it's way hotter than boiling, so the water turns into steam in an instant.", "resalta": "steam" },
+    { "dice": "And steam takes up 1,700 times more space.", "resalta": "1,700" },
+    { "dice": "So it blasts the burning oil out of the pan and all over your kitchen.", "resalta": "blasts" },
+    { "dice": "Here's what saves you. Turn off the heat.", "resalta": "off" },
+    { "dice": "Then slide a lid over the flames. No air, no fire.", "resalta": "lid" },
+    { "dice": "And don't peek. In one test, the oil lit up again after 17 minutes under cover.", "resalta": "peek" },
+    { "dice": "If it's already spreading, get out, close the door and call for help.", "resalta": "out" },
+    { "dice": "Send this to someone who always walks away from the stove.", "resalta": "stove" }
+  ]
+}

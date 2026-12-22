@@ -13,3 +13,6 @@ __pycache__/
 videos/*/revisar/
 videos/*/sonidos/
 videos/*/voz/*.wav
+
+ejemplo/*/revisar/capturas/
+ejemplo/*/revisar/*.mp4
