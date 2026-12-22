@@ -44,9 +44,10 @@ miniatura com a primer fotograma, i a Instagram i TikTok es tria aquell. Threads
 **Abans:** l'Instagram ha de ser un compte professional (creador o empresa), el Facebook ha de ser una pàgina, i el canal de
 YouTube ha d'estar verificat amb el telèfon (<https://www.youtube.com/verify>) o no accepta miniatures.
 
-**Com es fa servir:** amb el mode `prova` t'arriba per Telegram quins comptes hi ha connectats. Per publicar un vídeo, *Run
-workflow* amb el mode `publica` i el nom de la seva carpeta. Perquè cada vídeo nou es publiqui sol, crea la variable
-`PUBLICA` amb el valor `si`; els que tinguin dades sense comprovar s'esperen igualment que els miris.
+**Com es fa servir:** amb el mode `prova` t'arriba per Telegram quins comptes hi ha connectats. Quan hi ha les claus,
+cada vídeo nou es publica sol en acabar, i t'arriben els enllaços. Els que tinguin dades sense comprovar s'esperen que els
+miris: per publicar-los, o per publicar-ne un d'antic, *Run workflow* amb el mode `publica` i el nom de la seva carpeta. Per
+aturar-ho tot, crea la variable `PUBLICA` amb el valor `no`.
 
 ## Els temes de cada xarxa
 
@@ -114,7 +115,7 @@ projecte diferent a AI Studio, cadascun té la seva. La teva es veu a <https://a
 | `CIERRE` | «Send this to someone who...» | L'última frase |
 | `GEMINI_VOZ` | `Puck` | La mateixa que a Oops History. N'hi ha més: `Charon`, `Kore`, `Fenrir`, `Aoede`, `Leda`, `Orus`, `Zephyr`... |
 | `GEMINI_TONO` | cap | Com a Oops History, només s'envia el text, sense instruccions d'estil. Aquí en podries afegir |
-| `PUBLICA` | no | `si`: cada vídeo nou es publica sol en acabar |
+| `PUBLICA` | sí | `no`: els vídeos només t'arriben per Telegram, i els publiques tu amb el mode `publica` |
 | `XARXES_YOUTUBE` | `youtube` | On es publiquen els vídeos fets per a YouTube |
 | `XARXES_INSTAGRAM` | `instagram,tiktok,facebook,threads` | On es publiquen els fets per a Instagram. També hi ha `pinterest` (amb `PINTEREST_TAULER`, el nom del tauler), `linkedin` i `bluesky`, per bundle.social |
 | `EFECTOS` | sí | `no` per treure els sons |

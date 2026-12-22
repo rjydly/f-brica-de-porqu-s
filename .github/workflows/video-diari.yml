@@ -129,12 +129,12 @@ jobs:
         run: if ls salida/*/publicar.json >/dev/null 2>&1; then echo "publicable=true" >> "$GITHUB_OUTPUT"; fi
 
   # A part, en una altra màquina: aquí hi ha les claus de les xarxes i no s'executa res del que ha escrit Gemini.
-  # Sol, només si la variable PUBLICA és «si»; si no, quan ho demanes amb el mode «publica». Amb «prova» només mira els comptes.
+  # Cada vídeo es publica sol en acabar, si no és que la variable PUBLICA és «no». Amb el mode «publica», el que demanes; amb «prova», només mira els comptes.
   publica:
     needs: video
     if: >-
       always() && !cancelled() && (inputs.mode == 'prova' ||
-      (needs.video.outputs.publicable == 'true' && (inputs.mode == 'publica' || vars.PUBLICA == 'si')))
+      (needs.video.outputs.publicable == 'true' && (inputs.mode == 'publica' || vars.PUBLICA != 'no')))
     runs-on: ubuntu-latest
     timeout-minutes: 90
     env:

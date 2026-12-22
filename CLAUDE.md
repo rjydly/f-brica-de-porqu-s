@@ -13,7 +13,7 @@ El nivel es el del ejemplo (`ejemplo/`). El aspecto lo pone el estilo elegido (`
 `.github/workflows/video-diari.yml`. Cómo se pone en marcha y qué se puede ajustar, en `README.md`. El código está en
 `ordenes/auto.mjs` y `automatico/`; lo que se le dice a Gemini, en `automatico/prompts.mjs`, que lee `METODO.md`, `guia/`,
 `pinceles/`, `estilos/`, los temas de cada red (`temas/`) y el ejemplo de su estilo (`viva`: `ejemplo/aceite`; los demás: `ejemplo/palomitas`): un cambio ahí cambia también sus vídeos. Después de tocarlo:
-`node automatico/pruebas/auto.mjs`. Lo de abajo es para hacer un vídeo aquí, con el creador delante.
+`node automatico/pruebas/auto.mjs`. Sus vídeos se publican solos al acabar, porque el creador lo ha pedido (`automatico/publica.mjs`). Lo de abajo es para hacer un vídeo aquí, con el creador delante.
 
 ## Al abrir la carpeta
 
