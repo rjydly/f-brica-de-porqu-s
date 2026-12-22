@@ -30,7 +30,7 @@ GEMINI_LLAMADAS (README.md).
 const PASOS = ["tema", "guion", "voz", "plan", "escenas", "repaso", "efectos", "render"];
 const DIAS_SIN_REPETIR = 120, INTENTOS = 4, POR_TANDA = 3;
 const VIDEOS = join(CASA, "videos");
-const CIERRE = "«Envíaselo a quien...», adaptado al tema, en una frase corta con algo de humor.";
+const CIERRE = "«Envíaselo a quien...» (en inglés, «Send this to someone who...»), adaptado al tema, en una frase corta con algo de humor.";
 
 export async function corre({ libres, marcas }) {
   secretos();
@@ -87,7 +87,7 @@ class Trabajo {
     this.g = g; this.dir = dir; this.e = estado;
     this.usoPrevio = estado.uso || [];
     const cfg = config();
-    this.idioma = process.env.IDIOMA || cfg.voz?.idioma || "es";
+    this.idioma = process.env.IDIOMA || cfg.voz?.idioma || "en";
     this.estilo = process.env.ESTILO || cfg.estilo;
     if (!existsSync(join(CASA, "estilos", this.estilo, "estilo.js"))) para(`No existe el estilo «${this.estilo}» (estilos/).`);
     const pref = join(CASA, "preferencias.md");
@@ -122,13 +122,13 @@ class Trabajo {
     console.log(f.length ? `  fuentes: ${f.map((x) => x.titulo).join(", ")}` : "  sin fuentes");
     if (!f.length) this.nota("Wikipedia no ha contestat: el guió va sense fonts, repassa les dades abans de publicar-lo.");
     const chat = this.chatGuion || this.g.chat(P.sistemaGuion(this)), esquema = { esquema: P.ESQUEMA_GUION };
-    let r = this.lee(await chat.di("guion", P.pideGuion({ pregunta: this.e.pregunta, fuentes: f, cierre: process.env.CIERRE || CIERRE }), esquema));
-    r = this.lee(await chat.di("guion · repaso", P.repasaGuion(problemasGuion(r, f)), esquema));
-    let quedan = problemasGuion(r, f);
+    let r = this.lee(await chat.di("guion", P.pideGuion({ pregunta: this.e.pregunta, fuentes: f, cierre: process.env.CIERRE || CIERRE, idioma: this.idioma }), esquema));
+    r = this.lee(await chat.di("guion · repaso", P.repasaGuion(problemasGuion(r, f, this.idioma)), esquema));
+    let quedan = problemasGuion(r, f, this.idioma);
     if (quedan.length && this.g.quedan() > 14) {
       console.log(quedan.map((x) => `  - ${x}`).join("\n"));
       r = this.lee(await chat.di("guion · arreglo", P.repasaGuion(quedan), esquema));
-      quedan = problemasGuion(r, f);
+      quedan = problemasGuion(r, f, this.idioma);
     }
     for (const q of quedan) this.nota(`Guió: ${q}`);
     if (r.frases.length < 5) para("El guion ha salido con menos de 5 frases.");
@@ -431,14 +431,14 @@ function palabraDe({ dice, resalta }) {
 }
 
 // Lo que se puede comprobar de un guion sin leerlo con criterio.
-export function problemasGuion(r, f) {
+export function problemasGuion(r, f, idioma) {
   const mal = [], total = r.frases.reduce((n, x) => n + palabras(x.dice).length, 0);
-  if (total < 85 || total > 165) mal.push(`Tiene ${total} palabras: tienen que ser de 100 a 150.`);
+  if (total < 90 || total > 168) mal.push(`Tiene ${total} palabras: tienen que ser de ${P.PALABRAS}.`);
   const g = r.frases.findIndex((x) => !x.gancho);
   if (g < 1 || g > 4 || r.frases.slice(g).some((x) => x.gancho)) mal.push("«gancho» tiene que ser true en las dos o tres primeras frases, y en ninguna más.");
   r.frases.forEach((x, i) => {
-    if (/\d/.test(x.dice)) mal.push(`Frase ${i + 1}: los números, en letra («${x.dice}»).`);
-    if (/[—–"«»()[\]*_|#]/.test(x.dice)) mal.push(`Frase ${i + 1}: sin rayas, comillas, paréntesis ni símbolos.`);
+    if (idioma !== "en" && /\d/.test(x.dice)) mal.push(`Frase ${i + 1}: los números, en letra («${x.dice}»).`);
+    if (/[—–"“”«»()[\]*_|#°%$€]/.test(x.dice)) mal.push(`Frase ${i + 1}: sin rayas, comillas, paréntesis ni símbolos.`);
     if (/\s/.test(x.resalta.trim()) || !palabras(x.dice).some((w) => normal(w) === normal(x.resalta))) mal.push(`Frase ${i + 1}: «resalta» tiene que ser una sola palabra de la frase, no «${x.resalta}».`);
     if (palabras(x.dice).length > 24) mal.push(`Frase ${i + 1}: es larga (${palabras(x.dice).length} palabras); pártela o recórtala.`);
   });

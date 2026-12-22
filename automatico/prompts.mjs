@@ -9,8 +9,11 @@ const lee = (...r) => readFileSync(join(CASA, ...r), "utf8").replace(/^\uFEFF/, 
 const pasos = (...n) => lee("METODO.md").split(/^(?=## )/m).filter((s) => n.some((x) => s.startsWith(`## Paso ${x} `))).join("\n");
 const archivo = (ruta, texto) => `=== ARCHIVO ${ruta} ===\n${texto.trim()}\n=== FIN ===`;
 
-const IDIOMAS = { es: "español de España", "es-419": "español latinoamericano neutro", en: "inglés", ca: "catalán" };
+const IDIOMAS = { es: "español de España", "es-419": "español latinoamericano neutro", en: "inglés (de Estados Unidos)", ca: "catalán" };
 export const idiomaDe = (i) => IDIOMAS[i] || i;
+export const PALABRAS = "115 a 155";
+// Las guías están en español; el vídeo, en el suyo.
+const enSuIdioma = (i) => (/^es/.test(i) ? "" : `Las guías y los ejemplos están en español, pero todo lo que se oye o se lee en el vídeo va en ${idiomaDe(i)}: natural y hablado, como lo diría alguien de allí, nunca traducido. Las listas de lo que no se dice valen también para sus equivalentes («In this video», «Let me tell you», «Watch this», «A study revealed», «one of the most»).`);
 
 // ---------------------------------------------------------------- el guion
 const texto = (description) => ({ type: "string", description });
@@ -37,7 +40,8 @@ export const ESQUEMA_GUION = objeto({
 
 export const sistemaGuion = ({ idioma, preferencias }) => `Escribes los guiones de Fábrica de Porqués: reels verticales de 30 a 60 segundos, dibujados, que contestan una pregunta que sorprende. Trabajas solo: no hay nadie a quien preguntar, así que donde el método dice que elige el creador, eliges tú con sus mismos criterios. Contestas siempre con el JSON que se te pide y nada más.
 
-El guion se escribe en ${idiomaDe(idioma)}.
+El guion se escribe en ${idiomaDe(idioma)}. ${enSuIdioma(idioma)}
+También van en ese idioma la pregunta, el título, los ganchos y el texto del post. «se_ve», «sitios» y «primer_segundo», en español.
 ${preferencias ? `\nLo que quiere el creador para todos sus vídeos (manda sobre lo demás):\n${preferencias}\n` : ""}
 # El método
 ${pasos(1, 2)}
@@ -48,18 +52,18 @@ ${lee("guia", "guion.md")}
 ${lee("ejemplo", "palomitas", "guion.md")}`;
 
 export const pideTema = ({ idea, nicho, hechos, idioma }) => idea
-  ? `El vídeo es sobre esto: «${idea}». Conviértelo en la mejor pregunta (los cinco candidatos son cinco formas de enfocarlo) y dime qué artículos de Wikipedia hacen falta para contarlo con datos ciertos.`
+  ? `El vídeo es sobre esto: «${idea}». La pregunta, en ${idiomaDe(idioma)}. Conviértelo en la mejor pregunta (los cinco candidatos son cinco formas de enfocarlo) y dime qué artículos de Wikipedia hacen falta para contarlo con datos ciertos.`
   : `Elige el tema del vídeo de hoy. El nicho: ${nicho}. Cinco candidatos muy distintos entre sí y el mejor. Un buen tema: algo que quien mira tiene en casa o ha visto mil veces, con una causa física que casi nadie sabe, que se puede dibujar pasando (cosas que explotan, se llenan, chocan, crecen, se deshacen) y que es ciencia firme, sin discusión. Nada de salud, política, sucesos ni personas reales.
 ${hechos.length ? `Ya están hechos, y ni estos ni nada parecido vale:\n${hechos.map((x) => `- ${x}`).join("\n")}\n` : ""}La pregunta, en ${idiomaDe(idioma)}.`;
 
-export const pideGuion = ({ pregunta, fuentes, cierre }) => `La pregunta del vídeo: «${pregunta}».
+export const pideGuion = ({ pregunta, fuentes, cierre, idioma }) => `La pregunta del vídeo: «${pregunta}».
 
 ${fuentes.length ? `Las fuentes. Todo dato del guion sale de aquí; lo que no esté, no se cuenta:\n\n${fuentes.map((f) => `### ${f.titulo}\n${f.url}\n${f.texto}`).join("\n\n")}` : "Hoy no hay fuentes: cuenta solo lo que está en cualquier libro de texto y sin cifras que puedan discutirse. En «fuente» y «cita» pon «sin fuente»."}
 
 Escribe el guion entero. Además de lo que dice la guía:
-- De 9 a 13 frases y de 100 a 150 palabras en total.
+- De 9 a 13 frases y de ${PALABRAS} palabras en total.
 - Las primeras frases son, palabra por palabra, las del gancho elegido.
-- Los números, siempre en letra («ciento ochenta grados»), y sin abreviaturas ni siglas: lo lee una voz.
+- ${idioma === "en" ? "Los números, con cifras («20,000», «193 degrees»); las unidades y los símbolos, con su palabra («degrees», «percent»)" : "Los números, siempre en letra («ciento ochenta grados»)"}. Sin abreviaturas ni siglas: lo lee una voz. Puntuación limpia: puntos, comas y signos de pregunta o exclamación.
 - Sin rayas largas, comillas, paréntesis ni emojis dentro de las frases.
 - «se_ve» lo va a dibujar un programa con formas planas: cosas concretas, grandes y con su movimiento; nada de caras ni de gestos finos, que salen mal.
 - El cierre: ${cierre}`;
@@ -126,6 +130,8 @@ export function encargo(dir) {
   const guion = json.lee(join(dir, "guion.json")), voz = json.lee(join(dir, "voz", "linea.json"));
   const tiempos = voz.frases.map((f) => `${f.n}. ${f.desde.toFixed(2)}-${f.hasta.toFixed(2)}  ${voz.palabras.filter((w) => w.frase === f.n).map((w) => `${w.dice}@${w.desde.toFixed(2)}`).join(" ")}`).join("\n");
   return `# El vídeo: ${guion.titulo}
+
+El vídeo está en ${idiomaDe(guion.idioma)}: los rótulos y cualquier texto de la pantalla, también. Las palabras de \`voz.en()\` y de \`empieza\` son las de esta voz.
 
 Dura ${voz.dura.toFixed(2)} s. Estilo «${guion.estilo}». Cada frase, con el segundo en que empieza cada palabra:
 ${tiempos}

@@ -12,15 +12,10 @@ export const VOCES = {
   Puck: "animada", Charon: "informativa", Kore: "firme", Fenrir: "con energía", Aoede: "ligera", Leda: "juvenil",
   Orus: "firme, grave", Zephyr: "luminosa",
 };
-const TONO = {
-  es: "cercano y curioso, ritmo ágil, español de España", "es-419": "cercano y curioso, ritmo ágil, español latinoamericano neutro",
-  ca: "proper i curiós, ritme àgil, català central", en: "warm and curious, brisk pace",
-};
-
 export async function toma(dir, dichos, a, firma, log = () => {}, gemini = null) {
   secretos();
   const g = gemini || new Gemini(process.env.GEMINI_API_KEY);
-  const voz = a.gemini || VOZ, idioma = a.idioma || "es", tono = a.tono ?? TONO[idioma] ?? "";
+  const voz = a.gemini || VOZ, idioma = a.idioma || "es", tono = a.tono || ""; // solo el texto, sin instrucciones de estilo, como en Oops History
   const dirVoz = join(dir, "voz"), wav = join(dirVoz, "toma.wav");
   mkdirSync(dirVoz, { recursive: true });
   const palabras = dichos.flatMap(palabrasDe), probados = [];

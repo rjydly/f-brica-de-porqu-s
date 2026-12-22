@@ -50,12 +50,12 @@ projecte diferent a AI Studio, cadascun té la seva. La teva es veu a <https://a
 
 | Variable | Per defecte | Què canvia |
 |---|---|---|
-| `IDIOMA` | `es` | `es`, `es-419`, `en` o `ca` |
+| `IDIOMA` | `en` | `en`, `es`, `es-419` o `ca` |
 | `ESTILO` | `casa` | `casa`, `pegatina`, `tinta`, `medianoche`, `papel`, `neon`, `pizarra`, `grafito`, `arcilla`, `arcilla-noche` (mira `guia/estilos.jpg`) |
 | `NICHO` | curiositats i ciència de casa | De què van els temes |
-| `CIERRE` | «Envíaselo a quien...» | L'última frase |
-| `GEMINI_VOZ` | `Puck` | Una veu de Gemini: `Charon`, `Kore`, `Fenrir`, `Aoede`, `Leda`, `Orus`, `Zephyr`... |
-| `GEMINI_TONO` | proper i curiós | Com parla, amb les teves paraules |
+| `CIERRE` | «Send this to someone who...» | L'última frase |
+| `GEMINI_VOZ` | `Puck` | La mateixa que a Oops History. N'hi ha més: `Charon`, `Kore`, `Fenrir`, `Aoede`, `Leda`, `Orus`, `Zephyr`... |
+| `GEMINI_TONO` | cap | Com a Oops History, només s'envia el text, sense instruccions d'estil. Aquí en podries afegir |
 | `VOZ_MOTOR` | `gemini` | `kokoro` per tornar a la veu local |
 | `EFECTOS` | sí | `no` per treure els sons |
 | `RONDAS` | `1` | Quants repassos amb captures es fan (`0`, cap) |
