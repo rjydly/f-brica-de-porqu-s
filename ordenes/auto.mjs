@@ -2,7 +2,7 @@
 // guion, pone la voz, dibuja las escenas y las corrige mirando sus láminas; el motor prueba todo y hace el render.
 import { appendFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
-import { CASA, Parada, config, ff, hoy, json, para, secretos, sinTildes } from "../nucleo/base.mjs";
+import { CASA, Parada, carpetaVideo, config, ff, hoy, json, para, secretos, sinTildes } from "../nucleo/base.mjs";
 import { normal } from "../nucleo/voz-viva.js";
 import { aparte, fabrica, separa, vigila } from "../automatico/archivos.mjs";
 import { Gemini, MODELO_VOZ } from "../automatico/gemini.mjs";
@@ -16,7 +16,7 @@ import { creaVideo } from "./nuevo.mjs";
 import { corre as voz } from "./voz.mjs";
 
 export const ayuda = `
-node fabrica.mjs auto ["la idea"] [--red youtube|instagram] [--nuevo] [--pendientes] [--hasta guion|voz|dibujo] [--muestra]
+node fabrica.mjs auto ["la idea"] [--red youtube|instagram] [--nuevo] [--pendientes] [--hasta guion|voz|dibujo] [--publicable <video>] [--muestra]
 
 Hace un vídeo entero sin preguntar nada: tema, guion con fuentes, voz, dibujos, revisión, efectos y render. Queda en
 salida/<video>/ y, si hay TELEGRAM_BOT_TOKEN y TELEGRAM_CHAT_ID, lo manda por Telegram con su informe.
@@ -27,6 +27,7 @@ La idea puede empezar por la letra de un formato de temas/: «A: por qué...»; 
 Varias ideas, separadas por |: se apuntan en videos/cola.json y se hacen una detrás de otra. Si se acaba la cuota, las que
 queden esperan ahí a la siguiente vez. --pendientes: termina lo que haya a medias y la cola, y nada más.
 --hasta: se para después de ese paso; la siguiente vez sigue desde ahí.
+--publicable <video>: vuelve a hacer el render de un vídeo terminado y lo deja en salida/, listo para «publica».
 --muestra: no gasta cuota; mira las claves, hace el render del vídeo de ejemplo y manda el resultado por Telegram.
 Con TAVILY_API_KEY (gratis: https://app.tavily.com), además busca en la web.
 Se ajusta con variables: XARXA, REFERENT, IDIOMA, ESTILO, NICHO, CIERRE, EFECTOS, RONDAS, GEMINI_VOZ, GEMINI_MODELOS, GEMINI_PENSAMIENTO,
@@ -41,6 +42,7 @@ const CIERRE = "«Envíaselo a quien...» (en inglés, «Send this to someone wh
 export async function corre({ libres, marcas }) {
   secretos();
   if (marcas.muestra) return muestra();
+  if (marcas.publicable) return publicable(carpetaVideo(String(marcas.publicable)));
   if (marcas.hasta && !PASOS.includes(marcas.hasta) && marcas.hasta !== "dibujo") para(`--hasta: ${PASOS.join(", ")} o dibujo.`);
   const idea = ([...libres, marcas.nuevo].filter((x) => typeof x === "string").join(" ") || process.env.IDEA || "").trim();
   const g = new Gemini(process.env.GEMINI_API_KEY);
@@ -49,6 +51,22 @@ export async function corre({ libres, marcas }) {
   if (ideas.length > 1) json.escribe(COLA, [...cola(), ...ideas.map((x) => ({ red, idea: x }))]);
   if (ideas.length > 1 || marcas.pendientes) return pendientes(g);
   return hace(g, (!idea && !marcas.nuevo && (aMedias(red) || deCola(red))) || nuevo(red, idea), marcas);
+}
+
+// Lo que lee «publica»: solo datos, para que las claves de las redes no estén donde se ejecuta el código de Gemini.
+function apuntaPublicar(dir, e) {
+  json.escribe(join(CASA, "salida", basename(dir), "publicar.json"), { red: e.red || "youtube", titulo: e.titulo || e.pregunta, texto: readFileSync(join(dir, "pie.txt"), "utf8").trim(), dudas: !!e.dudas });
+}
+
+const vozEnWav = (dir) => { if (!existsSync(join(dir, "voz", "voz.wav"))) ff(["-i", join(dir, "voz", "voz.mp3"), "-ar", "48000", "-ac", "1", join(dir, "voz", "voz.wav")]); };
+
+// Un vídeo ya terminado, otra vez en salida/ (no se guarda en el repositorio), listo para publicarlo.
+async function publicable(dir) {
+  const e = json.lee(join(dir, "auto.json"));
+  if (!e.hechos.includes("render")) para(`${basename(dir)} todavía no está terminado.`);
+  vozEnWav(dir);
+  for (const orden of [...(existsSync(join(dir, "efectos.js")) ? ["efectos"] : []), "render"]) { const m = await fabrica(orden, dir); if (!m.ok) para(`${orden} falla: ${(m.errores || m.salida).trim().slice(-600)}`); }
+  apuntaPublicar(dir, e);
 }
 
 // Lo que está a medias y la cola, de cualquier red, hasta acabar o hasta que Gemini no dé para más.
@@ -122,6 +140,8 @@ async function hace(g, v, marcas) {
   t.informe("✓ Vídeo fet.");
   const dudas = e.dudas ? "⚠️ Hi ha dades que no he pogut comprovar amb la font: mira el missatge següent abans de publicar-lo.\n\n" : "";
   const pie = `${dudas}Per a ${P.REDES[t.red]}${e.titulo ? `\n${e.titulo}` : ""}\n\n${readFileSync(join(t.dir, "pie.txt"), "utf8").trim()}`;
+  apuntaPublicar(t.dir, e);
+  await telegram.foto(join(CASA, "salida", basename(t.dir), "portada.jpg"));
   await telegram.video(join(CASA, "salida", basename(t.dir), `${basename(t.dir)}.mp4`), pie);
   await telegram.mensaje(t.resumen);
 }
@@ -210,7 +230,16 @@ class Trabajo {
     this.escribeGuion(r, f);
     const nGancho = Math.max(1, Math.min(4, r.frases.findIndex((x) => !x.gancho)));
     await guion({ libres: [this.dir], marcas: { gancho: nGancho, idioma: this.idioma, estilo: this.estilo } });
+    this.portada({ titular: String(r.portada || r.titulo).replace(/\s+/g, " ").trim() });
     rmSync(this.ruta("plan.md"), { force: true }); // el plan lo escribe quien dibuja, con los segundos de la voz
+  }
+
+  // El titular de la miniatura y el segundo del vídeo que lleva debajo.
+  portada(cambios) {
+    const g = json.lee(this.ruta("guion.json"));
+    g.portada = { ...g.portada, ...cambios };
+    json.escribe(this.ruta("guion.json"), g);
+    return g.portada;
   }
 
   escribeGuion(r, f) {
@@ -259,7 +288,7 @@ ${r.frases.map((x) => x.dice.trim()).join(" ")}
   // La conversación del dibujo. Si se sigue otro día, empieza con lo que ya estaba escrito.
   chat() {
     if (!this.chatDibujo) {
-      if (!existsSync(this.ruta("voz", "voz.wav"))) ff(["-i", this.ruta("voz", "voz.mp3"), "-ar", "48000", "-ac", "1", this.ruta("voz", "voz.wav")]);
+      vozEnWav(this.dir);
       this.chatDibujo = this.g.chat(P.sistemaDibujo(this), this.g.modelosDibujo);
       this.delante = [P.encargo(this.dir), ...(existsSync(this.ruta("escenas.json")) ? [P.yaHecho(this.dir)] : [])];
     }
@@ -276,6 +305,7 @@ ${r.frases.map((x) => x.dice.trim()).join(" ")}
       if (this.g.quedan() <= 0) para(`Se han gastado las ${this.g.tope} peticiones de esta vez (GEMINI_LLAMADAS).`);
       const r = await chat.di(i ? `${etapa} · sigue` : etapa, pide, { opcional: repaso, ...(modelos ? { modelos } : {}) });
       this.delante = null;
+      if (repaso) r.texto = r.texto.replace(/^\W*PORTADA:\s*([\d.]+).*$/m, (_, s) => { this.portada({ segundo: Number(s) }); return ""; });
       const { archivos, aMedias } = separa(r.texto, r);
       for (const [k, x] of archivos) completos.set(ruta(k), x);
       if (r.cortado) { pide = [P.seCorto([...completos.keys()], aMedias && ruta(aMedias))]; continue; }
@@ -413,7 +443,7 @@ ${r.frases.map((x) => x.dice.trim()).join(" ")}
       const { capturas = [] } = await this.prueba("capturas");
       const fotos = [...this.laminas().slice(0, 2), ...capturas.flatMap((x) => [`${x.t} s · ${x.escena}`, { jpg: readFileSync(x.ruta) }])];
       let r;
-      try { r = await this.archivos(`repaso ${ronda}`, [...fotos, P.pideRepaso(texto, [...antes.keys()].filter((k) => k !== "efectos.js").join(", "))], permite, { repaso: true }); }
+      try { r = await this.archivos(`repaso ${ronda}`, [...fotos, P.pideRepaso(texto, [...antes.keys()].filter((k) => k !== "efectos.js").join(", "), this.portada().titular)], permite, { repaso: true }); }
       catch (err) { this.nota(`Repàs ${ronda} no fet: ${String(err.message).split("\n")[0]}`); break; } // el vídeo ya funciona: se queda como está
       if (!r.rutas.length && !r.errores.length) break;
       const cambios = r.rutas.map((k) => /^\/\/ REPASO:\s*(.+)$/m.exec(readFileSync(this.ruta(k), "utf8"))?.[1] || `${k}, sense explicació`);

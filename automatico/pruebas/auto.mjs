@@ -101,12 +101,14 @@ try {
   assert.ok(e.uso.some((x) => x.fin === "MAX_TOKENS") && e.uso.some((x) => x.modelo === "gemini-helium"));
   assert.ok(e.notas.some((x) => x.includes("s'han desfet")), "un repaso que rompe se deshace");
   assert.ok(existsSync(join(dir, "efectos.js")));
+  assert.deepEqual(json.lee(join(dir, "guion.json")).portada, { titular: "Por qué *explotan* las *palomitas*", segundo: 9.5 });
+  assert.deepEqual(Object.keys(json.lee(join(casa, "salida", nombre, "publicar.json"))), ["red", "titulo", "texto", "dudas"]);
   const mp4 = join(casa, "salida", nombre, `${nombre}.mp4`);
   assert.ok(statSync(mp4).size > 5e6);
   const dura = Number(spawnSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", mp4], { encoding: "utf8" }).stdout);
   assert.ok(Math.abs(dura - json.lee(join(dir, "voz", "linea.json")).dura) < 0.2, `dura ${dura}`);
   await new Promise((ok) => setTimeout(ok, 200));
-  assert.match(telegram, /sendVideo bien[\s\S]*sendMessage bien/, "el vídeo y el informe llegan por Telegram");
+  assert.match(telegram, /sendPhoto bien[\s\S]*sendVideo bien[\s\S]*sendMessage bien/, "el vídeo y el informe llegan por Telegram");
   if (process.env.GITHUB_ACTIONS) for (const x of ["videos", "salida"]) cpSync(join(casa, x, nombre), join(CASA, x, nombre), { recursive: true }); // para verlo en Artifacts
   console.log("\n✓ todo bien");
 } finally {

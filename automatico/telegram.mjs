@@ -9,7 +9,7 @@ const hay = () => process.env.TELEGRAM_BOT_TOKEN && process.env.TELEGRAM_CHAT_ID
 async function manda(metodo, campos) {
   const f = new FormData();
   f.set("chat_id", process.env.TELEGRAM_CHAT_ID);
-  for (const [k, v] of Object.entries(campos)) v instanceof Blob ? f.set(k, v, "video.mp4") : f.set(k, String(v));
+  for (const [k, v] of Object.entries(campos)) v instanceof Blob ? f.set(k, v, v.type === "image/jpeg" ? "portada.jpg" : "video.mp4") : f.set(k, String(v));
   const base = process.env.TELEGRAM_API_BASE || "https://api.telegram.org";
   for (let i = 0; ; i++) {
     let mal, repite = true, seg = 10 * (i + 1);
@@ -33,6 +33,11 @@ const avisa = (texto) => console.log(process.env.GITHUB_ACTIONS ? `::warning tit
 export async function mensaje(texto) {
   if (!hay()) return;
   try { await manda("sendMessage", { text: texto.slice(0, 4000), disable_web_page_preview: true }); } catch (err) { avisa(`L'informe no s'ha enviat: ${err.message}`); }
+}
+
+export async function foto(jpg) {
+  if (!hay()) return;
+  try { await manda("sendPhoto", { photo: new Blob([readFileSync(jpg)], { type: "image/jpeg" }) }); } catch (err) { avisa(`La miniatura no s'ha enviat: ${err.message}`); }
 }
 
 export async function video(mp4, texto) {

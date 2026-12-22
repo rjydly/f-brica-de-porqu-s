@@ -1,5 +1,9 @@
 name: Preparar la fàbrica
 description: Node, ffmpeg, Whisper i les dependències
+inputs:
+  veu:
+    description: "no = sense Whisper ni models (per publicar no calen)"
+    default: "sí"
 runs:
   using: composite
   steps:
@@ -8,6 +12,7 @@ runs:
         node-version: 22
         cache: npm
     - uses: actions/setup-python@v5
+      if: inputs.veu != 'no'
       with:
         python-version: "3.12"
         cache: pip
@@ -24,8 +29,11 @@ runs:
           sudo apt-get install -y -q ffmpeg
         fi
         npm ci
-        pip install -r automatico/requirements.txt
+    - shell: bash
+      if: inputs.veu != 'no'
+      run: pip install -r automatico/requirements.txt
     - uses: actions/cache@v4
+      if: inputs.veu != 'no'
       with:
         path: |
           ~/.cache/huggingface

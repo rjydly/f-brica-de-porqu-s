@@ -17,6 +17,8 @@ const ORDENES = {
   repaso: "revisa el vídeo entero: láminas y avisos",
   efectos: "hace la pista de efectos de sonido",
   render: "hace el vídeo (borrador o final)",
+  portada: "hace la miniatura, con su titular y su mejor momento",
+  publica: "publica en las redes un vídeo ya hecho (solo si se pide)",
   catalogo: "dibuja la lámina de lo que saben dibujar los estilos",
   auto: "hace un vídeo entero sin nadie delante, con Gemini (gratis)",
   tendencias: "busca lo que funciona ahora en tu nicho, para sacar ideas",

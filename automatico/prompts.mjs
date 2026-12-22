@@ -43,6 +43,7 @@ export const ESQUEMA_GUION = objeto({
   ganchos: listaDe(objeto({ frases: listaDe(texto("una frase"), "dos o tres frases cortas"), primer_segundo: texto("lo que se ve del fotograma 0 al segundo 1"), pega: texto("lo más flojo de este gancho") }), "dos ganchos distintos"),
   elegido: { type: "string", enum: ["A", "B"], description: "el que antes pararía el pulgar de alguien" },
   titulo: texto("el título, corto"),
+  portada: texto("el titular de la miniatura, en el idioma del vídeo: de 5 a 9 palabras que hagan pulsar, sin punto final ni emojis, sin prometer nada que el vídeo no cuente, con los dos trozos que más llaman entre asteriscos. Por ejemplo: Why the *ugly guy* gets *more dates* than you"),
   frases: listaDe(objeto({ dice: texto("la frase, tal como se lee en voz alta"), resalta: texto("UNA palabra de la frase, tal como está escrita en ella"), se_ve: texto("lo que pasa en pantalla de su primera palabra a la última"), gancho: { type: "boolean", description: "true solo en las del gancho elegido, que son las primeras" } }), "el guion entero, frase a frase"),
   sitios: listaDe(texto("un sitio y las frases que pasan en él"), "los sitios"),
   pie: listaDe(texto("una línea"), "el texto del post: dos líneas, sin hashtags"),
@@ -204,7 +205,7 @@ export const pideArreglo = (errores) => `Eso no funciona todavía. Devuelve ente
 
 ${errores.map((e) => `### ${e.archivo}\n${e.error}`).join("\n\n")}`;
 
-export const pideRepaso = (salida, archivos) => `Estos son fotogramas de verdad del vídeo que has dibujado, en orden y cada uno con su segundo (detrás de la primera imagen, que es el ejemplo). El vídeo ya funciona y seguramente está bien: la respuesta por defecto es NADA, sin cambios.
+export const pideRepaso = (salida, archivos, titular) => `Estos son fotogramas de verdad del vídeo que has dibujado, en orden y cada uno con su segundo (detrás de la primera imagen, que es el ejemplo). El vídeo ya funciona y seguramente está bien: la respuesta por defecto es NADA, sin cambios.
 
 Cambia algo SOLO si alguien que va pasando vídeos vería a la primera, en un móvil, un fallo clamoroso: una cosa que no se reconoce, algo que flota, se hunde o atraviesa lo que tiene delante, algo importante cortado o tapado, una persona que sale dos veces a la vez, una cifra que la voz no dice, un texto que no se lee, una escena vacía o rota, una imagen que contradice la frase.
 No toques nada por obligación: ni pulir, ni gustos, ni más detalle, ni rehacer escenas que funcionan. Son normales los roces pequeños y los fotogramas pillados a medio movimiento o a media explosión.
@@ -212,7 +213,9 @@ No toques nada por obligación: ni pulir, ni gustos, ni más detalle, ni rehacer
 Lo que ha medido el motor, solo como pista (un aviso no es un fallo):
 ${salida}
 
-Si no hay ningún fallo clamoroso, contesta solo: NADA
+La primera línea de tu respuesta, siempre, es \`PORTADA: 12.4\`: el segundo del fotograma, de los que ves, que irá en la miniatura debajo del titular «${titular}». El que más para el pulgar y mejor lo cuenta: algo grande y en marcha o una cara con mucha expresión, entero y sin nada roto. De él solo se verá la parte del centro.
+
+Si no hay ningún fallo clamoroso, detrás de esa línea contesta solo: NADA
 Si lo hay, devuelve enteros los archivos que cambies (${archivos}), con una primera línea \`// REPASO: 12.4 s, el fallo → el arreglo\`. Arregla solo eso, con el cambio más pequeño posible, y copia todo lo demás tal cual estaba, sin tocar cuándo empieza cada escena ni los nombres que exportan.`;
 
 export const pideEfectos = () => `La imagen está terminada. Falta \`efectos.js\`, con los sonidos.

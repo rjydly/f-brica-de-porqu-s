@@ -24,6 +24,30 @@ També es pot continuar fent servir a l'ordinador amb Claude Code, com abans: ai
 A partir d'aquí en surten dos cada dia: el de YouTube cap a les 10:37 UTC i el d'Instagram cap a les 14:43. Perquè GitHub mostri el botó i faci servir l'horari, el
 workflow ha d'estar a la branca principal.
 
+## Publicar a les xarxes, gratis
+
+Cada servei té un límit diferent en el pla gratuït, i per això es reparteixen la feina:
+
+| Servei | El que dona gratis | Què hi connectes | Secret |
+|---|---|---|---|
+| [Zernio](https://zernio.com) | 2 comptes, publicacions sense límit | YouTube i Instagram | `ZERNIO_API_KEY` |
+| [bundle.social](https://bundle.social) | 20 publicacions al mes (una a diverses xarxes compta com una). YouTube, no | TikTok, Facebook, Threads | `BUNDLE_SOCIAL_API_KEY` |
+| [Buffer](https://buffer.com) | 3 canals, 10 publicacions en cua per canal | Els mateixos: TikTok, Facebook, Threads | `BUFFER_API_KEY` (amb els permisos de publicar i de fitxers) |
+
+Primer es prova el servei de dalt; si diu que no (per exemple, quan s'acaben les 20 del mes), el següent. Si la connexió
+es talla i no se sap si ha sortit, no es repeteix: t'avisa perquè ho miris. El que ja s'ha publicat queda a
+`videos/<vídeo>/publicado.json` i no surt dues vegades.
+
+**La miniatura** es posa a YouTube, Instagram, TikTok i Facebook. Buffer no accepta imatges: s'hi puja el vídeo amb la
+miniatura com a primer fotograma, i a Instagram i TikTok es tria aquell. Threads no té miniatures.
+
+**Abans:** l'Instagram ha de ser un compte professional (creador o empresa), el Facebook ha de ser una pàgina, i el canal de
+YouTube ha d'estar verificat amb el telèfon (<https://www.youtube.com/verify>) o no accepta miniatures.
+
+**Com es fa servir:** amb el mode `prova` t'arriba per Telegram quins comptes hi ha connectats. Per publicar un vídeo, *Run
+workflow* amb el mode `publica` i el nom de la seva carpeta. Perquè cada vídeo nou es publiqui sol, crea la variable
+`PUBLICA` amb el valor `si`; els que tinguin dades sense comprovar s'esperen igualment que els miris.
+
 ## Els temes de cada xarxa
 
 El que es fa a cada xarxa està escrit a `temas/`: quins temes, quina forma té el guió i quins límits. Es poden editar.
@@ -90,6 +114,9 @@ projecte diferent a AI Studio, cadascun té la seva. La teva es veu a <https://a
 | `CIERRE` | «Send this to someone who...» | L'última frase |
 | `GEMINI_VOZ` | `Puck` | La mateixa que a Oops History. N'hi ha més: `Charon`, `Kore`, `Fenrir`, `Aoede`, `Leda`, `Orus`, `Zephyr`... |
 | `GEMINI_TONO` | cap | Com a Oops History, només s'envia el text, sense instruccions d'estil. Aquí en podries afegir |
+| `PUBLICA` | no | `si`: cada vídeo nou es publica sol en acabar |
+| `XARXES_YOUTUBE` | `youtube` | On es publiquen els vídeos fets per a YouTube |
+| `XARXES_INSTAGRAM` | `instagram,tiktok,facebook,threads` | On es publiquen els fets per a Instagram. També hi ha `pinterest` (amb `PINTEREST_TAULER`, el nom del tauler), `linkedin` i `bluesky`, per bundle.social |
 | `EFECTOS` | sí | `no` per treure els sons |
 | `RONDAS` | `1` | Quants repassos amb captures es fan (`0`, cap) |
 | `GEMINI_MODELOS` | `gemini-4-hydrogen,gemini-4-helium\|gemini-helium,gemini-3.8-flash` | Ordre dels models (`a\|b` són dos noms del mateix) |
@@ -123,5 +150,6 @@ Gemini de mentida que s'equivoca expressament; GitHub ho fa a cada canvi del cod
 
 - Al nivell gratuït, Google pot fer servir el que s'hi envia per millorar els seus productes. Aquí només s'hi envien el
   mètode i els vídeos.
-- El codi que escriu Gemini s'executa en un procés a part, sense les claus, i només pot importar els pinzells.
+- El codi que escriu Gemini s'executa en un procés a part, sense les claus, i només pot importar els pinzells. Les claus de les
+  xarxes són en una altra màquina, que només rep el vídeo acabat.
 - Els repositoris públics tenen Actions gratis; els privats, 2.000 minuts al mes.
