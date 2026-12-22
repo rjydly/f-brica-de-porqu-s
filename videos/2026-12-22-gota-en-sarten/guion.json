@@ -1,0 +1,61 @@
+{
+  "titulo": "La gota que baila en la sartén",
+  "idioma": "es",
+  "estilo": "casa",
+  "subtitulos": "arriba",
+  "frases": [
+    {
+      "dice": "¿Por qué una gota de agua baila en una sartén ardiendo sin evaporarse?",
+      "resalta": "baila",
+      "gancho": true
+    },
+    {
+      "dice": "Si quema menos, desaparece enseguida, pero al rojo vivo aguanta.",
+      "resalta": "aguanta",
+      "gancho": true
+    },
+    {
+      "dice": "Por debajo de cien grados, se aplana y se va despacio.",
+      "resalta": "aplana"
+    },
+    {
+      "dice": "Si pasa de cien, silba y se seca al momento.",
+      "resalta": "silba"
+    },
+    {
+      "dice": "Pero hacia ciento noventa y tres grados, pasa lo contrario.",
+      "resalta": "contrario"
+    },
+    {
+      "dice": "La base de la gota se vuelve vapor al instante.",
+      "resalta": "vapor"
+    },
+    {
+      "dice": "Ese gas la levanta y evita que toque el metal.",
+      "resalta": "levanta"
+    },
+    {
+      "dice": "Como el vapor frena el calor, tarda mucho en secarse.",
+      "resalta": "frena"
+    },
+    {
+      "dice": "Además, casi sin roce, patina como un disco sobre aire.",
+      "resalta": "patina"
+    },
+    {
+      "dice": "A ciento sesenta y ocho grados se esfumó, pero a doscientos dos aguantó más de dos minutos y medio.",
+      "resalta": "minutos"
+    },
+    {
+      "dice": "Así que el calor le crea un escudo de vapor que la protege y la hace bailar.",
+      "resalta": "escudo"
+    },
+    {
+      "dice": "Envíaselo a quien espera a que la sartén eche humo para cocinar.",
+      "resalta": "humo"
+    }
+  ],
+  "voz": {
+    "idioma": "es"
+  }
+}

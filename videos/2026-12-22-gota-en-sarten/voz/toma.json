@@ -1,0 +1,728 @@
+{
+  "firma": "645f563eb10845e2",
+  "motor": "gemini",
+  "modelo": "gemini-3.8-flash-tts",
+  "ajustes": {
+    "id": "",
+    "modelo": "eleven_v4",
+    "estabilidad": 0.35,
+    "parecido": 0.7,
+    "expresion": 0,
+    "velocidad": 1,
+    "idioma": "es",
+    "motor": "gemini",
+    "gemini": "Puck"
+  },
+  "palabras": [
+    {
+      "dice": "¿Por",
+      "desde": 0,
+      "hasta": 0.1
+    },
+    {
+      "dice": "qué",
+      "desde": 0.1,
+      "hasta": 0.22
+    },
+    {
+      "dice": "una",
+      "desde": 0.22,
+      "hasta": 0.36
+    },
+    {
+      "dice": "gota",
+      "desde": 0.36,
+      "hasta": 0.64
+    },
+    {
+      "dice": "de",
+      "desde": 0.64,
+      "hasta": 0.74
+    },
+    {
+      "dice": "agua",
+      "desde": 0.74,
+      "hasta": 0.94
+    },
+    {
+      "dice": "baila",
+      "desde": 0.94,
+      "hasta": 1.3
+    },
+    {
+      "dice": "en",
+      "desde": 1.3,
+      "hasta": 1.38
+    },
+    {
+      "dice": "una",
+      "desde": 1.38,
+      "hasta": 1.52
+    },
+    {
+      "dice": "sartén",
+      "desde": 1.52,
+      "hasta": 1.88
+    },
+    {
+      "dice": "ardiendo",
+      "desde": 1.88,
+      "hasta": 2.3
+    },
+    {
+      "dice": "sin",
+      "desde": 2.3,
+      "hasta": 2.54
+    },
+    {
+      "dice": "evaporarse?",
+      "desde": 2.54,
+      "hasta": 3.06
+    },
+    {
+      "dice": "Si",
+      "desde": 3.72,
+      "hasta": 3.9
+    },
+    {
+      "dice": "quema",
+      "desde": 3.9,
+      "hasta": 4.08
+    },
+    {
+      "dice": "menos,",
+      "desde": 4.08,
+      "hasta": 4.3
+    },
+    {
+      "dice": "desaparece",
+      "desde": 4.58,
+      "hasta": 5.02
+    },
+    {
+      "dice": "enseguida,",
+      "desde": 5.02,
+      "hasta": 5.38
+    },
+    {
+      "dice": "pero",
+      "desde": 5.72,
+      "hasta": 5.94
+    },
+    {
+      "dice": "al",
+      "desde": 5.94,
+      "hasta": 6.1
+    },
+    {
+      "dice": "rojo",
+      "desde": 6.1,
+      "hasta": 6.42
+    },
+    {
+      "dice": "vivo",
+      "desde": 6.42,
+      "hasta": 6.62
+    },
+    {
+      "dice": "aguanta.",
+      "desde": 6.62,
+      "hasta": 7.22
+    },
+    {
+      "dice": "Por",
+      "desde": 7.88,
+      "hasta": 8.2
+    },
+    {
+      "dice": "debajo",
+      "desde": 8.2,
+      "hasta": 8.48
+    },
+    {
+      "dice": "de",
+      "desde": 8.48,
+      "hasta": 8.66
+    },
+    {
+      "dice": "cien",
+      "desde": 8.66,
+      "hasta": 8.82
+    },
+    {
+      "dice": "grados,",
+      "desde": 8.82,
+      "hasta": 9.14
+    },
+    {
+      "dice": "se",
+      "desde": 9.16,
+      "hasta": 9.42
+    },
+    {
+      "dice": "aplana",
+      "desde": 9.42,
+      "hasta": 9.7
+    },
+    {
+      "dice": "y",
+      "desde": 9.7,
+      "hasta": 9.84
+    },
+    {
+      "dice": "se",
+      "desde": 9.84,
+      "hasta": 9.94
+    },
+    {
+      "dice": "va",
+      "desde": 9.94,
+      "hasta": 10.04
+    },
+    {
+      "dice": "despacio.",
+      "desde": 10.04,
+      "hasta": 10.46
+    },
+    {
+      "dice": "Si",
+      "desde": 10.88,
+      "hasta": 11.04
+    },
+    {
+      "dice": "pasa",
+      "desde": 11.04,
+      "hasta": 11.28
+    },
+    {
+      "dice": "de",
+      "desde": 11.28,
+      "hasta": 11.46
+    },
+    {
+      "dice": "cien,",
+      "desde": 11.46,
+      "hasta": 11.64
+    },
+    {
+      "dice": "silba",
+      "desde": 11.98,
+      "hasta": 12.34
+    },
+    {
+      "dice": "y",
+      "desde": 12.34,
+      "hasta": 12.44
+    },
+    {
+      "dice": "se",
+      "desde": 12.44,
+      "hasta": 12.54
+    },
+    {
+      "dice": "seca",
+      "desde": 12.54,
+      "hasta": 12.76
+    },
+    {
+      "dice": "al",
+      "desde": 12.76,
+      "hasta": 12.86
+    },
+    {
+      "dice": "momento.",
+      "desde": 12.86,
+      "hasta": 13.14
+    },
+    {
+      "dice": "Pero",
+      "desde": 13.68,
+      "hasta": 13.88
+    },
+    {
+      "dice": "hacia",
+      "desde": 13.88,
+      "hasta": 14.04
+    },
+    {
+      "dice": "ciento",
+      "desde": 14.04,
+      "hasta": 14.36
+    },
+    {
+      "dice": "noventa",
+      "desde": 14.36,
+      "hasta": 14.76
+    },
+    {
+      "dice": "y",
+      "desde": 14.76,
+      "hasta": 14.82
+    },
+    {
+      "dice": "tres",
+      "desde": 14.82,
+      "hasta": 14.96
+    },
+    {
+      "dice": "grados,",
+      "desde": 14.96,
+      "hasta": 15.36
+    },
+    {
+      "dice": "pasa",
+      "desde": 15.48,
+      "hasta": 15.76
+    },
+    {
+      "dice": "lo",
+      "desde": 15.76,
+      "hasta": 15.9
+    },
+    {
+      "dice": "contrario.",
+      "desde": 15.9,
+      "hasta": 16.2
+    },
+    {
+      "dice": "La",
+      "desde": 16.78,
+      "hasta": 16.98
+    },
+    {
+      "dice": "base",
+      "desde": 16.98,
+      "hasta": 17.14
+    },
+    {
+      "dice": "de",
+      "desde": 17.14,
+      "hasta": 17.28
+    },
+    {
+      "dice": "la",
+      "desde": 17.28,
+      "hasta": 17.38
+    },
+    {
+      "dice": "gota",
+      "desde": 17.38,
+      "hasta": 17.62
+    },
+    {
+      "dice": "se",
+      "desde": 17.62,
+      "hasta": 17.74
+    },
+    {
+      "dice": "vuelve",
+      "desde": 17.74,
+      "hasta": 17.98
+    },
+    {
+      "dice": "vapor",
+      "desde": 17.98,
+      "hasta": 18.2
+    },
+    {
+      "dice": "al",
+      "desde": 18.2,
+      "hasta": 18.38
+    },
+    {
+      "dice": "instante.",
+      "desde": 18.38,
+      "hasta": 18.82
+    },
+    {
+      "dice": "Ese",
+      "desde": 19.2,
+      "hasta": 19.5
+    },
+    {
+      "dice": "gas",
+      "desde": 19.5,
+      "hasta": 19.66
+    },
+    {
+      "dice": "la",
+      "desde": 19.66,
+      "hasta": 20
+    },
+    {
+      "dice": "levanta",
+      "desde": 20,
+      "hasta": 20.4
+    },
+    {
+      "dice": "y",
+      "desde": 20.4,
+      "hasta": 20.5
+    },
+    {
+      "dice": "evita",
+      "desde": 20.5,
+      "hasta": 20.72
+    },
+    {
+      "dice": "que",
+      "desde": 20.72,
+      "hasta": 20.84
+    },
+    {
+      "dice": "toque",
+      "desde": 20.84,
+      "hasta": 21.02
+    },
+    {
+      "dice": "el",
+      "desde": 21.02,
+      "hasta": 21.1
+    },
+    {
+      "dice": "metal.",
+      "desde": 21.1,
+      "hasta": 21.28
+    },
+    {
+      "dice": "Como",
+      "desde": 21.74,
+      "hasta": 22
+    },
+    {
+      "dice": "el",
+      "desde": 22,
+      "hasta": 22.12
+    },
+    {
+      "dice": "vapor",
+      "desde": 22.12,
+      "hasta": 22.28
+    },
+    {
+      "dice": "frena",
+      "desde": 22.28,
+      "hasta": 22.7
+    },
+    {
+      "dice": "el",
+      "desde": 22.7,
+      "hasta": 22.82
+    },
+    {
+      "dice": "calor,",
+      "desde": 22.82,
+      "hasta": 23
+    },
+    {
+      "dice": "tarda",
+      "desde": 23.34,
+      "hasta": 23.46
+    },
+    {
+      "dice": "mucho",
+      "desde": 23.46,
+      "hasta": 23.68
+    },
+    {
+      "dice": "en",
+      "desde": 23.68,
+      "hasta": 23.78
+    },
+    {
+      "dice": "secarse.",
+      "desde": 23.78,
+      "hasta": 24.12
+    },
+    {
+      "dice": "Además,",
+      "desde": 24.64,
+      "hasta": 24.94
+    },
+    {
+      "dice": "casi",
+      "desde": 25.16,
+      "hasta": 25.32
+    },
+    {
+      "dice": "sin",
+      "desde": 25.32,
+      "hasta": 25.58
+    },
+    {
+      "dice": "roce,",
+      "desde": 25.58,
+      "hasta": 25.8
+    },
+    {
+      "dice": "patina",
+      "desde": 26.1,
+      "hasta": 26.36
+    },
+    {
+      "dice": "como",
+      "desde": 26.36,
+      "hasta": 26.56
+    },
+    {
+      "dice": "un",
+      "desde": 26.56,
+      "hasta": 26.66
+    },
+    {
+      "dice": "disco",
+      "desde": 26.66,
+      "hasta": 26.86
+    },
+    {
+      "dice": "sobre",
+      "desde": 26.86,
+      "hasta": 27.08
+    },
+    {
+      "dice": "aire.",
+      "desde": 27.08,
+      "hasta": 27.28
+    },
+    {
+      "dice": "A",
+      "desde": 27.28,
+      "hasta": 28.02
+    },
+    {
+      "dice": "ciento",
+      "desde": 28.02,
+      "hasta": 28.26
+    },
+    {
+      "dice": "sesenta",
+      "desde": 28.26,
+      "hasta": 28.53
+    },
+    {
+      "dice": "y",
+      "desde": 28.53,
+      "hasta": 28.62
+    },
+    {
+      "dice": "ocho",
+      "desde": 28.62,
+      "hasta": 28.8
+    },
+    {
+      "dice": "grados",
+      "desde": 28.8,
+      "hasta": 29.16
+    },
+    {
+      "dice": "se",
+      "desde": 29.16,
+      "hasta": 29.34
+    },
+    {
+      "dice": "esfumó,",
+      "desde": 29.34,
+      "hasta": 29.68
+    },
+    {
+      "dice": "pero",
+      "desde": 30,
+      "hasta": 30.18
+    },
+    {
+      "dice": "a",
+      "desde": 30.18,
+      "hasta": 30.28
+    },
+    {
+      "dice": "doscientos",
+      "desde": 30.28,
+      "hasta": 30.732
+    },
+    {
+      "dice": "dos",
+      "desde": 30.732,
+      "hasta": 30.92
+    },
+    {
+      "dice": "aguantó",
+      "desde": 30.92,
+      "hasta": 31.56
+    },
+    {
+      "dice": "más",
+      "desde": 31.56,
+      "hasta": 31.72
+    },
+    {
+      "dice": "de",
+      "desde": 31.72,
+      "hasta": 31.9
+    },
+    {
+      "dice": "dos",
+      "desde": 31.9,
+      "hasta": 32.16
+    },
+    {
+      "dice": "minutos",
+      "desde": 32.16,
+      "hasta": 32.56
+    },
+    {
+      "dice": "y",
+      "desde": 32.56,
+      "hasta": 32.82
+    },
+    {
+      "dice": "medio.",
+      "desde": 32.82,
+      "hasta": 33.1
+    },
+    {
+      "dice": "Así",
+      "desde": 33.58,
+      "hasta": 33.86
+    },
+    {
+      "dice": "que",
+      "desde": 33.86,
+      "hasta": 34
+    },
+    {
+      "dice": "el",
+      "desde": 34,
+      "hasta": 34.1
+    },
+    {
+      "dice": "calor",
+      "desde": 34.1,
+      "hasta": 34.34
+    },
+    {
+      "dice": "le",
+      "desde": 34.34,
+      "hasta": 34.5
+    },
+    {
+      "dice": "crea",
+      "desde": 34.5,
+      "hasta": 34.74
+    },
+    {
+      "dice": "un",
+      "desde": 34.74,
+      "hasta": 34.84
+    },
+    {
+      "dice": "escudo",
+      "desde": 34.84,
+      "hasta": 35.16
+    },
+    {
+      "dice": "de",
+      "desde": 35.16,
+      "hasta": 35.3
+    },
+    {
+      "dice": "vapor",
+      "desde": 35.3,
+      "hasta": 35.48
+    },
+    {
+      "dice": "que",
+      "desde": 35.48,
+      "hasta": 35.78
+    },
+    {
+      "dice": "la",
+      "desde": 35.78,
+      "hasta": 35.88
+    },
+    {
+      "dice": "protege",
+      "desde": 35.88,
+      "hasta": 36.3
+    },
+    {
+      "dice": "y",
+      "desde": 36.3,
+      "hasta": 36.54
+    },
+    {
+      "dice": "la",
+      "desde": 36.54,
+      "hasta": 36.66
+    },
+    {
+      "dice": "hace",
+      "desde": 36.66,
+      "hasta": 36.82
+    },
+    {
+      "dice": "bailar.",
+      "desde": 36.82,
+      "hasta": 37.2
+    },
+    {
+      "dice": "Envíaselo",
+      "desde": 37.8,
+      "hasta": 38.28
+    },
+    {
+      "dice": "a",
+      "desde": 38.28,
+      "hasta": 38.42
+    },
+    {
+      "dice": "quien",
+      "desde": 38.42,
+      "hasta": 38.5
+    },
+    {
+      "dice": "espera",
+      "desde": 38.5,
+      "hasta": 38.78
+    },
+    {
+      "dice": "a",
+      "desde": 38.78,
+      "hasta": 38.83
+    },
+    {
+      "dice": "que",
+      "desde": 38.8,
+      "hasta": 38.94
+    },
+    {
+      "dice": "la",
+      "desde": 38.94,
+      "hasta": 39.02
+    },
+    {
+      "dice": "sartén",
+      "desde": 39.02,
+      "hasta": 39.34
+    },
+    {
+      "dice": "eche",
+      "desde": 39.34,
+      "hasta": 39.48
+    },
+    {
+      "dice": "humo",
+      "desde": 39.48,
+      "hasta": 39.7
+    },
+    {
+      "dice": "para",
+      "desde": 39.7,
+      "hasta": 39.8
+    },
+    {
+      "dice": "cocinar.",
+      "desde": 39.8,
+      "hasta": 40.16
+    }
+  ]
+}
