@@ -7,7 +7,7 @@
     "guion",
     "voz"
   ],
-  "intentos": 1,
+  "intentos": 0,
   "notas": [],
   "uso": [
     {
@@ -75,6 +75,5 @@
     "downed power line car rubber tires myth step potential voltage gradient official advice",
     "overhead distribution power line typical voltage US lethal amps electric shock"
   ],
-  "dudas": false,
-  "error": "plan: ningún modelo ha respondido.\ngemini-4-helium: HTTP 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aist (cuota de hoy agotada · GenerateRequestsPerDayPerProjectPerModel-FreeTier: 20)"
+  "dudas": false
 }

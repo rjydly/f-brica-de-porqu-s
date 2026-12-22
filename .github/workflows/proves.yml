@@ -19,6 +19,7 @@ jobs:
           persist-credentials: false
       - uses: ./.github/actions/prepara
       - run: node automatico/pruebas/publica.mjs
+      - run: node automatico/pruebas/turnos.mjs
       - run: node automatico/pruebas/auto.mjs
       - uses: actions/upload-artifact@v4
         if: always()

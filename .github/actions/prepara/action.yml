@@ -28,7 +28,9 @@ runs:
           }
           sudo apt-get install -y -q ffmpeg
         fi
-        npm ci
+        # sense els binaris per a targetes gràfiques (~300 MB que no es fan servir); si la connexió es talla, es torna a provar
+        export ONNXRUNTIME_NODE_INSTALL=skip
+        npm ci || { sleep 10; npm ci; } || { sleep 30; npm ci; }
     - shell: bash
       if: inputs.veu != 'no'
       run: pip install -r automatico/requirements.txt

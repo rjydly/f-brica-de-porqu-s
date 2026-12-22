@@ -22,7 +22,8 @@ export async function corre({ libres, marcas }) {
   const salida = join(CASA, "salida");
   const cuales = libres.length ? libres : existsSync(salida) ? readdirSync(salida).filter((x) => existsSync(join(salida, x, "publicar.json"))) : [];
   if (!cuales.length) { console.log("No hay nada que publicar."); return; }
-  if (!servicios.length) para("No hay ninguna clave para publicar que funcione.");
+  if (!lineas.length && !libres.length) { console.log("Encara no hi ha cap clau per publicar (README.md): el vídeo només s'ha enviat per Telegram."); return; }
+  if (!servicios.length) { await dice(`No s'ha publicat res: cap servei respon.\n${lineas.join("\n")}`); para("No hay ninguna clave para publicar que funcione."); }
   let mal = false;
   for (const x of cuales) {
     const dir = carpetaVideo(x), nombre = dir.split(/[\\/]/).pop(), carpeta = join(salida, nombre);
