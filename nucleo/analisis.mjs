@@ -55,6 +55,7 @@ export function cambios(v, est) {
 
 // Tramos en que el fondo detrás de los subtítulos tiene tan poco contraste con su letra que no se leería.
 export function subtitulosIlegibles(v, est, paso = 0.25) {
+  if (estilo.subtitulos.velo === false) return []; // sin caja: se leen por su contorno, sea como sea el fondo
   const claroLetra = luz(estilo.subtitulos.color);
   const y0 = v.guion.subtitulos === "abajo" ? ZONA.abajo : ZONA.arriba, malos = [];
   let desde = null;

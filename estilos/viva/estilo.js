@@ -47,9 +47,10 @@ export default creaEstilo({
     if (!plano) { camino(c); c.clip(); c.translate(-sombraEn, -sombraEn); camino(c); c.fillStyle = color; c.fill(); }
     c.restore();
   },
+  // los de siempre, los de «casa», y sin caja detrás aunque el fondo sea claro: un poco más de contorno
   subtitulos: {
-    tam: 80, linea: 90, letra: "fredoka-700", letraDicha: "fredoka-600",
-    color: "#ffffff", dicho: "#d9d6f0", contorno: "#1f1b3d", grosorContorno: 18,
-    resalte: "pastilla", colorResalte: "#ff5c5c", velo: "#1f1b3d",
+    tam: 74, linea: 82, letra: "figtree-700", letraDicha: "figtree-500",
+    color: "#f3ead8", dicho: "#a9b6c1", contorno: "#14202b", grosorContorno: 18,
+    resalte: "pastilla", colorResalte: "#2a8fb0", velo: false,
   },
 });

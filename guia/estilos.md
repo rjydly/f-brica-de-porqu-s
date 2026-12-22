@@ -43,7 +43,7 @@ o `medianoche`.
      `letra/` con su licencia (las de Google Fonts sirven).
    - `pieza`: cómo se rellena una pieza (con o sin contorno, con su sombra propia o con degradado).
    - `sombra`: lo que lleva debajo cada `e.objeto` (una sombra dura, una suave, un brillo, o nada).
-   - `subtitulos`: tamaño, colores, contorno y cómo se marca la palabra que resalta (`rotulador`, `subraya`, `neon` o
+   - `subtitulos`: (`velo: false` quita la caja que sale sola sobre lo claro) tamaño, colores, contorno y cómo se marca la palabra que resalta (`rotulador`, `subraya`, `neon` o
      `pastilla`).
    - Si hace falta, `fondo`, `trazo`, `flecha`, `rotulo` o `cifra` propios (mira `estilos/neon/` y `estilos/arcilla/`).
 3. `node fabrica.mjs catalogo --estilo <nombre>` y mira `guia/catalogo.jpg` y `guia/estilos.jpg`: todo tiene que
