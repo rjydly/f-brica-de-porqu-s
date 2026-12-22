@@ -59,7 +59,7 @@ res: «the best thing to do is reply, and not...». El contrast és tota la grà
 
 ### E · L'actualitat · 120-160 paraules · 10-13 frases · amb fonts
 
-El que tothom busca aquesta setmana, com més viral millor (t'ho dono, amb les lectures de la Viquipèdia), explicat perquè ho entengui algú que arriba
+El que tothom busca aquesta setmana, com més viral millor (t'ho dono: el més llegit a la Viquipèdia i, si hi ha cercador, el que és viral a la web), explicat perquè ho entengui algú que arriba
 tard: una pel·lícula, una sèrie, un joc, un esport, un invent, una festa, un fenomen del cel. «To understand X you should watch
 N movies. Or stay here for one minute.» 1. El cost de no saber-ho i la promesa. 2. La pregunta que es contestarà al final.
 3. La història en ordre, una idea per frase. 4. La peça que ho gira. 5. La resposta. 6. El tancament. Sense destripar el

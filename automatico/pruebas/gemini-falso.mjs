@@ -29,7 +29,7 @@ function guion(todo, bien) {
 
 function contesta(texto, todo) {
   if (texto.includes("### video/escenas/02")) return "NADA"; // no lo arregla: se deshace
-  if (texto.includes("Cinco candidatos") || texto.includes("El vídeo es sobre esto")) return JSON.stringify({ candidatos: [], elegido: g.frases[0].dice, nombre: "palomitas", titulo: "LAS PALOMITAS", paginas: ["https://example.com/no-es-oficial"], busquedas: [{ idioma: "en", texto: "Popcorn" }] });
+  if (texto.includes("Cinco candidatos") || texto.includes("El vídeo es sobre esto")) return JSON.stringify({ candidatos: [], elegido: g.frases[0].dice, nombre: "palomitas", titulo: "LAS PALOMITAS", paginas: ["https://example.com/no-es-oficial"], busquedas: [{ idioma: "en", texto: "Popcorn" }], web: ["popcorn hull pressure"] });
   if (texto.includes("Escribe el guion entero")) return guion(todo, false);
   if (texto.includes("Ahora repásalo")) return guion(todo, true);
   if (texto.includes("Escribe dos archivos")) return pone("plan.md", lee("plan.md")) + pone("escenas.json", JSON.stringify(archivos.map((archivo, i) => ({ archivo, empieza: i === 3 ? "nada@99" : empieza(archivo), frases: [i + 1], que: "algo" }))));
@@ -68,6 +68,12 @@ createServer((req, res) => {
       const bien = b.includes('name="chat_id"') && (tg === "sendMessage" ? b.includes("Vídeo fet") : b.includes("ftyp") && b.includes(lee("pie.txt").trim().split("\n")[0]));
       console.error(`TELEGRAM ${tg} ${bien ? "bien" : "mal"}`);
       return manda({ ok: bien }, bien ? 200 : 400);
+    }
+    if (req.url === "/search") { // y un Tavily
+      if (req.headers.authorization !== "Bearer falsa") return manda({ detail: { error: "Unauthorized" } }, 401);
+      const q = JSON.parse(b);
+      console.error(`TAVILY ${q.topic} ${q.query}`);
+      return manda({ results: [1, 2, 3].map((i) => ({ title: `Página ${i}`, url: `https://ejemplo${i}.org/${encodeURIComponent(q.query)}`, content: "un resumen", raw_content: q.include_raw_content ? `La cáscara del maíz de palomitas aguanta el vapor hasta que revienta, dice la página ${i}. `.repeat(8) : null })) });
     }
     if (req.headers["x-goog-api-key"] !== "falsa") return manda({ error: { message: "API key not valid" } }, 400);
     if (req.url.startsWith("/models?")) return manda({ models: ["gemini-4-hydrogen", "gemini-helium", "gemini-3.8-flash-tts"].map((x) => ({ name: `models/${x}`, outputTokenLimit: 65536, supportedGenerationMethods: ["generateContent"] })) });
