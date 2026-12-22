@@ -26,15 +26,17 @@ workflow ha d'estar a la branca principal.
 |---|---|---|
 | Tema i guió | 3 missatges: tema, guió, revisió | Baixa les fonts de Wikipedia i comprova que cada cita hi surti de debò |
 | Veu | 1 petició de veu | Whisper mesura quan sona cada paraula; si la veu es menja text, en demana una altra |
-| Pla | 1 missatge: pla, llista d'escenes i peces comunes | Comprova que cada escena comenci en una paraula del guió |
+| Pla | 2 missatges: primer el pla de tot el vídeo, sense codi, repassat amb una llista de qualitat; després, les peces comunes | Comprova que cada escena comenci en una paraula del guió |
 | Escenes | de 3 en 3, en 3 o 4 missatges | Executa el codi, dibuixa cada escena i torna els errors perquè els corregeixi |
-| Repàs | fins a 2 missatges, mirant làmines del vídeo | Si un canvi trenca res, el desfà |
-| Efectes de so | 1 missatge | Mescla i render a 60 fps |
+| Repàs | 1 missatge, mirant fotogrames grans del que ha dibuixat al costat dels de l'exemple. Només corregeix errors clamorosos | Si un canvi trenca res, el desfà |
+| Efectes de so | 1 missatge | Cap efecte passa d'un sostre per sota de la veu. Mescla i render a 60 fps |
 
 Són unes 12-16 peticions de text per vídeo. Totes les del dibuix són **un sol xat**: l'API no recorda res, o sigui que a
 cada missatge se li torna a enviar tota la conversa. El límit de sortida (65.536 tokens) és **per resposta**, no per
 conversa. Per això el codi va repartit en missatges i, si una resposta es talla, el que ja és sencer es guarda i se li
 demana la resta.
+
+**Si els models estan saturats**, s'espera 1, 3, 5, 10 i 15 minuts i torna a començar per la llista.
 
 **Si s'acaba la quota** de Gemini 4 Hydrogen, la mateixa conversa continua amb Gemini 4 Helium. Si s'acaben totes, el que
 ja està fet es desa a `videos/` i l'execució següent continua des d'allà (fins a 4 intents).
@@ -56,7 +58,7 @@ projecte diferent a AI Studio, cadascun té la seva. La teva es veu a <https://a
 | `GEMINI_TONO` | proper i curiós | Com parla, amb les teves paraules |
 | `VOZ_MOTOR` | `gemini` | `kokoro` per tornar a la veu local |
 | `EFECTOS` | sí | `no` per treure els sons |
-| `RONDAS` | `2` | Quants repassos: més qualitat, més quota |
+| `RONDAS` | `1` | Quants repassos amb captures es fan (`0`, cap) |
 | `GEMINI_MODELOS` | `gemini-4-hydrogen,gemini-4-helium\|gemini-helium,gemini-3.8-flash` | Ordre dels models (`a\|b` són dos noms del mateix) |
 | `GEMINI_MODELOS_VOZ` | `gemini-3.8-flash-tts,...` | Ordre dels models de veu |
 | `GEMINI_PENSAMIENTO` | `HIGH` | `LOW`, `MEDIUM`, `HIGH`, `XHIGH` |

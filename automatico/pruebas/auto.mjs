@@ -37,6 +37,8 @@ try {
   assert.equal(escenas.length, 9);
   assert.ok(!escenas.some((x) => x.startsWith("08")), "la escena que no se arregla, fuera");
   assert.ok(e.notas.some((x) => x.includes("08-suena")));
+  assert.equal(e.uso.filter((x) => x.etapa === "piezas").length, 1);
+  assert.ok(existsSync(join(dir, "revisar", "capturas")), "el repaso mira fotogramas grandes");
   assert.ok(e.uso.some((x) => x.fin === "MAX_TOKENS") && e.uso.some((x) => x.modelo === "gemini-helium"));
   assert.ok(e.notas.some((x) => x.includes("s'han desfet")), "un repaso que rompe se deshace");
   assert.ok(existsSync(join(dir, "efectos.js")));

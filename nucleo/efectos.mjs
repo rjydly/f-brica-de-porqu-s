@@ -33,6 +33,8 @@ function grave(x, hz) {
   }
 }
 
+const TECHO = -6; // la voz siempre manda: ningún efecto pasa de aquí, diga lo que diga efectos.js
+
 // efectos: [{ sonido, t, nivel = -11, tono = 1, grave, alReves, apaga, desde = "pico" | "inicio", que }]
 //   t        el segundo en que suena lo más fuerte del sonido (con desde: "inicio", en el que empieza)
 //   nivel    dB frente a la voz de alrededor: -6 muy fuerte, -11 normal, -16 pequeño
@@ -45,6 +47,7 @@ export function mezcla(efectos, voz) {
   const vozTipica = pico(voz, 0, voz.length / SR, 0.25).db - 4;
   for (const ef of [...efectos].sort((a, b) => a.t - b.t)) {
     const e = { nivel: -11, tono: 1, desde: "pico", ...ef };
+    e.nivel = Math.min(e.nivel, TECHO);
     if (!lib[e.sonido]) para(`No hay ningún sonido «${e.sonido}». Hay: ${Object.keys(lib).join(", ")}.`);
     const src = guardados[e.sonido] ||= muestras(lib[e.sonido]);
     let n = Math.floor(src.length / e.tono);

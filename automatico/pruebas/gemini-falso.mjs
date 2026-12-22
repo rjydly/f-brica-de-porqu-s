@@ -30,7 +30,8 @@ function contesta(texto, todo) {
   if (texto.includes("Cinco candidatos") || texto.includes("El vídeo es sobre esto")) return JSON.stringify({ candidatos: [], elegido: g.frases[0].dice, nombre: "palomitas", busquedas: [{ idioma: "en", texto: "Popcorn" }] });
   if (texto.includes("Escribe el guion entero")) return guion(todo, false);
   if (texto.includes("Ahora repásalo")) return guion(todo, true);
-  if (texto.includes("Escribe ahora tres archivos")) return pone("plan.md", lee("plan.md")) + pone("escenas.json", JSON.stringify(archivos.map((archivo, i) => ({ archivo, empieza: i === 3 ? "nada@99" : empieza(archivo), frases: [i + 1], que: "algo" })))) + pone("comun.js", "```js\n" + lee("video/comun.js") + "```");
+  if (texto.includes("Escribe dos archivos")) return pone("plan.md", lee("plan.md")) + pone("escenas.json", JSON.stringify(archivos.map((archivo, i) => ({ archivo, empieza: i === 3 ? "nada@99" : empieza(archivo), frases: [i + 1], que: "algo" }))));
+  if (texto.includes("solo `video/comun.js`")) return pone("comun.js", "```js\n" + lee("video/comun.js") + "```");
   if (texto.includes("### escenas.json")) return pone("escenas.json", JSON.stringify(archivos.map((archivo) => ({ archivo, empieza: empieza(archivo), frases: [], que: "algo" }))));
   if (texto.includes("Escribe estas escenas")) {
     const pide = [...texto.matchAll(/^- `video\/escenas\/(\S+)`/gm)].map((m) => m[1]);
@@ -44,7 +45,7 @@ function contesta(texto, todo) {
     }).join("\n");
   }
   if (texto.includes("Se ha llegado al límite")) return escena(/otra vez «video\/escenas\/(.+?)»/.exec(texto)[1]);
-  if (texto.includes("Repasa el vídeo entero")) return vez("repaso") === 1 ? pone("video/escenas/02-agua.js", lee("video/escenas/02-agua.js").replace("const F3", "const F3 = 1; const F3")) : "NADA";
+  if (texto.includes("fotogramas de verdad")) return vez("repaso") === 1 ? pone("video/escenas/02-agua.js", lee("video/escenas/02-agua.js").replace("const F3", "const F3 = 1; const F3")) : "NADA";
   if (texto.includes("Falta `efectos.js`")) return pone("efectos.js", lee("efectos.js"));
   if (texto.includes("### efectos.js")) return pone("efectos.js", lee("efectos.js").replace(/^import .*08-suena.*$/m, 'const CHORRO = voz.frase(10).en("vapor");'));
   if (texto.includes("Eso no funciona")) {
@@ -72,8 +73,8 @@ createServer((req, res) => {
     if (modelo.endsWith("tts")) return manda({ candidates: [{ content: { parts: [{ inlineData: { mimeType: "audio/wav", data: readFileSync(join(EJ, "voz", "voz.wav")).toString("base64") } }] }, finishReason: "STOP" }], usageMetadata: { promptTokenCount: 200, candidatesTokenCount: 1500 } });
     for (const [i, x] of j.contents.entries()) if (x.role !== (i % 2 ? "model" : "user")) return manda({ error: { message: "turnos mal puestos" } }, 400);
     const n = vez("llamadas");
-    if (n === 2) return manda({ error: { message: "The model is overloaded." } }, 503);
-    if (modelo === "gemini-4-hydrogen" && n > 8) return manda({ error: { message: "Quota exceeded", details: [{ quotaId: "GenerateRequestsPerDayPerProjectPerModel-FreeTier" }] } }, 429);
+    if (n >= 2 && n <= 5) return manda({ error: { message: "The model is overloaded." } }, 503); // los dos modelos, dos veces: hay que esperar y volver a empezar
+    if (modelo === "gemini-4-hydrogen" && n > 14) return manda({ error: { message: "Quota exceeded", details: [{ quotaId: "GenerateRequestsPerDayPerProjectPerModel-FreeTier" }] } }, 429);
     const textoDe = (c) => c.parts.map((p) => p.text || "").join("\n"), texto = textoDe(j.contents.at(-1)), todo = j.contents.map(textoDe).join("\n");
     let r;
     try { r = contesta(texto, todo); } catch (err) { console.error(err.message); return manda({ error: { message: err.message } }, 400); }

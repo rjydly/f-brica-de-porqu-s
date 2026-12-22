@@ -30,7 +30,7 @@ concurrency:
 jobs:
   video:
     runs-on: ubuntu-latest
-    timeout-minutes: 200
+    timeout-minutes: 240
     env:
       TE_CLAU: ${{ secrets.GEMINI_API_KEY != '' }}
       MODE: ${{ inputs.mode || 'video' }}
@@ -63,7 +63,7 @@ jobs:
           NICHO: ${{ vars.NICHO }}
           CIERRE: ${{ vars.CIERRE }}
           EFECTOS: ${{ vars.EFECTOS }}
-          RONDAS: ${{ vars.RONDAS || '2' }}
+          RONDAS: ${{ vars.RONDAS }}
           VOZ_MOTOR: ${{ vars.VOZ_MOTOR }}
           GEMINI_VOZ: ${{ vars.GEMINI_VOZ }}
           GEMINI_TONO: ${{ vars.GEMINI_TONO }}

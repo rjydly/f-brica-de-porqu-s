@@ -25,7 +25,9 @@ const llano = (s) => String(s).toLowerCase().replace(/^models\//, "").replace(/[
 const espera = (ms) => new Promise((r) => setTimeout(r, ms * Number(process.env.GEMINI_ESPERA ?? 1)));
 
 // Un fallo que se arregla cambiando de modelo.
-class Falla extends Error {}
+class Falla extends Error { constructor(m, saturado = false) { super(m); this.saturado = saturado; } }
+// Si todos los modelos están saturados (5xx o sin conexión), cuánto se espera antes de volver a empezar por el primero.
+const ESPERAS = [60, 180, 300, 600, 900];
 
 export class Gemini {
   constructor(clave, op = {}) {
@@ -37,7 +39,7 @@ export class Gemini {
     if (!NIVELES.includes(this.nivel)) para(`GEMINI_PENSAMIENTO «${this.nivel}» no existe: ${NIVELES.join(", ")}.`);
     this.rpm = Number(process.env.GEMINI_RPM) || 5;
     this.tpm = Number(process.env.GEMINI_TPM) || 250000;
-    this.tope = Number(process.env.GEMINI_LLAMADAS) || 24;   // peticiones de texto por vídeo, contando las que fallan
+    this.tope = Number(process.env.GEMINI_LLAMADAS) || 24;   // respuestas de texto por vídeo
     this.llamadas = 0;
     this.uso = [];                                            // una línea por respuesta, para el informe
     this.agotados = new Set();                                // modelos sin cuota hoy
@@ -109,9 +111,9 @@ export class Gemini {
     const nombre = corto(m);
     for (let intento = 0; ; intento++) {
       const marca = await this._turno(nombre, calcula(cuerpo));
-      if (!voz) this.llamadas++;
       const r = await this._http(`${API()}/${m.name}:generateContent`, cuerpo);
       if (r.ok) {
+        if (!voz) this.llamadas++;
         const j = JSON.parse(r.texto);
         marca.tokens = j.usageMetadata?.promptTokenCount || marca.tokens;
         return j;
@@ -124,7 +126,7 @@ export class Gemini {
         console.log(`[gemini] ${que}; espero ${Math.ceil(seg)} s`);
         await espera((seg + 1) * 1000);
       } else if ([0, 408, 500, 502, 503, 504].includes(r.status)) {
-        if (intento >= 1) throw new Falla(que);
+        if (intento >= 1) throw new Falla(que, true);
         console.log(`[gemini] ${que}; lo intento otra vez`);
         await espera(25e3);
       } else if (r.status === 404) { this.agotados.add(nombre); throw new Falla(que); }
@@ -136,8 +138,20 @@ export class Gemini {
 
   // Manda `contents` (la conversación entera) y devuelve { texto, partes, modelo, cortado }.
   // esquema: si se da, la respuesta es JSON con esa forma. cortado: se acabó el límite de salida a media respuesta.
-  async genera(etapa, { sistema, contents, esquema }) {
-    const fallos = [];
+  // opcional: si los modelos están saturados, falla enseguida en vez de esperar.
+  async genera(etapa, op) {
+    for (const seg of [...(op.opcional ? [] : ESPERAS), null]) {
+      const fallos = [], r = await this._ronda(etapa, op, fallos);
+      if (r) return r;
+      // la cuota agotada no se arregla esperando unos minutos; la saturación, sí
+      if (seg === null || !fallos.some((x) => x.saturado)) para(`${etapa}: ningún modelo ha respondido.\n${fallos.map((x) => x.message).join("\n") || "Todos tienen la cuota de hoy agotada."}`);
+      console.log(`[gemini] ${etapa}: todos los modelos saturados; espero ${seg} s y vuelvo a empezar`);
+      await espera(seg * 1000);
+    }
+  }
+
+  // Una vuelta por los modelos, en orden, hasta que uno contesta. Los fallos se apuntan en `fallos`.
+  async _ronda(etapa, { sistema, contents, esquema }, fallos) {
     for (const m of (await this.elige(this.modelos)).filter((x) => !this.agotados.has(corto(x)))) {
       const cuerpo = {
         systemInstruction: { parts: [{ text: sistema }] }, contents,
@@ -163,10 +177,10 @@ export class Gemini {
       } catch (err) {
         if (!(err instanceof Falla)) throw err;
         console.log(`[gemini] ${etapa}: ${err.message}`);
-        fallos.push(err.message);
+        fallos.push(err);
       }
     }
-    para(`${etapa}: ningún modelo ha respondido.\n${fallos.join("\n") || "Todos tienen la cuota de hoy agotada."}`);
+    return null;
   }
 
   chat(sistema) { return new Chat(this, sistema); }
@@ -197,16 +211,16 @@ export class Gemini {
 }
 
 // Una conversación: cada mensaje lleva detrás todos los anteriores, con las respuestas tal y como llegaron (con sus
-// firmas de pensamiento). Si un modelo se queda sin cuota, el siguiente la continúa.
+// firmas de pensamiento). Las imágenes solo van en su mensaje: después se quitan, para que el chat no engorde. Si un modelo se queda sin cuota, el siguiente la continúa.
 export class Chat {
   constructor(gemini, sistema) { this.g = gemini; this.sistema = sistema; this.contents = []; }
 
   // partes: texto o lista de textos e imágenes ({ jpg: Buffer }).
-  async di(etapa, partes, { esquema } = {}) {
+  async di(etapa, partes, { esquema, opcional } = {}) {
     const mias = [].concat(partes).map((p) => (typeof p === "string" ? { text: p } : { inlineData: { mimeType: "image/jpeg", data: p.jpg.toString("base64") } }));
     const contents = [...this.contents, { role: "user", parts: mias }];
-    const r = await this.g.genera(etapa, { sistema: this.sistema, contents, esquema });
-    this.contents = [...contents, { role: "model", parts: r.partes }];
+    const r = await this.g.genera(etapa, { sistema: this.sistema, contents, esquema, opcional });
+    this.contents = [...this.contents, { role: "user", parts: mias.map((p) => (p.inlineData ? { text: "(una imagen que ya has visto)" } : p)) }, { role: "model", parts: r.partes }];
     return r;
   }
 }
