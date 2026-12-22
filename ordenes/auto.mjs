@@ -9,7 +9,8 @@ import { Gemini } from "../automatico/gemini.mjs";
 import * as P from "../automatico/prompts.mjs";
 import * as telegram from "../automatico/telegram.mjs";
 import { referente } from "../automatico/referente.mjs";
-import { actualidad, fuentes, oficiales } from "../automatico/wikipedia.mjs";
+import { hayWeb, paginas, viral } from "../automatico/tavily.mjs";
+import { actualidad, fuentes, oficiales, recorta } from "../automatico/wikipedia.mjs";
 import { corre as guion } from "./guion.mjs";
 import { creaVideo } from "./nuevo.mjs";
 import { corre as voz } from "./voz.mjs";
@@ -27,6 +28,7 @@ Varias ideas, separadas por |: se apuntan en videos/cola.json y se hacen una det
 queden esperan ahí a la siguiente vez. --pendientes: termina lo que haya a medias y la cola, y nada más.
 --hasta: se para después de ese paso; la siguiente vez sigue desde ahí.
 --muestra: no gasta cuota; mira la clave, hace el render del vídeo de ejemplo y lo manda.
+Con TAVILY_API_KEY (gratis: https://app.tavily.com), además busca en la web.
 Se ajusta con variables: XARXA, REFERENT, IDIOMA, ESTILO, NICHO, CIERRE, EFECTOS, RONDAS, GEMINI_VOZ, GEMINI_MODELOS, GEMINI_PENSAMIENTO,
 GEMINI_LLAMADAS (README.md).
 `;
@@ -172,12 +174,12 @@ class Trabajo {
     if (torn.length && !this.e.idea && !this.e.formato) this.e.formato = torn[van % torn.length];
     const formato = P.formatoDe(this.red, this.e.formato);
     if (formato.letra) console.log(`  formato: ${formato.letra} · ${formato.nombre}`);
-    const deHoy = /actualitat/i.test(formato.nombre) ? await actualidad() : [];
-    if (/actualitat/i.test(formato.nombre) && !deHoy.length) para("No se ha podido leer lo que es actualidad. Se intenta otra vez en la próxima ejecución.");
+    const esDeHoy = /actualitat/i.test(formato.nombre), deHoy = esDeHoy ? await actualidad() : [], enLaWeb = esDeHoy && !this.e.idea ? await viral() : [];
+    if (esDeHoy && !this.e.idea && !deHoy.length && !enLaWeb.length) para("No se ha podido leer lo que es actualidad. Se intenta otra vez en la próxima ejecución.");
     const r = this.lee(await this.chatGuion.di("tema", P.pideTema({
-      idea: this.e.idea, nicho: process.env.NICHO, hechos: hechosAntes(), idioma: this.idioma, refs, formato, actualidad: deHoy,
+      idea: this.e.idea, nicho: process.env.NICHO, hechos: hechosAntes(), idioma: this.idioma, refs, formato, actualidad: deHoy, viral: enLaWeb, buscador: hayWeb(),
     }), { esquema: P.ESQUEMA_TEMA }));
-    Object.assign(this.e, { pregunta: r.elegido, titulo: r.titulo, busquedas: r.busquedas, paginas: r.paginas });
+    Object.assign(this.e, { pregunta: r.elegido, titulo: r.titulo, busquedas: r.busquedas, paginas: r.paginas, web: r.web });
     console.log(`  ${r.elegido}`);
     const nombre = sinTildes(r.nombre || r.elegido).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 32) || "video";
     let libre = nombre;
@@ -187,11 +189,11 @@ class Trabajo {
   }
 
   async guion() {
-    const f = [...await oficiales(this.e.paginas || [], this.e.pregunta), ...await fuentes(this.e.busquedas || [])];
+    const f = [...await oficiales(this.e.paginas || [], this.e.pregunta), ...await fuentes(this.e.busquedas || []), ...(P.formatoDe(this.red, this.e.formato).fuentes === "sense" ? [] : await paginas(this.e.web || [], recorta))];
     console.log(f.length ? `  fuentes: ${f.map((x) => x.titulo).join(", ")}` : "  sin fuentes");
     const formato = P.formatoDe(this.red, this.e.formato);
     if (!f.length && formato.fuentes === "amb") para("Sin fuentes, este vídeo no se cuenta. Se intenta otra vez en la próxima ejecución.");
-    if (!f.length && formato.fuentes !== "sense") this.nota("Wikipedia no ha contestat: el guió va sense fonts, repassa les dades abans de publicar-lo.");
+    if (!f.length && formato.fuentes !== "sense") this.nota("No he trobat fonts: el guió va sense fonts, repassa les dades abans de publicar-lo.");
     const chat = this.chatGuion || this.g.chat(P.sistemaGuion(this)), esquema = { esquema: P.ESQUEMA_GUION };
     let r = this.lee(await chat.di("guion", P.pideGuion({ pregunta: this.e.pregunta, titulo: this.e.titulo, fuentes: f, cierre: process.env.CIERRE || CIERRE, idioma: this.idioma, formato }), esquema));
     r = this.lee(await chat.di("guion · repaso", P.repasaGuion(problemasGuion(r, f, this.idioma, formato)), esquema));

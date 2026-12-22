@@ -2,13 +2,14 @@
 //   node automatico/pruebas/auto.mjs     (borra al acabar lo que ha hecho, salvo en GitHub Actions)
 import assert from "node:assert/strict";
 import { spawn, spawnSync } from "node:child_process";
-import { cpSync, existsSync, mkdtempSync, readdirSync, rmSync, statSync, symlinkSync } from "node:fs";
+import { cpSync, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, symlinkSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { basename, join } from "node:path";
 import { CASA, json } from "../../nucleo/base.mjs";
 import { separa, vigila } from "../archivos.mjs";
 import * as P from "../prompts.mjs";
 import { lee as leeReferente } from "../referente.mjs";
+import { paginas as webPaginas, viral } from "../tavily.mjs";
 import { aTexto, esOficial, masLeido } from "../wikipedia.mjs";
 
 // ---- lo pequeño
@@ -37,7 +38,7 @@ assert.deepEqual(JSON.parse(ej.stdout.trim().split("\n").at(-1)).errores, [], "e
 // ---- lo entero
 const antes = existsSync(join(CASA, "videos")) ? readdirSync(join(CASA, "videos")) : [];
 const puerto = 8790 + (process.pid % 100), env = { ...process.env, GEMINI_API_KEY: "falsa", GEMINI_API_BASE: `http://127.0.0.1:${puerto}`, GEMINI_ESPERA: "0", NO_PROXY: "127.0.0.1", no_proxy: "127.0.0.1", IDEA: "", XARXA: "instagram", ESTILO: "casa", IDIOMA: "es",
-  TELEGRAM_BOT_TOKEN: "falso", TELEGRAM_CHAT_ID: "1", TELEGRAM_API_BASE: `http://127.0.0.1:${puerto}` };
+  TELEGRAM_BOT_TOKEN: "falso", TELEGRAM_CHAT_ID: "1", TELEGRAM_API_BASE: `http://127.0.0.1:${puerto}`, TAVILY_API_KEY: "falsa", TAVILY_API_BASE: `http://127.0.0.1:${puerto}` };
 // Sin cuota a medio camino, en una copia sin vídeos: la cola guarda lo que falta y el intento no cuenta.
 {
   const copia = join(mkdtempSync(join(tmpdir(), "fabrica-")), "casa"), fuera = new Set(["node_modules", ".git", "videos", "salida", ".cache"]);
@@ -66,10 +67,19 @@ falso.stderr.on("data", (d) => { telegram += d; process.stderr.write(d); });
 await new Promise((ok) => falso.stdout.once("data", ok));
 const corre = (...a) => { const x = spawnSync(process.execPath, [join(CASA, "fabrica.mjs"), "auto", ...a], { env, stdio: "inherit" }); assert.equal(x.status, 0, `auto ${a.join(" ")}`); };
 try {
+  delete process.env.TAVILY_API_KEY;
+  assert.deepEqual(await viral({ log() {} }), [], "sin clave, no busca");
+  Object.assign(process.env, { TAVILY_API_KEY: "mala", TAVILY_API_BASE: env.TAVILY_API_BASE, NO_PROXY: "127.0.0.1", no_proxy: "127.0.0.1" });
+  let dice = "";
+  assert.deepEqual(await webPaginas(["x"], (x) => x, { log: (x) => { dice += x; } }), []);
+  assert.match(dice, /401 \(la clave no vale\)/);
+  process.env.TAVILY_API_KEY = "falsa";
+  assert.equal((await viral()).length, 6);
   corre("A: por qué explotan las palomitas", "--nuevo", "--hasta", "voz"); // un formato que no exige fuentes: Wikipedia puede no contestar
   const nombre = readdirSync(join(CASA, "videos")).find((x) => !antes.includes(x) && x !== "cola.json"), dir = join(CASA, "videos", nombre);
   assert.equal(json.lee(join(dir, "guion.json")).frases.length, 12);
   assert.equal(json.lee(join(dir, "voz", "toma.json")).motor, "gemini");
+  assert.match(readFileSync(join(dir, "idea.md"), "utf8"), /https:\/\/ejemplo2\.org\//, "las páginas de la web son fuentes del guion");
   rmSync(join(dir, "voz", "voz.wav")); // lo que no se guarda en el repositorio
   corre("--hasta", "escenas");
   corre();

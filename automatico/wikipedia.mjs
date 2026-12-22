@@ -1,5 +1,5 @@
-// Las fuentes del guion: artículos de Wikipedia (gratis y sin clave) y, para emergencias, páginas oficiales. La búsqueda de Google de Gemini no entra en el
-// nivel gratuito, así que los datos salen de aquí y el modelo no puede poner otros.
+// Las fuentes del guion: artículos de Wikipedia (gratis y sin clave) y, para emergencias, páginas oficiales. Lo demás de la web, si hay
+// clave, en tavily.mjs. Los datos salen de ahí y el modelo no puede poner otros.
 import { EnvHttpProxyAgent, fetch } from "undici";
 
 const red = new EnvHttpProxyAgent();
@@ -70,7 +70,7 @@ export async function oficiales(urls, busqueda, { letras = 6000, log = console.l
 }
 
 // De un artículo largo, el principio y los párrafos que más hablan de lo que se busca.
-function recorta(texto, busqueda, letras, minimo = 60) {
+export function recorta(texto, busqueda, letras, minimo = 60) {
   const parrafos = texto.split(/\n+/).filter((x) => x.length > minimo);
   const claves = busqueda.toLowerCase().split(/\W+/u).filter((x) => x.length > 3);
   const nota = (s, i) => (i < 4 ? 100 - i : 0) + claves.reduce((n, k) => n + Math.min(3, s.toLowerCase().split(k).length - 1), 0) + (/\d/.test(s) ? 1 : 0);

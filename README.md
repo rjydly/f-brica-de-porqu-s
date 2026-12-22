@@ -15,6 +15,9 @@ També es pot continuar fent servir a l'ordinador amb Claude Code, com abans: ai
    - `TELEGRAM_BOT_TOKEN` i `TELEGRAM_CHAT_ID`: per rebre cada vídeo en acabar, amb el text del post i, en un altre
      missatge, l'informe. Serveixen els mateixos que a Oops History. Sense ells, l'execució t'avisa i el vídeo queda a
      la seva pàgina, a *Artifacts* (14 dies).
+   - `TAVILY_API_KEY` (opcional): la cerca web. Crea la clau a <https://app.tavily.com>, sense targeta: 1.000 cerques
+     gratis al mes, i cada vídeo en fa com a molt cinc. Serveix per saber què és viral aquesta setmana i per trobar dades
+     que la Viquipèdia no té. Sense la clau, tot funciona com abans.
 3. **Prova-ho:** *Actions → Vídeo diari → Run workflow*, amb el mode `prova`. Comprova la clau i renderitza l'exemple
    sense gastar quota. Després, el mode `video`, amb una idea si vols.
 
@@ -31,7 +34,7 @@ El que es fa a cada xarxa està escrit a `temas/`: quins temes, quina forma té 
 - **`temas/instagram.md`: coses que envies a un amic.** Surt de l'anàlisi dels sis reels més vistos del canal de referència.
   Alterna sis formats, segons la línia `Torn:` del fitxer: **A** el perquè social («Why does the ugly
   guy get more dates than you?»), el principal; **B** el truc; **C** el tutorial de broma; **D** la comparació absurda; **E**
-  l'actualitat, que tria entre el més llegit ahir a la Viquipèdia; **F** l'apocalipsi. Per demanar-ne un, posa la lletra davant de la idea a
+  l'actualitat, que tria entre el més llegit ahir a la Viquipèdia i el que és viral a la web; **F** l'apocalipsi. Per demanar-ne un, posa la lletra davant de la idea a
   *Run workflow* («A: why does the ugly guy get more dates»), i separa amb `|` per fer-ne uns quants seguits. Canvia l'ordre, els noms o les paraules i ho segueix.
 
 Els consells d'emergència han de sortir d'una font (Wikipedia o pàgines oficials com ready.gov, weather.gov, cdc.gov o
