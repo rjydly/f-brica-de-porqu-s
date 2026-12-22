@@ -1,0 +1,69 @@
+{
+  "titulo": "POWER LINE ON CAR? NEVER STEP OUT",
+  "idioma": "en",
+  "estilo": "viva",
+  "subtitulos": "arriba",
+  "frases": [
+    {
+      "dice": "A power line falls on your car.",
+      "resalta": "falls",
+      "gancho": true
+    },
+    {
+      "dice": "Never step out, even if it looks dead.",
+      "resalta": "Never",
+      "gancho": true
+    },
+    {
+      "dice": "And almost everyone forgets one person.",
+      "resalta": "person",
+      "gancho": true
+    },
+    {
+      "dice": "Getting out feels smart, until you see the electricity.",
+      "resalta": "electricity"
+    },
+    {
+      "dice": "Neighborhood power lines carry 4,000 to 34,500 volts, far above a 120 volt outlet.",
+      "resalta": "34,500"
+    },
+    {
+      "dice": "The metal car turns live, so touching the car and ground makes you the path.",
+      "resalta": "path"
+    },
+    {
+      "dice": "Voltage spreads at least 35 feet out, about 3 car lengths, farther when wet.",
+      "resalta": "spreads"
+    },
+    {
+      "dice": "It fades with distance, so one step bridges two voltages and can stop your heart.",
+      "resalta": "heart"
+    },
+    {
+      "dice": "Stay inside and call 911.",
+      "resalta": "Stay"
+    },
+    {
+      "dice": "Only if fire starts, jump clear without touching metal, land feet together, and shuffle without lifting them.",
+      "resalta": "shuffle"
+    },
+    {
+      "dice": "Even a quiet wire can come back live in seconds.",
+      "resalta": "seconds"
+    },
+    {
+      "dice": "That forgotten person is someone you love, so yell stop before they become the second victim.",
+      "resalta": "victim"
+    },
+    {
+      "dice": "Send this to someone who unbuckles before the car even stops.",
+      "resalta": "unbuckles"
+    }
+  ],
+  "portada": {
+    "titular": "*Live wire* on your car? *Never step out*"
+  },
+  "voz": {
+    "idioma": "en"
+  }
+}

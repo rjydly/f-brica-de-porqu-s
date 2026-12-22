@@ -1,0 +1,80 @@
+{
+  "idea": "",
+  "red": "youtube",
+  "creado": "2026-12-22",
+  "hechos": [
+    "tema",
+    "guion",
+    "voz"
+  ],
+  "intentos": 1,
+  "notas": [],
+  "uso": [
+    {
+      "etapa": "tema",
+      "modelo": "gemini-4-helium",
+      "entrada": 7839,
+      "salida": 694,
+      "piensa": 16224,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "guion",
+      "modelo": "gemini-4-helium",
+      "entrada": 39148,
+      "salida": 3503,
+      "piensa": 18805,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "guion · repaso",
+      "modelo": "gemini-4-helium",
+      "entrada": 61675,
+      "salida": 3611,
+      "piensa": 10733,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "voz",
+      "modelo": "gemini-3.8-flash-tts",
+      "entrada": 194,
+      "salida": 1297,
+      "piensa": 0,
+      "fin": "STOP"
+    }
+  ],
+  "pregunta": "POWER LINE ON CAR? NEVER STEP OUT",
+  "titulo": "POWER LINE ON CAR? NEVER STEP OUT",
+  "busquedas": [
+    {
+      "idioma": "en",
+      "texto": "Earth potential rise"
+    },
+    {
+      "idioma": "en",
+      "texto": "Electrical injury"
+    },
+    {
+      "idioma": "en",
+      "texto": "Overhead power line"
+    },
+    {
+      "idioma": "es",
+      "texto": "Electrocución"
+    }
+  ],
+  "paginas": [
+    "https://www.ready.gov/power-outages",
+    "https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/power-outage.html",
+    "https://www.weather.gov/safety/wind",
+    "https://medlineplus.gov/electricalinjuries.html",
+    "https://www.cdc.gov/disasters/poweroutage/needtoknow.html"
+  ],
+  "web": [
+    "downed power line on car stay inside jump feet together shuffle 35 feet ESFI",
+    "downed power line car rubber tires myth step potential voltage gradient official advice",
+    "overhead distribution power line typical voltage US lethal amps electric shock"
+  ],
+  "dudas": false,
+  "error": "plan: ningún modelo ha respondido.\ngemini-4-helium: HTTP 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aist (cuota de hoy agotada · GenerateRequestsPerDayPerProjectPerModel-FreeTier: 20)"
+}
