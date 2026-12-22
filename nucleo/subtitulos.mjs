@@ -82,6 +82,7 @@ function marca(c, s, u, S) {
 // Si lo que hay detrás del texto es claro (un cielo de día, una pantalla blanca), una franja oscura y suave debajo:
 // más opaca cuanto más claro es el fondo, así no aparece de golpe. Sobre fondos oscuros no se dibuja.
 function velo(c, sitios, S, dt) {
+  if (S.velo === false) return; // el estilo no la quiere: la letra se lee por su contorno
   if (luminancia(S.color) < 0.5) return; // letra oscura: ya se lee sobre lo claro
   const x0 = Math.min(...sitios.map((s) => s.x)) - S.tam * 0.55, x1 = Math.max(...sitios.map((s) => s.x + s.w)) + S.tam * 0.55;
   const y0 = Math.min(...sitios.map((s) => s.y)) - S.tam * 0.75, y1 = Math.max(...sitios.map((s) => s.y)) + S.tam * 0.75;
