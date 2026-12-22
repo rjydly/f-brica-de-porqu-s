@@ -14,7 +14,15 @@ runs:
         cache-dependency-path: automatico/requirements.txt
     - shell: bash
       run: |
-        command -v ffmpeg >/dev/null || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+        # De vegades el servidor d'Ubuntu va lentíssim: tres minuts per intent (el que ja s'ha baixat es conserva) i, si no, un altre servidor
+        baixa() { sudo timeout 90 apt-get update -q && sudo timeout 180 apt-get install -y -q -d ffmpeg; }
+        if ! command -v ffmpeg >/dev/null; then
+          baixa || {
+            sudo sed -i -E 's#https?://azure\.archive\.ubuntu\.com#http://archive.ubuntu.com#g' $(ls /etc/apt/apt-mirrors.txt /etc/apt/sources.list /etc/apt/sources.list.d/* 2>/dev/null)
+            baixa || baixa
+          }
+          sudo apt-get install -y -q ffmpeg
+        fi
         npm ci
         pip install -r automatico/requirements.txt
     - uses: actions/cache@v4
