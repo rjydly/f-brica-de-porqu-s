@@ -76,9 +76,10 @@ createServer((req, res) => {
       return manda({ results: [1, 2, 3].map((i) => ({ title: `Página ${i}`, url: `https://ejemplo${i}.org/${encodeURIComponent(q.query)}`, content: "un resumen", raw_content: q.include_raw_content ? `La cáscara del maíz de palomitas aguanta el vapor hasta que revienta, dice la página ${i}. `.repeat(8) : null })) });
     }
     if (req.headers["x-goog-api-key"] !== "falsa") return manda({ error: { message: "API key not valid" } }, 400);
-    if (req.url.startsWith("/models?")) return manda({ models: ["gemini-4-hydrogen", "gemini-helium", "gemini-3.8-flash-tts"].map((x) => ({ name: `models/${x}`, outputTokenLimit: 65536, supportedGenerationMethods: ["generateContent"] })) });
+    if (req.url.startsWith("/models?")) return manda({ models: ["gemini-4-hydrogen", "gemini-helium", "gemini-3.8-flash-lite-tts", "gemini-3.8-flash-tts"].map((x) => ({ name: `models/${x}`, outputTokenLimit: 65536, supportedGenerationMethods: ["generateContent"] })) });
     const modelo = /models\/(.+):/.exec(req.url)[1], j = JSON.parse(b);
     if (modelo.endsWith("tts") && (JSON.stringify(j.contents[0].parts) !== JSON.stringify([{ text: g.frases.map((x) => x.dice).join(" ") }]) || !b.includes('"voiceName":"Puck"'))) return manda({ error: { message: "la voz solo lleva el texto, con Puck" } }, 400);
+    if (modelo.endsWith("tts") && vez("voz") <= 2) return manda({ error: { message: "The model is overloaded." } }, 503); // hay que esperarla
     if (modelo.endsWith("tts")) return manda({ candidates: [{ content: { parts: [{ inlineData: { mimeType: "audio/wav", data: readFileSync(join(EJ, "voz", "voz.wav")).toString("base64") } }] }, finishReason: "STOP" }], usageMetadata: { promptTokenCount: 200, candidatesTokenCount: 1500 } });
     for (const [i, x] of j.contents.entries()) if (x.role !== (i % 2 ? "model" : "user")) return manda({ error: { message: "turnos mal puestos" } }, 400);
     const n = vez("llamadas");

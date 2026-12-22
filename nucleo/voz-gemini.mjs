@@ -18,13 +18,12 @@ export async function toma(dir, dichos, a, firma, log = () => {}, gemini = null)
   const voz = a.gemini || VOZ, idioma = a.idioma || "es", tono = a.tono || ""; // solo el texto, sin instrucciones de estilo, como en Oops History
   const dirVoz = join(dir, "voz"), wav = join(dirVoz, "toma.wav");
   mkdirSync(dirVoz, { recursive: true });
-  const palabras = dichos.flatMap(palabrasDe), probados = [];
+  const palabras = dichos.flatMap(palabrasDe);
   let mejor = null;
-  for (let i = 0; i < 2 && !(mejor?.coinciden >= 0.75); i++) { // si se come palabras o dice otras, otra toma
+  for (let i = 0; i < 3 && !(mejor?.coinciden >= 0.75); i++) { // si se come palabras o dice otras, otra toma
     let r;
-    try { r = await g.habla(dichos.join(" "), { voz, tono, salta: probados }); }
+    try { r = await g.habla(dichos.join(" "), { voz, tono }); }
     catch (err) { if (mejor) break; throw err; }
-    probados.push(r.modelo);
     const crudo = join(dirVoz, "crudo.wav"), entra = join(dirVoz, "entra.json"), sale = join(dirVoz, "sale.json");
     guarda(crudo, r);
     json.escribe(entra, { idioma, palabras });

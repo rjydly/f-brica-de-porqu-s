@@ -78,7 +78,7 @@ try {
   corre("A: por qué explotan las palomitas", "--nuevo", "--hasta", "voz"); // un formato que no exige fuentes: Wikipedia puede no contestar
   const nombre = readdirSync(join(CASA, "videos")).find((x) => !antes.includes(x) && x !== "cola.json"), dir = join(CASA, "videos", nombre);
   assert.equal(json.lee(join(dir, "guion.json")).frases.length, 12);
-  assert.equal(json.lee(join(dir, "voz", "toma.json")).motor, "gemini");
+  assert.deepEqual(["motor", "modelo"].map((k) => json.lee(join(dir, "voz", "toma.json"))[k]), ["gemini", "gemini-3.8-flash-tts"], "la voz espera a su modelo");
   assert.match(readFileSync(join(dir, "idea.md"), "utf8"), /https:\/\/ejemplo2\.org\//, "las páginas de la web son fuentes del guion");
   rmSync(join(dir, "voz", "voz.wav")); // lo que no se guarda en el repositorio
   corre("--hasta", "escenas");

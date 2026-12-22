@@ -5,7 +5,7 @@ import { basename, dirname, join } from "node:path";
 import { CASA, Parada, config, ff, hoy, json, para, secretos, sinTildes } from "../nucleo/base.mjs";
 import { normal } from "../nucleo/voz-viva.js";
 import { aparte, fabrica, separa, vigila } from "../automatico/archivos.mjs";
-import { Gemini } from "../automatico/gemini.mjs";
+import { Gemini, MODELO_VOZ } from "../automatico/gemini.mjs";
 import * as P from "../automatico/prompts.mjs";
 import * as telegram from "../automatico/telegram.mjs";
 import { referente } from "../automatico/referente.mjs";
@@ -27,7 +27,7 @@ La idea puede empezar por la letra de un formato de temas/: «A: por qué...»; 
 Varias ideas, separadas por |: se apuntan en videos/cola.json y se hacen una detrás de otra. Si se acaba la cuota, las que
 queden esperan ahí a la siguiente vez. --pendientes: termina lo que haya a medias y la cola, y nada más.
 --hasta: se para después de ese paso; la siguiente vez sigue desde ahí.
---muestra: no gasta cuota; mira la clave, hace el render del vídeo de ejemplo y lo manda.
+--muestra: no gasta cuota; mira las claves, hace el render del vídeo de ejemplo y manda el resultado por Telegram.
 Con TAVILY_API_KEY (gratis: https://app.tavily.com), además busca en la web.
 Se ajusta con variables: XARXA, REFERENT, IDIOMA, ESTILO, NICHO, CIERRE, EFECTOS, RONDAS, GEMINI_VOZ, GEMINI_MODELOS, GEMINI_PENSAMIENTO,
 GEMINI_LLAMADAS (README.md).
@@ -248,15 +248,10 @@ ${r.frases.map((x) => x.dice.trim()).join(" ")}
 
   // ---------------------------------------------------------------- 2 · la voz
   async voz() {
-    const g = json.lee(this.ruta("guion.json")), motor = process.env.VOZ_MOTOR || "gemini";
+    const g = json.lee(this.ruta("guion.json")), motor = "gemini"; // siempre: si no responde, el vídeo espera
     g.voz = { ...(g.voz || {}), idioma: this.idioma, ...(process.env.GEMINI_VOZ ? { gemini: process.env.GEMINI_VOZ } : {}), ...(process.env.GEMINI_TONO ? { tono: process.env.GEMINI_TONO } : {}) };
     json.escribe(this.ruta("guion.json"), g);
-    try { await voz({ libres: [this.dir], marcas: { motor } }, { gemini: this.g }); }
-    catch (err) {
-      if (motor === "kokoro") throw err;
-      this.nota(`La veu de Gemini ha fallat (${String(err.message).slice(0, 200)}); parla Kokoro.`);
-      await voz({ libres: [this.dir], marcas: { motor: "kokoro" } });
-    }
+    await voz({ libres: [this.dir], marcas: { motor } }, { gemini: this.g });
     ff(["-i", this.ruta("voz", "voz.wav"), "-c:a", "libmp3lame", "-b:a", "128k", this.ruta("voz", "voz.mp3")]); // la que se guarda en el repositorio
   }
 
@@ -535,7 +530,7 @@ async function muestra() {
   const lineas = ["✓ Prova de la Fábrica de Porqués: el motor funciona."];
   if (process.env.GEMINI_API_KEY) {
     const g = new Gemini(process.env.GEMINI_API_KEY), nombres = async (x) => (await g.elige(x)).map((m) => m.name.split("/").pop()).join(", ");
-    lineas.push(`La clau de Gemini va bé. Text: ${await nombres(g.modelos)}. Veu: ${await nombres(g.modelosVoz)}.`);
+    lineas.push(`La clau de Gemini va bé. Text: ${await nombres(g.modelos)}. Veu: ${await nombres([MODELO_VOZ])}.`);
   } else lineas.push("Falta el secret GEMINI_API_KEY: sense ell no es poden fer vídeos nous.");
   if (hayWeb()) {
     let falla = "";
@@ -549,5 +544,5 @@ async function muestra() {
   lineas.push(`Vídeo d'exemple: ${(statSync(mp4).size / 1e6).toFixed(1)} MB.`);
   console.log(`\n${lineas.join("\n")}`);
   if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, lineas.join("  \n") + "\n");
-  await telegram.video(mp4, lineas.join("\n"));
+  await telegram.mensaje(lineas.join("\n")); // el vídeo de ejemplo no se manda: su voz no es la de los vídeos
 }

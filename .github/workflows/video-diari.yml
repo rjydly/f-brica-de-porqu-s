@@ -74,11 +74,9 @@ jobs:
           CIERRE: ${{ vars.CIERRE }}
           EFECTOS: ${{ vars.EFECTOS }}
           RONDAS: ${{ vars.RONDAS }}
-          VOZ_MOTOR: ${{ vars.VOZ_MOTOR }}
           GEMINI_VOZ: ${{ vars.GEMINI_VOZ }}
           GEMINI_TONO: ${{ vars.GEMINI_TONO }}
           GEMINI_MODELOS: ${{ vars.GEMINI_MODELOS }}
-          GEMINI_MODELOS_VOZ: ${{ vars.GEMINI_MODELOS_VOZ }}
           GEMINI_PENSAMIENTO: ${{ vars.GEMINI_PENSAMIENTO }}
           GEMINI_LLAMADAS: ${{ vars.GEMINI_LLAMADAS }}
           GEMINI_RPM: ${{ vars.GEMINI_RPM }}
