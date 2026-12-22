@@ -77,6 +77,7 @@ jobs:
           GEMINI_VOZ: ${{ vars.GEMINI_VOZ }}
           GEMINI_TONO: ${{ vars.GEMINI_TONO }}
           GEMINI_MODELOS: ${{ vars.GEMINI_MODELOS }}
+          GEMINI_MODELOS_DIBUJO: ${{ vars.GEMINI_MODELOS_DIBUJO }}
           GEMINI_PENSAMIENTO: ${{ vars.GEMINI_PENSAMIENTO }}
           GEMINI_LLAMADAS: ${{ vars.GEMINI_LLAMADAS }}
           GEMINI_RPM: ${{ vars.GEMINI_RPM }}

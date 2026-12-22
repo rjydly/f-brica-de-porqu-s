@@ -133,12 +133,12 @@ function redDe(marcas) {
   return red;
 }
 
-// El último vídeo que se quedó a medias, si no se ha intentado ya demasiadas veces.
+// El vídeo que se quedó a medias, si no se ha intentado ya demasiadas veces.
 function todos() {
   if (!existsSync(VIDEOS)) return [];
   return readdirSync(VIDEOS).sort().map((x) => join(VIDEOS, x)).filter((d) => existsSync(join(d, "auto.json"))).map((dir) => ({ dir, estado: json.lee(join(dir, "auto.json")) }));
 }
-const aMedias = (red, vistos = new Set()) => todos().filter(({ dir, estado }) => !vistos.has(dir) && (!red || (estado.red || "youtube") === red) && !estado.hechos.includes("render") && estado.intentos < INTENTOS).pop();
+const aMedias = (red, vistos = new Set()) => todos().filter(({ dir, estado }) => !vistos.has(dir) && (!red || (estado.red || "youtube") === red) && !estado.hechos.includes("render") && estado.intentos < INTENTOS)[0]; // el más antiguo primero
 const hechosAntes = () => {
   const limite = Date.now() - DIAS_SIN_REPETIR * 864e5;
   return ["Oil fire? Never use water (el ejemplo)", ...todos().filter(({ estado }) => Date.parse(estado.creado) > limite && estado.pregunta).map(({ estado }) => [estado.titulo, estado.pregunta].filter(Boolean).join(" · "))];
@@ -260,7 +260,7 @@ ${r.frases.map((x) => x.dice.trim()).join(" ")}
   chat() {
     if (!this.chatDibujo) {
       if (!existsSync(this.ruta("voz", "voz.wav"))) ff(["-i", this.ruta("voz", "voz.mp3"), "-ar", "48000", "-ac", "1", this.ruta("voz", "voz.wav")]);
-      this.chatDibujo = this.g.chat(P.sistemaDibujo(this));
+      this.chatDibujo = this.g.chat(P.sistemaDibujo(this), this.g.modelosDibujo);
       this.delante = [P.encargo(this.dir), ...(existsSync(this.ruta("escenas.json")) ? [P.yaHecho(this.dir)] : [])];
     }
     return this.chatDibujo;
@@ -269,12 +269,12 @@ ${r.frases.map((x) => x.dice.trim()).join(" ")}
   // Pide archivos y los guarda. Si la respuesta se corta por el límite de salida, sigue en otro mensaje.
   // Devuelve { rutas, errores } (errores: lo que no se ha guardado y por qué).
   // repaso: es opcional (no espera a un modelo saturado) y no acepta un archivo que vuelve recortado.
-  async archivos(etapa, partes, permite, { repaso = false } = {}) {
+  async archivos(etapa, partes, permite, { repaso = false, modelos } = {}) {
     const chat = this.chat(), errores = [], rutas = [], completos = new Map();
     let pide = [...(this.delante || []), ...[].concat(partes)];
     for (let i = 0; i < 4; i++) {
       if (this.g.quedan() <= 0) para(`Se han gastado las ${this.g.tope} peticiones de esta vez (GEMINI_LLAMADAS).`);
-      const r = await chat.di(i ? `${etapa} · sigue` : etapa, pide, { opcional: repaso });
+      const r = await chat.di(i ? `${etapa} · sigue` : etapa, pide, { opcional: repaso, ...(modelos ? { modelos } : {}) });
       this.delante = null;
       const { archivos, aMedias } = separa(r.texto, r);
       for (const [k, x] of archivos) completos.set(ruta(k), x);
@@ -437,18 +437,19 @@ ${r.frases.map((x) => x.dice.trim()).join(" ")}
 
   async efectos() {
     if (/^(no|0|false)$/i.test(process.env.EFECTOS || "")) return;
-    const permite = (r) => r === "efectos.js";
+    const permite = (r) => r === "efectos.js", modelos = this.g.modelos; // los sonidos no son dibujo: vale cualquiera
     try {
-      let r = await this.archivos("efectos", P.pideEfectos(), permite);
+      let r = await this.archivos("efectos", P.pideEfectos(), permite, { modelos });
       for (let i = 0; ; i++) {
         const m = r.errores.length || !r.rutas.length ? { ok: false, errores: r.errores[0]?.error || "Falta efectos.js" } : await fabrica("efectos", this.dir);
         const avisos = m.ok ? m.salida.split("\n").filter((l) => /^Más de 2 s sin|^  aviso:/.test(l)) : [];
         if (m.ok && (i || avisos.length < 2)) return;
         if (i >= 2) throw new Error(m.errores.slice(-300));
-        r = await this.archivos("efectos · arreglo", P.pideArreglo([{ archivo: "efectos.js", error: m.ok ? avisos.join("\n") : (m.errores || m.salida).trim().split("\n").slice(0, 12).join("\n") }]), permite);
+        r = await this.archivos("efectos · arreglo", P.pideArreglo([{ archivo: "efectos.js", error: m.ok ? avisos.join("\n") : (m.errores || m.salida).trim().split("\n").slice(0, 12).join("\n") }]), permite, { modelos });
         if (m.ok && !r.rutas.length && !r.errores.length) return; // los avisos no son un error
       }
     } catch (err) {
+      if (err.ajeno) throw err; // mejor mañana con sonidos que hoy sin ellos
       rmSync(this.ruta("efectos.js"), { force: true });
       this.nota(`Sense efectes de so: ${String(err.message).trim().split("\n").pop().slice(0, 200)}`);
     }
@@ -530,7 +531,7 @@ async function muestra() {
   const lineas = ["✓ Prova de la Fábrica de Porqués: el motor funciona."];
   if (process.env.GEMINI_API_KEY) {
     const g = new Gemini(process.env.GEMINI_API_KEY), nombres = async (x) => (await g.elige(x)).map((m) => m.name.split("/").pop()).join(", ");
-    lineas.push(`La clau de Gemini va bé. Text: ${await nombres(g.modelos)}. Veu: ${await nombres([MODELO_VOZ])}.`);
+    lineas.push(`La clau de Gemini va bé. Text: ${await nombres(g.modelos)}. Dibuix: ${await nombres(g.modelosDibujo)}. Veu: ${await nombres([MODELO_VOZ])}.`);
   } else lineas.push("Falta el secret GEMINI_API_KEY: sense ell no es poden fer vídeos nous.");
   if (hayWeb()) {
     let falla = "";
