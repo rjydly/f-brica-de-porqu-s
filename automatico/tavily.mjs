@@ -9,7 +9,7 @@ const FUERA = ["reddit.com", "quora.com", "facebook.com", "instagram.com", "tikt
 export const hayWeb = () => !!process.env.TAVILY_API_KEY;
 
 // Una búsqueda (un crédito). tiempo (day, week, month, year): solo lo publicado en ese tiempo. Devuelve [{ titulo, url, resumen, texto, fecha }], o nada si falla.
-async function busca(query, { noticias = false, tiempo, max = 5, entero = false, log = console.log } = {}) {
+async function busca(query, { noticias = false, tiempo, max = 5, entero = false, letras = 200, log = console.log } = {}) {
   if (!hayWeb()) return [];
   try {
     const r = await fetch(`${process.env.TAVILY_API_BASE || "https://api.tavily.com"}/search`, {
@@ -18,7 +18,7 @@ async function busca(query, { noticias = false, tiempo, max = 5, entero = false,
       body: JSON.stringify({ query: String(query).slice(0, 380), topic: noticias ? "news" : "general", search_depth: "basic", max_results: max, safe_search: true, include_published_date: true, ...(tiempo ? { time_range: tiempo, filter_by_published_date: true } : {}), include_raw_content: entero ? "text" : false, exclude_domains: FUERA }),
     });
     if (!r.ok) { log(`[web] «${query}»: HTTP ${r.status}${{ 401: " (la clave no vale)", 429: " (demasiadas seguidas)", 432: " (créditos del mes agotados)", 433: " (límite de gasto)", 434: " (sin sitio ahora mismo)" }[r.status] || ""}`); return []; }
-    return ((await r.json()).results || []).filter((x) => /^https:\/\//.test(x.url)).map((x) => ({ titulo: linea(x.title, 140), url: x.url, resumen: linea(x.content, 260), texto: x.raw_content || x.content || "", fecha: linea(x.published_date, 30) }));
+    return ((await r.json()).results || []).filter((x) => /^https:\/\//.test(x.url)).map((x) => ({ titulo: linea(x.title, 140), url: x.url, resumen: linea(x.content, letras), texto: x.raw_content || x.content || "", fecha: linea(x.published_date, 30) }));
   } catch (err) { log(`[web] «${query}»: ${err.cause?.code || err.message}`); return []; }
 }
 const linea = (s, n) => String(s || "").replace(/\s+/g, " ").trim().slice(0, n);
@@ -26,8 +26,8 @@ const linea = (s, n) => String(s || "").replace(/\s+/g, " ").trim().slice(0, n);
 // De qué habla la gente esta semana, en titulares. Dos créditos.
 export async function viral(op = {}) {
   const l = [
-    ...await busca("most viral trend everyone is talking about this week internet movies games science", { ...op, tiempo: "week", max: 10 }),
-    ...await busca("viral this week everyone is searching new movie series game launch space event", { ...op, noticias: true, tiempo: "week", max: 10 }),
+    ...await busca("viral trends and memes this week explained: what everyone is talking about", { ...op, tiempo: "week", max: 8, letras: 900 }),
+    ...await busca("everyone is watching: record-breaking new movie, series finale or trailer this week", { ...op, noticias: true, tiempo: "week", max: 12 }),
   ];
   return l.filter((x, i) => l.findIndex((y) => y.url === x.url) === i);
 }
