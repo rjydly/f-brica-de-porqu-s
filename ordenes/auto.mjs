@@ -11,12 +11,13 @@ import * as telegram from "../automatico/telegram.mjs";
 import { referente } from "../automatico/referente.mjs";
 import { hayWeb, paginas, viral } from "../automatico/tavily.mjs";
 import { actualidad, fuentes, oficiales, recorta } from "../automatico/wikipedia.mjs";
+import { INTENTOS, diaCuota, toca } from "../automatico/toca.mjs";
 import { corre as guion } from "./guion.mjs";
 import { creaVideo } from "./nuevo.mjs";
 import { corre as voz } from "./voz.mjs";
 
 export const ayuda = `
-node fabrica.mjs auto ["la idea"] [--red youtube|instagram] [--nuevo] [--pendientes] [--hasta guion|voz|dibujo] [--publicable <video>] [--muestra]
+node fabrica.mjs auto ["la idea"] [--red youtube|instagram] [--nuevo] [--pendientes] [--diario] [--hasta guion|voz|dibujo] [--publicable <video>] [--muestra]
 
 Hace un vídeo entero sin preguntar nada: tema, guion con fuentes, voz, dibujos, revisión, efectos y render. Queda en
 salida/<video>/ y, si hay TELEGRAM_BOT_TOKEN y TELEGRAM_CHAT_ID, lo manda por Telegram con su informe.
@@ -26,6 +27,7 @@ elige un tema que no se haya hecho. --red: para qué red es (sus temas, en temas
 La idea puede empezar por la letra de un formato de temas/: «A: por qué...»; con la letra sola, el tema lo elige él.
 Varias ideas, separadas por |: se apuntan en videos/cola.json y se hacen una detrás de otra. Si se acaba la cuota, las que
 queden esperan ahí a la siguiente vez. --pendientes: termina lo que haya a medias y la cola, y nada más.
+--diario: lo que toque a esta hora (lo pendiente y el vídeo de hoy de cada red); es lo que se lanza cada hora.
 --hasta: se para después de ese paso; la siguiente vez sigue desde ahí.
 --publicable <video>: vuelve a hacer el render de un vídeo terminado y lo deja en salida/, listo para «publica».
 --muestra: no gasta cuota; mira las claves, hace el render del vídeo de ejemplo y manda el resultado por Telegram.
@@ -35,8 +37,8 @@ GEMINI_LLAMADAS (README.md).
 `;
 
 const PASOS = ["tema", "guion", "voz", "plan", "escenas", "repaso", "efectos", "render"];
-const DIAS_SIN_REPETIR = 120, INTENTOS = 4, POR_TANDA = 3;
-const VIDEOS = join(CASA, "videos"), COLA = join(VIDEOS, "cola.json");
+const DIAS_SIN_REPETIR = 120, POR_TANDA = 3;
+const VIDEOS = join(CASA, "videos"), COLA = join(VIDEOS, "cola.json"), ESTADO = join(VIDEOS, "estat.json");
 const CIERRE = "«Envíaselo a quien...» (en inglés, «Send this to someone who...»), adaptado al tema, en una frase corta con algo de humor.";
 
 export async function corre({ libres, marcas }) {
@@ -49,6 +51,7 @@ export async function corre({ libres, marcas }) {
   const red = redDe(marcas), ideas = idea.split("|").map((x) => x.trim()).filter(Boolean);
   for (const x of ideas) nuevo(red, x); // si una pide un formato que no existe, se dice antes de empezar
   if (ideas.length > 1) json.escribe(COLA, [...cola(), ...ideas.map((x) => ({ red, idea: x }))]);
+  if (marcas.diario) return diario(g);
   if (ideas.length > 1 || marcas.pendientes) return pendientes(g);
   return hace(g, (!idea && !marcas.nuevo && (aMedias(red) || deCola(red))) || nuevo(red, idea), marcas);
 }
@@ -70,14 +73,14 @@ async function publicable(dir) {
 }
 
 // Lo que está a medias y la cola, de cualquier red, hasta acabar o hasta que Gemini no dé para más.
-async function pendientes(g) {
+async function pendientes(g, marcas = {}) {
   const vistos = new Set();
   let fallo = null;
   for (;;) {
     const v = aMedias(null, vistos) || deCola(null, vistos);
     if (!v) break;
     vistos.add(v.dir || v.cola.idea);
-    try { await hace(g.otro(), v, {}); } catch (err) {
+    try { await hace(g.otro(), v, marcas); } catch (err) {
       fallo = err;
       if (v.dir) vistos.add(v.dir);
       if (err.ajeno) break;
@@ -87,17 +90,35 @@ async function pendientes(g) {
   if (!vistos.size) console.log("No hay nada pendiente.");
 }
 
+// Lo que toca a esta hora: lo pendiente y el vídeo de hoy de cada red. Se llama cada hora; si Gemini no da para más, a la siguiente.
+async function diario(g) {
+  const estado = () => (existsSync(ESTADO) ? json.lee(ESTADO) : {}), hoyEs = diaCuota();
+  const marcas = { avisado: () => estado().avisado === hoyEs }; // que queda a medias se dice una vez al día, no cada hora
+  try {
+    const x = toca(VIDEOS);
+    console.log(x.porque);
+    if (x.pendiente) await pendientes(g, marcas);
+    for (const red of x.nuevas) await hace(g.otro(), nuevo(red, ""), marcas);
+  } catch (err) {
+    if (!err.ajeno) throw err;
+    json.escribe(ESTADO, { ...estado(), avisado: hoyEs, ...(err.cuota ? { sinCuota: hoyEs } : {}) });
+  }
+}
+
 // Un vídeo por empezar. La idea puede traer delante la letra de su formato.
 function nuevo(red, idea) {
   const [, formato, resto] = /^([A-Z])(?::\s*(.*))?$/s.exec(idea) || [];
   if (formato && !P.formatos(red).todos.has(formato)) para(`${P.REDES[red]} no tiene el formato ${formato} (temas/${red}.md).`);
-  return { dir: null, estado: { idea: formato ? resto || "" : idea, ...(formato ? { formato } : {}), red, creado: hoy(), hechos: [], intentos: 0, notas: [], uso: [] } };
+  return { dir: null, estado: { idea: formato ? resto || "" : idea, ...(formato ? { formato } : {}), red, creado: hoy(), dia: diaCuota(), hechos: [], intentos: 0, notas: [], uso: [] } };
 }
 
 const cola = () => (existsSync(COLA) ? json.lee(COLA) : []);
 const deCola = (red, vistos = new Set()) => {
   const x = cola().find((y) => (!red || y.red === red) && !vistos.has(y.idea));
-  return x && { ...nuevo(x.red, x.idea), cola: x };
+  if (!x) return;
+  const v = nuevo(x.red, x.idea);
+  v.estado.deCola = true; // no cuenta como el vídeo del día
+  return { ...v, cola: x };
 };
 // Sale de la cola cuando ya tiene su carpeta (desde ahí la sigue aMedias) o cuando ha fallado demasiadas veces.
 function quitaDeCola(x) {
@@ -131,7 +152,7 @@ async function hace(g, v, marcas) {
     t.guarda();
     const queda = t.dir ? e.intentos < INTENTOS : v.cola && err.ajeno;
     t.informe(`${err.ajeno ? "⏸ El vídeo queda a mitges." : "✗ El vídeo no ha sortit."}\n${e.error}\n${queda ? "El que ja està fet queda desat: la pròxima execució continua des d'aquí." : ""}`);
-    await telegram.mensaje(t.resumen);
+    if (!(err.ajeno && marcas.avisado?.())) await telegram.mensaje(t.resumen);
     throw err instanceof Parada ? err : Object.assign(new Parada(e.error), { cause: err, stack: err.stack });
   }
   delete e.error;

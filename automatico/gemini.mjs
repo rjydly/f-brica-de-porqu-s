@@ -27,7 +27,7 @@ const llano = (s) => String(s).toLowerCase().replace(/^models\//, "").replace(/[
 const espera = (ms) => new Promise((r) => setTimeout(r, ms * Number(process.env.GEMINI_ESPERA ?? 1)));
 
 // Un fallo que se arregla cambiando de modelo.
-class Falla extends Error { constructor(m, saturado = false) { super(m); this.saturado = saturado; } }
+class Falla extends Error { constructor(m, saturado = false, cuota = false) { super(m); this.saturado = saturado; this.cuota = cuota; } }
 // Si todos los modelos están saturados (5xx o sin conexión), cuánto se espera antes de volver a empezar por el primero.
 // Cada vuelta gasta una petición por modelo, y solo hay 20 al día: pocas vueltas y largas.
 const ESPERAS = [120, 300, 600, 1200, 1800];
@@ -134,7 +134,7 @@ export class Gemini {
       }
       const que = `${nombre}: HTTP ${r.status} ${mensaje(r.texto)}`;
       if (r.status === 429) {
-        if (/PerDay|"?limit"?:\s*0\b/i.test(r.texto)) { this.agotados.add(nombre); throw new Falla(`${que} (cuota de hoy agotada${tope(r.texto)})`); }
+        if (/PerDay|"?limit"?:\s*0\b/i.test(r.texto)) { this.agotados.add(nombre); throw new Falla(`${que} (cuota de hoy agotada${tope(r.texto)})`, false, true); }
         const seg = Number(/"retryDelay":\s*"([\d.]+)s"/.exec(r.texto)?.[1]) || 60;
         if (intento >= 2 || seg > 300) throw new Falla(que + tope(r.texto), true);
         console.log(`[gemini] ${que}; espero ${Math.ceil(seg)} s`);
@@ -164,12 +164,14 @@ export class Gemini {
       const fallos = [], r = await this._ronda(etapa, op, fallos);
       if (r) return r;
       // la cuota agotada no se arregla esperando unos minutos; la saturación, sí
-      if (seg === null || !fallos.some((x) => x.saturado)) {
-        const cuota = (await this.elige(op.modelos || this.modelos)).every((m) => this.agotados.has(corto(m)));
+      const quedan = (await this.elige(op.modelos || this.modelos)).map(corto).filter((m) => !this.agotados.has(m)), cuota = !quedan.length;
+      // también cuenta el que esta vuelta ni se ha probado porque está descansando
+      const saturado = fallos.some((x) => x.saturado) || quedan.some((m) => this.saturados.get(m) > Date.now());
+      if (seg === null || cuota || !saturado) {
         // ajeno: no es culpa del vídeo; se sigue otro día, tantas veces como haga falta
-        throw Object.assign(new Parada(cuota ? "S'ha acabat la quota gratuïta de Gemini d'avui. Es renova a les 9 del matí (hora de Barcelona)." : `${etapa}: ningún modelo ha respondido.\n${fallos.map((x) => x.message).join("\n")}`), { cuota, ajeno: cuota || fallos.every((x) => x.saturado) });
+        throw Object.assign(new Parada(cuota ? "S'ha acabat la quota gratuïta de Gemini d'avui. Es renova a les 9 del matí (hora de Barcelona)." : `${etapa}: ningún modelo ha respondido.\n${fallos.map((x) => x.message).join("\n")}`), { cuota, ajeno: cuota || (saturado && fallos.every((x) => x.saturado || x.cuota)) });
       }
-      console.log(`[gemini] ${etapa}: todos los modelos saturados; espero ${seg} s y vuelvo a empezar`);
+      console.log(`[gemini] ${etapa}: los modelos que quedan están saturados; espero ${seg} s y vuelvo a empezar`);
       await espera(seg * 1000);
     }
   }

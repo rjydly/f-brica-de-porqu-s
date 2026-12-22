@@ -10,6 +10,7 @@ import { separa, vigila } from "../archivos.mjs";
 import * as P from "../prompts.mjs";
 import { lee as leeReferente } from "../referente.mjs";
 import { paginas as webPaginas, viral } from "../tavily.mjs";
+import { toca } from "../toca.mjs";
 import { aTexto, esOficial, masLeido } from "../wikipedia.mjs";
 
 // ---- lo pequeño
@@ -63,6 +64,10 @@ const puerto = 8790 + (process.pid % 100), env = { ...process.env, GEMINI_API_KE
     assert.match(va("--pendientes").stdout, /Sigo con/);
     [e, cola] = deja();
     assert.deepEqual([e.intentos, cola.length], [0, 1]);
+    const y = va("--diario");
+    assert.equal(y.status, 0, y.stdout + y.stderr);
+    assert.match(y.stdout, /hay vídeos pendientes[\s\S]*⏸/);
+    assert.deepEqual(toca(join(casa, "videos")).porque, "hoy ya no queda cuota de Gemini", "no se vuelve a llamar cada hora");
     assert.match(va("Z: no existe|A").stderr, /no tiene el formato Z/);
   } finally { f.kill(); }
 }
