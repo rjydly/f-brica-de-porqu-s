@@ -10,9 +10,9 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "video = vídeo nou (o continua el que va quedar a mitges) · prova = comprova la clau i renderitza l'exemple, sense gastar quota · pendents = acaba el que hi ha a mitges i la cua"
+        description: "video = vídeo nou (o continua el que va quedar a mitges) · prova = comprova la clau i renderitza l'exemple, sense gastar quota · pendents = acaba el que hi ha a mitges i la cua · publica = puja a les xarxes el vídeo que diguis a sota"
         type: choice
-        options: [video, prova, pendents]
+        options: [video, prova, pendents, publica]
         default: video
       xarxa:
         description: "Per a quina xarxa és (cada una té els seus temes, a temas/)"
@@ -21,6 +21,9 @@ on:
         default: youtube
       idea:
         description: "Idea o pregunta (opcional). Diverses, separades per | (les que no hi càpiguen avui queden a la cua). A Instagram pots posar davant la lletra del format: E | A: per què el lleig lliga més"
+        required: false
+      video:
+        description: "Només amb el mode «publica»: el nom de la carpeta de videos/, per exemple 2026-12-22-tornado-overpass"
         required: false
       nou:
         description: "Comença un vídeo nou encara que n'hi hagi un a mitges"
@@ -38,27 +41,29 @@ jobs:
   video:
     runs-on: ubuntu-latest
     timeout-minutes: 350
+    outputs:
+      publicable: ${{ steps.llest.outputs.publicable }}
     env:
       TE_CLAU: ${{ secrets.GEMINI_API_KEY != '' }}
       MODE: ${{ inputs.mode || (github.event.schedule == '13 8 * * *' && 'pendents') || 'video' }}
     steps:
       - name: Hi ha clau?
-        if: env.TE_CLAU != 'true' && env.MODE != 'prova'
+        if: env.TE_CLAU != 'true' && env.MODE != 'prova' && env.MODE != 'publica'
         run: |
           echo "::warning::Falta el secret GEMINI_API_KEY (Settings → Secrets and variables → Actions). És gratis: https://aistudio.google.com/apikey"
           [ "${{ github.event_name }}" = "schedule" ] || exit 1
 
       - uses: actions/checkout@v4
-        if: env.TE_CLAU == 'true' || env.MODE == 'prova'
+        if: env.TE_CLAU == 'true' || env.MODE == 'prova' || env.MODE == 'publica'
         with:
           persist-credentials: false # el codi que escriu Gemini s'executa en aquesta màquina: sense cap credencial a mà
 
       - uses: ./.github/actions/prepara
-        if: env.TE_CLAU == 'true' || env.MODE == 'prova'
+        if: env.TE_CLAU == 'true' || env.MODE == 'prova' || env.MODE == 'publica'
 
       - name: Fer el vídeo
         id: fes
-        if: env.TE_CLAU == 'true' || env.MODE == 'prova'
+        if: env.TE_CLAU == 'true' || env.MODE == 'prova' || env.MODE == 'publica'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
@@ -67,6 +72,7 @@ jobs:
           XARXA: ${{ inputs.xarxa || (github.event.schedule == '43 14 * * *' && 'instagram') || 'youtube' }}
           REFERENT: ${{ vars.REFERENT }}
           IDEA: ${{ inputs.idea }}
+          VIDEO: ${{ inputs.video }}
           NOU: ${{ inputs.nou }}
           IDIOMA: ${{ vars.IDIOMA }}
           ESTILO: ${{ vars.ESTILO }}
@@ -84,13 +90,14 @@ jobs:
           WHISPER_MODELO: ${{ vars.WHISPER_MODELO }}
         run: |
           if [ "$MODE" = "prova" ]; then node fabrica.mjs auto --muestra
+          elif [ "$MODE" = "publica" ]; then node fabrica.mjs auto --publicable "$VIDEO"
           elif [ "$MODE" = "pendents" ]; then node fabrica.mjs auto --pendientes
           elif [ "$NOU" = "true" ]; then node fabrica.mjs auto --nuevo
           else node fabrica.mjs auto; fi
 
       # també si ha fallat: el que ja està fet es desa i la pròxima execució continua des d'allà
       - name: Desar-lo al repositori
-        if: always() && env.MODE != 'prova' && steps.fes.outcome != 'skipped'
+        if: always() && env.MODE != 'prova' && env.MODE != 'publica' && steps.fes.outcome != 'skipped'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -115,3 +122,70 @@ jobs:
             videos/*/revisar/*.jpg
           if-no-files-found: ignore
           retention-days: 14
+
+      - name: Hi ha res per publicar?
+        id: llest
+        if: always() && steps.fes.outcome != 'skipped'
+        run: if ls salida/*/publicar.json >/dev/null 2>&1; then echo "publicable=true" >> "$GITHUB_OUTPUT"; fi
+
+  # A part, en una altra màquina: aquí hi ha les claus de les xarxes i no s'executa res del que ha escrit Gemini.
+  # Sol, només si la variable PUBLICA és «si»; si no, quan ho demanes amb el mode «publica». Amb «prova» només mira els comptes.
+  publica:
+    needs: video
+    if: >-
+      always() && !cancelled() && (inputs.mode == 'prova' ||
+      (needs.video.outputs.publicable == 'true' && (inputs.mode == 'publica' || vars.PUBLICA == 'si')))
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      MODE: ${{ inputs.mode || 'video' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }} # amb el que acaba de desar la feina d'abans
+          persist-credentials: false
+
+      - uses: ./.github/actions/prepara
+        with:
+          veu: "no"
+
+      - uses: actions/download-artifact@v4
+        if: env.MODE != 'prova'
+        with:
+          name: video-${{ github.run_id }}
+          path: ${{ runner.temp }}/fet
+
+      - name: Publicar
+        env:
+          ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
+          BUNDLE_SOCIAL_API_KEY: ${{ secrets.BUNDLE_SOCIAL_API_KEY }}
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          XARXES_YOUTUBE: ${{ vars.XARXES_YOUTUBE }}
+          XARXES_INSTAGRAM: ${{ vars.XARXES_INSTAGRAM }}
+          PINTEREST_TAULER: ${{ vars.PINTEREST_TAULER }}
+          VIDEO: ${{ inputs.video }}
+        run: |
+          if [ "$MODE" = "prova" ]; then node fabrica.mjs publica --comprueba; exit; fi
+          fet="$RUNNER_TEMP/fet"; [ -d "$fet/salida" ] && fet="$fet/salida"
+          mkdir -p salida && cp -r "$fet/." salida/
+          if [ "$MODE" = "publica" ]; then node fabrica.mjs publica "$VIDEO"; else node fabrica.mjs publica; fi
+
+      # encara que alguna xarxa hagi fallat: el que ja ha sortit no s'ha de repetir mai
+      - name: Apuntar el que s'ha publicat
+        if: always() && env.MODE != 'prova'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add videos/*/publicado.json 2>/dev/null || exit 0
+          git diff --cached --quiet && exit 0
+          git commit -m "Publicat $(date -u +%F) [skip ci]"
+          remot="https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
+          for i in 1 2 3; do
+            git pull --rebase "$remot" "${{ github.ref_name }}" && git push "$remot" "HEAD:${{ github.ref_name }}" && exit 0
+            sleep 5
+          done
+          exit 1

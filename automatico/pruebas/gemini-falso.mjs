@@ -24,7 +24,7 @@ function guion(todo, bien) {
   const frases = g.frases.map((x, i) => ({ dice: x.dice, resalta: x.resalta, se_ve: se_ve[i], gancho: !!x.gancho }));
   if (!bien) frases[6].dice = frases[6].dice.replace("ciento ochenta", "180");
   const gancho = { frases: g.frases.slice(0, 2).map((x) => x.dice), primer_segundo: "un grano revienta", pega: "ninguna" };
-  return JSON.stringify({ datos, en_una_frase: "La cáscara dura aguanta el vapor.", ganchos: [gancho, gancho], elegido: "A", titulo: "Las palomitas", frases, sitios: ["La sartén: 1-2"], pie: lee("pie.txt").trim().split("\n") });
+  return JSON.stringify({ datos, en_una_frase: "La cáscara dura aguanta el vapor.", ganchos: [gancho, gancho], elegido: "A", titulo: "Las palomitas", portada: "Por qué *explotan* las *palomitas*", frases, sitios: ["La sartén: 1-2"], pie: lee("pie.txt").trim().split("\n") });
 }
 
 function contesta(texto, todo) {
@@ -47,7 +47,7 @@ function contesta(texto, todo) {
     }).join("\n");
   }
   if (texto.includes("Se ha llegado al límite")) return escena(/otra vez «video\/escenas\/(.+?)»/.exec(texto)[1]);
-  if (texto.includes("fotogramas de verdad")) return vez("repaso") === 1 ? pone("video/escenas/02-agua.js", lee("video/escenas/02-agua.js").replace("const F3", "const F3 = 1; const F3")) : "NADA";
+  if (texto.includes("fotogramas de verdad")) return "PORTADA: 9.5\n" + (vez("repaso") === 1 ? pone("video/escenas/02-agua.js", lee("video/escenas/02-agua.js").replace("const F3", "const F3 = 1; const F3")) : "NADA");
   if (texto.includes("Falta `efectos.js`")) return pone("efectos.js", lee("efectos.js"));
   if (texto.includes("### efectos.js")) return pone("efectos.js", lee("efectos.js").replace(/^import .*08-suena.*$/m, 'const CHORRO = voz.frase(10).en("vapor");'));
   if (texto.includes("Eso no funciona")) {
@@ -65,7 +65,7 @@ createServer((req, res) => {
     const tg = /^\/botfalso\/(\w+)$/.exec(req.url)?.[1]; // y un Telegram, que falla la primera vez
     if (tg) {
       if (tg === "sendVideo" && vez(tg) === 1) return manda({ ok: false, description: "Bad Gateway" }, 502);
-      const bien = b.includes('name="chat_id"') && (tg === "sendMessage" ? b.includes("Vídeo fet") : b.includes("ftyp") && b.includes(lee("pie.txt").trim().split("\n")[0]));
+      const bien = b.includes('name="chat_id"') && (tg === "sendMessage" ? b.includes("Vídeo fet") : tg === "sendPhoto" ? b.includes("JFIF") : b.includes("ftyp") && b.includes(lee("pie.txt").trim().split("\n")[0]));
       console.error(`TELEGRAM ${tg} ${bien ? "bien" : "mal"}`);
       return manda({ ok: bien }, bien ? 200 : 400);
     }

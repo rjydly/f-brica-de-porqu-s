@@ -116,7 +116,7 @@ voces/              las voces de Kokoro que se usan (se bajan solas del modelo)
 - En Windows, si la voz no conecta por un error de certificados, lanza las órdenes con
   `NODE_OPTIONS=--use-system-ca` y apúntalo en `maquina.md`.
 - Sin subagentes ni trabajo en paralelo, salvo que el creador diga que sí cuando se lo preguntes.
-- Nunca publiques ni envíes nada en su nombre.
+- Nunca publiques ni envíes nada en su nombre, salvo que pida publicar un vídeo concreto: `node fabrica.mjs publica <video>`.
 - Cada vídeo sale de esta carpeta. Para ver el nivel y cómo se construye, `ejemplo/`. No copies otros vídeos de
   `videos/` salvo que el creador te pida cambiar uno de ellos.
 - Tus scripts de prueba van en tu carpeta temporal, no aquí: `nucleo/`, `ordenes/`, `pinceles/`, `guia/` y

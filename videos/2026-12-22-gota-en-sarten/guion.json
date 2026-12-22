@@ -57,5 +57,9 @@
   ],
   "voz": {
     "idioma": "es"
+  },
+  "portada": {
+    "titular": "Why water *dances* on a *red-hot pan*",
+    "segundo": 3
   }
 }

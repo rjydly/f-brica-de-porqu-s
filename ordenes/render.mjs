@@ -5,6 +5,7 @@ import { availableParallelism } from "node:os";
 import { join } from "node:path";
 import { Worker } from "node:worker_threads";
 import { CASA, MUESTREO, carpetaVideo, ff, guardaWav, muestras, para } from "../nucleo/base.mjs";
+import { portada as hazPortada } from "../nucleo/portada.mjs";
 import { abre } from "../nucleo/video.mjs";
 
 export const ayuda = `
@@ -75,7 +76,8 @@ export async function corre({ libres, marcas }) {
 
   if (!borrador && !marcas.desde && !marcas.hasta) {
     const portada = join(salida, "..", "portada.jpg");
-    ff(["-ss", String(Math.min(1.2, v.dura / 2)), "-i", salida, "-frames:v", "1", "-q:v", "2", portada]);
+    if (v.guion.portada?.titular) hazPortada(v, v.guion.portada, portada);
+    else ff(["-ss", String(Math.min(1.2, v.dura / 2)), "-i", salida, "-frames:v", "1", "-q:v", "2", portada]);
     console.log(`  ${portada}`);
     if (existsSync(join(dir, "pie.txt"))) { copyFileSync(join(dir, "pie.txt"), join(salida, "..", "texto-del-post.txt")); console.log(`  ${join(salida, "..", "texto-del-post.txt")}`); }
     const cortes = v.escenas.slice(1).map((s) => s.empieza);
