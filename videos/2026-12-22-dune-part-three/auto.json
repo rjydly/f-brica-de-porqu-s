@@ -6,18 +6,10 @@
   "hechos": [
     "tema",
     "guion",
-    "voz",
-    "plan",
-    "escenas",
-    "repaso",
-    "efectos",
-    "render"
+    "voz"
   ],
-  "intentos": 2,
-  "notas": [
-    "Sense efectes de so: gemini-3.6-flash: HTTP 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
-    "Possibles salts d'imatge als segons 2.80, 2.83, 10.75, 25.47, 34.10."
-  ],
+  "intentos": 0,
+  "notas": [],
   "uso": [
     {
       "etapa": "tema",
@@ -49,70 +41,6 @@
       "entrada": 191,
       "salida": 1058,
       "piensa": 0,
-      "fin": "STOP"
-    },
-    {
-      "etapa": "plan",
-      "modelo": "gemini-3.8-flash",
-      "entrada": 46572,
-      "salida": 5995,
-      "piensa": 15313,
-      "fin": "STOP"
-    },
-    {
-      "etapa": "piezas",
-      "modelo": "gemini-3.6-flash",
-      "entrada": 50144,
-      "salida": 7837,
-      "piensa": 2256,
-      "fin": "STOP"
-    },
-    {
-      "etapa": "escenas 01-02-03",
-      "modelo": "gemini-3.6-flash",
-      "entrada": 60593,
-      "salida": 3510,
-      "piensa": 6213,
-      "fin": "STOP"
-    },
-    {
-      "etapa": "escenas 04-05-06",
-      "modelo": "gemini-3.6-flash",
-      "entrada": 71820,
-      "salida": 4784,
-      "piensa": 7339,
-      "fin": "STOP"
-    },
-    {
-      "etapa": "escenas 07-08-09",
-      "modelo": "gemini-3.6-flash",
-      "entrada": 84360,
-      "salida": 7976,
-      "piensa": 6747,
-      "fin": "STOP"
-    },
-    {
-      "etapa": "escenas 10-11-12",
-      "modelo": "gemini-3.6-flash",
-      "entrada": 99520,
-      "salida": 8125,
-      "piensa": 2708,
-      "fin": "STOP"
-    },
-    {
-      "etapa": "escenas 13",
-      "modelo": "gemini-3.6-flash",
-      "entrada": 110645,
-      "salida": 4695,
-      "piensa": 6437,
-      "fin": "STOP"
-    },
-    {
-      "etapa": "repaso 1",
-      "modelo": "gemini-3.6-flash",
-      "entrada": 151978,
-      "salida": 2,
-      "piensa": 1168,
       "fin": "STOP"
     }
   ],

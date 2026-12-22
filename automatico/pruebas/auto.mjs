@@ -1,5 +1,5 @@
 // Prueba entera de la orden auto, sin clave ni cuota: tres ejecuciones contra gemini-falso.mjs, como tres días seguidos.
-//   node automatico/pruebas/auto.mjs     (borra al acabar lo que ha hecho, salvo en GitHub Actions)
+//   node automatico/pruebas/auto.mjs     (todo en una copia temporal, que borra al acabar)
 import assert from "node:assert/strict";
 import { spawn, spawnSync } from "node:child_process";
 import { cpSync, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, symlinkSync } from "node:fs";
@@ -36,19 +36,25 @@ const ej = spawnSync(process.execPath, [join(CASA, "automatico", "prueba.mjs"), 
 assert.deepEqual(JSON.parse(ej.stdout.trim().split("\n").at(-1)).errores, [], "el ejemplo de personas se dibuja entero");
 
 // ---- lo entero
-const antes = existsSync(join(CASA, "videos")) ? readdirSync(join(CASA, "videos")) : [];
+// Todo en copias sin vídeos: los que están a medias en la carpeta de verdad no se tocan.
+const copias = [];
+function copia() {
+  const casa = join(mkdtempSync(join(tmpdir(), "fabrica-")), "casa"), fuera = new Set(["node_modules", ".git", "videos", "salida"]);
+  cpSync(CASA, casa, { recursive: true, filter: (x) => !(fuera.has(basename(x)) && join(CASA, basename(x)) === x) });
+  symlinkSync(join(CASA, "node_modules"), join(casa, "node_modules"));
+  copias.push(join(casa, ".."));
+  return casa;
+}
 const puerto = 8790 + (process.pid % 100), env = { ...process.env, GEMINI_API_KEY: "falsa", GEMINI_API_BASE: `http://127.0.0.1:${puerto}`, GEMINI_ESPERA: "0", NO_PROXY: "127.0.0.1", no_proxy: "127.0.0.1", IDEA: "", XARXA: "instagram", ESTILO: "casa", IDIOMA: "es",
   TELEGRAM_BOT_TOKEN: "falso", TELEGRAM_CHAT_ID: "1", TELEGRAM_API_BASE: `http://127.0.0.1:${puerto}`, TAVILY_API_KEY: "falsa", TAVILY_API_BASE: `http://127.0.0.1:${puerto}` };
 // Sin cuota a medio camino, en una copia sin vídeos: la cola guarda lo que falta y el intento no cuenta.
 {
-  const copia = join(mkdtempSync(join(tmpdir(), "fabrica-")), "casa"), fuera = new Set(["node_modules", ".git", "videos", "salida", ".cache"]);
-  cpSync(CASA, copia, { recursive: true, filter: (x) => !(fuera.has(basename(x)) && join(CASA, basename(x)) === x) });
-  symlinkSync(join(CASA, "node_modules"), join(copia, "node_modules"));
+  const casa = copia();
   const f = spawn(process.execPath, [join(CASA, "automatico", "pruebas", "gemini-falso.mjs"), String(puerto + 100)], { stdio: ["ignore", "pipe", "inherit"], env: { ...process.env, SIN_CUOTA: "1" } });
   try {
     await new Promise((ok) => f.stdout.once("data", ok));
-    const va = (...a) => spawnSync(process.execPath, [join(copia, "fabrica.mjs"), "auto", ...a], { encoding: "utf8", env: { ...env, GEMINI_API_BASE: `http://127.0.0.1:${puerto + 100}`, TELEGRAM_BOT_TOKEN: "", TELEGRAM_CHAT_ID: "" } });
-    const deja = () => { const [v] = readdirSync(join(copia, "videos")).filter((x) => x !== "cola.json"); return [json.lee(join(copia, "videos", v, "auto.json")), json.lee(join(copia, "videos", "cola.json"))]; };
+    const va = (...a) => spawnSync(process.execPath, [join(casa, "fabrica.mjs"), "auto", ...a], { encoding: "utf8", env: { ...env, GEMINI_API_BASE: `http://127.0.0.1:${puerto + 100}`, TELEGRAM_BOT_TOKEN: "", TELEGRAM_CHAT_ID: "" } });
+    const deja = () => { const [v] = readdirSync(join(casa, "videos")).filter((x) => x !== "cola.json"); return [json.lee(join(casa, "videos", v, "auto.json")), json.lee(join(casa, "videos", "cola.json"))]; };
     const x = va("A: por qué uno | F: qué dos");
     assert.equal(x.status, 1, x.stdout + x.stderr);
     assert.match(x.stdout, /⏸[\s\S]*quota gratuïta[\s\S]*continua des d'aquí/);
@@ -58,14 +64,15 @@ const puerto = 8790 + (process.pid % 100), env = { ...process.env, GEMINI_API_KE
     [e, cola] = deja();
     assert.deepEqual([e.intentos, cola.length], [0, 1]);
     assert.match(va("Z: no existe|A").stderr, /no tiene el formato Z/);
-  } finally { f.kill(); rmSync(join(copia, ".."), { recursive: true, force: true }); }
+  } finally { f.kill(); }
 }
 
 const falso = spawn(process.execPath, [join(CASA, "automatico", "pruebas", "gemini-falso.mjs"), String(puerto)], { stdio: ["ignore", "pipe", "pipe"] });
 let telegram = "";
 falso.stderr.on("data", (d) => { telegram += d; process.stderr.write(d); });
 await new Promise((ok) => falso.stdout.once("data", ok));
-const corre = (...a) => { const x = spawnSync(process.execPath, [join(CASA, "fabrica.mjs"), "auto", ...a], { env, stdio: "inherit" }); assert.equal(x.status, 0, `auto ${a.join(" ")}`); };
+const casa = copia();
+const corre = (...a) => { const x = spawnSync(process.execPath, [join(casa, "fabrica.mjs"), "auto", ...a], { env, stdio: "inherit" }); assert.equal(x.status, 0, `auto ${a.join(" ")}`); };
 try {
   delete process.env.TAVILY_API_KEY;
   assert.deepEqual(await viral({ log() {} }), [], "sin clave, no busca");
@@ -76,7 +83,7 @@ try {
   process.env.TAVILY_API_KEY = "falsa";
   assert.equal((await viral()).length, 6);
   corre("A: por qué explotan las palomitas", "--nuevo", "--hasta", "voz"); // un formato que no exige fuentes: Wikipedia puede no contestar
-  const nombre = readdirSync(join(CASA, "videos")).find((x) => !antes.includes(x) && x !== "cola.json"), dir = join(CASA, "videos", nombre);
+  const nombre = readdirSync(join(casa, "videos"))[0], dir = join(casa, "videos", nombre);
   assert.equal(json.lee(join(dir, "guion.json")).frases.length, 12);
   assert.deepEqual(["motor", "modelo"].map((k) => json.lee(join(dir, "voz", "toma.json"))[k]), ["gemini", "gemini-3.8-flash-tts"], "la voz espera a su modelo");
   assert.match(readFileSync(join(dir, "idea.md"), "utf8"), /https:\/\/ejemplo2\.org\//, "las páginas de la web son fuentes del guion");
@@ -94,12 +101,15 @@ try {
   assert.ok(e.uso.some((x) => x.fin === "MAX_TOKENS") && e.uso.some((x) => x.modelo === "gemini-helium"));
   assert.ok(e.notas.some((x) => x.includes("s'han desfet")), "un repaso que rompe se deshace");
   assert.ok(existsSync(join(dir, "efectos.js")));
-  const mp4 = join(CASA, "salida", nombre, `${nombre}.mp4`);
+  const mp4 = join(casa, "salida", nombre, `${nombre}.mp4`);
   assert.ok(statSync(mp4).size > 5e6);
   const dura = Number(spawnSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", mp4], { encoding: "utf8" }).stdout);
   assert.ok(Math.abs(dura - json.lee(join(dir, "voz", "linea.json")).dura) < 0.2, `dura ${dura}`);
   await new Promise((ok) => setTimeout(ok, 200));
   assert.match(telegram, /sendVideo bien[\s\S]*sendMessage bien/, "el vídeo y el informe llegan por Telegram");
-  if (!process.env.GITHUB_ACTIONS) for (const x of [dir, join(CASA, "salida", nombre)]) rmSync(x, { recursive: true });
+  if (process.env.GITHUB_ACTIONS) for (const x of ["videos", "salida"]) cpSync(join(casa, x, nombre), join(CASA, x, nombre), { recursive: true }); // para verlo en Artifacts
   console.log("\n✓ todo bien");
-} finally { falso.kill(); }
+} finally {
+  falso.kill();
+  for (const x of copias) rmSync(x, { recursive: true, force: true });
+}

@@ -118,7 +118,7 @@ const jsDe = (dir) => readdirSync(join(CASA, dir)).filter((f) => f.endsWith(".js
 export const ejemploDe = (estilo) => join("ejemplo", estilo === "viva" ? "aceite" : "palomitas");
 // De las personas basta con saber usarlas: su explicación, quién hay y qué saben hacer.
 const personas = () => { const s = lee("pinceles", "persona.js"), nombres = (de, a) => [...s.slice(s.indexOf(de), s.indexOf(a)).matchAll(/^  (\w+): [({](.*)$/gm)].map(([l, n]) => `${n}${/ \/\/ (.+)$/.exec(l) ? ` (${/ \/\/ (.+)$/.exec(l)[1]})` : ""}`).join(", ");
-  return `${s.slice(0, s.indexOf("import "))}\n${s.slice(s.indexOf("export const GENTE"), s.indexOf("// Medidas de un cuerpo"))}\n// Los pelos: largo, corto, rizado, mono (moño), afro, punta, calvo. La piel: clara, media, morena, oscura. Además, si hace falta: gorro (gorra, lana, casco) con colorGorro, gafas: true, barba: true, mochila: true o un color.\n// p.POSES: ${nombres("export const POSES", "// ojo: cuánto")}\n// p.CARAS: ${nombres("export const CARAS", "const mez")}`; };
+  return `${s.slice(0, s.indexOf("import "))}\n${s.slice(s.indexOf("export const GENTE"), s.indexOf("// Medidas de un cuerpo"))}\n// Los pelos: largo, corto, rizado, mono (moño), afro, punta, calvo. La piel: clara, media, morena, oscura. Además, si hace falta: gorro (gorra, lana, casco de obra, corona) con colorGorro, gafas: true, barba: true, mochila: true o un color.\n// p.POSES: ${nombres("export const POSES", "// ojo: cuánto")}\n// p.CARAS: ${nombres("export const CARAS", "const mez")}`; };
 
 export function sistemaDibujo({ estilo, preferencias }) {
   const ej = ejemploDe(estilo);

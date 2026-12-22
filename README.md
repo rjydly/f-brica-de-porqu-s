@@ -58,10 +58,13 @@ conversa. Per això el codi va repartit en missatges i, si una resposta es talla
 demana la resta.
 
 **Si un model està saturat**, contesta el següent i el saturat descansa 10 minuts: cada intent fallit també gasta quota.
-Si ho estan tots, s'espera 1, 3, 5, 10 i 15 minuts i es torna a començar per la llista.
+Si ho estan tots, s'espera 2, 5, 10, 20 i 30 minuts i es torna a començar per la llista.
 
 **La veu** és sempre la de Gemini 3.8 Flash TTS. Si està saturada, s'espera; si s'acaba la seva quota, el vídeo continua
 l'endemà. Mai no es canvia per un altre model.
+
+**El dibuix** només el fan els Gemini 4. El nivell gratuït dona 20 peticions al dia per model, i un vídeo en gasta unes 11:
+si no n'hi ha prou, el vídeo continua l'endemà en comptes de sortir pitjor.
 
 **Si s'acaba la quota** de Gemini 4 Hydrogen, la mateixa conversa continua amb Gemini 4 Helium. Si s'acaben totes, el que
 ja està fet es desa a `videos/` i l'execució següent continua des d'allà. Quedar-se sense quota no compta com a intent;
@@ -89,7 +92,8 @@ projecte diferent a AI Studio, cadascun té la seva. La teva es veu a <https://a
 | `GEMINI_TONO` | cap | Com a Oops History, només s'envia el text, sense instruccions d'estil. Aquí en podries afegir |
 | `EFECTOS` | sí | `no` per treure els sons |
 | `RONDAS` | `1` | Quants repassos amb captures es fan (`0`, cap) |
-| `GEMINI_MODELOS` | `gemini-4-hydrogen,gemini-4-helium\|gemini-helium,gemini-3.8-flash,gemini-3.6-flash` | Ordre dels models (`a\|b` són dos noms del mateix) |
+| `GEMINI_MODELOS` | `gemini-4-hydrogen,gemini-4-helium\|gemini-helium,gemini-3.8-flash` | Ordre dels models (`a\|b` són dos noms del mateix) |
+| `GEMINI_MODELOS_DIBUJO` | `gemini-4-hydrogen,gemini-4-helium\|gemini-helium` | Els que dibuixen. Els anteriors ho fan pitjor |
 | `GEMINI_PENSAMIENTO` | `XHIGH` | `LOW`, `MEDIUM`, `HIGH`, `XHIGH`. Si pensant es queda sense lloc per respondre, baixa sol |
 | `GEMINI_LLAMADAS` | `24` | Màxim de peticions de text per execució |
 | `GEMINI_RPM` | `5` | Peticions per minut |
