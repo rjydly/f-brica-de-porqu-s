@@ -1,0 +1,125 @@
+{
+  "idea": "",
+  "creado": "2026-12-22",
+  "hechos": [
+    "tema",
+    "guion",
+    "voz",
+    "plan",
+    "escenas",
+    "repaso",
+    "efectos",
+    "render"
+  ],
+  "intentos": 1,
+  "notas": [],
+  "uso": [
+    {
+      "etapa": "tema",
+      "modelo": "gemini-4-hydrogen",
+      "entrada": 5686,
+      "salida": 527,
+      "piensa": 2683,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "guion",
+      "modelo": "gemini-4-helium",
+      "entrada": 16828,
+      "salida": 1934,
+      "piensa": 11162,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "guion · repaso",
+      "modelo": "gemini-4-hydrogen",
+      "entrada": 30087,
+      "salida": 1905,
+      "piensa": 8920,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "voz",
+      "modelo": "gemini-3.8-flash-tts",
+      "entrada": 192,
+      "salida": 1007,
+      "piensa": 0,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "plan",
+      "modelo": "gemini-4-helium",
+      "entrada": 38976,
+      "salida": 11951,
+      "piensa": 5436,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "escenas 01-02-03",
+      "modelo": "gemini-4-hydrogen",
+      "entrada": 56713,
+      "salida": 7649,
+      "piensa": 4893,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "escenas 04-05-06",
+      "modelo": "gemini-4-hydrogen",
+      "entrada": 70751,
+      "salida": 25258,
+      "piensa": 5380,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "escenas 07-08",
+      "modelo": "gemini-4-hydrogen",
+      "entrada": 91420,
+      "salida": 9173,
+      "piensa": 3687,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "repaso 1",
+      "modelo": "gemini-4-helium",
+      "entrada": 107264,
+      "salida": 13027,
+      "piensa": 3107,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "repaso 2",
+      "modelo": "gemini-4-hydrogen",
+      "entrada": 126154,
+      "salida": 6040,
+      "piensa": 1077,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "efectos",
+      "modelo": "gemini-4-hydrogen",
+      "entrada": 138478,
+      "salida": 3266,
+      "piensa": 4396,
+      "fin": "STOP"
+    }
+  ],
+  "pregunta": "¿Por qué una gota de agua baila en una sartén ardiendo sin evaporarse?",
+  "busquedas": [
+    {
+      "idioma": "en",
+      "texto": "Leidenfrost effect"
+    },
+    {
+      "idioma": "es",
+      "texto": "Efecto Leidenfrost"
+    },
+    {
+      "idioma": "en",
+      "texto": "Boiling"
+    },
+    {
+      "idioma": "es",
+      "texto": "Ebullición"
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+[
+  {
+    "archivo": "01-sarten.js",
+    "empieza": 0,
+    "frases": [
+      1
+    ],
+    "que": "La sartén al rojo con llamas; cae una gota azul enorme y baila dando saltitos sin evaporarse.",
+    "desde": 0,
+    "hasta": 3.687
+  },
+  {
+    "archivo": "02-comparacion.js",
+    "empieza": "si@2",
+    "frases": [
+      2
+    ],
+    "que": "Dos sartenes lado a lado: en la naranja la gota desaparece y en la roja aguanta entera.",
+    "desde": 3.687,
+    "hasta": 7.847
+  },
+  {
+    "archivo": "03-termometro.js",
+    "empieza": "por@3",
+    "frases": [
+      3,
+      4,
+      5
+    ],
+    "que": "La sartén con termómetro sube de menos de 100 °C a más de 100 °C y salta a 193 °C al rojo vivo.",
+    "desde": 7.847,
+    "hasta": 16.747
+  },
+  {
+    "archivo": "04-colchon.js",
+    "empieza": "la@6",
+    "frases": [
+      6,
+      7,
+      8
+    ],
+    "que": "Zoom entre la gota y el metal: la base se vuelve vapor, la levanta y frena las flechas de calor.",
+    "desde": 16.747,
+    "hasta": 24.607
+  },
+  {
+    "archivo": "05-patina.js",
+    "empieza": "ademas@9",
+    "frases": [
+      9
+    ],
+    "que": "La gota patina de borde a borde sobre la sartén roja, comparada con un disco sobre chorritos de aire.",
+    "desde": 24.607,
+    "hasta": 27.247
+  },
+  {
+    "archivo": "06-relojes.js",
+    "empieza": "a@10",
+    "frases": [
+      10
+    ],
+    "que": "Dos sartenes con relojes: a 168 °C se esfuma pronto y a 202 °C aguanta dos minutos y medio.",
+    "desde": 27.247,
+    "hasta": 33.547
+  },
+  {
+    "archivo": "07-escudo.js",
+    "empieza": "asi@11",
+    "frases": [
+      11
+    ],
+    "que": "Primer plano de la gota sobre la sartén roja con la capa de vapor brillando como un escudo curvo.",
+    "desde": 33.547,
+    "hasta": 37.767
+  },
+  {
+    "archivo": "08-humo.js",
+    "empieza": "enviaselo@12",
+    "frases": [
+      12
+    ],
+    "que": "Una sartén oscura suelta columnas grandes de humo gris mientras la gota bota y sale patinando.",
+    "desde": 37.767,
+    "hasta": 41.06
+  }
+]
