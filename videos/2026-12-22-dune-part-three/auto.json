@@ -6,10 +6,18 @@
   "hechos": [
     "tema",
     "guion",
-    "voz"
+    "voz",
+    "plan",
+    "escenas",
+    "repaso",
+    "efectos",
+    "render"
   ],
-  "intentos": 1,
-  "notas": [],
+  "intentos": 2,
+  "notas": [
+    "Sense efectes de so: gemini-3.6-flash: HTTP 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+    "Possibles salts d'imatge als segons 2.80, 2.83, 10.75, 25.47, 34.10."
+  ],
   "uso": [
     {
       "etapa": "tema",
@@ -50,6 +58,62 @@
       "salida": 5995,
       "piensa": 15313,
       "fin": "STOP"
+    },
+    {
+      "etapa": "piezas",
+      "modelo": "gemini-3.6-flash",
+      "entrada": 50144,
+      "salida": 7837,
+      "piensa": 2256,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "escenas 01-02-03",
+      "modelo": "gemini-3.6-flash",
+      "entrada": 60593,
+      "salida": 3510,
+      "piensa": 6213,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "escenas 04-05-06",
+      "modelo": "gemini-3.6-flash",
+      "entrada": 71820,
+      "salida": 4784,
+      "piensa": 7339,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "escenas 07-08-09",
+      "modelo": "gemini-3.6-flash",
+      "entrada": 84360,
+      "salida": 7976,
+      "piensa": 6747,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "escenas 10-11-12",
+      "modelo": "gemini-3.6-flash",
+      "entrada": 99520,
+      "salida": 8125,
+      "piensa": 2708,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "escenas 13",
+      "modelo": "gemini-3.6-flash",
+      "entrada": 110645,
+      "salida": 4695,
+      "piensa": 6437,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "repaso 1",
+      "modelo": "gemini-3.6-flash",
+      "entrada": 151978,
+      "salida": 2,
+      "piensa": 1168,
+      "fin": "STOP"
     }
   ],
   "pregunta": "What do you actually need to know before Dune: Part Three?",
@@ -77,6 +141,5 @@
     }
   ],
   "paginas": [],
-  "dudas": false,
-  "error": "piezas: ningún modelo ha respondido.\ngemini-3.8-flash: HTTP 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aist (cuota de hoy agotada)"
+  "dudas": false
 }

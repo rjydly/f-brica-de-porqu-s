@@ -1,0 +1,51 @@
+{
+  "idea": "Why does the ugly guy get more dates than you?",
+  "formato": "A",
+  "red": "instagram",
+  "creado": "2026-12-22",
+  "hechos": [
+    "tema"
+  ],
+  "intentos": 0,
+  "notas": [],
+  "uso": [
+    {
+      "etapa": "tema",
+      "modelo": "gemini-3.6-flash",
+      "entrada": 7652,
+      "salida": 671,
+      "piensa": 1389,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "guion",
+      "modelo": "gemini-3.6-flash",
+      "entrada": 14705,
+      "salida": 1436,
+      "piensa": 3658,
+      "fin": "STOP"
+    }
+  ],
+  "pregunta": "Why does the ugly guy get more dates than you?",
+  "titulo": "Why the ugly guy gets more dates than you",
+  "busquedas": [
+    {
+      "idioma": "en",
+      "texto": "Pratfall effect"
+    },
+    {
+      "idioma": "en",
+      "texto": "Matching hypothesis"
+    },
+    {
+      "idioma": "en",
+      "texto": "Mere-exposure effect"
+    },
+    {
+      "idioma": "en",
+      "texto": "Physical attractiveness stereotype"
+    }
+  ],
+  "paginas": [],
+  "error": "S'ha acabat la quota gratuïta de Gemini d'avui. Es renova a les 9 del matí (hora de Barcelona)."
+}

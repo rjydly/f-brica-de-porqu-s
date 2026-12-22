@@ -1,4 +1,6 @@
 [
-  { "red": "instagram", "idea": "A: Why does the ugly guy get more dates than you?" },
-  { "red": "instagram", "idea": "F: The Pentagon really wrote a plan for a zombie apocalypse (CONPLAN 8888), and the CDC has a zombie survival guide. What would you have to do in the first hours?" }
+  {
+    "red": "instagram",
+    "idea": "F: The Pentagon really wrote a plan for a zombie apocalypse (CONPLAN 8888), and the CDC has a zombie survival guide. What would you have to do in the first hours?"
+  }
 ]
