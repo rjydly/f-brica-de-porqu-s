@@ -69,5 +69,6 @@
     }
   ],
   "paginas": [],
-  "dudas": false
+  "dudas": false,
+  "error": "S'ha acabat la quota gratuïta de Gemini d'avui. Es renova a les 9 del matí (hora de Barcelona)."
 }
