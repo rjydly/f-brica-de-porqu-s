@@ -54,10 +54,15 @@ cada missatge se li torna a enviar tota la conversa. El límit de sortida (65.53
 conversa. Per això el codi va repartit en missatges i, si una resposta es talla, el que ja és sencer es guarda i se li
 demana la resta.
 
-**Si els models estan saturats**, s'espera 1, 3, 5, 10 i 15 minuts i torna a començar per la llista.
+**Si un model està saturat**, contesta el següent i el saturat descansa 10 minuts: cada intent fallit també gasta quota.
+Si ho estan tots, s'espera 1, 3, 5, 10 i 15 minuts i es torna a començar per la llista.
 
 **Si s'acaba la quota** de Gemini 4 Hydrogen, la mateixa conversa continua amb Gemini 4 Helium. Si s'acaben totes, el que
-ja està fet es desa a `videos/` i l'execució següent continua des d'allà (fins a 4 intents).
+ja està fet es desa a `videos/` i l'execució següent continua des d'allà. Quedar-se sense quota no compta com a intent;
+si falla per una altra cosa, ho prova fins a 4 vegades.
+
+**La cua**: les idees que demanes separades amb `|` s'apunten a `videos/cola.json` i es fan una darrere l'altra. Cada
+matí, amb la quota acabada de renovar, s'acaba el que hagi quedat a mitges i la cua.
 
 La quota és per projecte de Google, no per clau. Si Oops History fa servir el mateix projecte, la comparteixen; amb un
 projecte diferent a AI Studio, cadascun té la seva. La teva es veu a <https://aistudio.google.com/rate-limit>.
@@ -79,7 +84,7 @@ projecte diferent a AI Studio, cadascun té la seva. La teva es veu a <https://a
 | `VOZ_MOTOR` | `gemini` | `kokoro` per tornar a la veu local |
 | `EFECTOS` | sí | `no` per treure els sons |
 | `RONDAS` | `1` | Quants repassos amb captures es fan (`0`, cap) |
-| `GEMINI_MODELOS` | `gemini-4-hydrogen,gemini-4-helium\|gemini-helium,gemini-3.8-flash` | Ordre dels models (`a\|b` són dos noms del mateix) |
+| `GEMINI_MODELOS` | `gemini-4-hydrogen,gemini-4-helium\|gemini-helium,gemini-3.8-flash,gemini-3.6-flash` | Ordre dels models (`a\|b` són dos noms del mateix) |
 | `GEMINI_MODELOS_VOZ` | `gemini-3.8-flash-tts,...` | Ordre dels models de veu |
 | `GEMINI_PENSAMIENTO` | `XHIGH` | `LOW`, `MEDIUM`, `HIGH`, `XHIGH`. Si pensant es queda sense lloc per respondre, baixa sol |
 | `GEMINI_LLAMADAS` | `24` | Màxim de peticions de text per execució |

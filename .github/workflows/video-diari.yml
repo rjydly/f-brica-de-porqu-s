@@ -2,16 +2,17 @@ name: Vídeo diari
 
 on:
   schedule:
-    # Dos vídeos cada dia. La quota gratuïta de Gemini es renova a mitjanit a Califòrnia (07:00-08:00 UTC): a la primera
+    # Dos vídeos nous cada dia. La quota gratuïta de Gemini es renova a mitjanit a Califòrnia (07:00-08:00 UTC): a la primera
     # hora sempre és nova, i si no arriba per al segon, l'endemà continua on s'havia quedat.
+    - cron: "13 8 * * *" # el que hagi quedat a mitges i la cua (videos/cola.json), amb la quota acabada de renovar; si no hi ha res, no fa res
     - cron: "37 10 * * *" # YouTube · 11:37 a l'hivern i 12:37 a l'estiu a Barcelona
     - cron: "43 14 * * *" # Instagram · 15:43 a l'hivern i 16:43 a l'estiu
   workflow_dispatch:
     inputs:
       mode:
-        description: "video = vídeo nou (o continua el que va quedar a mitges) · prova = comprova la clau i renderitza l'exemple, sense gastar quota"
+        description: "video = vídeo nou (o continua el que va quedar a mitges) · prova = comprova la clau i renderitza l'exemple, sense gastar quota · pendents = acaba el que hi ha a mitges i la cua"
         type: choice
-        options: [video, prova]
+        options: [video, prova, pendents]
         default: video
       xarxa:
         description: "Per a quina xarxa és (cada una té els seus temes, a temas/)"
@@ -19,7 +20,7 @@ on:
         options: [youtube, instagram]
         default: youtube
       idea:
-        description: "Idea o pregunta (opcional). Diverses, separades per | . A Instagram pots posar davant la lletra del format: E | A: per què el lleig lliga més"
+        description: "Idea o pregunta (opcional). Diverses, separades per | (les que no hi càpiguen avui queden a la cua). A Instagram pots posar davant la lletra del format: E | A: per què el lleig lliga més"
         required: false
       nou:
         description: "Comença un vídeo nou encara que n'hi hagi un a mitges"
@@ -39,10 +40,10 @@ jobs:
     timeout-minutes: 350
     env:
       TE_CLAU: ${{ secrets.GEMINI_API_KEY != '' }}
-      MODE: ${{ inputs.mode || 'video' }}
+      MODE: ${{ inputs.mode || (github.event.schedule == '13 8 * * *' && 'pendents') || 'video' }}
     steps:
       - name: Hi ha clau?
-        if: env.TE_CLAU != 'true' && env.MODE == 'video'
+        if: env.TE_CLAU != 'true' && env.MODE != 'prova'
         run: |
           echo "::warning::Falta el secret GEMINI_API_KEY (Settings → Secrets and variables → Actions). És gratis: https://aistudio.google.com/apikey"
           [ "${{ github.event_name }}" = "schedule" ] || exit 1
@@ -83,16 +84,13 @@ jobs:
           WHISPER_MODELO: ${{ vars.WHISPER_MODELO }}
         run: |
           if [ "$MODE" = "prova" ]; then node fabrica.mjs auto --muestra
-          elif [[ "$IDEA" == *"|"* ]]; then # diverses idees: un vídeo darrere l'altre; si un falla, es prova el següent
-            mal=0; IFS='|' read -ra idees <<< "$IDEA"
-            for idea in "${idees[@]}"; do IDEA="$idea" node fabrica.mjs auto --nuevo || mal=1; done
-            exit $mal
+          elif [ "$MODE" = "pendents" ]; then node fabrica.mjs auto --pendientes
           elif [ "$NOU" = "true" ]; then node fabrica.mjs auto --nuevo
           else node fabrica.mjs auto; fi
 
       # també si ha fallat: el que ja està fet es desa i la pròxima execució continua des d'allà
       - name: Desar-lo al repositori
-        if: always() && env.MODE == 'video' && steps.fes.outcome != 'skipped'
+        if: always() && env.MODE != 'prova' && steps.fes.outcome != 'skipped'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

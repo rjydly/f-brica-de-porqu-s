@@ -2,8 +2,9 @@
 //   node automatico/pruebas/auto.mjs     (borra al acabar lo que ha hecho, salvo en GitHub Actions)
 import assert from "node:assert/strict";
 import { spawn, spawnSync } from "node:child_process";
-import { existsSync, readdirSync, rmSync, statSync } from "node:fs";
-import { join } from "node:path";
+import { cpSync, existsSync, mkdtempSync, readdirSync, rmSync, statSync, symlinkSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { basename, join } from "node:path";
 import { CASA, json } from "../../nucleo/base.mjs";
 import { separa, vigila } from "../archivos.mjs";
 import * as P from "../prompts.mjs";
@@ -37,14 +38,36 @@ assert.deepEqual(JSON.parse(ej.stdout.trim().split("\n").at(-1)).errores, [], "e
 const antes = existsSync(join(CASA, "videos")) ? readdirSync(join(CASA, "videos")) : [];
 const puerto = 8790 + (process.pid % 100), env = { ...process.env, GEMINI_API_KEY: "falsa", GEMINI_API_BASE: `http://127.0.0.1:${puerto}`, GEMINI_ESPERA: "0", NO_PROXY: "127.0.0.1", no_proxy: "127.0.0.1", IDEA: "", XARXA: "instagram", ESTILO: "casa", IDIOMA: "es",
   TELEGRAM_BOT_TOKEN: "falso", TELEGRAM_CHAT_ID: "1", TELEGRAM_API_BASE: `http://127.0.0.1:${puerto}` };
+// Sin cuota a medio camino, en una copia sin vídeos: la cola guarda lo que falta y el intento no cuenta.
+{
+  const copia = join(mkdtempSync(join(tmpdir(), "fabrica-")), "casa"), fuera = new Set(["node_modules", ".git", "videos", "salida", ".cache"]);
+  cpSync(CASA, copia, { recursive: true, filter: (x) => !(fuera.has(basename(x)) && join(CASA, basename(x)) === x) });
+  symlinkSync(join(CASA, "node_modules"), join(copia, "node_modules"));
+  const f = spawn(process.execPath, [join(CASA, "automatico", "pruebas", "gemini-falso.mjs"), String(puerto + 100)], { stdio: ["ignore", "pipe", "inherit"], env: { ...process.env, SIN_CUOTA: "1" } });
+  try {
+    await new Promise((ok) => f.stdout.once("data", ok));
+    const va = (...a) => spawnSync(process.execPath, [join(copia, "fabrica.mjs"), "auto", ...a], { encoding: "utf8", env: { ...env, GEMINI_API_BASE: `http://127.0.0.1:${puerto + 100}`, TELEGRAM_BOT_TOKEN: "", TELEGRAM_CHAT_ID: "" } });
+    const deja = () => { const [v] = readdirSync(join(copia, "videos")).filter((x) => x !== "cola.json"); return [json.lee(join(copia, "videos", v, "auto.json")), json.lee(join(copia, "videos", "cola.json"))]; };
+    const x = va("A: por qué uno | F: qué dos");
+    assert.equal(x.status, 1, x.stdout + x.stderr);
+    assert.match(x.stdout, /⏸[\s\S]*quota gratuïta[\s\S]*continua des d'aquí/);
+    let [e, cola] = deja();
+    assert.deepEqual([e.hechos, e.intentos, e.formato, cola], [["tema"], 0, "A", [{ red: "instagram", idea: "F: qué dos" }]]);
+    assert.match(va("--pendientes").stdout, /Sigo con/);
+    [e, cola] = deja();
+    assert.deepEqual([e.intentos, cola.length], [0, 1]);
+    assert.match(va("Z: no existe|A").stderr, /no tiene el formato Z/);
+  } finally { f.kill(); rmSync(join(copia, ".."), { recursive: true, force: true }); }
+}
+
 const falso = spawn(process.execPath, [join(CASA, "automatico", "pruebas", "gemini-falso.mjs"), String(puerto)], { stdio: ["ignore", "pipe", "pipe"] });
 let telegram = "";
 falso.stderr.on("data", (d) => { telegram += d; process.stderr.write(d); });
 await new Promise((ok) => falso.stdout.once("data", ok));
 const corre = (...a) => { const x = spawnSync(process.execPath, [join(CASA, "fabrica.mjs"), "auto", ...a], { env, stdio: "inherit" }); assert.equal(x.status, 0, `auto ${a.join(" ")}`); };
 try {
-  corre("--nuevo", "--hasta", "voz");
-  const nombre = readdirSync(join(CASA, "videos")).find((x) => !antes.includes(x)), dir = join(CASA, "videos", nombre);
+  corre("A: por qué explotan las palomitas", "--nuevo", "--hasta", "voz"); // un formato que no exige fuentes: Wikipedia puede no contestar
+  const nombre = readdirSync(join(CASA, "videos")).find((x) => !antes.includes(x) && x !== "cola.json"), dir = join(CASA, "videos", nombre);
   assert.equal(json.lee(join(dir, "guion.json")).frases.length, 12);
   assert.equal(json.lee(join(dir, "voz", "toma.json")).motor, "gemini");
   rmSync(join(dir, "voz", "voz.wav")); // lo que no se guarda en el repositorio

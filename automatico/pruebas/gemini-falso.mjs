@@ -1,5 +1,6 @@
 // Un Gemini de mentira para probar la orden auto sin clave ni cuota: contesta con las piezas del vídeo de ejemplo y se
 // equivoca a propósito (sobrecarga, cuota agotada, respuesta cortada, código roto, una escena que no se arregla).
+// Con SIN_CUOTA=n, después de n peticiones no queda cuota en ningún modelo.
 //   node automatico/pruebas/gemini-falso.mjs [puerto]      (lo lanza automatico/pruebas/auto.mjs)
 import { readFileSync, readdirSync } from "node:fs";
 import { createServer } from "node:http";
@@ -14,6 +15,7 @@ const empieza = (f) => { const x = /export const empieza = (.+);/.exec(lee(`vide
 const pone = (r, x) => `=== ARCHIVO ${r} ===\n${x.trim()}\n=== FIN ===\n`;
 const escena = (f) => pone(`video/escenas/${f}`, lee(`video/escenas/${f}`));
 const veces = {}, vez = (k) => (veces[k] = (veces[k] || 0) + 1);
+const SIN = { error: { message: "Quota exceeded", details: [{ quotaId: "GenerateRequestsPerDayPerProjectPerModel-FreeTier", quotaValue: "20" }] } };
 const ROTA = process.env.ROTA || "08"; // la escena que nunca se arregla
 
 function guion(todo, bien) {
@@ -74,8 +76,9 @@ createServer((req, res) => {
     if (modelo.endsWith("tts")) return manda({ candidates: [{ content: { parts: [{ inlineData: { mimeType: "audio/wav", data: readFileSync(join(EJ, "voz", "voz.wav")).toString("base64") } }] }, finishReason: "STOP" }], usageMetadata: { promptTokenCount: 200, candidatesTokenCount: 1500 } });
     for (const [i, x] of j.contents.entries()) if (x.role !== (i % 2 ? "model" : "user")) return manda({ error: { message: "turnos mal puestos" } }, 400);
     const n = vez("llamadas");
-    if (n >= 2 && n <= 5) return manda({ error: { message: "The model is overloaded." } }, 503); // los dos modelos, dos veces: hay que esperar y volver a empezar
-    if (modelo === "gemini-4-hydrogen" && n > 14) return manda({ error: { message: "Quota exceeded", details: [{ quotaId: "GenerateRequestsPerDayPerProjectPerModel-FreeTier" }] } }, 429);
+    if (n >= 2 && n <= 3) return manda({ error: { message: "The model is overloaded." } }, 503); // los dos modelos: hay que esperar y volver a empezar
+    if (process.env.SIN_CUOTA && n > process.env.SIN_CUOTA) return manda(SIN, 429);
+    if (modelo === "gemini-4-hydrogen" && n > 14) return manda(SIN, 429);
     const textoDe = (c) => c.parts.map((p) => p.text || "").join("\n"), texto = textoDe(j.contents.at(-1)), todo = j.contents.map(textoDe).join("\n");
     let r;
     try { r = contesta(texto, todo); } catch (err) { console.error(err.message); return manda({ error: { message: err.message } }, 400); }

@@ -15,7 +15,7 @@ import { creaVideo } from "./nuevo.mjs";
 import { corre as voz } from "./voz.mjs";
 
 export const ayuda = `
-node fabrica.mjs auto ["la idea"] [--red youtube|instagram] [--nuevo] [--hasta guion|voz|dibujo] [--muestra]
+node fabrica.mjs auto ["la idea"] [--red youtube|instagram] [--nuevo] [--pendientes] [--hasta guion|voz|dibujo] [--muestra]
 
 Hace un vídeo entero sin preguntar nada: tema, guion con fuentes, voz, dibujos, revisión, efectos y render. Queda en
 salida/<video>/ y, si hay TELEGRAM_BOT_TOKEN y TELEGRAM_CHAT_ID, lo manda por Telegram con su informe.
@@ -23,6 +23,8 @@ Necesita GEMINI_API_KEY (gratis: https://aistudio.google.com/apikey).
 Sin idea, sigue el vídeo que se quedara a medias (por ejemplo, porque se acabó la cuota del día) y, si no hay ninguno,
 elige un tema que no se haya hecho. --red: para qué red es (sus temas, en temas/; sin decirlo, youtube). --nuevo: empieza otro aunque haya uno a medias.
 La idea puede empezar por la letra de un formato de temas/: «A: por qué...»; con la letra sola, el tema lo elige él.
+Varias ideas, separadas por |: se apuntan en videos/cola.json y se hacen una detrás de otra. Si se acaba la cuota, las que
+queden esperan ahí a la siguiente vez. --pendientes: termina lo que haya a medias y la cola, y nada más.
 --hasta: se para después de ese paso; la siguiente vez sigue desde ahí.
 --muestra: no gasta cuota; mira la clave, hace el render del vídeo de ejemplo y lo manda.
 Se ajusta con variables: XARXA, REFERENT, IDIOMA, ESTILO, NICHO, CIERRE, EFECTOS, RONDAS, GEMINI_VOZ, GEMINI_MODELOS, GEMINI_PENSAMIENTO,
@@ -31,7 +33,7 @@ GEMINI_LLAMADAS (README.md).
 
 const PASOS = ["tema", "guion", "voz", "plan", "escenas", "repaso", "efectos", "render"];
 const DIAS_SIN_REPETIR = 120, INTENTOS = 4, POR_TANDA = 3;
-const VIDEOS = join(CASA, "videos");
+const VIDEOS = join(CASA, "videos"), COLA = join(VIDEOS, "cola.json");
 const CIERRE = "«Envíaselo a quien...» (en inglés, «Send this to someone who...»), adaptado al tema, en una frase corta con algo de humor.";
 
 export async function corre({ libres, marcas }) {
@@ -40,9 +42,51 @@ export async function corre({ libres, marcas }) {
   if (marcas.hasta && !PASOS.includes(marcas.hasta) && marcas.hasta !== "dibujo") para(`--hasta: ${PASOS.join(", ")} o dibujo.`);
   const idea = ([...libres, marcas.nuevo].filter((x) => typeof x === "string").join(" ") || process.env.IDEA || "").trim();
   const g = new Gemini(process.env.GEMINI_API_KEY);
-  const red = redDe(marcas), [, formato, resto] = /^([A-Z])(?::\s*(.*))?$/s.exec(idea) || [];
+  const red = redDe(marcas), ideas = idea.split("|").map((x) => x.trim()).filter(Boolean);
+  for (const x of ideas) nuevo(red, x); // si una pide un formato que no existe, se dice antes de empezar
+  if (ideas.length > 1) json.escribe(COLA, [...cola(), ...ideas.map((x) => ({ red, idea: x }))]);
+  if (ideas.length > 1 || marcas.pendientes) return pendientes(g);
+  return hace(g, (!idea && !marcas.nuevo && (aMedias(red) || deCola(red))) || nuevo(red, idea), marcas);
+}
+
+// Lo que está a medias y la cola, de cualquier red, hasta acabar o hasta que Gemini no dé para más.
+async function pendientes(g) {
+  const vistos = new Set();
+  let fallo = null;
+  for (;;) {
+    const v = aMedias(null, vistos) || deCola(null, vistos);
+    if (!v) break;
+    vistos.add(v.dir || v.cola.idea);
+    try { await hace(g.otro(), v, {}); } catch (err) {
+      fallo = err;
+      if (v.dir) vistos.add(v.dir);
+      if (err.ajeno) break;
+    }
+  }
+  if (fallo) throw fallo;
+  if (!vistos.size) console.log("No hay nada pendiente.");
+}
+
+// Un vídeo por empezar. La idea puede traer delante la letra de su formato.
+function nuevo(red, idea) {
+  const [, formato, resto] = /^([A-Z])(?::\s*(.*))?$/s.exec(idea) || [];
   if (formato && !P.formatos(red).todos.has(formato)) para(`${P.REDES[red]} no tiene el formato ${formato} (temas/${red}.md).`);
-  const v = (!idea && !marcas.nuevo && aMedias(red)) || { dir: null, estado: { idea: formato ? resto || "" : idea, ...(formato ? { formato } : {}), red, creado: hoy(), hechos: [], intentos: 0, notas: [], uso: [] } };
+  return { dir: null, estado: { idea: formato ? resto || "" : idea, ...(formato ? { formato } : {}), red, creado: hoy(), hechos: [], intentos: 0, notas: [], uso: [] } };
+}
+
+const cola = () => (existsSync(COLA) ? json.lee(COLA) : []);
+const deCola = (red, vistos = new Set()) => {
+  const x = cola().find((y) => (!red || y.red === red) && !vistos.has(y.idea));
+  return x && { ...nuevo(x.red, x.idea), cola: x };
+};
+// Sale de la cola cuando ya tiene su carpeta (desde ahí la sigue aMedias) o cuando ha fallado demasiadas veces.
+function quitaDeCola(x) {
+  const quedan = cola(), i = quedan.findIndex((y) => y.red === x.red && y.idea === x.idea);
+  if (i >= 0) quedan.splice(i, 1);
+  if (quedan.length) json.escribe(COLA, quedan); else rmSync(COLA, { force: true });
+}
+
+async function hace(g, v, marcas) {
   const e = v.estado;
   e.intentos++;
   if (v.dir) console.log(`Sigo con ${basename(v.dir)} (ya está: ${e.hechos.join(", ") || "nada"})`);
@@ -55,14 +99,18 @@ export async function corre({ libres, marcas }) {
         await t[paso]();
         e.hechos.push(paso);
         t.guarda();
+        if (paso === "tema" && v.cola) quitaDeCola(v.cola);
+        v.dir = t.dir;
       }
       if (paso === hasta) break;
     }
   } catch (err) {
     e.error = String(err.message || err).slice(0, 1500);
+    if (err.ajeno) e.intentos--;
+    else if (v.cola && !t.dir) quitaDeCola(v.cola);
     t.guarda();
-    const queda = t.dir && e.intentos < INTENTOS;
-    t.informe(`✗ El vídeo no ha sortit.\n${e.error}\n${queda ? "El que ja està fet queda desat: la pròxima execució continua des d'aquí." : ""}`);
+    const queda = t.dir ? e.intentos < INTENTOS : v.cola && err.ajeno;
+    t.informe(`${err.ajeno ? "⏸ El vídeo queda a mitges." : "✗ El vídeo no ha sortit."}\n${e.error}\n${queda ? "El que ja està fet queda desat: la pròxima execució continua des d'aquí." : ""}`);
     await telegram.mensaje(t.resumen);
     throw err instanceof Parada ? err : Object.assign(new Parada(e.error), { cause: err, stack: err.stack });
   }
@@ -88,7 +136,7 @@ function todos() {
   if (!existsSync(VIDEOS)) return [];
   return readdirSync(VIDEOS).sort().map((x) => join(VIDEOS, x)).filter((d) => existsSync(join(d, "auto.json"))).map((dir) => ({ dir, estado: json.lee(join(dir, "auto.json")) }));
 }
-const aMedias = (red) => todos().filter(({ estado }) => (estado.red || "youtube") === red && !estado.hechos.includes("render") && estado.intentos < INTENTOS).pop();
+const aMedias = (red, vistos = new Set()) => todos().filter(({ dir, estado }) => !vistos.has(dir) && (!red || (estado.red || "youtube") === red) && !estado.hechos.includes("render") && estado.intentos < INTENTOS).pop();
 const hechosAntes = () => {
   const limite = Date.now() - DIAS_SIN_REPETIR * 864e5;
   return ["Oil fire? Never use water (el ejemplo)", ...todos().filter(({ estado }) => Date.parse(estado.creado) > limite && estado.pregunta).map(({ estado }) => [estado.titulo, estado.pregunta].filter(Boolean).join(" · "))];
