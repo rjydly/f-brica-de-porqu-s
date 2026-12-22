@@ -31,7 +31,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: video-diari
+  group: video-diari${{ inputs.mode == 'prova' && '-prova' || '' }}
   cancel-in-progress: false
 
 jobs:

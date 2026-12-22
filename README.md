@@ -18,7 +18,7 @@ També es pot continuar fent servir a l'ordinador amb Claude Code, com abans: ai
    - `TAVILY_API_KEY` (opcional): la cerca web. Crea la clau a <https://app.tavily.com>, sense targeta: 1.000 cerques
      gratis al mes, i cada vídeo en fa com a molt cinc. Serveix per saber què és viral aquesta setmana i per trobar dades
      que la Viquipèdia no té. Sense la clau, tot funciona com abans.
-3. **Prova-ho:** *Actions → Vídeo diari → Run workflow*, amb el mode `prova`. Comprova la clau i renderitza l'exemple
+3. **Prova-ho:** *Actions → Vídeo diari → Run workflow*, amb el mode `prova`. Comprova les claus i renderitza l'exemple
    sense gastar quota. Després, el mode `video`, amb una idea si vols.
 
 A partir d'aquí en surten dos cada dia: el de YouTube cap a les 10:37 UTC i el d'Instagram cap a les 14:43. Perquè GitHub mostri el botó i faci servir l'horari, el
