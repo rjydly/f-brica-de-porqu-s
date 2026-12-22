@@ -1,0 +1,66 @@
+{
+  "titulo": "2 movies and a 1969 book. Or Dune: Part Three in one minute.",
+  "idioma": "en",
+  "estilo": "viva",
+  "subtitulos": "arriba",
+  "frases": [
+    {
+      "dice": "To understand Dune Part Three, you need 2 movies and a 1969 book.",
+      "resalta": "movies",
+      "gancho": true
+    },
+    {
+      "dice": "Or stay here for 1 minute.",
+      "resalta": "minute",
+      "gancho": true
+    },
+    {
+      "dice": "Wait, why is the hero winning the whole problem?",
+      "resalta": "problem",
+      "gancho": true
+    },
+    {
+      "dice": "Movie 1 drops Paul Atreides on the desert planet Arrakis.",
+      "resalta": "Arrakis"
+    },
+    {
+      "dice": "Arrakis is the only source of spice, needed to navigate through space.",
+      "resalta": "spice"
+    },
+    {
+      "dice": "The emperor betrays Paul, and a rival house takes Arrakis.",
+      "resalta": "betrays"
+    },
+    {
+      "dice": "In movie 2, Paul teams up with the Fremen desert tribe.",
+      "resalta": "Fremen"
+    },
+    {
+      "dice": "Some see signs of a prophecy, so Paul takes the savior role.",
+      "resalta": "savior"
+    },
+    {
+      "dice": "He defeats his enemies, controls the spice, and claims the throne.",
+      "resalta": "throne"
+    },
+    {
+      "dice": "Then Dune Part Three jumps 17 years after movie 2.",
+      "resalta": "jumps"
+    },
+    {
+      "dice": "Winning sparks a war costing 61 billion lives, and he cannot stop it.",
+      "resalta": "war"
+    },
+    {
+      "dice": "Haunted, the hero hides while his Fremen partner Chani leads a resistance.",
+      "resalta": "resistance"
+    },
+    {
+      "dice": "Send this to someone who bought sandworm popcorn and still looks lost.",
+      "resalta": "popcorn"
+    }
+  ],
+  "voz": {
+    "idioma": "en"
+  }
+}

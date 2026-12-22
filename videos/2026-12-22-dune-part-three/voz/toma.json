@@ -1,0 +1,723 @@
+{
+  "firma": "3694d29862b1f4a1",
+  "motor": "gemini",
+  "modelo": "gemini-3.8-flash-tts",
+  "ajustes": {
+    "id": "",
+    "modelo": "eleven_v4",
+    "estabilidad": 0.35,
+    "parecido": 0.7,
+    "expresion": 0,
+    "velocidad": 1,
+    "idioma": "en",
+    "motor": "gemini",
+    "gemini": "Puck"
+  },
+  "palabras": [
+    {
+      "dice": "To",
+      "desde": 0,
+      "hasta": 0.08
+    },
+    {
+      "dice": "understand",
+      "desde": 0.08,
+      "hasta": 0.48
+    },
+    {
+      "dice": "Dune",
+      "desde": 0.48,
+      "hasta": 0.82
+    },
+    {
+      "dice": "Part",
+      "desde": 0.82,
+      "hasta": 1.02
+    },
+    {
+      "dice": "Three,",
+      "desde": 1.02,
+      "hasta": 1.34
+    },
+    {
+      "dice": "you",
+      "desde": 1.52,
+      "hasta": 1.62
+    },
+    {
+      "dice": "need",
+      "desde": 1.62,
+      "hasta": 1.72
+    },
+    {
+      "dice": "2",
+      "desde": 1.72,
+      "hasta": 2
+    },
+    {
+      "dice": "movies",
+      "desde": 2,
+      "hasta": 2.32
+    },
+    {
+      "dice": "and",
+      "desde": 2.32,
+      "hasta": 2.54
+    },
+    {
+      "dice": "a",
+      "desde": 2.54,
+      "hasta": 2.66
+    },
+    {
+      "dice": "1969",
+      "desde": 2.66,
+      "hasta": 3.16
+    },
+    {
+      "dice": "book.",
+      "desde": 3.16,
+      "hasta": 3.68
+    },
+    {
+      "dice": "Or",
+      "desde": 4,
+      "hasta": 4.32
+    },
+    {
+      "dice": "stay",
+      "desde": 4.32,
+      "hasta": 4.62
+    },
+    {
+      "dice": "here",
+      "desde": 4.62,
+      "hasta": 4.82
+    },
+    {
+      "dice": "for",
+      "desde": 4.82,
+      "hasta": 4.94
+    },
+    {
+      "dice": "1",
+      "desde": 4.94,
+      "hasta": 5.08
+    },
+    {
+      "dice": "minute.",
+      "desde": 5.08,
+      "hasta": 5.26
+    },
+    {
+      "dice": "Wait,",
+      "desde": 5.64,
+      "hasta": 5.78
+    },
+    {
+      "dice": "why",
+      "desde": 6.02,
+      "hasta": 6.2
+    },
+    {
+      "dice": "is",
+      "desde": 6.2,
+      "hasta": 6.46
+    },
+    {
+      "dice": "the",
+      "desde": 6.46,
+      "hasta": 6.58
+    },
+    {
+      "dice": "hero",
+      "desde": 6.58,
+      "hasta": 6.86
+    },
+    {
+      "dice": "winning",
+      "desde": 6.86,
+      "hasta": 7.22
+    },
+    {
+      "dice": "the",
+      "desde": 7.22,
+      "hasta": 7.58
+    },
+    {
+      "dice": "whole",
+      "desde": 7.58,
+      "hasta": 7.76
+    },
+    {
+      "dice": "problem?",
+      "desde": 7.76,
+      "hasta": 8.16
+    },
+    {
+      "dice": "Movie",
+      "desde": 8.64,
+      "hasta": 8.92
+    },
+    {
+      "dice": "1",
+      "desde": 8.92,
+      "hasta": 9.2
+    },
+    {
+      "dice": "drops",
+      "desde": 9.2,
+      "hasta": 9.42
+    },
+    {
+      "dice": "Paul",
+      "desde": 9.42,
+      "hasta": 9.76
+    },
+    {
+      "dice": "Atreides",
+      "desde": 9.76,
+      "hasta": 10.1
+    },
+    {
+      "dice": "on",
+      "desde": 10.1,
+      "hasta": 10.3
+    },
+    {
+      "dice": "the",
+      "desde": 10.3,
+      "hasta": 10.42
+    },
+    {
+      "dice": "desert",
+      "desde": 10.42,
+      "hasta": 10.72
+    },
+    {
+      "dice": "planet",
+      "desde": 10.72,
+      "hasta": 11.06
+    },
+    {
+      "dice": "Arrakis.",
+      "desde": 11.06,
+      "hasta": 11.7
+    },
+    {
+      "dice": "Arrakis",
+      "desde": 11.9,
+      "hasta": 12.26
+    },
+    {
+      "dice": "is",
+      "desde": 12.26,
+      "hasta": 12.38
+    },
+    {
+      "dice": "the",
+      "desde": 12.38,
+      "hasta": 12.48
+    },
+    {
+      "dice": "only",
+      "desde": 12.48,
+      "hasta": 12.82
+    },
+    {
+      "dice": "source",
+      "desde": 12.82,
+      "hasta": 13.04
+    },
+    {
+      "dice": "of",
+      "desde": 13.04,
+      "hasta": 13.26
+    },
+    {
+      "dice": "spice,",
+      "desde": 13.26,
+      "hasta": 13.46
+    },
+    {
+      "dice": "needed",
+      "desde": 13.8,
+      "hasta": 13.92
+    },
+    {
+      "dice": "to",
+      "desde": 13.92,
+      "hasta": 14.12
+    },
+    {
+      "dice": "navigate",
+      "desde": 14.12,
+      "hasta": 14.42
+    },
+    {
+      "dice": "through",
+      "desde": 14.42,
+      "hasta": 14.7
+    },
+    {
+      "dice": "space.",
+      "desde": 14.7,
+      "hasta": 15.06
+    },
+    {
+      "dice": "The",
+      "desde": 15.54,
+      "hasta": 15.62
+    },
+    {
+      "dice": "emperor",
+      "desde": 15.62,
+      "hasta": 15.84
+    },
+    {
+      "dice": "betrays",
+      "desde": 15.84,
+      "hasta": 16.36
+    },
+    {
+      "dice": "Paul,",
+      "desde": 16.36,
+      "hasta": 16.56
+    },
+    {
+      "dice": "and",
+      "desde": 16.7,
+      "hasta": 16.76
+    },
+    {
+      "dice": "a",
+      "desde": 16.76,
+      "hasta": 16.84
+    },
+    {
+      "dice": "rival",
+      "desde": 16.84,
+      "hasta": 17.04
+    },
+    {
+      "dice": "house",
+      "desde": 17.04,
+      "hasta": 17.28
+    },
+    {
+      "dice": "takes",
+      "desde": 17.28,
+      "hasta": 17.54
+    },
+    {
+      "dice": "Arrakis.",
+      "desde": 17.54,
+      "hasta": 18.06
+    },
+    {
+      "dice": "In",
+      "desde": 18.42,
+      "hasta": 18.54
+    },
+    {
+      "dice": "movie",
+      "desde": 18.54,
+      "hasta": 18.66
+    },
+    {
+      "dice": "2,",
+      "desde": 18.66,
+      "hasta": 18.96
+    },
+    {
+      "dice": "Paul",
+      "desde": 19.26,
+      "hasta": 19.3
+    },
+    {
+      "dice": "teams",
+      "desde": 19.28,
+      "hasta": 19.46
+    },
+    {
+      "dice": "up",
+      "desde": 19.46,
+      "hasta": 19.62
+    },
+    {
+      "dice": "with",
+      "desde": 19.62,
+      "hasta": 19.72
+    },
+    {
+      "dice": "the",
+      "desde": 19.72,
+      "hasta": 19.88
+    },
+    {
+      "dice": "Fremen",
+      "desde": 19.88,
+      "hasta": 20.12
+    },
+    {
+      "dice": "desert",
+      "desde": 20.12,
+      "hasta": 20.4
+    },
+    {
+      "dice": "tribe.",
+      "desde": 20.4,
+      "hasta": 20.8
+    },
+    {
+      "dice": "Some",
+      "desde": 21.12,
+      "hasta": 21.24
+    },
+    {
+      "dice": "see",
+      "desde": 21.24,
+      "hasta": 21.4
+    },
+    {
+      "dice": "signs",
+      "desde": 21.4,
+      "hasta": 21.6
+    },
+    {
+      "dice": "of",
+      "desde": 21.6,
+      "hasta": 21.74
+    },
+    {
+      "dice": "a",
+      "desde": 21.74,
+      "hasta": 21.82
+    },
+    {
+      "dice": "prophecy,",
+      "desde": 21.82,
+      "hasta": 22.16
+    },
+    {
+      "dice": "so",
+      "desde": 22.42,
+      "hasta": 22.54
+    },
+    {
+      "dice": "Paul",
+      "desde": 22.54,
+      "hasta": 22.82
+    },
+    {
+      "dice": "takes",
+      "desde": 22.82,
+      "hasta": 23.12
+    },
+    {
+      "dice": "the",
+      "desde": 23.12,
+      "hasta": 23.3
+    },
+    {
+      "dice": "savior",
+      "desde": 23.3,
+      "hasta": 23.58
+    },
+    {
+      "dice": "role.",
+      "desde": 23.58,
+      "hasta": 23.88
+    },
+    {
+      "dice": "He",
+      "desde": 24.24,
+      "hasta": 24.34
+    },
+    {
+      "dice": "defeats",
+      "desde": 24.34,
+      "hasta": 24.62
+    },
+    {
+      "dice": "his",
+      "desde": 24.62,
+      "hasta": 24.74
+    },
+    {
+      "dice": "enemies,",
+      "desde": 24.74,
+      "hasta": 24.9
+    },
+    {
+      "dice": "controls",
+      "desde": 25.16,
+      "hasta": 25.42
+    },
+    {
+      "dice": "the",
+      "desde": 25.42,
+      "hasta": 25.62
+    },
+    {
+      "dice": "spice,",
+      "desde": 25.62,
+      "hasta": 25.76
+    },
+    {
+      "dice": "and",
+      "desde": 26.04,
+      "hasta": 26.08
+    },
+    {
+      "dice": "claims",
+      "desde": 26.08,
+      "hasta": 26.34
+    },
+    {
+      "dice": "the",
+      "desde": 26.34,
+      "hasta": 26.52
+    },
+    {
+      "dice": "throne.",
+      "desde": 26.52,
+      "hasta": 26.72
+    },
+    {
+      "dice": "Then",
+      "desde": 27.32,
+      "hasta": 27.8
+    },
+    {
+      "dice": "Dune",
+      "desde": 28.04,
+      "hasta": 28.14
+    },
+    {
+      "dice": "Part",
+      "desde": 28.14,
+      "hasta": 28.28
+    },
+    {
+      "dice": "Three",
+      "desde": 28.28,
+      "hasta": 28.48
+    },
+    {
+      "dice": "jumps",
+      "desde": 28.48,
+      "hasta": 28.68
+    },
+    {
+      "dice": "17",
+      "desde": 28.68,
+      "hasta": 29.2
+    },
+    {
+      "dice": "years",
+      "desde": 29.2,
+      "hasta": 29.48
+    },
+    {
+      "dice": "after",
+      "desde": 29.48,
+      "hasta": 29.94
+    },
+    {
+      "dice": "movie",
+      "desde": 29.94,
+      "hasta": 30.2
+    },
+    {
+      "dice": "2.",
+      "desde": 30.2,
+      "hasta": 30.46
+    },
+    {
+      "dice": "Winning",
+      "desde": 30.9,
+      "hasta": 31.12
+    },
+    {
+      "dice": "sparks",
+      "desde": 31.12,
+      "hasta": 31.46
+    },
+    {
+      "dice": "a",
+      "desde": 31.46,
+      "hasta": 31.56
+    },
+    {
+      "dice": "war",
+      "desde": 31.56,
+      "hasta": 31.74
+    },
+    {
+      "dice": "costing",
+      "desde": 31.74,
+      "hasta": 32
+    },
+    {
+      "dice": "61",
+      "desde": 32,
+      "hasta": 32.7
+    },
+    {
+      "dice": "billion",
+      "desde": 32.7,
+      "hasta": 33.02
+    },
+    {
+      "dice": "lives,",
+      "desde": 33.02,
+      "hasta": 33.42
+    },
+    {
+      "dice": "and",
+      "desde": 33.42,
+      "hasta": 33.6
+    },
+    {
+      "dice": "he",
+      "desde": 33.6,
+      "hasta": 33.74
+    },
+    {
+      "dice": "cannot",
+      "desde": 33.74,
+      "hasta": 34.08
+    },
+    {
+      "dice": "stop",
+      "desde": 34.08,
+      "hasta": 34.46
+    },
+    {
+      "dice": "it.",
+      "desde": 34.46,
+      "hasta": 34.7
+    },
+    {
+      "dice": "Haunted,",
+      "desde": 35.12,
+      "hasta": 35.46
+    },
+    {
+      "dice": "the",
+      "desde": 35.64,
+      "hasta": 35.68
+    },
+    {
+      "dice": "hero",
+      "desde": 35.68,
+      "hasta": 35.9
+    },
+    {
+      "dice": "hides",
+      "desde": 35.9,
+      "hasta": 36.24
+    },
+    {
+      "dice": "while",
+      "desde": 36.24,
+      "hasta": 36.44
+    },
+    {
+      "dice": "his",
+      "desde": 36.44,
+      "hasta": 36.58
+    },
+    {
+      "dice": "Fremen",
+      "desde": 36.58,
+      "hasta": 36.86
+    },
+    {
+      "dice": "partner",
+      "desde": 36.86,
+      "hasta": 37.18
+    },
+    {
+      "dice": "Chani",
+      "desde": 37.3,
+      "hasta": 37.5
+    },
+    {
+      "dice": "leads",
+      "desde": 37.56,
+      "hasta": 37.78
+    },
+    {
+      "dice": "a",
+      "desde": 37.78,
+      "hasta": 37.88
+    },
+    {
+      "dice": "resistance.",
+      "desde": 37.88,
+      "hasta": 38.3
+    },
+    {
+      "dice": "Send",
+      "desde": 38.76,
+      "hasta": 38.94
+    },
+    {
+      "dice": "this",
+      "desde": 38.94,
+      "hasta": 39.08
+    },
+    {
+      "dice": "to",
+      "desde": 39.08,
+      "hasta": 39.24
+    },
+    {
+      "dice": "someone",
+      "desde": 39.24,
+      "hasta": 39.42
+    },
+    {
+      "dice": "who",
+      "desde": 39.42,
+      "hasta": 39.66
+    },
+    {
+      "dice": "bought",
+      "desde": 39.66,
+      "hasta": 39.98
+    },
+    {
+      "dice": "sandworm",
+      "desde": 39.98,
+      "hasta": 40.46
+    },
+    {
+      "dice": "popcorn",
+      "desde": 40.46,
+      "hasta": 40.9
+    },
+    {
+      "dice": "and",
+      "desde": 40.9,
+      "hasta": 41.16
+    },
+    {
+      "dice": "still",
+      "desde": 41.16,
+      "hasta": 41.54
+    },
+    {
+      "dice": "looks",
+      "desde": 41.54,
+      "hasta": 41.74
+    },
+    {
+      "dice": "lost.",
+      "desde": 41.74,
+      "hasta": 41.96
+    }
+  ]
+}

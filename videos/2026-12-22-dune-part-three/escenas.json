@@ -1,0 +1,80 @@
+[
+  {
+    "archivo": "01-cine.js",
+    "empieza": 0,
+    "frases": [1],
+    "que": "Dos bobinas de pelicula y un tomo de 1969 aplastan al espectador en el cine"
+  },
+  {
+    "archivo": "02-minuto.js",
+    "empieza": "or@2",
+    "frases": [2],
+    "que": "El espectador salta aliviado apartando las peliculas y corre con el cronometro de 1 minuto"
+  },
+  {
+    "archivo": "03-duda.js",
+    "empieza": "wait@3",
+    "frases": [3],
+    "que": "El espectador frena confuso ante la pantalla abierta donde el heroe victorioso tiembla"
+  },
+  {
+    "archivo": "04-arrakis.js",
+    "empieza": "movie@4",
+    "frases": [4],
+    "que": "Paul cae en las dunas de Arrakis frente a un gusano de arena colosal"
+  },
+  {
+    "archivo": "05-especia.js",
+    "empieza": "arrakis@5",
+    "frases": [5],
+    "que": "En el mapa estelar, el frasco de especia traza la ruta que la nave necesita"
+  },
+  {
+    "archivo": "06-traicion.js",
+    "empieza": "the@6",
+    "frases": [6],
+    "que": "El emperador ordena la traicion y los rivales Harkonnen arrebatan Arrakis derribando a Paul"
+  },
+  {
+    "archivo": "07-fremen.js",
+    "empieza": "in@7",
+    "frases": [7],
+    "que": "Paul se une a los Fremen en las dunas y le entregan su capa del desierto"
+  },
+  {
+    "archivo": "08-profecia.js",
+    "empieza": "some@8",
+    "frases": [8],
+    "que": "Los Fremen aclaman a Paul como salvador y su sombra proyectada se agiganta"
+  },
+  {
+    "archivo": "09-trono.js",
+    "empieza": "he@9",
+    "frases": [9],
+    "que": "Paul vence a sus enemigos, alza la especia y reclama el trono imperial coronandose"
+  },
+  {
+    "archivo": "10-salto.js",
+    "empieza": "then@10",
+    "frases": [10],
+    "que": "Pasan 17 años en un salto temporal y Paul queda aislado y sombrio en su trono colosal"
+  },
+  {
+    "archivo": "11-guerra.js",
+    "empieza": "winning@11",
+    "frases": [11],
+    "que": "La victoria desata una guerra galactica con 61 mil millones de victimas que Paul no puede parar"
+  },
+  {
+    "archivo": "12-resistencia.js",
+    "empieza": "haunted@12",
+    "frases": [12],
+    "que": "Pantalla dividida: Paul se esconde aterrado en palacio mientras Chani lidera la rebelion en el desierto"
+  },
+  {
+    "archivo": "13-palomitas.js",
+    "empieza": "send@13",
+    "frases": [13],
+    "que": "En el cine, el fan confundido con el cubo de gusano y el espectador riendo con el cronometro"
+  }
+]

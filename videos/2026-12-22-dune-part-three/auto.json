@@ -1,0 +1,82 @@
+{
+  "idea": "",
+  "formato": "E",
+  "red": "instagram",
+  "creado": "2026-12-22",
+  "hechos": [
+    "tema",
+    "guion",
+    "voz"
+  ],
+  "intentos": 1,
+  "notas": [],
+  "uso": [
+    {
+      "etapa": "tema",
+      "modelo": "gemini-4-helium",
+      "entrada": 8778,
+      "salida": 869,
+      "piensa": 9590,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "guion",
+      "modelo": "gemini-4-helium",
+      "entrada": 30248,
+      "salida": 3620,
+      "piensa": 24691,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "guion · repaso",
+      "modelo": "gemini-4-helium",
+      "entrada": 58777,
+      "salida": 3890,
+      "piensa": 10864,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "voz",
+      "modelo": "gemini-3.8-flash-tts",
+      "entrada": 191,
+      "salida": 1058,
+      "piensa": 0,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "plan",
+      "modelo": "gemini-3.8-flash",
+      "entrada": 46572,
+      "salida": 5995,
+      "piensa": 15313,
+      "fin": "STOP"
+    }
+  ],
+  "pregunta": "What do you actually need to know before Dune: Part Three?",
+  "titulo": "2 movies and a 1969 book. Or Dune: Part Three in one minute.",
+  "busquedas": [
+    {
+      "idioma": "en",
+      "texto": "Dune: Part Three"
+    },
+    {
+      "idioma": "en",
+      "texto": "Dune (2021 film)"
+    },
+    {
+      "idioma": "en",
+      "texto": "Dune: Part Two"
+    },
+    {
+      "idioma": "en",
+      "texto": "Dune Messiah"
+    },
+    {
+      "idioma": "en",
+      "texto": "Dune (novel)"
+    }
+  ],
+  "paginas": [],
+  "dudas": false,
+  "error": "piezas: ningún modelo ha respondido.\ngemini-3.8-flash: HTTP 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aist (cuota de hoy agotada)"
+}

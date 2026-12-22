@@ -1,0 +1,1099 @@
+{
+  "firma": "3694d29862b1f4a1",
+  "dura": 42.86,
+  "frases": [
+    {
+      "n": 1,
+      "dice": "To understand Dune Part Three, you need 2 movies and a 1969 book.",
+      "resalta": "movies",
+      "gancho": true,
+      "desde": 0,
+      "hasta": 3.68
+    },
+    {
+      "n": 2,
+      "dice": "Or stay here for 1 minute.",
+      "resalta": "minute",
+      "gancho": true,
+      "desde": 4,
+      "hasta": 5.26
+    },
+    {
+      "n": 3,
+      "dice": "Wait, why is the hero winning the whole problem?",
+      "resalta": "problem",
+      "gancho": true,
+      "desde": 5.64,
+      "hasta": 8.16
+    },
+    {
+      "n": 4,
+      "dice": "Movie 1 drops Paul Atreides on the desert planet Arrakis.",
+      "resalta": "Arrakis",
+      "gancho": false,
+      "desde": 8.64,
+      "hasta": 11.7
+    },
+    {
+      "n": 5,
+      "dice": "Arrakis is the only source of spice, needed to navigate through space.",
+      "resalta": "spice",
+      "gancho": false,
+      "desde": 11.9,
+      "hasta": 15.06
+    },
+    {
+      "n": 6,
+      "dice": "The emperor betrays Paul, and a rival house takes Arrakis.",
+      "resalta": "betrays",
+      "gancho": false,
+      "desde": 15.54,
+      "hasta": 18.06
+    },
+    {
+      "n": 7,
+      "dice": "In movie 2, Paul teams up with the Fremen desert tribe.",
+      "resalta": "Fremen",
+      "gancho": false,
+      "desde": 18.42,
+      "hasta": 20.8
+    },
+    {
+      "n": 8,
+      "dice": "Some see signs of a prophecy, so Paul takes the savior role.",
+      "resalta": "savior",
+      "gancho": false,
+      "desde": 21.12,
+      "hasta": 23.88
+    },
+    {
+      "n": 9,
+      "dice": "He defeats his enemies, controls the spice, and claims the throne.",
+      "resalta": "throne",
+      "gancho": false,
+      "desde": 24.24,
+      "hasta": 26.72
+    },
+    {
+      "n": 10,
+      "dice": "Then Dune Part Three jumps 17 years after movie 2.",
+      "resalta": "jumps",
+      "gancho": false,
+      "desde": 27.32,
+      "hasta": 30.46
+    },
+    {
+      "n": 11,
+      "dice": "Winning sparks a war costing 61 billion lives, and he cannot stop it.",
+      "resalta": "war",
+      "gancho": false,
+      "desde": 30.9,
+      "hasta": 34.7
+    },
+    {
+      "n": 12,
+      "dice": "Haunted, the hero hides while his Fremen partner Chani leads a resistance.",
+      "resalta": "resistance",
+      "gancho": false,
+      "desde": 35.12,
+      "hasta": 38.3
+    },
+    {
+      "n": 13,
+      "dice": "Send this to someone who bought sandworm popcorn and still looks lost.",
+      "resalta": "popcorn",
+      "gancho": false,
+      "desde": 38.76,
+      "hasta": 41.96
+    }
+  ],
+  "palabras": [
+    {
+      "dice": "To",
+      "desde": 0,
+      "hasta": 0.08,
+      "frase": 1,
+      "resaltada": false
+    },
+    {
+      "dice": "understand",
+      "desde": 0.08,
+      "hasta": 0.48,
+      "frase": 1,
+      "resaltada": false
+    },
+    {
+      "dice": "Dune",
+      "desde": 0.48,
+      "hasta": 0.82,
+      "frase": 1,
+      "resaltada": false
+    },
+    {
+      "dice": "Part",
+      "desde": 0.82,
+      "hasta": 1.02,
+      "frase": 1,
+      "resaltada": false
+    },
+    {
+      "dice": "Three,",
+      "desde": 1.02,
+      "hasta": 1.34,
+      "frase": 1,
+      "resaltada": false
+    },
+    {
+      "dice": "you",
+      "desde": 1.52,
+      "hasta": 1.62,
+      "frase": 1,
+      "resaltada": false
+    },
+    {
+      "dice": "need",
+      "desde": 1.62,
+      "hasta": 1.72,
+      "frase": 1,
+      "resaltada": false
+    },
+    {
+      "dice": "2",
+      "desde": 1.72,
+      "hasta": 2,
+      "frase": 1,
+      "resaltada": false
+    },
+    {
+      "dice": "movies",
+      "desde": 2,
+      "hasta": 2.32,
+      "frase": 1,
+      "resaltada": true
+    },
+    {
+      "dice": "and",
+      "desde": 2.32,
+      "hasta": 2.54,
+      "frase": 1,
+      "resaltada": false
+    },
+    {
+      "dice": "a",
+      "desde": 2.54,
+      "hasta": 2.66,
+      "frase": 1,
+      "resaltada": false
+    },
+    {
+      "dice": "1969",
+      "desde": 2.66,
+      "hasta": 3.16,
+      "frase": 1,
+      "resaltada": false
+    },
+    {
+      "dice": "book.",
+      "desde": 3.16,
+      "hasta": 3.68,
+      "frase": 1,
+      "resaltada": false
+    },
+    {
+      "dice": "Or",
+      "desde": 4,
+      "hasta": 4.32,
+      "frase": 2,
+      "resaltada": false
+    },
+    {
+      "dice": "stay",
+      "desde": 4.32,
+      "hasta": 4.62,
+      "frase": 2,
+      "resaltada": false
+    },
+    {
+      "dice": "here",
+      "desde": 4.62,
+      "hasta": 4.82,
+      "frase": 2,
+      "resaltada": false
+    },
+    {
+      "dice": "for",
+      "desde": 4.82,
+      "hasta": 4.94,
+      "frase": 2,
+      "resaltada": false
+    },
+    {
+      "dice": "1",
+      "desde": 4.94,
+      "hasta": 5.08,
+      "frase": 2,
+      "resaltada": false
+    },
+    {
+      "dice": "minute.",
+      "desde": 5.08,
+      "hasta": 5.26,
+      "frase": 2,
+      "resaltada": true
+    },
+    {
+      "dice": "Wait,",
+      "desde": 5.64,
+      "hasta": 5.78,
+      "frase": 3,
+      "resaltada": false
+    },
+    {
+      "dice": "why",
+      "desde": 6.02,
+      "hasta": 6.2,
+      "frase": 3,
+      "resaltada": false
+    },
+    {
+      "dice": "is",
+      "desde": 6.2,
+      "hasta": 6.46,
+      "frase": 3,
+      "resaltada": false
+    },
+    {
+      "dice": "the",
+      "desde": 6.46,
+      "hasta": 6.58,
+      "frase": 3,
+      "resaltada": false
+    },
+    {
+      "dice": "hero",
+      "desde": 6.58,
+      "hasta": 6.86,
+      "frase": 3,
+      "resaltada": false
+    },
+    {
+      "dice": "winning",
+      "desde": 6.86,
+      "hasta": 7.22,
+      "frase": 3,
+      "resaltada": false
+    },
+    {
+      "dice": "the",
+      "desde": 7.22,
+      "hasta": 7.58,
+      "frase": 3,
+      "resaltada": false
+    },
+    {
+      "dice": "whole",
+      "desde": 7.58,
+      "hasta": 7.76,
+      "frase": 3,
+      "resaltada": false
+    },
+    {
+      "dice": "problem?",
+      "desde": 7.76,
+      "hasta": 8.16,
+      "frase": 3,
+      "resaltada": true
+    },
+    {
+      "dice": "Movie",
+      "desde": 8.64,
+      "hasta": 8.92,
+      "frase": 4,
+      "resaltada": false
+    },
+    {
+      "dice": "1",
+      "desde": 8.92,
+      "hasta": 9.2,
+      "frase": 4,
+      "resaltada": false
+    },
+    {
+      "dice": "drops",
+      "desde": 9.2,
+      "hasta": 9.42,
+      "frase": 4,
+      "resaltada": false
+    },
+    {
+      "dice": "Paul",
+      "desde": 9.42,
+      "hasta": 9.76,
+      "frase": 4,
+      "resaltada": false
+    },
+    {
+      "dice": "Atreides",
+      "desde": 9.76,
+      "hasta": 10.1,
+      "frase": 4,
+      "resaltada": false
+    },
+    {
+      "dice": "on",
+      "desde": 10.1,
+      "hasta": 10.3,
+      "frase": 4,
+      "resaltada": false
+    },
+    {
+      "dice": "the",
+      "desde": 10.3,
+      "hasta": 10.42,
+      "frase": 4,
+      "resaltada": false
+    },
+    {
+      "dice": "desert",
+      "desde": 10.42,
+      "hasta": 10.72,
+      "frase": 4,
+      "resaltada": false
+    },
+    {
+      "dice": "planet",
+      "desde": 10.72,
+      "hasta": 11.06,
+      "frase": 4,
+      "resaltada": false
+    },
+    {
+      "dice": "Arrakis.",
+      "desde": 11.06,
+      "hasta": 11.7,
+      "frase": 4,
+      "resaltada": true
+    },
+    {
+      "dice": "Arrakis",
+      "desde": 11.9,
+      "hasta": 12.26,
+      "frase": 5,
+      "resaltada": false
+    },
+    {
+      "dice": "is",
+      "desde": 12.26,
+      "hasta": 12.38,
+      "frase": 5,
+      "resaltada": false
+    },
+    {
+      "dice": "the",
+      "desde": 12.38,
+      "hasta": 12.48,
+      "frase": 5,
+      "resaltada": false
+    },
+    {
+      "dice": "only",
+      "desde": 12.48,
+      "hasta": 12.82,
+      "frase": 5,
+      "resaltada": false
+    },
+    {
+      "dice": "source",
+      "desde": 12.82,
+      "hasta": 13.04,
+      "frase": 5,
+      "resaltada": false
+    },
+    {
+      "dice": "of",
+      "desde": 13.04,
+      "hasta": 13.26,
+      "frase": 5,
+      "resaltada": false
+    },
+    {
+      "dice": "spice,",
+      "desde": 13.26,
+      "hasta": 13.46,
+      "frase": 5,
+      "resaltada": true
+    },
+    {
+      "dice": "needed",
+      "desde": 13.8,
+      "hasta": 13.92,
+      "frase": 5,
+      "resaltada": false
+    },
+    {
+      "dice": "to",
+      "desde": 13.92,
+      "hasta": 14.12,
+      "frase": 5,
+      "resaltada": false
+    },
+    {
+      "dice": "navigate",
+      "desde": 14.12,
+      "hasta": 14.42,
+      "frase": 5,
+      "resaltada": false
+    },
+    {
+      "dice": "through",
+      "desde": 14.42,
+      "hasta": 14.7,
+      "frase": 5,
+      "resaltada": false
+    },
+    {
+      "dice": "space.",
+      "desde": 14.7,
+      "hasta": 15.06,
+      "frase": 5,
+      "resaltada": false
+    },
+    {
+      "dice": "The",
+      "desde": 15.54,
+      "hasta": 15.62,
+      "frase": 6,
+      "resaltada": false
+    },
+    {
+      "dice": "emperor",
+      "desde": 15.62,
+      "hasta": 15.84,
+      "frase": 6,
+      "resaltada": false
+    },
+    {
+      "dice": "betrays",
+      "desde": 15.84,
+      "hasta": 16.36,
+      "frase": 6,
+      "resaltada": true
+    },
+    {
+      "dice": "Paul,",
+      "desde": 16.36,
+      "hasta": 16.56,
+      "frase": 6,
+      "resaltada": false
+    },
+    {
+      "dice": "and",
+      "desde": 16.7,
+      "hasta": 16.76,
+      "frase": 6,
+      "resaltada": false
+    },
+    {
+      "dice": "a",
+      "desde": 16.76,
+      "hasta": 16.84,
+      "frase": 6,
+      "resaltada": false
+    },
+    {
+      "dice": "rival",
+      "desde": 16.84,
+      "hasta": 17.04,
+      "frase": 6,
+      "resaltada": false
+    },
+    {
+      "dice": "house",
+      "desde": 17.04,
+      "hasta": 17.28,
+      "frase": 6,
+      "resaltada": false
+    },
+    {
+      "dice": "takes",
+      "desde": 17.28,
+      "hasta": 17.54,
+      "frase": 6,
+      "resaltada": false
+    },
+    {
+      "dice": "Arrakis.",
+      "desde": 17.54,
+      "hasta": 18.06,
+      "frase": 6,
+      "resaltada": false
+    },
+    {
+      "dice": "In",
+      "desde": 18.42,
+      "hasta": 18.54,
+      "frase": 7,
+      "resaltada": false
+    },
+    {
+      "dice": "movie",
+      "desde": 18.54,
+      "hasta": 18.66,
+      "frase": 7,
+      "resaltada": false
+    },
+    {
+      "dice": "2,",
+      "desde": 18.66,
+      "hasta": 18.96,
+      "frase": 7,
+      "resaltada": false
+    },
+    {
+      "dice": "Paul",
+      "desde": 19.26,
+      "hasta": 19.3,
+      "frase": 7,
+      "resaltada": false
+    },
+    {
+      "dice": "teams",
+      "desde": 19.28,
+      "hasta": 19.46,
+      "frase": 7,
+      "resaltada": false
+    },
+    {
+      "dice": "up",
+      "desde": 19.46,
+      "hasta": 19.62,
+      "frase": 7,
+      "resaltada": false
+    },
+    {
+      "dice": "with",
+      "desde": 19.62,
+      "hasta": 19.72,
+      "frase": 7,
+      "resaltada": false
+    },
+    {
+      "dice": "the",
+      "desde": 19.72,
+      "hasta": 19.88,
+      "frase": 7,
+      "resaltada": false
+    },
+    {
+      "dice": "Fremen",
+      "desde": 19.88,
+      "hasta": 20.12,
+      "frase": 7,
+      "resaltada": true
+    },
+    {
+      "dice": "desert",
+      "desde": 20.12,
+      "hasta": 20.4,
+      "frase": 7,
+      "resaltada": false
+    },
+    {
+      "dice": "tribe.",
+      "desde": 20.4,
+      "hasta": 20.8,
+      "frase": 7,
+      "resaltada": false
+    },
+    {
+      "dice": "Some",
+      "desde": 21.12,
+      "hasta": 21.24,
+      "frase": 8,
+      "resaltada": false
+    },
+    {
+      "dice": "see",
+      "desde": 21.24,
+      "hasta": 21.4,
+      "frase": 8,
+      "resaltada": false
+    },
+    {
+      "dice": "signs",
+      "desde": 21.4,
+      "hasta": 21.6,
+      "frase": 8,
+      "resaltada": false
+    },
+    {
+      "dice": "of",
+      "desde": 21.6,
+      "hasta": 21.74,
+      "frase": 8,
+      "resaltada": false
+    },
+    {
+      "dice": "a",
+      "desde": 21.74,
+      "hasta": 21.82,
+      "frase": 8,
+      "resaltada": false
+    },
+    {
+      "dice": "prophecy,",
+      "desde": 21.82,
+      "hasta": 22.16,
+      "frase": 8,
+      "resaltada": false
+    },
+    {
+      "dice": "so",
+      "desde": 22.42,
+      "hasta": 22.54,
+      "frase": 8,
+      "resaltada": false
+    },
+    {
+      "dice": "Paul",
+      "desde": 22.54,
+      "hasta": 22.82,
+      "frase": 8,
+      "resaltada": false
+    },
+    {
+      "dice": "takes",
+      "desde": 22.82,
+      "hasta": 23.12,
+      "frase": 8,
+      "resaltada": false
+    },
+    {
+      "dice": "the",
+      "desde": 23.12,
+      "hasta": 23.3,
+      "frase": 8,
+      "resaltada": false
+    },
+    {
+      "dice": "savior",
+      "desde": 23.3,
+      "hasta": 23.58,
+      "frase": 8,
+      "resaltada": true
+    },
+    {
+      "dice": "role.",
+      "desde": 23.58,
+      "hasta": 23.88,
+      "frase": 8,
+      "resaltada": false
+    },
+    {
+      "dice": "He",
+      "desde": 24.24,
+      "hasta": 24.34,
+      "frase": 9,
+      "resaltada": false
+    },
+    {
+      "dice": "defeats",
+      "desde": 24.34,
+      "hasta": 24.62,
+      "frase": 9,
+      "resaltada": false
+    },
+    {
+      "dice": "his",
+      "desde": 24.62,
+      "hasta": 24.74,
+      "frase": 9,
+      "resaltada": false
+    },
+    {
+      "dice": "enemies,",
+      "desde": 24.74,
+      "hasta": 24.9,
+      "frase": 9,
+      "resaltada": false
+    },
+    {
+      "dice": "controls",
+      "desde": 25.16,
+      "hasta": 25.42,
+      "frase": 9,
+      "resaltada": false
+    },
+    {
+      "dice": "the",
+      "desde": 25.42,
+      "hasta": 25.62,
+      "frase": 9,
+      "resaltada": false
+    },
+    {
+      "dice": "spice,",
+      "desde": 25.62,
+      "hasta": 25.76,
+      "frase": 9,
+      "resaltada": false
+    },
+    {
+      "dice": "and",
+      "desde": 26.04,
+      "hasta": 26.08,
+      "frase": 9,
+      "resaltada": false
+    },
+    {
+      "dice": "claims",
+      "desde": 26.08,
+      "hasta": 26.34,
+      "frase": 9,
+      "resaltada": false
+    },
+    {
+      "dice": "the",
+      "desde": 26.34,
+      "hasta": 26.52,
+      "frase": 9,
+      "resaltada": false
+    },
+    {
+      "dice": "throne.",
+      "desde": 26.52,
+      "hasta": 26.72,
+      "frase": 9,
+      "resaltada": true
+    },
+    {
+      "dice": "Then",
+      "desde": 27.32,
+      "hasta": 27.8,
+      "frase": 10,
+      "resaltada": false
+    },
+    {
+      "dice": "Dune",
+      "desde": 28.04,
+      "hasta": 28.14,
+      "frase": 10,
+      "resaltada": false
+    },
+    {
+      "dice": "Part",
+      "desde": 28.14,
+      "hasta": 28.28,
+      "frase": 10,
+      "resaltada": false
+    },
+    {
+      "dice": "Three",
+      "desde": 28.28,
+      "hasta": 28.48,
+      "frase": 10,
+      "resaltada": false
+    },
+    {
+      "dice": "jumps",
+      "desde": 28.48,
+      "hasta": 28.68,
+      "frase": 10,
+      "resaltada": true
+    },
+    {
+      "dice": "17",
+      "desde": 28.68,
+      "hasta": 29.2,
+      "frase": 10,
+      "resaltada": false
+    },
+    {
+      "dice": "years",
+      "desde": 29.2,
+      "hasta": 29.48,
+      "frase": 10,
+      "resaltada": false
+    },
+    {
+      "dice": "after",
+      "desde": 29.48,
+      "hasta": 29.94,
+      "frase": 10,
+      "resaltada": false
+    },
+    {
+      "dice": "movie",
+      "desde": 29.94,
+      "hasta": 30.2,
+      "frase": 10,
+      "resaltada": false
+    },
+    {
+      "dice": "2.",
+      "desde": 30.2,
+      "hasta": 30.46,
+      "frase": 10,
+      "resaltada": false
+    },
+    {
+      "dice": "Winning",
+      "desde": 30.9,
+      "hasta": 31.12,
+      "frase": 11,
+      "resaltada": false
+    },
+    {
+      "dice": "sparks",
+      "desde": 31.12,
+      "hasta": 31.46,
+      "frase": 11,
+      "resaltada": false
+    },
+    {
+      "dice": "a",
+      "desde": 31.46,
+      "hasta": 31.56,
+      "frase": 11,
+      "resaltada": false
+    },
+    {
+      "dice": "war",
+      "desde": 31.56,
+      "hasta": 31.74,
+      "frase": 11,
+      "resaltada": true
+    },
+    {
+      "dice": "costing",
+      "desde": 31.74,
+      "hasta": 32,
+      "frase": 11,
+      "resaltada": false
+    },
+    {
+      "dice": "61",
+      "desde": 32,
+      "hasta": 32.7,
+      "frase": 11,
+      "resaltada": false
+    },
+    {
+      "dice": "billion",
+      "desde": 32.7,
+      "hasta": 33.02,
+      "frase": 11,
+      "resaltada": false
+    },
+    {
+      "dice": "lives,",
+      "desde": 33.02,
+      "hasta": 33.42,
+      "frase": 11,
+      "resaltada": false
+    },
+    {
+      "dice": "and",
+      "desde": 33.42,
+      "hasta": 33.6,
+      "frase": 11,
+      "resaltada": false
+    },
+    {
+      "dice": "he",
+      "desde": 33.6,
+      "hasta": 33.74,
+      "frase": 11,
+      "resaltada": false
+    },
+    {
+      "dice": "cannot",
+      "desde": 33.74,
+      "hasta": 34.08,
+      "frase": 11,
+      "resaltada": false
+    },
+    {
+      "dice": "stop",
+      "desde": 34.08,
+      "hasta": 34.46,
+      "frase": 11,
+      "resaltada": false
+    },
+    {
+      "dice": "it.",
+      "desde": 34.46,
+      "hasta": 34.7,
+      "frase": 11,
+      "resaltada": false
+    },
+    {
+      "dice": "Haunted,",
+      "desde": 35.12,
+      "hasta": 35.46,
+      "frase": 12,
+      "resaltada": false
+    },
+    {
+      "dice": "the",
+      "desde": 35.64,
+      "hasta": 35.68,
+      "frase": 12,
+      "resaltada": false
+    },
+    {
+      "dice": "hero",
+      "desde": 35.68,
+      "hasta": 35.9,
+      "frase": 12,
+      "resaltada": false
+    },
+    {
+      "dice": "hides",
+      "desde": 35.9,
+      "hasta": 36.24,
+      "frase": 12,
+      "resaltada": false
+    },
+    {
+      "dice": "while",
+      "desde": 36.24,
+      "hasta": 36.44,
+      "frase": 12,
+      "resaltada": false
+    },
+    {
+      "dice": "his",
+      "desde": 36.44,
+      "hasta": 36.58,
+      "frase": 12,
+      "resaltada": false
+    },
+    {
+      "dice": "Fremen",
+      "desde": 36.58,
+      "hasta": 36.86,
+      "frase": 12,
+      "resaltada": false
+    },
+    {
+      "dice": "partner",
+      "desde": 36.86,
+      "hasta": 37.18,
+      "frase": 12,
+      "resaltada": false
+    },
+    {
+      "dice": "Chani",
+      "desde": 37.3,
+      "hasta": 37.5,
+      "frase": 12,
+      "resaltada": false
+    },
+    {
+      "dice": "leads",
+      "desde": 37.56,
+      "hasta": 37.78,
+      "frase": 12,
+      "resaltada": false
+    },
+    {
+      "dice": "a",
+      "desde": 37.78,
+      "hasta": 37.88,
+      "frase": 12,
+      "resaltada": false
+    },
+    {
+      "dice": "resistance.",
+      "desde": 37.88,
+      "hasta": 38.3,
+      "frase": 12,
+      "resaltada": true
+    },
+    {
+      "dice": "Send",
+      "desde": 38.76,
+      "hasta": 38.94,
+      "frase": 13,
+      "resaltada": false
+    },
+    {
+      "dice": "this",
+      "desde": 38.94,
+      "hasta": 39.08,
+      "frase": 13,
+      "resaltada": false
+    },
+    {
+      "dice": "to",
+      "desde": 39.08,
+      "hasta": 39.24,
+      "frase": 13,
+      "resaltada": false
+    },
+    {
+      "dice": "someone",
+      "desde": 39.24,
+      "hasta": 39.42,
+      "frase": 13,
+      "resaltada": false
+    },
+    {
+      "dice": "who",
+      "desde": 39.42,
+      "hasta": 39.66,
+      "frase": 13,
+      "resaltada": false
+    },
+    {
+      "dice": "bought",
+      "desde": 39.66,
+      "hasta": 39.98,
+      "frase": 13,
+      "resaltada": false
+    },
+    {
+      "dice": "sandworm",
+      "desde": 39.98,
+      "hasta": 40.46,
+      "frase": 13,
+      "resaltada": false
+    },
+    {
+      "dice": "popcorn",
+      "desde": 40.46,
+      "hasta": 40.9,
+      "frase": 13,
+      "resaltada": true
+    },
+    {
+      "dice": "and",
+      "desde": 40.9,
+      "hasta": 41.16,
+      "frase": 13,
+      "resaltada": false
+    },
+    {
+      "dice": "still",
+      "desde": 41.16,
+      "hasta": 41.54,
+      "frase": 13,
+      "resaltada": false
+    },
+    {
+      "dice": "looks",
+      "desde": 41.54,
+      "hasta": 41.74,
+      "frase": 13,
+      "resaltada": false
+    },
+    {
+      "dice": "lost.",
+      "desde": 41.74,
+      "hasta": 41.96,
+      "frase": 13,
+      "resaltada": false
+    }
+  ]
+}
