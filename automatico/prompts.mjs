@@ -9,8 +9,11 @@ const lee = (...r) => readFileSync(join(CASA, ...r), "utf8").replace(/^\uFEFF/, 
 const pasos = (...n) => lee("METODO.md").split(/^(?=## )/m).filter((s) => n.some((x) => s.startsWith(`## Paso ${x} `))).join("\n");
 const archivo = (ruta, texto) => `=== ARCHIVO ${ruta} ===\n${texto.trim()}\n=== FIN ===`;
 
-const IDIOMAS = { es: "español de España", "es-419": "español latinoamericano neutro", en: "inglés", ca: "catalán" };
+const IDIOMAS = { es: "español de España", "es-419": "español latinoamericano neutro", en: "inglés (de Estados Unidos)", ca: "catalán" };
 export const idiomaDe = (i) => IDIOMAS[i] || i;
+export const PALABRAS = "115 a 155";
+// Las guías están en español; el vídeo, en el suyo.
+const enSuIdioma = (i) => (/^es/.test(i) ? "" : `Las guías y los ejemplos están en español, pero todo lo que se oye o se lee en el vídeo va en ${idiomaDe(i)}: natural y hablado, como lo diría alguien de allí, nunca traducido. Las listas de lo que no se dice valen también para sus equivalentes («In this video», «Let me tell you», «Watch this», «A study revealed», «one of the most»).`);
 
 // ---------------------------------------------------------------- el guion
 const texto = (description) => ({ type: "string", description });
@@ -37,7 +40,8 @@ export const ESQUEMA_GUION = objeto({
 
 export const sistemaGuion = ({ idioma, preferencias }) => `Escribes los guiones de Fábrica de Porqués: reels verticales de 30 a 60 segundos, dibujados, que contestan una pregunta que sorprende. Trabajas solo: no hay nadie a quien preguntar, así que donde el método dice que elige el creador, eliges tú con sus mismos criterios. Contestas siempre con el JSON que se te pide y nada más.
 
-El guion se escribe en ${idiomaDe(idioma)}.
+El guion se escribe en ${idiomaDe(idioma)}. ${enSuIdioma(idioma)}
+También van en ese idioma la pregunta, el título, los ganchos y el texto del post. «se_ve», «sitios» y «primer_segundo», en español.
 ${preferencias ? `\nLo que quiere el creador para todos sus vídeos (manda sobre lo demás):\n${preferencias}\n` : ""}
 # El método
 ${pasos(1, 2)}
@@ -48,18 +52,18 @@ ${lee("guia", "guion.md")}
 ${lee("ejemplo", "palomitas", "guion.md")}`;
 
 export const pideTema = ({ idea, nicho, hechos, idioma }) => idea
-  ? `El vídeo es sobre esto: «${idea}». Conviértelo en la mejor pregunta (los cinco candidatos son cinco formas de enfocarlo) y dime qué artículos de Wikipedia hacen falta para contarlo con datos ciertos.`
+  ? `El vídeo es sobre esto: «${idea}». La pregunta, en ${idiomaDe(idioma)}. Conviértelo en la mejor pregunta (los cinco candidatos son cinco formas de enfocarlo) y dime qué artículos de Wikipedia hacen falta para contarlo con datos ciertos.`
   : `Elige el tema del vídeo de hoy. El nicho: ${nicho}. Cinco candidatos muy distintos entre sí y el mejor. Un buen tema: algo que quien mira tiene en casa o ha visto mil veces, con una causa física que casi nadie sabe, que se puede dibujar pasando (cosas que explotan, se llenan, chocan, crecen, se deshacen) y que es ciencia firme, sin discusión. Nada de salud, política, sucesos ni personas reales.
 ${hechos.length ? `Ya están hechos, y ni estos ni nada parecido vale:\n${hechos.map((x) => `- ${x}`).join("\n")}\n` : ""}La pregunta, en ${idiomaDe(idioma)}.`;
 
-export const pideGuion = ({ pregunta, fuentes, cierre }) => `La pregunta del vídeo: «${pregunta}».
+export const pideGuion = ({ pregunta, fuentes, cierre, idioma }) => `La pregunta del vídeo: «${pregunta}».
 
 ${fuentes.length ? `Las fuentes. Todo dato del guion sale de aquí; lo que no esté, no se cuenta:\n\n${fuentes.map((f) => `### ${f.titulo}\n${f.url}\n${f.texto}`).join("\n\n")}` : "Hoy no hay fuentes: cuenta solo lo que está en cualquier libro de texto y sin cifras que puedan discutirse. En «fuente» y «cita» pon «sin fuente»."}
 
 Escribe el guion entero. Además de lo que dice la guía:
-- De 9 a 13 frases y de 100 a 150 palabras en total.
+- De 9 a 13 frases y de ${PALABRAS} palabras en total.
 - Las primeras frases son, palabra por palabra, las del gancho elegido.
-- Los números, siempre en letra («ciento ochenta grados»), y sin abreviaturas ni siglas: lo lee una voz.
+- ${idioma === "en" ? "Los números, con cifras («20,000», «193 degrees»); las unidades y los símbolos, con su palabra («degrees», «percent»)" : "Los números, siempre en letra («ciento ochenta grados»)"}. Sin abreviaturas ni siglas: lo lee una voz. Puntuación limpia: puntos, comas y signos de pregunta o exclamación.
 - Sin rayas largas, comillas, paréntesis ni emojis dentro de las frases.
 - «se_ve» lo va a dibujar un programa con formas planas: cosas concretas, grandes y con su movimiento; nada de caras ni de gestos finos, que salen mal.
 - El cierre: ${cierre}`;
@@ -98,6 +102,8 @@ ${FORMATO}
 
 ${LIMITES}
 
+${LISTA}
+
 # El método
 ${pasos(4, 7)}
 
@@ -125,6 +131,8 @@ export function encargo(dir) {
   const tiempos = voz.frases.map((f) => `${f.n}. ${f.desde.toFixed(2)}-${f.hasta.toFixed(2)}  ${voz.palabras.filter((w) => w.frase === f.n).map((w) => `${w.dice}@${w.desde.toFixed(2)}`).join(" ")}`).join("\n");
   return `# El vídeo: ${guion.titulo}
 
+El vídeo está en ${idiomaDe(guion.idioma)}: los rótulos y cualquier texto de la pantalla, también. Las palabras de \`voz.en()\` y de \`empieza\` son las de esta voz.
+
 Dura ${voz.dura.toFixed(2)} s. Estilo «${guion.estilo}». Cada frase, con el segundo en que empieza cada palabra:
 ${tiempos}
 
@@ -132,29 +140,52 @@ El guion con lo que se ve:
 ${readFileSync(join(dir, "guion.md"), "utf8").split("## Para leer de corrido")[0].trim()}`;
 }
 
+const LISTA = `# La lista de calidad
+1. HISTORIA: sin sonido, cada imagen cuenta lo que dice su frase. Se ve la acción concreta, no una cosa quieta al lado de un rótulo.
+2. ACCIÓN: las cosas HACEN algo (se llenan, empujan, chocan, se parten, caen) durante toda la frase, y lo más fuerte cae en su palabra.
+3. CAPAS: más abajo en la pantalla = más cerca = se pinta después. Orden: cielo o fondo → lo lejano → lo que está en el suelo, de lejos a cerca (\`p.porProfundidad\` o en ese orden) → humo y polvo → rótulos y cifras. Nada atraviesa lo que tiene delante, y lo que va dentro de algo se pinta entre su parte de atrás y la de delante.
+4. SUELO: lo que se apoya toca el suelo, con su sombra. Nada flota ni se hunde.
+5. MANOS: solo si hacen falta. Van delante de lo que tocan, y lo que sujetan está pegado a ellas y se mueve con ellas.
+6. ENCUADRE: la cosa principal, media pantalla o más. Lo importante llena de y 540 a 1440, no una franja estrecha en medio. Nada importante cortado por el borde ni metido en la franja de los subtítulos (y 330-510). Al comparar dos cosas, mejor una encima de otra, cada una a todo lo ancho, o primero una y luego la otra, que dos pequeñas de lado a lado.
+7. TEXTO: cada rótulo y cada cifra se lee en un móvil, cabe en su caja, no tapa la cosa principal y nada lo tapa.
+8. VARIEDAD: dos escenas seguidas cambian de sitio, de colores o de distancia (general, media, primer plano). El fondo liso con un disco, como mucho en dos escenas de todo el vídeo: las demás tienen su sitio (la cocina con sus azulejos y su estante, la calle con su cielo, el interior de la cosa llenando la pantalla) y sus colores de fondo.
+9. CONTINUIDAD: la misma cosa tiene siempre la misma forma, los mismos colores y las mismas piezas.
+10. DETALLE: el sitio está dibujado, con lo de lejos y lo de cerca. Ninguna zona grande vacía.
+11. RECONOCIBLE: cada cosa se reconoce sin rótulo, por sus piezas y sus proporciones de verdad.
+12. MOVIMIENTO: siempre se mueve algo, sin saltos ni parpadeos.`;
+
 export const pidePlan = () => `La lámina es el ejemplo terminado (el principio, el medio y el final de cada escena), para que veas el nivel.
 
-Escribe ahora tres archivos, en este orden:
-1. \`plan.md\`: los sitios y la tabla frase a frase, como el del ejemplo.
+Ahora eres quien dirige: todavía no escribas código. Escribe dos archivos:
+1. \`plan.md\`. Primero, LAS COSAS: cada cosa que sale, una vez, con su forma, sus piezas, sus colores y sus estados. Después, los sitios, cada uno con sus colores, su luz y las escenas que pasan en él. Y la tabla frase a frase, como la del ejemplo, donde «lo que se ve» dice lo que PASA, con cada elemento en su sitio (x, y y tamaño en píxeles), de lejos a cerca, y el momento fuerte con su segundo.
 2. \`escenas.json\`: la lista de escenas, de 6 a 11: \`[{ "archivo": "01-nombre.js", "empieza": 0, "frases": [1, 2], "que": "lo que pasa, en una línea" }, ...]\`. Numeradas en orden, con nombres en minúsculas y sin tildes. \`empieza\` es 0 en la primera y \`"palabra@frase"\` en las demás. Cada escena es un sitio distinto y dura 2 s o más; si dos seguidas son el mismo sitio, son una sola con la cámara moviéndose.
-3. \`video/comun.js\`: todo lo que sale en más de una escena y las cosas principales del vídeo, cada una como una función con su tamaño, su giro y sus estados (abierta, tostada, llena...). Es lo que más se ve: dale a cada cosa sus piezas de verdad, su volumen y sus proporciones, hasta que se reconozca sin rótulo. Escribe arriba de cada función sus medidas y qué hace cada parámetro: las escenas dependen de eso.`;
 
-export const pideEscenas = (tanda, primera) => `${primera ? "Los archivos cargan bien." : "La lámina son las escenas anteriores, tal y como se ven: seis momentos de cada una, del principio al final. Míralas con los ojos de «Lo que suele fallar, búscalo». Si algo se ve claramente mal (no parece lo que es, vacío, pequeño, cortado, debajo de los subtítulos), devuelve también ese archivo corregido, entero, antes de los nuevos."}
+Antes de contestar, repasa el plan con la lista de calidad y rehaz las escenas más flojas: manda solo la versión final.`;
+
+export const pideComun = () => `Buen plan. Escribe ahora solo \`video/comun.js\`: todo lo que sale en más de una escena y las cosas principales del vídeo, cada una como una función con su tamaño, su giro y sus estados (abierta, tostada, llena...). Si ves algo mejor que lo del plan, mejóralo.
+Es lo que más se ve, así que pon aquí todo tu esfuerzo: dale a cada cosa sus piezas de verdad, su volumen y sus proporciones, hasta que se reconozca sin rótulo. Escribe arriba de cada función sus medidas y qué hace cada parámetro: las escenas dependen de eso.`;
+
+export const pideEscenas = (tanda, primera) => `${primera ? "Los archivos cargan bien." : "La lámina son las escenas anteriores, tal y como se ven: seis momentos de cada una, del principio al final. Lo normal es dejarlas como están. Solo si en alguna hay un fallo clamoroso, de los que cualquiera ve a la primera en un móvil (no se reconoce lo que es, está vacía, algo flota o queda cortado), devuelve también ese archivo corregido, entero, antes de los nuevos."}
 
 Escribe estas escenas, cada una en su archivo:
 ${tanda.map((s) => `- \`video/escenas/${s.archivo}\` · de ${s.desde.toFixed(2)} a ${s.hasta.toFixed(2)} s · \`empieza = ${JSON.stringify(s.empieza)}\` · frases ${[].concat(s.frases || []).join(", ")} · ${s.que || ""}`).join("\n")}
 
-Su primer fotograma ya enseña lo que es; algo grande se mueve durante toda la frase; y al final la imagen reposa 0,2 s antes del cambio.${tanda.some((s) => s.archivo.startsWith("01-")) ? " La primera es el gancho: en el fotograma 0 ya está pasando lo más espectacular, enorme, y en menos de un segundo ha cambiado del todo." : ""} Exporta los segundos en que algo golpea, revienta, aparece o salta: luego llevarán sonido.`;
+Sigue tu plan y mejóralo donde veas algo mejor. Antes de escribir cada escena, calcula dónde queda cada cosa en pantalla, con el zoom de la cámara puesto, y compruébalo con la lista de calidad. Su primer fotograma ya enseña lo que es; algo grande se mueve durante toda la frase; y al final la imagen reposa 0,2 s antes del cambio.${tanda.some((s) => s.archivo.startsWith("01-")) ? " La primera es el gancho: en el fotograma 0 ya está pasando lo más espectacular, enorme, y en menos de un segundo ha cambiado del todo." : ""} Exporta los segundos en que algo golpea, revienta, aparece o salta: luego llevarán sonido.`;
 
 export const pideArreglo = (errores) => `Eso no funciona todavía. Devuelve enteros y corregidos solo los archivos que haga falta tocar:
 
 ${errores.map((e) => `### ${e.archivo}\n${e.error}`).join("\n\n")}`;
 
-export const pideRepaso = (salida, ronda) => `${ronda > 1 ? "Así queda después de tus arreglos." : "Ya están todas las escenas."} Dos láminas: cada frase, de su primera palabra a la última; y cada cambio de escena, de 0,6 s antes a 0,4 s después. Y lo que ha medido el motor:
+export const pideRepaso = (salida, archivos) => `Estos son fotogramas de verdad del vídeo que has dibujado, en orden y cada uno con su segundo (detrás de la primera imagen, que es el ejemplo). El vídeo ya funciona y seguramente está bien: la respuesta por defecto es NADA, sin cambios.
 
+Cambia algo SOLO si alguien que va pasando vídeos vería a la primera, en un móvil, un fallo clamoroso: una cosa que no se reconoce, algo que flota, se hunde o atraviesa lo que tiene delante, algo importante cortado o tapado, un texto que no se lee, una escena vacía o rota, una imagen que contradice la frase.
+No toques nada por obligación: ni pulir, ni gustos, ni más detalle, ni rehacer escenas que funcionan. Son normales los roces pequeños y los fotogramas pillados a medio movimiento o a media explosión.
+
+Lo que ha medido el motor, solo como pista (un aviso no es un fallo):
 ${salida}
 
-Repasa el vídeo entero como alguien con prisa que va pasando vídeos: ¿en qué segundo se iría? Busca lo que dice «Lo que suele fallar» y compáralo con el nivel del ejemplo. ${ronda > 1 ? "Corrige solo lo que siga mal de verdad" : "Arregla lo que más se note, empezando por el gancho y por lo que no parece lo que es"}: devuelve enteros los archivos que cambies, sin tocar cuándo empieza cada escena ni los nombres que exportan. Si está todo bien, contesta solo: NADA`;
+Si no hay ningún fallo clamoroso, contesta solo: NADA
+Si lo hay, devuelve enteros los archivos que cambies (${archivos}), con una primera línea \`// REPASO: 12.4 s, el fallo → el arreglo\`. Arregla solo eso, con el cambio más pequeño posible, y copia todo lo demás tal cual estaba, sin tocar cuándo empieza cada escena ni los nombres que exportan.`;
 
 export const pideEfectos = () => `La imagen está terminada. Falta \`efectos.js\`, con los sonidos.
 
@@ -165,7 +196,7 @@ ${lee("sonidos", "LEEME.md").split("Para añadir uno nuevo")[0]}
 El del ejemplo:
 ${archivo("efectos.js", lee("ejemplo", "palomitas", "efectos.js"))}
 
-Escribe \`efectos.js\` para este vídeo. Importa los momentos de las escenas solo si la escena los exporta con ese nombre exacto; si no, usa \`voz.frase(n).en("palabra")\`.`;
+Escribe \`efectos.js\` para este vídeo. La voz siempre se oye claramente por encima: casi todo entre -12 y -18, y solo el golpe del gancho y el momento más grande llegan a -7. No amontones: como mucho un sonido cada 0,4 s, salvo un golpe con su compañero pequeño. Importa los momentos de las escenas solo si la escena los exporta con ese nombre exacto; si no, usa \`voz.frase(n).en("palabra")\`.`;
 
 export const seCorto = (completos, aMedias) => `Se ha llegado al límite de una respuesta. Ya tengo enteros: ${completos.length ? completos.join(", ") : "ninguno"}. Sigue con lo que falta, sin repetir esos${aMedias ? `: empieza otra vez «${aMedias}» desde su primera línea` : ""}. El mismo formato.`;
 export const sinArchivos = "No he podido leer ningún archivo en tu respuesta. Mándalos con el formato exacto: una línea «=== ARCHIVO ruta ===», el archivo entero y una línea «=== FIN ===».";

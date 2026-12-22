@@ -46,7 +46,8 @@ export async function corre({ libres, marcas }, { gemini } = {}) {
   if (marcas.voz) ajustes[motorVoz === "gemini" ? "gemini" : "kokoro"] = String(marcas.voz);
   if (!["gemini", "kokoro", "elevenlabs"].includes(motorVoz)) para(`«${motorVoz}» no es un motor de voz: gemini, kokoro o elevenlabs.`);
   if (motorVoz === "kokoro") {
-    if (!ajustes.kokoro || !/^[a-z]{1,2}_/.test(String(ajustes.kokoro))) ajustes.kokoro = VOZ_KOKORO;
+    if (!ajustes.kokoro || !/^[a-z]{1,2}_/.test(String(ajustes.kokoro))) ajustes.kokoro = /^en/.test(ajustes.idioma || "") ? "am_puck" : VOZ_KOKORO;
+    if (ajustes.idioma === "en") ajustes.idioma = "en-us"; // el nombre que entiende espeak
   } else if (motorVoz === "elevenlabs" && !ajustes.id) ajustes.id = VOZ_FABRICA;
   const dichos = frases.map((f) => String(f.pronuncia || f.dice).trim());
   const firma = createHash("sha256").update(JSON.stringify({ motor: motorVoz, ajustes, dichos })).digest("hex").slice(0, 16);

@@ -1,8 +1,10 @@
 // Prueba lo que ha escrito Gemini, en un proceso aparte (archivos.mjs lo lanza sin claves).
 //   node automatico/prueba.mjs <video> plan                 resuelve los «empieza» de escenas.json
+//   node automatico/prueba.mjs <video> capturas             fotogramas grandes (540 × 960) de cada escena, para revisarla
 //   node automatico/prueba.mjs <video> escenas [01-x,02-y]  dibuja todas y hace revisar/lote.jpg con esas
 // La última línea que imprime es un JSON: { errores: [{ archivo, error }], avisos: [...], escenas: [...] }.
-import { existsSync, readdirSync } from "node:fs";
+import { createCanvas } from "@napi-rs/canvas";
+import { existsSync, readdirSync, rmSync } from "node:fs";
 import { basename, join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { json, redondea } from "../nucleo/base.mjs";
@@ -38,8 +40,22 @@ if (que === "plan") {
     s.acaba = escenas[i + 1]?.empieza ?? voz.dura;
     if (s.acaba - s.empieza < 1) sobran.push(s.archivo) && mal(`${s.archivo} va de ${s.empieza} a ${s.acaba} s: ${s.acaba <= s.empieza ? "las escenas no están en orden (¿una palabra repetida? usa palabra@frase)" : "dura menos de 1 s (lo normal, 2 o más); únela a la de al lado"}.`);
   });
-  try { await import(pathToFileURL(join(dir, "video", "comun.js")).href); } catch (err) { errores.push({ archivo: "video/comun.js", error: explica(err) }); }
+  if (existsSync(join(dir, "video", "comun.js"))) try { await import(pathToFileURL(join(dir, "video", "comun.js")).href); } catch (err) { errores.push({ archivo: "video/comun.js", error: explica(err) }); }
   acaba({ escenas, sobran });
+}
+
+if (que === "capturas") { // dos por escena, y más en las largas: una cada tres segundos
+  const v = await abre(dir), est = prepara(v), carpeta = join(dir, "revisar", "capturas"), capturas = [];
+  rmSync(carpeta, { recursive: true, force: true });
+  for (const s of v.escenas) {
+    const n = Math.max(2, Math.min(4, Math.round((s.acaba - s.empieza) / 3)));
+    for (let i = 0; i < n; i++) {
+      const t = s.empieza + ((s.acaba - s.empieza) * (i + 0.55)) / n, L = createCanvas(540, 960);
+      L.getContext("2d").drawImage(pinta(v, est, t), 0, 0, 540, 960);
+      capturas.push({ t: redondea(t, 2), escena: s.archivo, ruta: guarda(L, join(carpeta, `${t.toFixed(2).padStart(5, "0")}.jpg`)) });
+    }
+  }
+  acaba({ capturas });
 }
 
 // 1. que cargue cada archivo, por separado, para dar todos los errores de una vez
