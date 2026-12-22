@@ -9,7 +9,7 @@ import { Gemini } from "../automatico/gemini.mjs";
 import * as P from "../automatico/prompts.mjs";
 import * as telegram from "../automatico/telegram.mjs";
 import { referente } from "../automatico/referente.mjs";
-import { fuentes, oficiales } from "../automatico/wikipedia.mjs";
+import { actualidad, fuentes, oficiales } from "../automatico/wikipedia.mjs";
 import { corre as guion } from "./guion.mjs";
 import { creaVideo } from "./nuevo.mjs";
 import { corre as voz } from "./voz.mjs";
@@ -117,8 +117,15 @@ class Trabajo {
   async tema() {
     this.chatGuion = this.g.chat(P.sistemaGuion(this));
     const refs = this.red === "youtube" && !this.e.idea ? await referente(process.env.REFERENT || undefined) : [];
+    // El formato que toca, si esta red los alterna; con una idea dada, el que mejor le vaya.
+    const { torn } = P.formatos(this.red), van = todos().filter(({ estado }) => estado.red === this.red && estado.formato).length;
+    if (torn.length && !this.e.idea) this.e.formato = torn[van % torn.length];
+    const formato = P.formatoDe(this.red, this.e.formato);
+    if (formato.letra) console.log(`  formato: ${formato.letra} · ${formato.nombre}`);
+    const deHoy = /actualitat/i.test(formato.nombre) ? await actualidad() : [];
+    if (/actualitat/i.test(formato.nombre) && !deHoy.length) para("No se ha podido leer lo que es actualidad. Se intenta otra vez en la próxima ejecución.");
     const r = this.lee(await this.chatGuion.di("tema", P.pideTema({
-      idea: this.e.idea, nicho: process.env.NICHO, hechos: hechosAntes(), idioma: this.idioma, refs,
+      idea: this.e.idea, nicho: process.env.NICHO, hechos: hechosAntes(), idioma: this.idioma, refs, formato, actualidad: deHoy,
     }), { esquema: P.ESQUEMA_TEMA }));
     Object.assign(this.e, { pregunta: r.elegido, titulo: r.titulo, busquedas: r.busquedas, paginas: r.paginas });
     console.log(`  ${r.elegido}`);
@@ -132,16 +139,17 @@ class Trabajo {
   async guion() {
     const f = [...await oficiales(this.e.paginas || [], this.e.pregunta), ...await fuentes(this.e.busquedas || [])];
     console.log(f.length ? `  fuentes: ${f.map((x) => x.titulo).join(", ")}` : "  sin fuentes");
-    if (!f.length && this.red === "youtube") para("Sin fuentes no se cuenta qué hacer en una emergencia. Se intenta otra vez en la próxima ejecución.");
-    if (!f.length) this.nota("Wikipedia no ha contestat: el guió va sense fonts, repassa les dades abans de publicar-lo.");
+    const formato = P.formatoDe(this.red, this.e.formato);
+    if (!f.length && formato.fuentes === "amb") para("Sin fuentes, este vídeo no se cuenta. Se intenta otra vez en la próxima ejecución.");
+    if (!f.length && formato.fuentes !== "sense") this.nota("Wikipedia no ha contestat: el guió va sense fonts, repassa les dades abans de publicar-lo.");
     const chat = this.chatGuion || this.g.chat(P.sistemaGuion(this)), esquema = { esquema: P.ESQUEMA_GUION };
-    let r = this.lee(await chat.di("guion", P.pideGuion({ pregunta: this.e.pregunta, titulo: this.e.titulo, fuentes: f, cierre: process.env.CIERRE || CIERRE, idioma: this.idioma }), esquema));
-    r = this.lee(await chat.di("guion · repaso", P.repasaGuion(problemasGuion(r, f, this.idioma)), esquema));
-    let quedan = problemasGuion(r, f, this.idioma);
+    let r = this.lee(await chat.di("guion", P.pideGuion({ pregunta: this.e.pregunta, titulo: this.e.titulo, fuentes: f, cierre: process.env.CIERRE || CIERRE, idioma: this.idioma, formato }), esquema));
+    r = this.lee(await chat.di("guion · repaso", P.repasaGuion(problemasGuion(r, f, this.idioma, formato)), esquema));
+    let quedan = problemasGuion(r, f, this.idioma, formato);
     if (quedan.length && this.g.quedan() > 14) {
       console.log(quedan.map((x) => `  - ${x}`).join("\n"));
       r = this.lee(await chat.di("guion · arreglo", P.repasaGuion(quedan), esquema));
-      quedan = problemasGuion(r, f, this.idioma);
+      quedan = problemasGuion(r, f, this.idioma, formato);
     }
     for (const q of quedan) this.nota(`Guió: ${q}`);
     this.e.dudas = quedan.some((q) => /^(El dato|La cita)/.test(q));
@@ -450,9 +458,9 @@ function palabraDe({ dice, resalta }) {
 }
 
 // Lo que se puede comprobar de un guion sin leerlo con criterio.
-export function problemasGuion(r, f, idioma) {
+export function problemasGuion(r, f, idioma, { palabras: [min, max] } = P.formatoDe("")) {
   const mal = [], total = r.frases.reduce((n, x) => n + palabras(x.dice).length, 0);
-  if (total < 90 || total > 168) mal.push(`Tiene ${total} palabras: tienen que ser de ${P.PALABRAS}.`);
+  if (total < min * 0.8 || total > max * 1.08) mal.push(`Tiene ${total} palabras: tienen que ser de ${min} a ${max}.`);
   const g = r.frases.findIndex((x) => !x.gancho);
   if (g < 1 || g > 4 || r.frases.slice(g).some((x) => x.gancho)) mal.push("«gancho» tiene que ser true en las dos o tres primeras frases, y en ninguna más.");
   r.frases.forEach((x, i) => {

@@ -39,6 +39,13 @@ what saves you. Turn off the heat. Then slide a lid over the flames. No air, no 
 again after 17 minutes under cover. If it's already spreading, get out, close the door and call for help. Send this to someone who
 always walks away from the stove.»
 
+El reel més vist (l'alerta nuclear a l'escola) hi afegeix tres coses, i valen per a qualsevol perill:
+
+- **Un rellotge:** «You have about 15 minutes», i torna a sortir a mesura que passa el temps.
+- **Una pregunta oberta al principi que es contesta a l'últim terç:** «almost everyone forgets one thing», i és una persona
+  que t'estimes. El perill s'acaba amb un alleujament, no amb un consell.
+- **Frases de tres a sis paraules quan hi ha acció:** «You turn around.», «Don't go look.», «Then silence.»
+
 ## Els límits
 
 - Cada consell (què fer i què no fer) surt d'una font de les que es donen, amb la seva cita. Si no hi surt, no es diu.

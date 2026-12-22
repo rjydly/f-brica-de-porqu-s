@@ -11,7 +11,14 @@ const archivo = (ruta, texto) => `=== ARCHIVO ${ruta} ===\n${texto.trim()}\n=== 
 
 const IDIOMAS = { es: "español de España", "es-419": "español latinoamericano neutro", en: "inglés (de Estados Unidos)", ca: "catalán" };
 export const idiomaDe = (i) => IDIOMAS[i] || i;
-export const PALABRAS = "115 a 155";
+const NORMAL = { letra: "", nombre: "", palabras: [115, 155], frases: [9, 13], fuentes: "" };
+// Los formatos de una red, si los tiene: «### A · El nom · 110-150 paraules · 9-13 frases · amb fonts» en temas/<red>.md, y su «Torn: A B A».
+export function formatos(red) {
+  const s = temasDe(red), todos = new Map();
+  for (const m of s.matchAll(/^### (\w) · ([^·\n]+?) · (\d+)-(\d+) paraules · (\d+)-(\d+) frases(?: · (amb|sense) fonts)?\s*$/gm)) todos.set(m[1], { letra: m[1], nombre: m[2], palabras: [+m[3], +m[4]], frases: [+m[5], +m[6]], fuentes: m[7] || "" });
+  return { todos, torn: (/^Torn: (.+)$/m.exec(s)?.[1].trim().split(/\s+/) || []).filter((x) => todos.has(x)) };
+}
+export const formatoDe = (red, letra) => formatos(red).todos.get(letra) || { ...NORMAL, fuentes: red === "youtube" ? "amb" : "" };
 // Las guías están en español; el vídeo, en el suyo.
 const enSuIdioma = (i) => (/^es/.test(i) ? "" : `Las guías y los ejemplos están en español, pero todo lo que se oye o se lee en el vídeo va en ${idiomaDe(i)}: natural y hablado, como lo diría alguien de allí, nunca traducido. Las listas de lo que no se dice valen también para sus equivalentes («In this video», «Let me tell you», «Watch this», «A study revealed», «one of the most»).`);
 
@@ -26,7 +33,7 @@ export const ESQUEMA_TEMA = objeto({
   nombre: texto("dos o tres palabras cortas para la carpeta, sin tildes, con guiones"),
   titulo: texto("el título para publicarlo, con la forma que piden los temas"),
   paginas: listaDe(texto("https://..."), "solo si el tema es una emergencia: de cuatro a seis páginas oficiales en inglés donde esté el consejo (ready.gov, weather.gov, cdc.gov, medlineplus.gov, nhs.uk, redcross.org, usgs.gov, nps.gov, rnli.org). Las que recuerdes bien; si no lo es, vacía"),
-  busquedas: listaDe(objeto({ idioma: texto("es o en"), texto: texto("el título más probable del artículo de Wikipedia") }), "de tres a cinco artículos de Wikipedia de donde sacar el mecanismo y las cifras; al menos dos en inglés"),
+  busquedas: listaDe(objeto({ idioma: texto("es o en"), texto: texto("el título más probable del artículo de Wikipedia") }), "vacía si el formato es sin fuentes; si no, de tres a cinco artículos de Wikipedia de donde sacar el mecanismo y las cifras; al menos dos en inglés"),
 });
 
 export const ESQUEMA_GUION = objeto({
@@ -60,23 +67,23 @@ ${lee("ejemplo", "palomitas", "guion.md")}`;
 
 const lista = (l) => l.map((x) => `- ${x}`).join("\n");
 const vistas = (n) => (n >= 1e6 ? `${(n / 1e6).toFixed(1)} M` : `${Math.round(n / 1e3)} mil`);
-export const pideTema = ({ idea, nicho, hechos, idioma, refs = [] }) => idea
+export const pideTema = ({ idea, nicho, hechos, idioma, refs = [], formato = NORMAL, actualidad = [] }) => (formato.letra ? `El formato de hoy: ${formato.letra} · ${formato.nombre}.\n\n` : "") + (idea
   ? `El vídeo es sobre esto: «${idea}». La pregunta, en ${idiomaDe(idioma)}. Conviértelo en la mejor pregunta para esta red (los cinco candidatos son cinco formas de enfocarlo) y dime qué artículos de Wikipedia hacen falta para contarlo con datos ciertos.`
-  : `Elige el tema del vídeo de hoy, siguiendo «El tema» y «Los límites» de esta red. Cinco candidatos muy distintos entre sí y el mejor: el que antes pararía el pulgar de alguien, con una causa que se puede dibujar pasando y ciencia firme, sin discusión.${nicho ? ` El nicho, además: ${nicho}.` : ""}
+  : `Elige el tema del vídeo de hoy, siguiendo «El tema» y «Els límits» de esta red. Cinco candidatos muy distintos entre sí y el mejor: el que antes pararía el pulgar de alguien, con una causa que se puede dibujar pasando y ciencia firme, sin discusión.${nicho ? ` El nicho, además: ${nicho}.` : ""}
 ${refs.length ? `\nLo último del canal de referencia, de más a menos vistas. Sirve para ver qué clase de situación engancha; no hagas ninguno de estos vídeos ni uno casi igual:\n${lista([...refs].sort((a, b) => b.vistas - a.vistas).slice(0, 24).map((x) => `${vistas(x.vistas)} · ${x.titulo}`))}\n` : ""}
-${hechos.length ? `Ya están hechos, y ni estos ni nada parecido vale:\n${lista(hechos)}\n` : ""}La pregunta y el título, en ${idiomaDe(idioma)}.`;
+${hechos.length ? `Ya están hechos, y ni estos ni nada parecido vale:\n${lista(hechos)}\n` : ""}${actualidad.length ? `Lo que más se leyó ayer en la Wikipedia en inglés, con sus lecturas. Son títulos de artículos, nada más; quita lo que no pasa «Els límits» y quédate con algo que mucha gente quiera entender. El artículo elegido, el primero en «busquedas» y con su título exacto:\n${lista(actualidad.map((x) => `${vistas(x.vistas)} · ${x.titulo}${x.que ? ` (${x.que})` : ""}`))}\n` : ""}La pregunta y el título, en ${idiomaDe(idioma)}.`);
 
-export const pideGuion = ({ pregunta, titulo, fuentes, cierre, idioma }) => `La pregunta del vídeo: «${pregunta}».${titulo ? ` Su título: «${titulo}».` : ""}
+export const pideGuion = ({ pregunta, titulo, fuentes, cierre, idioma, formato = NORMAL }) => `${formato.letra ? `El formato: ${formato.letra} · ${formato.nombre}.\n` : ""}La pregunta del vídeo: «${pregunta}».${titulo ? ` Su título: «${titulo}».` : ""}
 
-${fuentes.length ? `Las fuentes. Todo dato del guion sale de aquí; lo que no esté, no se cuenta:\n\n${fuentes.map((f) => `### ${f.titulo}\n${f.url}\n${f.texto}`).join("\n\n")}` : "Hoy no hay fuentes: cuenta solo lo que está en cualquier libro de texto y sin cifras que puedan discutirse. En «fuente» y «cita» pon «sin fuente»."}
+${fuentes.length ? `Las fuentes. Todo dato del guion sale de aquí; lo que no esté, no se cuenta:\n\n${fuentes.map((f) => `### ${f.titulo}\n${f.url}\n${f.texto}`).join("\n\n")}` : formato.fuentes === "sense" ? "Es un vídeo de broma, sin datos: «datos» va vacía y no se afirma nada como si fuera ciencia." : "Hoy no hay fuentes: cuenta solo lo que está en cualquier libro de texto y sin cifras que puedan discutirse. En «fuente» y «cita» pon «sin fuente»."}
 
 Escribe el guion entero. Además de lo que dice la guía:
-- De 9 a 13 frases y de ${PALABRAS} palabras en total.
+- De ${formato.frases.join(" a ")} frases y de ${formato.palabras.join(" a ")} palabras en total.
 - Las primeras frases son, palabra por palabra, las del gancho elegido.
 - ${idioma === "en" ? "Los números, con cifras («20,000», «193 degrees»); las unidades y los símbolos, con su palabra («degrees», «percent»)" : "Los números, siempre en letra («ciento ochenta grados»)"}. Sin abreviaturas ni siglas: lo lee una voz. Puntuación limpia: puntos, comas y signos de pregunta o exclamación.
 - Sin rayas largas, comillas, paréntesis ni emojis dentro de las frases.
 - «se_ve» lo va a dibujar un programa con formas planas: cosas concretas, grandes y con su movimiento. Hay personajes de cuerpo entero con cara, que corren, se agachan, señalan, se asustan, tiemblan, se llevan las manos al cuello o a la cabeza o cogen cosas: que haya uno (o dos) a quien le pase la historia y que HAGA lo que dice la frase, en un sitio reconocible. Nada de gestos finos de los dedos.
-- Sigue «El guió» de los temas de esta red: su orden y su tono.
+- Sigue el guion que piden los temas de esta red${formato.letra ? " para este formato" : ""}: su orden y su tono.
 - El cierre: ${cierre}`;
 
 export const repasaGuion = (problemas) => `Ahora repásalo como quien no lo ha escrito y devuelve el JSON entero, ya corregido.

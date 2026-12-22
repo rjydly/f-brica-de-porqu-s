@@ -158,6 +158,9 @@ e.objeto(c, (c) => p.persona(c, e, { x: 300, suelo: 1600, alto: 1000, quien: "no
 - **Coger algo:** `manoD: [x, y]` lleva la mano a su sitio y `delante: (c, r) => ...` dibuja la cosa en `r.manoD`, bajo los
   dedos. Si la mano no llega, acerca a la persona: el brazo no se estira.
 - **De una postura a otra,** `pose: ["quieto", "corre", u]`, con u de 0 a 1 en unas décimas: nunca de golpe, salvo en un golpe.
+- **Gente al fondo** con `p.multitud` cuando el sitio la tendría (la calle, la clase, el metro, una fiesta): miran, se asustan
+  o se ríen de lo que le pasa al protagonista. Más pequeña que él y sin taparlo.
+- **El móvil** con `p.movil` y `p.globo`, grande, cuando se habla de mensajes, contactos o de mandar algo.
 - **Un sitio de verdad detrás** y su sombra en el suelo. Quien vuelve a salir lleva la misma ropa.
 
 Cuando el tema es una persona famosa, una marca o un sitio real, una foto real (con su licencia, apuntada en `notas.md`)

@@ -8,7 +8,7 @@ import { CASA, json } from "../../nucleo/base.mjs";
 import { separa, vigila } from "../archivos.mjs";
 import * as P from "../prompts.mjs";
 import { lee as leeReferente } from "../referente.mjs";
-import { aTexto, esOficial } from "../wikipedia.mjs";
+import { aTexto, esOficial, masLeido } from "../wikipedia.mjs";
 
 // ---- lo pequeño
 const r = separa("hola\n=== ARCHIVO a.js ===\n```js\nuno\n```\n=== FIN ===\n=== ARCHIVO b.js ===\ndos", { cortado: true });
@@ -22,8 +22,13 @@ assert.ok(esOficial("https://www.weather.gov/safety/lightning") && ["http://weat
 assert.equal(aTexto("<head><style>x</style></head><p>Don&#39;t   run.</p><script>a<b</script><li>Go <b>in</b></li>"), "Don't run.\nGo in");
 assert.deepEqual(leeReferente('<script>var ytInitialData = {"a":[{"shortsLockupViewModel":{"accessibilityText":"HOT, COLD? NEVER RUN, 1.3 million views - play Short"}}]};</script>'), [{ titulo: "HOT, COLD? NEVER RUN", vistas: 1300000 }]);
 for (const red of Object.keys(P.REDES)) assert.ok(P.sistemaGuion({ idioma: "en", red }).includes(P.temasDe(red)));
+const { todos: fs, torn } = P.formatos("instagram");
+assert.ok(fs.size >= 5 && torn.length >= fs.size && torn[0] === "A" && [...fs.keys()].every((x) => torn.includes(x)), "los formatos de Instagram se leen y todos tienen turno");
+assert.equal(P.formatoDe("youtube").fuentes, "amb");
+assert.match(P.pideTema({ hechos: [], idioma: "en", formato: fs.get("E"), actualidad: [{ titulo: "Dune", vistas: 2e6, que: "film" }] }), /formato de hoy: E[\s\S]*2\.0 M · Dune \(film\)/);
+assert.deepEqual(masLeido({ mostread: { articles: [["Dune", "2026 film"], ["Deaths in 2026", ""], ["Ana", "Actress (born 1996)"], ["Bo", "Painter (1902–1984)"], ["X", "1996 unsolved murder"], ["Y", "American politician"]].map(([t, d]) => ({ titles: { normalized: t }, views: 5, description: d })) } }), [{ titulo: "Dune", vistas: 5, que: "2026 film" }]);
 const sd = P.sistemaDibujo({ estilo: "viva" });
-for (const x of ["p.persona", "nora", "cuello", "ahogo", "01-agua.js"]) assert.ok(sd.includes(x), x);
+for (const x of ["p.persona", "p.multitud", "p.movil", "nora", "cuello", "ahogo", "01-agua.js"]) assert.ok(sd.includes(x), x);
 
 const ej = spawnSync(process.execPath, [join(CASA, "automatico", "prueba.mjs"), join(CASA, "ejemplo", "aceite"), "escenas"], { encoding: "utf8" });
 assert.deepEqual(JSON.parse(ej.stdout.trim().split("\n").at(-1)).errores, [], "el ejemplo de personas se dibuja entero");
@@ -47,6 +52,7 @@ try {
   corre();
   const e = json.lee(join(dir, "auto.json")), escenas = readdirSync(join(dir, "video", "escenas"));
   assert.equal(e.hechos.length, 8);
+  assert.ok(P.formatos("instagram").todos.has(e.formato), "el formato queda apuntado");
   assert.equal(escenas.length, 9);
   assert.ok(!escenas.some((x) => x.startsWith("08")), "la escena que no se arregla, fuera");
   assert.ok(e.notas.some((x) => x.includes("08-suena")));

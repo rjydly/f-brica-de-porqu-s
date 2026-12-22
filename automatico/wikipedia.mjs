@@ -31,6 +31,23 @@ export async function fuentes(busquedas, { letras = 9000, log = console.log } = 
   return fuera;
 }
 
+// Lo más leído ayer en la Wikipedia en inglés: de qué se habla. Fuera, las listas, las personas y lo que tiene que ver con muertes o crímenes.
+export function masLeido(j) {
+  return (j.mostread?.articles || []).filter((a) => a.type !== "disambiguation").map((a) => ({ titulo: String(a.titles?.normalized || a.title || "").slice(0, 90), vistas: a.views || 0, que: String(a.description || "").replace(/\s+/g, " ").slice(0, 90) }))
+    .filter((a) => a.titulo && !/^(Deaths|List|Main Page|Special|Portal|Wikipedia)\b|\b(killing|murder|shooting|massacre|assassination|war|attack|rape|suicide|killer|terroris\w+|election|president|politic\w*)\b/i.test(`${a.titulo} ${a.que}`) && !/\bborn\b|\(\d{4}\s?[–-]\s?\d{4}\)$/.test(a.que)); // ni personas: de lo que se habla, su obra
+}
+export async function actualidad({ log = console.log, ahora = Date.now() } = {}) {
+  for (const dias of [1, 2]) {
+    const d = new Date(ahora - dias * 864e5).toISOString().slice(0, 10).replace(/-/g, "/");
+    try {
+      const r = await fetch(`https://en.wikipedia.org/api/rest_v1/feed/featured/${d}`, { dispatcher: red, headers: { "user-agent": "fabrica-de-porques/1.0" }, signal: AbortSignal.timeout(20e3) });
+      const l = r.ok ? masLeido(await r.json()) : [];
+      if (l.length) { log(`  actualidad: ${l.length} artículos del ${d}`); return l.slice(0, 30); }
+    } catch (err) { log(`  actualidad: ${err.message}`); }
+  }
+  return [];
+}
+
 // Páginas oficiales de emergencias: solo de estos sitios. El modelo propone la dirección; la que no existe, no entra.
 const OFICIALES = ["ready.gov", "weather.gov", "noaa.gov", "cdc.gov", "nih.gov", "usgs.gov", "nps.gov", "fema.gov", "nhtsa.gov", "faa.gov", "medlineplus.gov", "nhs.uk", "redcross.org", "redcross.org.uk", "metoffice.gov.uk", "rnli.org", "nfpa.org"];
 export const esOficial = (url) => { try { const u = new URL(url); return u.protocol === "https:" && !u.port && !u.username && OFICIALES.some((d) => u.hostname === d || u.hostname.endsWith(`.${d}`)); } catch { return false; } };
