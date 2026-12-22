@@ -22,6 +22,7 @@ salida/<video>/ y, si hay TELEGRAM_BOT_TOKEN y TELEGRAM_CHAT_ID, lo manda por Te
 Necesita GEMINI_API_KEY (gratis: https://aistudio.google.com/apikey).
 Sin idea, sigue el vídeo que se quedara a medias (por ejemplo, porque se acabó la cuota del día) y, si no hay ninguno,
 elige un tema que no se haya hecho. --red: para qué red es (sus temas, en temas/; sin decirlo, youtube). --nuevo: empieza otro aunque haya uno a medias.
+La idea puede empezar por la letra de un formato de temas/: «A: por qué...»; con la letra sola, el tema lo elige él.
 --hasta: se para después de ese paso; la siguiente vez sigue desde ahí.
 --muestra: no gasta cuota; mira la clave, hace el render del vídeo de ejemplo y lo manda.
 Se ajusta con variables: XARXA, REFERENT, IDIOMA, ESTILO, NICHO, CIERRE, EFECTOS, RONDAS, GEMINI_VOZ, GEMINI_MODELOS, GEMINI_PENSAMIENTO,
@@ -39,8 +40,9 @@ export async function corre({ libres, marcas }) {
   if (marcas.hasta && !PASOS.includes(marcas.hasta) && marcas.hasta !== "dibujo") para(`--hasta: ${PASOS.join(", ")} o dibujo.`);
   const idea = ([...libres, marcas.nuevo].filter((x) => typeof x === "string").join(" ") || process.env.IDEA || "").trim();
   const g = new Gemini(process.env.GEMINI_API_KEY);
-  const red = redDe(marcas);
-  const v = (!idea && !marcas.nuevo && aMedias(red)) || { dir: null, estado: { idea, red, creado: hoy(), hechos: [], intentos: 0, notas: [], uso: [] } };
+  const red = redDe(marcas), [, formato, resto] = /^([A-Z])(?::\s*(.*))?$/s.exec(idea) || [];
+  if (formato && !P.formatos(red).todos.has(formato)) para(`${P.REDES[red]} no tiene el formato ${formato} (temas/${red}.md).`);
+  const v = (!idea && !marcas.nuevo && aMedias(red)) || { dir: null, estado: { idea: formato ? resto || "" : idea, ...(formato ? { formato } : {}), red, creado: hoy(), hechos: [], intentos: 0, notas: [], uso: [] } };
   const e = v.estado;
   e.intentos++;
   if (v.dir) console.log(`Sigo con ${basename(v.dir)} (ya está: ${e.hechos.join(", ") || "nada"})`);
@@ -119,7 +121,7 @@ class Trabajo {
     const refs = this.red === "youtube" && !this.e.idea ? await referente(process.env.REFERENT || undefined) : [];
     // El formato que toca, si esta red los alterna; con una idea dada, el que mejor le vaya.
     const { torn } = P.formatos(this.red), van = todos().filter(({ estado }) => estado.red === this.red && estado.formato).length;
-    if (torn.length && !this.e.idea) this.e.formato = torn[van % torn.length];
+    if (torn.length && !this.e.idea && !this.e.formato) this.e.formato = torn[van % torn.length];
     const formato = P.formatoDe(this.red, this.e.formato);
     if (formato.letra) console.log(`  formato: ${formato.letra} · ${formato.nombre}`);
     const deHoy = /actualitat/i.test(formato.nombre) ? await actualidad() : [];

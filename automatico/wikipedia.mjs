@@ -10,7 +10,7 @@ async function api(idioma, params) {
   for (let i = 0; ; i++) {
     const r = await fetch(url, { dispatcher: red, headers: { "user-agent": "fabrica-de-porques/1.0" }, signal: AbortSignal.timeout(30e3) });
     if (r.ok) return r.json();
-    if (i >= 2 || ![429, 500, 502, 503].includes(r.status)) throw new Error(`Wikipedia respondió ${r.status}`);
+    if (i >= 4 || ![429, 500, 502, 503].includes(r.status)) throw new Error(`Wikipedia respondió ${r.status}`);
     await espera(1000 * Math.min(90, Number(r.headers.get("retry-after")) || 10));
   }
 }

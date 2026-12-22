@@ -19,7 +19,7 @@ on:
         options: [youtube, instagram]
         default: youtube
       idea:
-        description: "Idea o pregunta (opcional). Exemple: per què les palomitas exploten"
+        description: "Idea o pregunta (opcional). Diverses, separades per | . A Instagram pots posar davant la lletra del format: E | A: per què el lleig lliga més"
         required: false
       nou:
         description: "Comença un vídeo nou encara que n'hi hagi un a mitges"
@@ -36,7 +36,7 @@ concurrency:
 jobs:
   video:
     runs-on: ubuntu-latest
-    timeout-minutes: 240
+    timeout-minutes: 350
     env:
       TE_CLAU: ${{ secrets.GEMINI_API_KEY != '' }}
       MODE: ${{ inputs.mode || 'video' }}
@@ -83,6 +83,10 @@ jobs:
           WHISPER_MODELO: ${{ vars.WHISPER_MODELO }}
         run: |
           if [ "$MODE" = "prova" ]; then node fabrica.mjs auto --muestra
+          elif [[ "$IDEA" == *"|"* ]]; then # diverses idees: un vídeo darrere l'altre; si un falla, es prova el següent
+            mal=0; IFS='|' read -ra idees <<< "$IDEA"
+            for idea in "${idees[@]}"; do IDEA="$idea" node fabrica.mjs auto --nuevo || mal=1; done
+            exit $mal
           elif [ "$NOU" = "true" ]; then node fabrica.mjs auto --nuevo
           else node fabrica.mjs auto; fi
 
