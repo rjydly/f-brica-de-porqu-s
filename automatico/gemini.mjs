@@ -8,11 +8,11 @@
 // y peticiones por día). Aquí se espacian las llamadas para no pasarse por minuto y, si a un modelo se le acaba el día o
 // no responde, sigue el siguiente de la lista con la misma conversación.
 import { EnvHttpProxyAgent, fetch } from "undici";
-import { para } from "../nucleo/base.mjs";
+import { Parada, para } from "../nucleo/base.mjs";
 
 const API = () => process.env.GEMINI_API_BASE || "https://generativelanguage.googleapis.com/v1beta";
 // "a|b": dos nombres del mismo modelo (Google llama a Helium de las dos formas); vale el primero que exista
-export const MODELOS = "gemini-4-hydrogen,gemini-4-helium|gemini-helium,gemini-3.8-flash";
+export const MODELOS = "gemini-4-hydrogen,gemini-4-helium|gemini-helium,gemini-3.8-flash,gemini-3.6-flash";
 export const MODELOS_VOZ = "gemini-3.8-flash-tts,gemini-3.8-flash-lite-tts,gemini-3.1-flash-tts-preview";
 const NIVELES = ["XHIGH", "HIGH", "MEDIUM", "LOW"];
 // una respuesta larga tarda minutos en empezar a llegar: sin los 5 minutos de tope que trae fetch
@@ -28,6 +28,8 @@ const espera = (ms) => new Promise((r) => setTimeout(r, ms * Number(process.env.
 class Falla extends Error { constructor(m, saturado = false) { super(m); this.saturado = saturado; } }
 // Si todos los modelos están saturados (5xx o sin conexión), cuánto se espera antes de volver a empezar por el primero.
 const ESPERAS = [60, 180, 300, 600, 900];
+// Un 503 también gasta una petición del día: el modelo saturado se deja descansar este rato y contesta el siguiente.
+const DESCANSO = 10 * 60e3;
 
 export class Gemini {
   constructor(clave, op = {}) {
@@ -43,7 +45,16 @@ export class Gemini {
     this.llamadas = 0;
     this.uso = [];                                            // una línea por respuesta, para el informe
     this.agotados = new Set();                                // modelos sin cuota hoy
+    this.saturados = new Map();                               // modelo → hasta cuándo descansa
+    this.niveles = new Map();                                 // modelo → el nivel de pensamiento más alto que acepta
     this.historia = new Map();                                // modelo → [{ hora, tokens }] del último minuto
+  }
+
+  // Otro vídeo con la misma clave: la cuenta de respuestas empieza de cero; lo que se sabe de los modelos, no.
+  otro() {
+    const g = new Gemini(this.clave, { modelos: this.modelos, modelosVoz: this.modelosVoz, pensamiento: this.nivel });
+    for (const k of ["agotados", "saturados", "niveles", "historia", "_modelos"]) g[k] = this[k];
+    return g;
   }
 
   quedan() { return this.tope - this.llamadas; }
@@ -120,17 +131,23 @@ export class Gemini {
       }
       const que = `${nombre}: HTTP ${r.status} ${mensaje(r.texto)}`;
       if (r.status === 429) {
-        if (/PerDay|"?limit"?:\s*0\b/i.test(r.texto)) { this.agotados.add(nombre); throw new Falla(`${que} (cuota de hoy agotada)`); }
+        if (/PerDay|"?limit"?:\s*0\b/i.test(r.texto)) { this.agotados.add(nombre); throw new Falla(`${que} (cuota de hoy agotada${tope(r.texto)})`); }
         const seg = Number(/"retryDelay":\s*"([\d.]+)s"/.exec(r.texto)?.[1]) || 60;
-        if (intento >= 2 || seg > 300) throw new Falla(que);
+        if (intento >= 2 || seg > 300) throw new Falla(que + tope(r.texto));
         console.log(`[gemini] ${que}; espero ${Math.ceil(seg)} s`);
         await espera((seg + 1) * 1000);
+      } else if (r.status === 503 && !voz) {
+        this.saturados.set(nombre, Date.now() + DESCANSO);
+        throw new Falla(que, true);
       } else if ([0, 408, 500, 502, 503, 504].includes(r.status)) {
         if (intento >= 1) throw new Falla(que, true);
         console.log(`[gemini] ${que}; lo intento otra vez`);
         await espera(25e3);
       } else if (r.status === 404) { this.agotados.add(nombre); throw new Falla(que); }
-      else if (r.status === 400 && /thinking/i.test(r.texto) && baja(cuerpo)) console.log(`[gemini] ${nombre} no acepta ese nivel de pensamiento; bajo a ${nivelDe(cuerpo)}`);
+      else if (r.status === 400 && /thinking/i.test(r.texto) && baja(cuerpo)) {
+        this.niveles.set(nombre, nivelDe(cuerpo));
+        console.log(`[gemini] ${nombre} no acepta ese nivel de pensamiento; bajo a ${nivelDe(cuerpo)}`);
+      }
       else if (r.status === 400 && !/API.key/i.test(r.texto)) throw new Falla(que);
       else para(`Gemini rechaza la petición: ${que}`);
     }
@@ -144,7 +161,11 @@ export class Gemini {
       const fallos = [], r = await this._ronda(etapa, op, fallos);
       if (r) return r;
       // la cuota agotada no se arregla esperando unos minutos; la saturación, sí
-      if (seg === null || !fallos.some((x) => x.saturado)) para(`${etapa}: ningún modelo ha respondido.\n${fallos.map((x) => x.message).join("\n") || "Todos tienen la cuota de hoy agotada."}`);
+      if (seg === null || !fallos.some((x) => x.saturado)) {
+        const cuota = (await this.elige(this.modelos)).every((m) => this.agotados.has(corto(m)));
+        // ajeno: no es culpa del vídeo; se sigue otro día, tantas veces como haga falta
+        throw Object.assign(new Parada(cuota ? "S'ha acabat la quota gratuïta de Gemini d'avui. Es renova a les 9 del matí (hora de Barcelona)." : `${etapa}: ningún modelo ha respondido.\n${fallos.map((x) => x.message).join("\n")}`), { cuota, ajeno: cuota || fallos.every((x) => x.saturado) });
+      }
       console.log(`[gemini] ${etapa}: todos los modelos saturados; espero ${seg} s y vuelvo a empezar`);
       await espera(seg * 1000);
     }
@@ -152,12 +173,14 @@ export class Gemini {
 
   // Una vuelta por los modelos, en orden, hasta que uno contesta. Los fallos se apuntan en `fallos`.
   async _ronda(etapa, { sistema, contents, esquema }, fallos) {
-    for (const m of (await this.elige(this.modelos)).filter((x) => !this.agotados.has(corto(x)))) {
+    const quedan = (await this.elige(this.modelos)).filter((x) => !this.agotados.has(corto(x)));
+    const libres = quedan.filter((x) => !(this.saturados.get(corto(x)) > Date.now()));
+    for (const m of libres.length ? libres : quedan) {
       const cuerpo = {
         systemInstruction: { parts: [{ text: sistema }] }, contents,
         generationConfig: { maxOutputTokens: Math.min(Number(m.outputTokenLimit) || 65536, 65536) },
       };
-      if (!/^gemini-[12]\b/.test(corto(m))) cuerpo.generationConfig.thinkingConfig = { thinkingLevel: this.nivel };
+      if (!/^gemini-[12]\b/.test(corto(m))) cuerpo.generationConfig.thinkingConfig = { thinkingLevel: this.niveles.get(corto(m)) || this.nivel };
       if (esquema) Object.assign(cuerpo.generationConfig, { responseMimeType: "application/json", responseJsonSchema: esquema });
       try {
         for (;;) {
@@ -232,6 +255,8 @@ function baja(cuerpo) {
   cuerpo.generationConfig.thinkingConfig = { thinkingLevel: NIVELES[i + 1] };
   return true;
 }
+// Qué tope se ha pasado, como lo llama Google: «GenerateRequestsPerDay…: 20».
+const tope = (texto) => { const q = /"quotaId":\s*"([^"]+)"/.exec(texto)?.[1], n = /"quotaValue":\s*"?(\d+)/.exec(texto)?.[1]; return q ? ` · ${q}${n ? `: ${n}` : ""}` : ""; };
 const mensaje = (texto) => { try { return String(JSON.parse(texto).error.message).split("\n")[0].slice(0, 220); } catch { return texto.slice(0, 220); } };
 
 // Tokens de entrada, por lo alto: unas 3,2 letras por token y unos 1.200 por imagen.
