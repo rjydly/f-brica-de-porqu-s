@@ -1,0 +1,86 @@
+[
+  {
+    "archivo": "01-autopista.js",
+    "empieza": 0,
+    "frases": [
+      1
+    ],
+    "que": "Un coche rojo corre por la autopista bajo un cielo verdoso mientras un tornado gigante avanza detrás levantando polvo y ramas.",
+    "desde": 0,
+    "hasta": 2.207
+  },
+  {
+    "archivo": "02-puente.js",
+    "empieza": "never@2",
+    "frases": [
+      2,
+      3,
+      4
+    ],
+    "que": "El coche frena bajo el puente: pasa de parecer un búnker azul a una trampa mortal con cruz roja, y al alejarse la cámara el hueco estrecho comprime el viento.",
+    "desde": 2.207,
+    "hasta": 12.367
+  },
+  {
+    "archivo": "03-embudo.js",
+    "empieza": "when@5",
+    "frases": [
+      5
+    ],
+    "que": "Diagrama en corte del paso estrecho bajo el puente: las flechas anchas de viento se aprietan y se convierten en chorros amarillos velozmente disparados.",
+    "desde": 12.367,
+    "hasta": 16.407
+  },
+  {
+    "archivo": "04-viento200.js",
+    "empieza": "a@6",
+    "frases": [
+      6
+    ],
+    "que": "El tornado gigante arrasa postes de luz con chispas junto a la autopista mientras estalla la cifra 200 MPH.",
+    "desde": 16.407,
+    "hasta": 19.707
+  },
+  {
+    "archivo": "05-misiles.js",
+    "empieza": "under@7",
+    "frases": [
+      7
+    ],
+    "que": "Bajo el arco del puente, el viento acelerado lanza tablas, una señal de STOP y cristales a la altura de la ventanilla de Bruno.",
+    "desde": 19.707,
+    "hasta": 24.027
+  },
+  {
+    "archivo": "06-interior.js",
+    "empieza": "if@8",
+    "frases": [
+      8,
+      9
+    ],
+    "que": "Dentro del coche, Bruno se abrocha el cinturón con un clic, se agacha bajo las ventanillas y se cubre la cabeza con un abrigo grueso.",
+    "desde": 24.027,
+    "hasta": 30.107
+  },
+  {
+    "archivo": "07-zanja.js",
+    "empieza": "if@10",
+    "frases": [
+      10,
+      11
+    ],
+    "que": "Bruno baja a una zanja profunda por debajo de la carretera y se tumba plano; el corte del terreno muestra los escombros volando rectos por encima.",
+    "desde": 30.107,
+    "hasta": 37.747
+  },
+  {
+    "archivo": "08-final.js",
+    "empieza": "send@12",
+    "frases": [
+      12
+    ],
+    "que": "En la autopista despejándose, el coche rojo sigue parado con un velocímetro en 0 MPH mientras el tornado se aleja diminuto y Teo mira extrañado.",
+    "desde": 37.747,
+    "hasta": 41.26
+  }
+]

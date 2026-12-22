@@ -1,0 +1,62 @@
+{
+  "titulo": "DRIVING IN A TORNADO? NEVER HIDE UNDER A BRIDGE",
+  "idioma": "en",
+  "estilo": "viva",
+  "subtitulos": "arriba",
+  "frases": [
+    {
+      "dice": "A tornado is barreling toward your car.",
+      "resalta": "barreling",
+      "gancho": true
+    },
+    {
+      "dice": "Never pull over under a bridge.",
+      "resalta": "Never",
+      "gancho": true
+    },
+    {
+      "dice": "It feels like an indestructible bunker, but it is actually a deadly trap.",
+      "resalta": "trap",
+      "gancho": true
+    },
+    {
+      "dice": "The narrow gap beneath the road acts like a violent wind tunnel.",
+      "resalta": "tunnel"
+    },
+    {
+      "dice": "When air gets squeezed into a smaller space, its velocity increases.",
+      "resalta": "velocity"
+    },
+    {
+      "dice": "A tornado already brings winds over 200 miles per hour.",
+      "resalta": "200"
+    },
+    {
+      "dice": "Under that arch, the wind accelerates and hurls debris like deadly missiles.",
+      "resalta": "missiles"
+    },
+    {
+      "dice": "If no sturdy building is near, keep your seat belt buckled.",
+      "resalta": "buckled"
+    },
+    {
+      "dice": "Duck below the windows and cover your head with a thick coat.",
+      "resalta": "windows"
+    },
+    {
+      "dice": "If you can safely get lower than the roadway, lie flat in a ditch.",
+      "resalta": "ditch"
+    },
+    {
+      "dice": "Flying debris shoots straight overhead instead of slamming into you.",
+      "resalta": "overhead"
+    },
+    {
+      "dice": "Send this to someone who thinks their car can outrun any storm.",
+      "resalta": "outrun"
+    }
+  ],
+  "voz": {
+    "idioma": "en"
+  }
+}

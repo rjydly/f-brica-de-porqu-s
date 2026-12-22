@@ -1,0 +1,142 @@
+{
+  "idea": "",
+  "red": "youtube",
+  "creado": "2026-12-22",
+  "hechos": [
+    "tema",
+    "guion",
+    "voz",
+    "plan",
+    "escenas",
+    "repaso",
+    "efectos",
+    "render"
+  ],
+  "intentos": 1,
+  "notas": [
+    "Repàs 1, corregit: 34.1 s, una tabla vertical atraviesa el techo del coche aparcado y toca el rótulo OVERHEAD → escombros horizontales más altos (y 745-780) sobre el coche y OVERHEAD en y 588.",
+    "Possibles salts d'imatge als segons 25.50."
+  ],
+  "uso": [
+    {
+      "etapa": "tema",
+      "modelo": "gemini-4-helium",
+      "entrada": 7447,
+      "salida": 692,
+      "piensa": 19286,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "guion",
+      "modelo": "gemini-3.8-flash",
+      "entrada": 19404,
+      "salida": 1911,
+      "piensa": 4660,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "guion · repaso",
+      "modelo": "gemini-3.8-flash",
+      "entrada": 26196,
+      "salida": 1901,
+      "piensa": 4472,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "voz",
+      "modelo": "gemini-3.8-flash-tts",
+      "entrada": 155,
+      "salida": 1013,
+      "piensa": 0,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "plan",
+      "modelo": "gemini-4-helium",
+      "entrada": 43937,
+      "salida": 6023,
+      "piensa": 13146,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "piezas",
+      "modelo": "gemini-4-helium",
+      "entrada": 61100,
+      "salida": 20034,
+      "piensa": 7798,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "escenas 01-02-03",
+      "modelo": "gemini-4-helium",
+      "entrada": 89346,
+      "salida": 10873,
+      "piensa": 7068,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "escenas 04-05-06",
+      "modelo": "gemini-4-helium",
+      "entrada": 108834,
+      "salida": 35431,
+      "piensa": 9982,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "escenas 07-08",
+      "modelo": "gemini-4-helium",
+      "entrada": 154642,
+      "salida": 11557,
+      "piensa": 6989,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "repaso 1",
+      "modelo": "gemini-4-helium",
+      "entrada": 194354,
+      "salida": 4558,
+      "piensa": 4849,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "efectos",
+      "modelo": "gemini-4-helium",
+      "entrada": 188263,
+      "salida": 2468,
+      "piensa": 4686,
+      "fin": "STOP"
+    }
+  ],
+  "pregunta": "DRIVING IN A TORNADO? NEVER HIDE UNDER A BRIDGE",
+  "titulo": "DRIVING IN A TORNADO? NEVER HIDE UNDER A BRIDGE",
+  "busquedas": [
+    {
+      "idioma": "en",
+      "texto": "Tornado preparedness"
+    },
+    {
+      "idioma": "en",
+      "texto": "Venturi effect"
+    },
+    {
+      "idioma": "en",
+      "texto": "Enhanced Fujita scale"
+    },
+    {
+      "idioma": "en",
+      "texto": "Tornado"
+    },
+    {
+      "idioma": "es",
+      "texto": "Tornado"
+    }
+  ],
+  "paginas": [
+    "https://www.weather.gov/safety/tornado",
+    "https://www.weather.gov/safety/tornado-during",
+    "https://www.ready.gov/tornadoes",
+    "https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/tornado.html",
+    "https://www.cdc.gov/tornadoes/safety/index.html"
+  ],
+  "dudas": false
+}
