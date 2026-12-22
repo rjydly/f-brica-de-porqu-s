@@ -13,7 +13,7 @@ import { Parada, para } from "../nucleo/base.mjs";
 const API = () => process.env.GEMINI_API_BASE || "https://generativelanguage.googleapis.com/v1beta";
 // "a|b": dos nombres del mismo modelo (Google llama a Helium de las dos formas); vale el primero que exista
 export const MODELOS = "gemini-4-hydrogen,gemini-4-helium|gemini-helium,gemini-3.8-flash,gemini-3.6-flash";
-export const MODELOS_VOZ = "gemini-3.8-flash-tts,gemini-3.8-flash-lite-tts,gemini-3.1-flash-tts-preview";
+export const MODELO_VOZ = "gemini-3.8-flash-tts"; // la voz de todos los vídeos es esta: no hay otra de reserva
 const NIVELES = ["XHIGH", "HIGH", "MEDIUM", "LOW"];
 // una respuesta larga tarda minutos en empezar a llegar: sin los 5 minutos de tope que trae fetch
 const red = new EnvHttpProxyAgent({ headersTimeout: 0, bodyTimeout: 0 });
@@ -36,7 +36,6 @@ export class Gemini {
     if (!clave) para("Falta GEMINI_API_KEY (gratis en https://aistudio.google.com/apikey).");
     this.clave = clave;
     this.modelos = op.modelos || lista(process.env.GEMINI_MODELOS, MODELOS);
-    this.modelosVoz = op.modelosVoz || lista(process.env.GEMINI_MODELOS_VOZ, MODELOS_VOZ);
     this.nivel = String(op.pensamiento || process.env.GEMINI_PENSAMIENTO || "XHIGH").toUpperCase();
     if (!NIVELES.includes(this.nivel)) para(`GEMINI_PENSAMIENTO «${this.nivel}» no existe: ${NIVELES.join(", ")}.`);
     this.rpm = Number(process.env.GEMINI_RPM) || 5;
@@ -52,7 +51,7 @@ export class Gemini {
 
   // Otro vídeo con la misma clave: la cuenta de respuestas empieza de cero; lo que se sabe de los modelos, no.
   otro() {
-    const g = new Gemini(this.clave, { modelos: this.modelos, modelosVoz: this.modelosVoz, pensamiento: this.nivel });
+    const g = new Gemini(this.clave, { modelos: this.modelos, pensamiento: this.nivel });
     for (const k of ["agotados", "saturados", "niveles", "historia", "_modelos"]) g[k] = this[k];
     return g;
   }
@@ -133,10 +132,10 @@ export class Gemini {
       if (r.status === 429) {
         if (/PerDay|"?limit"?:\s*0\b/i.test(r.texto)) { this.agotados.add(nombre); throw new Falla(`${que} (cuota de hoy agotada${tope(r.texto)})`); }
         const seg = Number(/"retryDelay":\s*"([\d.]+)s"/.exec(r.texto)?.[1]) || 60;
-        if (intento >= 2 || seg > 300) throw new Falla(que + tope(r.texto));
+        if (intento >= 2 || seg > 300) throw new Falla(que + tope(r.texto), true);
         console.log(`[gemini] ${que}; espero ${Math.ceil(seg)} s`);
         await espera((seg + 1) * 1000);
-      } else if (r.status === 503 && !voz) {
+      } else if (r.status === 503) {
         this.saturados.set(nombre, Date.now() + DESCANSO);
         throw new Falla(que, true);
       } else if ([0, 408, 500, 502, 503, 504].includes(r.status)) {
@@ -209,27 +208,29 @@ export class Gemini {
   chat(sistema) { return new Chat(this, sistema); }
 
   // La voz: el texto tal cual y, aparte, cómo se dice (así no lo lee en voz alta). Devuelve { audio, mime, modelo }.
-  async habla(texto, { voz = "Puck", tono = "", salta = [] } = {}) {
-    const fallos = [];
-    for (const m of (await this.elige(this.modelosVoz)).filter((x) => !this.agotados.has(corto(x)) && !salta.includes(corto(x)))) {
-      const nueva = Number(/^gemini-(\d+(?:\.\d+)?)/.exec(corto(m))?.[1]) >= 3.8; // las de antes no tienen dónde poner el tono
-      const cuerpo = {
-        contents: [{ role: "user", parts: [{ text: texto, ...(nueva && tono ? { speechMetadata: { style: tono } } : {}) }] }],
-        generationConfig: { responseModalities: ["AUDIO"], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: voz } } } },
-      };
+  // Siempre el mismo modelo, pase lo que pase: si está saturado se espera, y si se acaba su cuota se sigue otro día.
+  async habla(texto, { voz = "Puck", tono = "" } = {}) {
+    const [m] = await this.elige([MODELO_VOZ]);
+    const cuerpo = {
+      contents: [{ role: "user", parts: [{ text: texto, ...(tono ? { speechMetadata: { style: tono } } : {}) }] }],
+      generationConfig: { responseModalities: ["AUDIO"], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: voz } } } },
+    };
+    for (const seg of [...ESPERAS, null]) {
       try {
         const j = await this._pide(m, cuerpo, { voz: true }), u = j.usageMetadata || {};
         const trozo = j.candidates?.[0]?.content?.parts?.find((p) => p.inlineData)?.inlineData;
-        if (!trozo) throw new Falla(`${corto(m)}: respondió sin audio (${j.candidates?.[0]?.finishReason})`);
+        if (!trozo) throw new Falla(`${corto(m)}: respondió sin audio (${j.candidates?.[0]?.finishReason})`, true);
         this.uso.push({ etapa: "voz", modelo: corto(m), entrada: u.promptTokenCount || 0, salida: u.candidatesTokenCount || 0, piensa: 0, fin: "STOP" });
         return { audio: Buffer.from(trozo.data, "base64"), mime: trozo.mimeType || "", modelo: corto(m) };
       } catch (err) {
         if (!(err instanceof Falla)) throw err;
         console.log(`[gemini] voz: ${err.message}`);
-        fallos.push(err.message);
+        const cuota = this.agotados.has(corto(m));
+        if (cuota || !err.saturado || seg === null) throw Object.assign(new Parada(cuota ? "S'ha acabat la quota gratuïta d'avui de la veu (Gemini 3.8 Flash TTS). Es renova a les 9 del matí (hora de Barcelona)." : `La veu (Gemini 3.8 Flash TTS) no respon.\n${err.message}`), { cuota, ajeno: cuota || err.saturado });
+        console.log(`[gemini] voz: espero ${seg} s y vuelvo a probar con el mismo modelo`);
+        await espera(seg * 1000);
       }
     }
-    throw new Error(`Ninguna voz de Gemini ha respondido. ${fallos.join(" · ")}`);
   }
 }
 
