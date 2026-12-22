@@ -35,7 +35,7 @@ export class Gemini {
     this.clave = clave;
     this.modelos = op.modelos || lista(process.env.GEMINI_MODELOS, MODELOS);
     this.modelosVoz = op.modelosVoz || lista(process.env.GEMINI_MODELOS_VOZ, MODELOS_VOZ);
-    this.nivel = String(op.pensamiento || process.env.GEMINI_PENSAMIENTO || "HIGH").toUpperCase();
+    this.nivel = String(op.pensamiento || process.env.GEMINI_PENSAMIENTO || "XHIGH").toUpperCase();
     if (!NIVELES.includes(this.nivel)) para(`GEMINI_PENSAMIENTO «${this.nivel}» no existe: ${NIVELES.join(", ")}.`);
     this.rpm = Number(process.env.GEMINI_RPM) || 5;
     this.tpm = Number(process.env.GEMINI_TPM) || 250000;

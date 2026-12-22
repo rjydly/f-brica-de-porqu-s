@@ -61,7 +61,7 @@ projecte diferent a AI Studio, cadascun té la seva. La teva es veu a <https://a
 | `RONDAS` | `1` | Quants repassos amb captures es fan (`0`, cap) |
 | `GEMINI_MODELOS` | `gemini-4-hydrogen,gemini-4-helium\|gemini-helium,gemini-3.8-flash` | Ordre dels models (`a\|b` són dos noms del mateix) |
 | `GEMINI_MODELOS_VOZ` | `gemini-3.8-flash-tts,...` | Ordre dels models de veu |
-| `GEMINI_PENSAMIENTO` | `HIGH` | `LOW`, `MEDIUM`, `HIGH`, `XHIGH` |
+| `GEMINI_PENSAMIENTO` | `XHIGH` | `LOW`, `MEDIUM`, `HIGH`, `XHIGH`. Si pensant es queda sense lloc per respondre, baixa sol |
 | `GEMINI_LLAMADAS` | `24` | Màxim de peticions de text per execució |
 | `GEMINI_RPM` | `5` | Peticions per minut |
 

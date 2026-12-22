@@ -140,9 +140,9 @@ const LISTA = `# La lista de calidad
 3. CAPAS: más abajo en la pantalla = más cerca = se pinta después. Orden: cielo o fondo → lo lejano → lo que está en el suelo, de lejos a cerca (\`p.porProfundidad\` o en ese orden) → humo y polvo → rótulos y cifras. Nada atraviesa lo que tiene delante, y lo que va dentro de algo se pinta entre su parte de atrás y la de delante.
 4. SUELO: lo que se apoya toca el suelo, con su sombra. Nada flota ni se hunde.
 5. MANOS: solo si hacen falta. Van delante de lo que tocan, y lo que sujetan está pegado a ellas y se mueve con ellas.
-6. ENCUADRE: la cosa principal, media pantalla o más. Nada importante cortado por el borde ni metido en la franja de los subtítulos (y 330-510).
+6. ENCUADRE: la cosa principal, media pantalla o más. Lo importante llena de y 540 a 1440, no una franja estrecha en medio. Nada importante cortado por el borde ni metido en la franja de los subtítulos (y 330-510). Al comparar dos cosas, mejor una encima de otra, cada una a todo lo ancho, o primero una y luego la otra, que dos pequeñas de lado a lado.
 7. TEXTO: cada rótulo y cada cifra se lee en un móvil, cabe en su caja, no tapa la cosa principal y nada lo tapa.
-8. VARIEDAD: dos escenas seguidas cambian de sitio, de colores o de distancia (general, media, primer plano).
+8. VARIEDAD: dos escenas seguidas cambian de sitio, de colores o de distancia (general, media, primer plano). El fondo liso con un disco, como mucho en dos escenas de todo el vídeo: las demás tienen su sitio (la cocina con sus azulejos y su estante, la calle con su cielo, el interior de la cosa llenando la pantalla) y sus colores de fondo.
 9. CONTINUIDAD: la misma cosa tiene siempre la misma forma, los mismos colores y las mismas piezas.
 10. DETALLE: el sitio está dibujado, con lo de lejos y lo de cerca. Ninguna zona grande vacía.
 11. RECONOCIBLE: cada cosa se reconoce sin rótulo, por sus piezas y sus proporciones de verdad.
