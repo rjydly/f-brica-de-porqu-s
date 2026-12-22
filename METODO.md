@@ -110,7 +110,7 @@ momento fuerte, la cámara y el paso a la siguiente; no rehagas esa columna desd
 
 **Los cambios de escena:**
 1. **Mismo sitio o misma cosa: no se corta, se mueve la cámara** (se acerca, se aleja, gira, baja con lo que cae).
-   Un corte entre dos encuadres del mismo sitio se ve como un salto torpe.
+   Un corte entre dos encuadres parecidos del mismo sitio se ve como un salto torpe; entre dos muy distintos (general y cara), no.
 2. **Se cambia solo para ir a otro sitio, en la palabra que lo trae** (puede ser en mitad de una frase).
 3. **Otro momento de la misma cosa no es otro sitio.** Si la voz cuenta cómo era antes, la cosa cambia delante de la
    cámara (encoge, cambia de color, vuelve atrás). Si la voz no deja pausa, la imagen tampoco corta.
