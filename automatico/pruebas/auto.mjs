@@ -6,6 +6,9 @@ import { existsSync, readdirSync, rmSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { CASA, json } from "../../nucleo/base.mjs";
 import { separa, vigila } from "../archivos.mjs";
+import * as P from "../prompts.mjs";
+import { lee as leeReferente } from "../referente.mjs";
+import { aTexto, esOficial } from "../wikipedia.mjs";
 
 // ---- lo pequeño
 const r = separa("hola\n=== ARCHIVO a.js ===\n```js\nuno\n```\n=== FIN ===\n=== ARCHIVO b.js ===\ndos", { cortado: true });
@@ -15,9 +18,19 @@ const E = "video/escenas/01-a.js", cabeza = 'import * as p from "#pincel";\nimpo
 assert.deepEqual(vigila(E, cabeza + 'const s = "process"; // fetch\nconst u = "#aabbcc";'), []);
 for (const malo of ['import fs from "node:fs";', 'import "net";', 'export * from "./../../x.js";', "Math.random()", "await import(x)", "process.env", "new Function('x')", "[].constructor", "p.imagen('x')", "`${globalThis}`"]) assert.ok(vigila(E, cabeza + malo).length, malo);
 
+assert.ok(esOficial("https://www.weather.gov/safety/lightning") && ["http://weather.gov/", "https://weather.gov.evil.com/", "https://noweather.gov/", "https://weather.gov:8443/", "nada"].every((x) => !esOficial(x)));
+assert.equal(aTexto("<head><style>x</style></head><p>Don&#39;t   run.</p><script>a<b</script><li>Go <b>in</b></li>"), "Don't run.\nGo in");
+assert.deepEqual(leeReferente('<script>var ytInitialData = {"a":[{"shortsLockupViewModel":{"accessibilityText":"HOT, COLD? NEVER RUN, 1.3 million views - play Short"}}]};</script>'), [{ titulo: "HOT, COLD? NEVER RUN", vistas: 1300000 }]);
+for (const red of Object.keys(P.REDES)) assert.ok(P.sistemaGuion({ idioma: "en", red }).includes(P.temasDe(red)));
+const sd = P.sistemaDibujo({ estilo: "viva" });
+for (const x of ["p.persona", "nora", "cuello", "ahogo", "01-agua.js"]) assert.ok(sd.includes(x), x);
+
+const ej = spawnSync(process.execPath, [join(CASA, "automatico", "prueba.mjs"), join(CASA, "ejemplo", "aceite"), "escenas"], { encoding: "utf8" });
+assert.deepEqual(JSON.parse(ej.stdout.trim().split("\n").at(-1)).errores, [], "el ejemplo de personas se dibuja entero");
+
 // ---- lo entero
 const antes = existsSync(join(CASA, "videos")) ? readdirSync(join(CASA, "videos")) : [];
-const puerto = 8790 + (process.pid % 100), env = { ...process.env, GEMINI_API_KEY: "falsa", GEMINI_API_BASE: `http://127.0.0.1:${puerto}`, GEMINI_ESPERA: "0", NO_PROXY: "127.0.0.1", no_proxy: "127.0.0.1", IDEA: "", ESTILO: "casa", IDIOMA: "es",
+const puerto = 8790 + (process.pid % 100), env = { ...process.env, GEMINI_API_KEY: "falsa", GEMINI_API_BASE: `http://127.0.0.1:${puerto}`, GEMINI_ESPERA: "0", NO_PROXY: "127.0.0.1", no_proxy: "127.0.0.1", IDEA: "", XARXA: "instagram", ESTILO: "casa", IDIOMA: "es",
   TELEGRAM_BOT_TOKEN: "falso", TELEGRAM_CHAT_ID: "1", TELEGRAM_API_BASE: `http://127.0.0.1:${puerto}` };
 const falso = spawn(process.execPath, [join(CASA, "automatico", "pruebas", "gemini-falso.mjs"), String(puerto)], { stdio: ["ignore", "pipe", "pipe"] });
 let telegram = "";

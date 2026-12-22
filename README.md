@@ -1,6 +1,7 @@
 # Fábrica de Porqués, automàtica i gratuïta
 
-Cada dia, GitHub Actions fa un vídeo vertical dibuixat de 40-60 segons que respon un perquè: tria el tema, busca les
+Cada dia, GitHub Actions fa dos vídeos verticals dibuixats de 40-60 segons, amb personatges, un per a YouTube i un per a
+Instagram, cadascun amb els temes que funcionen a la seva xarxa: tria el tema, busca les
 fonts, escriu el guió, hi posa la veu, el dibuixa amb codi, se'l mira, el corregeix i te l'envia per Telegram. Tot surt
 de l'API gratuïta de Google AI Studio. No publica res pel seu compte.
 
@@ -17,14 +18,27 @@ També es pot continuar fent servir a l'ordinador amb Claude Code, com abans: ai
 3. **Prova-ho:** *Actions → Vídeo diari → Run workflow*, amb el mode `prova`. Comprova la clau i renderitza l'exemple
    sense gastar quota. Després, el mode `video`, amb una idea si vols.
 
-A partir d'aquí en surt un cada dia cap a les 10:37 UTC. Perquè GitHub mostri el botó i faci servir l'horari, el
+A partir d'aquí en surten dos cada dia: el de YouTube cap a les 10:37 UTC i el d'Instagram cap a les 14:43. Perquè GitHub mostri el botó i faci servir l'horari, el
 workflow ha d'estar a la branca principal.
+
+## Els temes de cada xarxa
+
+El que es fa a cada xarxa està escrit a `temas/`: quins temes, quina forma té el guió i quins límits. Es poden editar.
+
+- **`temas/youtube.md`: supervivència.** Una situació de perill i l'instint que et mataria («OIL FIRE? NEVER USE WATER»).
+  És el que millor va a @thewhysfactory. Abans de triar tema, Gemini també veu els seus últims shorts amb les visites, per
+  saber què enganxa ara, amb l'ordre de no copiar-ne cap.
+- **`temas/instagram.md`: el perquè de les coses de cada dia.** És provisional fins que hi hagi dades d'Instagram.
+
+Els consells d'emergència han de sortir d'una font (Wikipedia o pàgines oficials com ready.gov, weather.gov, cdc.gov o
+nhs.uk), amb la cita copiada lletra per lletra. Si no troba cap font, el vídeo de YouTube no es fa; si queda alguna cita
+sense comprovar, el missatge de Telegram ho diu a dalt de tot. **Mira'l sempre abans de publicar-lo.**
 
 ## Com es reparteix la feina
 
 | Pas | Què fa Gemini | Què fa el motor |
 |---|---|---|
-| Tema i guió | 3 missatges: tema, guió, revisió | Baixa les fonts de Wikipedia i comprova que cada cita hi surti de debò |
+| Tema i guió | 3 missatges: tema, guió, revisió | Baixa les fonts (Wikipedia i pàgines oficials) i comprova que cada cita hi surti de debò |
 | Veu | 1 petició de veu | Whisper mesura quan sona cada paraula; si la veu es menja text, en demana una altra |
 | Pla | 2 missatges: primer el pla de tot el vídeo, sense codi, repassat amb una llista de qualitat; després, les peces comunes | Comprova que cada escena comenci en una paraula del guió |
 | Escenes | de 3 en 3, en 3 o 4 missatges | Executa el codi, dibuixa cada escena i torna els errors perquè els corregeixi |
@@ -51,8 +65,10 @@ projecte diferent a AI Studio, cadascun té la seva. La teva es veu a <https://a
 | Variable | Per defecte | Què canvia |
 |---|---|---|
 | `IDIOMA` | `en` | `en`, `es`, `es-419` o `ca` |
-| `ESTILO` | `casa` | `casa`, `pegatina`, `tinta`, `medianoche`, `papel`, `neon`, `pizarra`, `grafito`, `arcilla`, `arcilla-noche` (mira `guia/estilos.jpg`) |
-| `NICHO` | curiositats i ciència de casa | De què van els temes |
+| `XARXA` | la de cada horari | `youtube` o `instagram`, si es fa servir a l'ordinador (o `--red`). A *Run workflow* es tria amb un botó |
+| `REFERENT` | `thewhysfactory` | El canal de YouTube que es mira per veure què funciona |
+| `ESTILO` | `viva` | `viva` (amb personatges i colors vius), `casa`, `pegatina`, `tinta`, `medianoche`, `papel`, `neon`, `pizarra`, `grafito`, `arcilla`, `arcilla-noche` (mira `guia/estilos.jpg`) |
+| `NICHO` | cap | Un nínxol que s'afegeix als temes de cada xarxa |
 | `CIERRE` | «Send this to someone who...» | L'última frase |
 | `GEMINI_VOZ` | `Puck` | La mateixa que a Oops History. N'hi ha més: `Charon`, `Kore`, `Fenrir`, `Aoede`, `Leda`, `Orus`, `Zephyr`... |
 | `GEMINI_TONO` | cap | Com a Oops History, només s'envia el text, sense instruccions d'estil. Aquí en podries afegir |

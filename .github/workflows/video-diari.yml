@@ -2,9 +2,10 @@ name: Vídeo diari
 
 on:
   schedule:
-    # 10:37 UTC, cada dia (11:37 a l'hivern i 12:37 a l'estiu a Barcelona). La quota gratuïta de Gemini es renova a
-    # mitjanit a Califòrnia (07:00-08:00 UTC): a aquesta hora sempre és nova.
-    - cron: "37 10 * * *"
+    # Dos vídeos cada dia. La quota gratuïta de Gemini es renova a mitjanit a Califòrnia (07:00-08:00 UTC): a la primera
+    # hora sempre és nova, i si no arriba per al segon, l'endemà continua on s'havia quedat.
+    - cron: "37 10 * * *" # YouTube · 11:37 a l'hivern i 12:37 a l'estiu a Barcelona
+    - cron: "43 14 * * *" # Instagram · 15:43 a l'hivern i 16:43 a l'estiu
   workflow_dispatch:
     inputs:
       mode:
@@ -12,6 +13,11 @@ on:
         type: choice
         options: [video, prova]
         default: video
+      xarxa:
+        description: "Per a quina xarxa és (cada una té els seus temes, a temas/)"
+        type: choice
+        options: [youtube, instagram]
+        default: youtube
       idea:
         description: "Idea o pregunta (opcional). Exemple: per què les palomitas exploten"
         required: false
@@ -56,6 +62,8 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          XARXA: ${{ inputs.xarxa || (github.event.schedule == '43 14 * * *' && 'instagram') || 'youtube' }}
+          REFERENT: ${{ vars.REFERENT }}
           IDEA: ${{ inputs.idea }}
           NOU: ${{ inputs.nou }}
           IDIOMA: ${{ vars.IDIOMA }}

@@ -1,0 +1,90 @@
+[
+ {
+  "archivo": "01-agua.js",
+  "empieza": 0,
+  "frases": [
+   1
+  ],
+  "que": "La sartén arde y Nora ya le está echando el vaso; en 0,35 s, la bola de fuego."
+ },
+ {
+  "archivo": "02-idea.js",
+  "empieza": "it@2",
+  "frases": [
+   2
+  ],
+  "que": "Primer plano: Nora, muy lista con su vaso; en «watch» mira la sartén y se le borra la sonrisa."
+ },
+ {
+  "archivo": "03-hunde.js",
+  "empieza": "oil@3",
+  "frases": [
+   3
+  ],
+  "que": "La sartén cortada: las gotas atraviesan el fuego y el aceite hasta el fondo."
+ },
+ {
+  "archivo": "04-vapor.js",
+  "empieza": "down@4",
+  "frases": [
+   4
+  ],
+  "que": "En el fondo, la gota tiembla, se pone roja y revienta en vapor."
+ },
+ {
+  "archivo": "05-crece.js",
+  "empieza": "and@5",
+  "frases": [
+   5
+  ],
+  "que": "Una gotita en el suelo y, al lado, su vapor que crece hasta echar a Teo de la pantalla."
+ },
+ {
+  "archivo": "06-estalla.js",
+  "empieza": "so@6",
+  "frases": [
+   6
+  ],
+  "que": "La cocina entera: el aceite ardiendo sale disparado y prende todo; Nora huye."
+ },
+ {
+  "archivo": "07-apaga.js",
+  "empieza": "heres@7",
+  "frases": [
+   7
+  ],
+  "que": "Nora, serena, junto al fuego; en «off» gira el mando: primer plano del mando."
+ },
+ {
+  "archivo": "08-tapa.js",
+  "empieza": "then@8",
+  "frases": [
+   8
+  ],
+  "que": "La tapa entra deslizándose y aplasta las llamas; en «fire» ya no queda nada, solo un hilo de humo."
+ },
+ {
+  "archivo": "09-espera.js",
+  "empieza": "and@9",
+  "frases": [
+   9
+  ],
+  "que": "La tapa puesta y el reloj corriendo; en «lit» se levanta un poco y vuelve el fuego."
+ },
+ {
+  "archivo": "10-fuera.js",
+  "empieza": "if@10",
+  "frases": [
+   10
+  ],
+  "que": "La fachada de noche: sale corriendo, cierra la puerta y llama."
+ },
+ {
+  "archivo": "11-manda.js",
+  "empieza": "send@11",
+  "frases": [
+   11
+  ],
+  "que": "Teo se va tan tranquilo mirando el móvil y, detrás, la sartén empieza a arder."
+ }
+]

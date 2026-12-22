@@ -1,4 +1,4 @@
-// Las fuentes del guion: artículos de Wikipedia (gratis y sin clave). La búsqueda de Google de Gemini no entra en el
+// Las fuentes del guion: artículos de Wikipedia (gratis y sin clave) y, para emergencias, páginas oficiales. La búsqueda de Google de Gemini no entra en el
 // nivel gratuito, así que los datos salen de aquí y el modelo no puede poner otros.
 import { EnvHttpProxyAgent, fetch } from "undici";
 
@@ -31,9 +31,30 @@ export async function fuentes(busquedas, { letras = 9000, log = console.log } = 
   return fuera;
 }
 
+// Páginas oficiales de emergencias: solo de estos sitios. El modelo propone la dirección; la que no existe, no entra.
+const OFICIALES = ["ready.gov", "weather.gov", "noaa.gov", "cdc.gov", "nih.gov", "usgs.gov", "nps.gov", "fema.gov", "nhtsa.gov", "faa.gov", "medlineplus.gov", "nhs.uk", "redcross.org", "redcross.org.uk", "metoffice.gov.uk", "rnli.org", "nfpa.org"];
+export const esOficial = (url) => { try { const u = new URL(url); return u.protocol === "https:" && !u.port && !u.username && OFICIALES.some((d) => u.hostname === d || u.hostname.endsWith(`.${d}`)); } catch { return false; } };
+export const aTexto = (html) => html.replace(/<(script|style|nav|header|footer|noscript|svg|form)\b[\s\S]*?<\/\1>/gi, " ").replace(/<!--[\s\S]*?-->/g, " ")
+  .replace(/<\/?(p|li|h\d|div|br|tr|ul|ol|section|article)\b[^>]*>/gi, "\n").replace(/<[^>]+>/g, "").replace(/&nbsp;|&#160;/g, " ").replace(/&amp;/g, "&").replace(/&(rsquo|lsquo|apos|#39|#x27|#8217);/g, "'").replace(/&(quot|ldquo|rdquo);/g, '"').replace(/&(ndash|mdash);/g, "-").replace(/&[#\w]+;/g, " ")
+  .split("\n").map((l) => l.replace(/\s+/g, " ").trim()).filter(Boolean).join("\n");
+
+export async function oficiales(urls, busqueda, { letras = 6000, log = console.log } = {}) {
+  const fuera = [];
+  for (const url of [...new Set(urls)].filter(esOficial).slice(0, 6)) {
+    try {
+      const r = await fetch(url, { dispatcher: red, headers: { "user-agent": "fabrica-de-porques/1.0", accept: "text/html" }, signal: AbortSignal.timeout(20e3) });
+      if (!r.ok || !esOficial(r.url) || !/html/.test(r.headers.get("content-type") || "")) { log(`[fuentes] ${url}: ${r.status}`); continue; }
+      const html = (await r.text()).slice(0, 2e6), texto = recorta(aTexto(html), busqueda, letras, 25);
+      if (texto.length > 300 && !fuera.some((f) => f.url === r.url)) fuera.push({ titulo: aTexto(/<title[^>]*>([\s\S]*?)<\/title>/i.exec(html)?.[1] || new URL(url).hostname), url: r.url, texto });
+    } catch (err) { log(`[fuentes] ${url}: ${err.cause?.code || err.message}`); }
+    if (fuera.length >= 3) break;
+  }
+  return fuera;
+}
+
 // De un artículo largo, el principio y los párrafos que más hablan de lo que se busca.
-function recorta(texto, busqueda, letras) {
-  const parrafos = texto.split(/\n+/).filter((x) => x.length > 60);
+function recorta(texto, busqueda, letras, minimo = 60) {
+  const parrafos = texto.split(/\n+/).filter((x) => x.length > minimo);
   const claves = busqueda.toLowerCase().split(/\W+/u).filter((x) => x.length > 3);
   const nota = (s, i) => (i < 4 ? 100 - i : 0) + claves.reduce((n, k) => n + Math.min(3, s.toLowerCase().split(k).length - 1), 0) + (/\d/.test(s) ? 1 : 0);
   const orden = parrafos.map((s, i) => ({ s, i, n: nota(s, i) })).sort((a, b) => b.n - a.n || a.i - b.i), dentro = [];

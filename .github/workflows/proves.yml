@@ -3,7 +3,7 @@ name: Proves
 # Fa un vídeo sencer amb un Gemini de mentida que s'equivoca expressament: ni clau ni quota.
 on:
   push:
-    paths: ["automatico/**", "ordenes/**", "nucleo/**", "pinceles/**", "estilos/**", "guia/**", "METODO.md", "package*.json", ".github/**", "fabrica.mjs"]
+    paths: ["automatico/**", "ordenes/**", "nucleo/**", "pinceles/**", "estilos/**", "guia/**", "temas/**", "ejemplo/**", "METODO.md", "package*.json", ".github/**", "fabrica.mjs"]
   workflow_dispatch:
 
 permissions:

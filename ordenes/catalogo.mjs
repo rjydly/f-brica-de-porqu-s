@@ -12,7 +12,7 @@ export const ayuda = `
 node fabrica.mjs catalogo [--estilo papel]
 node fabrica.mjs catalogo --muestra <dibujo.js> [--estilos casa,pegatina,tinta]
 
-Rehace guia/estilos.jpg (una misma escena en cada estilo, para elegir) y guia/catalogo.jpg (cada forma y ayuda de
+Rehace guia/personas.jpg (las posturas y las caras de p.persona), guia/estilos.jpg (una misma escena en cada estilo, para elegir) y guia/catalogo.jpg (cada forma y ayuda de
 los pinceles con su nombre, en ese estilo). Si añades un estilo o una forma, vuelve a lanzarlo.
 
 --muestra: para «muéstrame varios estilos, dibuja un auto». dibujo.js exporta por defecto una función
@@ -47,8 +47,26 @@ const FORMAS = [
   ["e.cifra · colores", (c) => { e.cifra(c, 540, 300, "280 años luz"); ["principal", "secundario", "acento", "neutro", "metal", "piel", "claro", "invisible", "mal", "bien"].forEach((k, i) => { e.bola(c, 120 + (i % 5) * 210, 600 + Math.floor(i / 5) * 230, 80, k, { plano: true }); c.font = e.letra("normal", 30); c.fillStyle = e.color.tinta; c.textAlign = "center"; c.fillText(k, 120 + (i % 5) * 210, 720 + Math.floor(i / 5) * 230); }); }],
 ];
 
+// guia/personas.jpg: cada postura y cada cara de p.persona, con su nombre
+async function personas() {
+  await cargaEstilo("viva");
+  const poses = Object.keys(p.POSES), caras = Object.keys(p.CARAS), quien = Object.keys(p.GENTE), W = 240, H = 280;
+  const filas = Math.ceil(poses.length / 7), L = createCanvas(7 * W, (filas + Math.ceil(caras.length / 7)) * H), c = L.getContext("2d");
+  const susto = { corre: "susto", cae: "grito", cuello: "ahogo", cabeza: "susto", cubierto: "preocupado", tiembla: "preocupado", tumbado: "dormido", saluda: "feliz", arriba: "contento", piensa: "duda" };
+  const casilla = (i, fila, nombre, op) => {
+    c.save(); c.translate((i % 7) * W, (fila + Math.floor(i / 7)) * H); c.beginPath(); c.rect(0, 0, W - 2, H - 2); c.clip();
+    c.fillStyle = (i + fila) % 2 ? "#a5e1ff" : "#bfeaff"; c.fillRect(0, 0, W, H);
+    p.persona(c, e, { x: W / 2, quien: quien[i % quien.length], t: 0.75, ...op });
+    c.fillStyle = "#1f1b3d"; c.fillRect(0, H - 34, W, 34); c.fillStyle = "#ffffff"; c.font = e.letra("normal", 22); c.textAlign = "center"; c.fillText(nombre, W / 2, H - 10); c.restore();
+  };
+  poses.forEach((q, i) => casilla(i, 0, q, { suelo: H - 42, alto: 212, pose: q, cara: susto[q] || "normal", mira: ["camina", "corre", "empuja", "senala", "tumbado"].includes(q) ? 1 : 0 }));
+  caras.forEach((q, i) => casilla(i, filas, q, { suelo: H + 270, alto: 530, cara: q, t: 1.2 }));
+  console.log(guarda(L, join(CASA, "guia", "personas.jpg")));
+}
+
 export async function corre({ marcas }) {
   if (marcas.muestra) return muestraPropia(String(marcas.muestra), marcas.estilos);
+  await personas();
   // la misma escena en cada estilo
   const nombres = estilosQueHay(), L = createCanvas(nombres.length * 360 + (nombres.length + 1) * 8, 640 + 16), g = L.getContext("2d");
   g.fillStyle = "#ffffff"; g.fillRect(0, 0, L.width, L.height);

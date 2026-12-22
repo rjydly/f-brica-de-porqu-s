@@ -143,7 +143,24 @@ Pasará casi siempre: cada tema tiene sus cosas. Se dibujan pieza a pieza:
 Si algo sale en más de una escena, va en `video/comun.js` una vez. Si sirve para otros vídeos, puede ir a
 `pinceles/formas.js`, con su muestra en `ordenes/catalogo.mjs`.
 
-Cuando el tema es una persona, una marca o un sitio real, una foto real (con su licencia, apuntada en `notas.md`)
+## Personas
+
+Las dibuja `p.persona`: cabeza grande, ojos grandes, cuerpo articulado. `guia/personas.jpg` enseña cada postura y cada
+cara con su nombre; cómo se llama, en `pinceles/persona.js`; en marcha, en `ejemplo/aceite/`.
+
+```js
+e.objeto(c, (c) => p.persona(c, e, { x: 300, suelo: 1600, alto: 1000, quien: "nora", pose: "corre", cara: t < GOLPE ? "listo" : "susto", mira: 1, t }));
+```
+
+- **La persona hace lo que dice la frase** y su cara cambia en la palabra: decidida, y en el golpe, asustada.
+- **Grande:** de 900 a 1100 de alto si se ve entera; 1600 o más en primer plano, con los pies fuera de la pantalla. La
+  cabeza ocupa casi la mitad del cuerpo: déjala por debajo de los subtítulos.
+- **Coger algo:** `manoD: [x, y]` lleva la mano a su sitio y `delante: (c, r) => ...` dibuja la cosa en `r.manoD`, bajo los
+  dedos. Si la mano no llega, acerca a la persona: el brazo no se estira.
+- **De una postura a otra,** `pose: ["quieto", "corre", u]`, con u de 0 a 1 en unas décimas: nunca de golpe, salvo en un golpe.
+- **Un sitio de verdad detrás** y su sombra en el suelo. Quien vuelve a salir lleva la misma ropa.
+
+Cuando el tema es una persona famosa, una marca o un sitio real, una foto real (con su licencia, apuntada en `notas.md`)
 puesta en la escena es mejor que un muñeco: `const f = await p.imagen("ruta.jpg")` arriba y `p.foto(c, f, ...)`
 dentro de `e.objeto`.
 

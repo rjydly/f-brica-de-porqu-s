@@ -9,6 +9,7 @@ dibuja a su manera. Por eso un vídeo entero cambia de aspecto cambiando una pal
 | Estilo | Cómo es | Para qué temas |
 |---|---|---|
 | `casa` (el de Fábrica de Porqués) | plano y minimalista sobre azul noche: colores lisos, cara de luz y sombra dura, sin contornos ni bordes | casi todo: el de los vídeos de Un minuto de porqués |
+| `viva` (el de la fábrica automática) | de día, colores muy vivos, contorno oscuro y sitios enteros: el de las personas (`p.persona`) | historias con gente: peligros, cosas del cuerpo, cosas de casa |
 | `pegatina` | fondo ciruela oscuro, cada cosa como una pegatina con borde blanco, colores vivos | casi todo: se ve desde lejos en un móvil |
 | `tinta` | cómic de noche: fondo carbón, contorno claro, colores planos | ciencia, curiosidades, historias |
 | `medianoche` | índigo con halo, sin contornos, filo de luz en cada pieza | temas serios o elegantes, espacio, historia |
