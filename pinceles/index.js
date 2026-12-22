@@ -11,4 +11,5 @@ export * from "./lienzo.js";
 export * from "./toma.js";
 export * from "./color.js";
 export * from "./persona.js";
+export * from "./multitud.js";
 export const W = 1080, H = 1920;

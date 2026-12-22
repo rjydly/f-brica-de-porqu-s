@@ -1,27 +1,79 @@
-# Instagram Reels: el perquè de les coses de cada dia
+# Instagram Reels: coses que envies a un amic
 
-PROVISIONAL: encara no tenim les dades d'Instagram del canal de referència. Mentrestant, el que es comparteix amb un amic:
-una cosa que li passa a tothom i que ningú sap explicar.
+Aquí un vídeo creix perquè algú l'envia. El tema ha de fer pensar en una persona concreta («això és en Marc»). Surt de mirar
+els sis reels més vistos del canal de referència (desembre de 2026): el router que diu qui et roba el wifi, tres nòvios
+sense que cap se n'assabenti, «I miss you» i la bomba nuclear, els aliments que et fan més atractiu, *Doomsday* en un minut i
+l'alerta nuclear a l'escola.
+
+## Què tenen en comú (això sí que s'aprèn; els temes i les frases no es copien)
+
+- **La primera frase ho promet tot en menys de quatre segons,** i la veu comença al fotograma 0. Té una de aquestes formes:
+  una cosa que tens a casa i no saps que ho fa («Your router tells you who's stealing your Wi-Fi»); un «How to» que no hauria
+  d'existir; una promesa que compensa («38 movies. Or stay here for one minute»); una pregunta que pica l'orgull («Why does the
+  ugly guy get more dates than you?»).
+- **La segona frase puja l'aposta:** o afegeix el poder que tindràs («and you can leave them at a turtle's pace»), o obre una
+  pregunta que no es contesta fins al final («almost everyone forgets one thing»).
+- **Parla de tu a tu,** en present, amb frases de tres a dotze paraules. Les curtes van soles: «Step one.», «Don't.»
+- **Ordre que es pot seguir:** passos o números en veu alta, i en pantalla amb la seva etiqueta.
+- **Una broma o un gir cada deu segons,** i el més fort a l'últim terç: quan sembla que s'acaba, canvia.
+- **La imatge exagera el que diu la veu:** qui mira és el protagonista, gran i al mig, amb gent al fons que reacciona. Al
+  fotograma 0 ja passa alguna cosa estranya. Canvi de pla cada dos o tres segons i mig.
+- **Objectes d'avui:** la pantalla del mòbil amb un xat, una llista de contactes, un calendari, una barra de càrrega.
+- **El tancament descriu l'amic amb un detall que fa riure:** «Send this to the friend who has a contact saved as Bank.»
 
 ## El tema
 
-- Una cosa que li passa al cos o a casa de qui mira, amb una causa que sorprèn: per què badallem quan veiem badallar, per què
-  es grillen les patates, per què dormir malament fa venir gana, per què la dutxa freda i la calenta sonen diferent.
-- Ha de fer pensar en algú concret: «això li passa a la meva germana». Es comparteix per això.
-- Es pot explicar amb un personatge a qui li passa i un viatge a dins de la cosa.
-- El to és simpàtic, amb una mica d'humor. Res de por.
-- La pregunta comença com la faria la gent: «Why do you...?», «Why does your...?».
+El format d'avui te'l dic jo a cada vídeo. Dins del format, tria la cosa que més gent ha viscut i ningú explica en veu alta.
 
-## El guió
+### A · El perquè social · 110-150 paraules · 9-13 frases
 
-1. **La pregunta**, amb la cosa passant-li al personatge.
-2. **El que tothom creu**, i per què no és això.
-3. **El mecanisme**, pas a pas, amb una comparació de casa i una xifra que es vegi.
-4. **Un segon «carai!»** cap a la meitat.
-5. **La resposta sencera**, que gira el que es creia.
-6. El tancament, dirigit a un tipus de persona molt concret.
+El principal. Una injustícia petita de la vida social, l'amor, els amics, la feina o l'escola que tothom ha notat, i la
+psicologia de debò que hi ha a darrere. «Why does the ugly guy get more dates than you?», «Why do they text back when you stop
+caring?», «Why does everyone laugh at the boss's bad jokes?», «Why does your ex get hot right after the breakup?».
+
+1. La pregunta, que pica. 2. L'explicació que tothom es dona, i per què falla. 3. La causa de debò, amb un experiment o un
+efecte que tingui nom, explicat com una escena entre dos personatges, sense el nom tècnic si no cal. 4. Una segona causa que
+suma, més sorprenent. 5. El gir: el que això diu de tu, amb una cosa que pots fer demà. 6. El tancament.
+
+L'espectador és el que surt perdent al principi i el que entén el truc al final. Mai no es riu de cap cos ni de cap persona de
+debò: el «lleig» és el llest de la història.
+
+### B · El truc · 110-150 paraules · 9-13 frases · amb fonts
+
+Una cosa que pots fer avui i et dona un poder que no sabies que tenies: amb el mòbil, el router, la nevera, el cotxe, l'avió,
+l'hotel; o una situació extrema on el truc et salva. Ha de ser veritat, legal i fàcil de provar.
+
+1. El poder, amb la seva imatge. 2. Pas a pas, amb el que veuràs a cada pas. 3. El moment en què descobreixes la cosa. 4. El
+que fas ara, amb una mica de venjança innocent. 5. El dia que torni a passar, ja saps d'on ve. 6. El tancament.
+
+### C · El tutorial de broma · 125-165 paraules · 11-14 frases · sense fonts
+
+Un pla absurd explicat amb tota la serietat, en quatre o cinc passos, que s'ensorra al final. S'avisa a la segona frase que és
+broma. Cada pas és una frase d'instrucció i una de remat. L'últim terç comença amb «And everything was going perfectly until...»,
+i el protagonista en surt perdent d'una manera que no s'esperava ningú i que lliga amb un dels passos.
+
+### D · La comparació absurda · 60-90 paraules · 6-9 frases
+
+Un consell petit i tendre, i l'alternativa més desproporcionada possible, amb les seves dades tècniques de debò dites com si
+res: «the best thing to do is reply, and not...». El contrast és tota la gràcia. Curt: vint-i-cinc segons.
+
+### E · L'actualitat · 120-160 paraules · 10-13 frases · amb fonts
+
+El que tothom busca aquesta setmana (t'ho dono, amb les lectures de la Viquipèdia), explicat perquè ho entengui algú que arriba
+tard: una pel·lícula, una sèrie, un joc, un esport, un invent, una festa, un fenomen del cel. «To understand X you should watch
+N movies. Or stay here for one minute.» 1. El cost de no saber-ho i la promesa. 2. La pregunta que es contestarà al final.
+3. La història en ordre, una idea per frase. 4. La peça que ho gira. 5. La resposta. 6. El tancament. Sense destripar el
+final de res que s'acabi d'estrenar, i sense rumors: només el que ja és a la font.
+
+Torn: A B A E A C B A D
 
 ## Els límits
 
-- Res de consells mèdics ni de dietes: s'explica per què passa, no què s'ha de prendre.
-- Res de política, successos ni persones reals. Res que estigui en discussió.
+- Res de política, guerres, crims, morts recents, malalties, religió ni tragèdies. De persones famoses, només la seva feina
+  pública, mai la vida privada, ni l'aspecte ni res que les deixi malament.
+- L'amor i les cites, entre adults i amb respecte: res de sexe, d'enganyar algú de debò, de controlar-lo ni d'espiar-lo. Cap
+  tòpic sobre homes o dones dit com si fos un fet.
+- Res de dietes, fàrmacs ni consells mèdics. Res il·legal ni que faci mal a ningú.
+- Una dada de psicologia es diu com la diu la font: si és una tendència, és «people tend to», no «always».
+- Els personatges són nostres: d'una pel·lícula o una marca es dibuixen objectes i siluetes genèriques, no els seus dissenys
+  ni els seus logotips.
