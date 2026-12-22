@@ -59,17 +59,29 @@ res: «the best thing to do is reply, and not...». El contrast és tota la grà
 
 ### E · L'actualitat · 120-160 paraules · 10-13 frases · amb fonts
 
-El que tothom busca aquesta setmana (t'ho dono, amb les lectures de la Viquipèdia), explicat perquè ho entengui algú que arriba
+El que tothom busca aquesta setmana, com més viral millor (t'ho dono, amb les lectures de la Viquipèdia), explicat perquè ho entengui algú que arriba
 tard: una pel·lícula, una sèrie, un joc, un esport, un invent, una festa, un fenomen del cel. «To understand X you should watch
 N movies. Or stay here for one minute.» 1. El cost de no saber-ho i la promesa. 2. La pregunta que es contestarà al final.
 3. La història en ordre, una idea per frase. 4. La peça que ho gira. 5. La resposta. 6. El tancament. Sense destripar el
 final de res que s'acabi d'estrenar, i sense rumors: només el que ja és a la font.
 
-Torn: A B A E A C B A D
+### F · L'apocalipsi · 120-165 paraules · 10-14 frases · amb fonts
+
+El món s'acaba i tu ets al mig: zombis, un apagó mundial, un asteroide, un supervolcà, una tempesta solar, el Sol que s'apaga,
+una alerta nuclear. Comença amb la cosa ja passant, en present i en segona persona, o amb un fet de debò que sembla mentida
+(«The Pentagon has a real plan for a zombie apocalypse»). Hi ha un rellotge que torna a sortir («Minute one.», «Day three.»), el
+que la ciència o els plans oficials diuen que passaria a cada pas, i l'error que faria tothom. Una pregunta oberta al principi
+es contesta a l'últim terç, i gira cap a algú que t'estimes o cap a una cosa que ja tens a casa. Fa emoció, no desesperança: al
+final se'n surt algú, i saps per què. Es veu que és un «i si»: mai no sembla una notícia ni un avís de veritat.
+
+Torn: A F E A B A C F A E D B
+
+El canal de referència ja ha fet aquests, i no se'n fa cap ni cap de gairebé igual: el wifi robat, tres nòvios alhora, «I miss
+you» i la bomba, aliments que et fan atractiu, *Avengers: Doomsday* i l'alerta nuclear a l'escola.
 
 ## Els límits
 
-- Res de política, guerres, crims, morts recents, malalties, religió ni tragèdies. De persones famoses, només la seva feina
+- Res de política, guerres de debò, crims, morts recents, malalties, religió ni tragèdies. De persones famoses, només la seva feina
   pública, mai la vida privada, ni l'aspecte ni res que les deixi malament.
 - L'amor i les cites, entre adults i amb respecte: res de sexe, d'enganyar algú de debò, de controlar-lo ni d'espiar-lo. Cap
   tòpic sobre homes o dones dit com si fos un fet.

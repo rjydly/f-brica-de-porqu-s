@@ -29,9 +29,10 @@ El que es fa a cada xarxa està escrit a `temas/`: quins temes, quina forma té 
   És el que millor va a @thewhysfactory. Abans de triar tema, Gemini també veu els seus últims shorts amb les visites, per
   saber què enganxa ara, amb l'ordre de no copiar-ne cap.
 - **`temas/instagram.md`: coses que envies a un amic.** Surt de l'anàlisi dels sis reels més vistos del canal de referència.
-  Alterna cinc formats, segons la línia `Torn:` del fitxer (A B A E A C B A D): **A** el perquè social («Why does the ugly
+  Alterna sis formats, segons la línia `Torn:` del fitxer: **A** el perquè social («Why does the ugly
   guy get more dates than you?»), el principal; **B** el truc; **C** el tutorial de broma; **D** la comparació absurda; **E**
-  l'actualitat, que tria entre el més llegit ahir a la Viquipèdia. Canvia l'ordre, els noms o les paraules i ho segueix.
+  l'actualitat, que tria entre el més llegit ahir a la Viquipèdia; **F** l'apocalipsi. Per demanar-ne un, posa la lletra davant de la idea a
+  *Run workflow* («A: why does the ugly guy get more dates»), i separa amb `|` per fer-ne uns quants seguits. Canvia l'ordre, els noms o les paraules i ho segueix.
 
 Els consells d'emergència han de sortir d'una font (Wikipedia o pàgines oficials com ready.gov, weather.gov, cdc.gov o
 nhs.uk), amb la cita copiada lletra per lletra. Si no troba cap font, el vídeo de YouTube no es fa; si queda alguna cita
