@@ -89,7 +89,7 @@ function todos() {
 const aMedias = (red) => todos().filter(({ estado }) => (estado.red || "youtube") === red && !estado.hechos.includes("render") && estado.intentos < INTENTOS).pop();
 const hechosAntes = () => {
   const limite = Date.now() - DIAS_SIN_REPETIR * 864e5;
-  return todos().filter(({ estado }) => Date.parse(estado.creado) > limite && estado.pregunta).map(({ estado }) => estado.pregunta);
+  return ["Oil fire? Never use water (el ejemplo)", ...todos().filter(({ estado }) => Date.parse(estado.creado) > limite && estado.pregunta).map(({ estado }) => [estado.titulo, estado.pregunta].filter(Boolean).join(" · "))];
 };
 
 class Trabajo {

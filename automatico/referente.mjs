@@ -10,7 +10,7 @@ export function lee(html) {
   const fuera = [], mira = (o) => {
     if (!o || typeof o !== "object") return;
     const s = o.shortsLockupViewModel?.accessibilityText, x = s && /^(.*), ([\d.,]+\s*\w*) views?\b/s.exec(s);
-    if (x) fuera.push({ titulo: x[1].replace(/\s+/g, " ").trim().slice(0, 110), vistas: numero(x[2]) });
+    if (x && !/^\d+ \w+ \d{4}$/.test(x[1])) fuera.push({ titulo: x[1].replace(/\s+/g, " ").trim().slice(0, 110), vistas: numero(x[2]) });
     for (const k in o) mira(o[k]);
   };
   mira(JSON.parse(m[1]));
