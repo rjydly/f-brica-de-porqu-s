@@ -541,7 +541,7 @@ async function muestra() {
     let falla = "";
     const l = await viral({ log: (x) => { falla += `${x} `; } }), p = await paginas(["CDC zombie preparedness campaign"], recorta, { log: (x) => { falla += `${x} `; } });
     lineas.push(falla || !l.length || !p.length ? `La cerca web falla: ${falla || "no troba res"}` : `La cerca web va bé: ${l.length} titulars i ${p.length} pàgines.`);
-    console.log([...l.map((x) => `  viral: ${x.titulo} (${x.fecha}) ${x.url}`), ...p.map((x) => `  página: ${x.titulo} ${x.url} · ${x.texto.length} letras: ${x.texto.slice(0, 160).replace(/\s+/g, " ")}`)].join("\n"));
+    console.log([...l.map((x) => `  viral: ${x.titulo} (${x.fecha}) ${x.url} · ${x.resumen}`), ...p.map((x) => `  página: ${x.titulo} ${x.url} · ${x.texto.length} letras: ${x.texto.slice(0, 160).replace(/\s+/g, " ")}`)].join("\n"));
   } else lineas.push("Sense cerca web (falta el secret TAVILY_API_KEY, opcional).");
   const m = await fabrica("render", "ejemplo/aceite");
   if (!m.ok) para(`El render del ejemplo falla: ${m.errores.slice(-600)}`);
