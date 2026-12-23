@@ -192,8 +192,8 @@ Si el creador quiere efectos (se pregunta una vez y se apunta en `preferencias.m
 1. `node fabrica.mjs render <video>` deja en `salida/<video>/` el vídeo, `portada.jpg` y `texto-del-post.txt` (sale
    de `pie.txt`: dos líneas para el post, la primera engancha).
 2. Mira los saltos que avise con `mirar`: o son un golpe buscado o se arreglan.
-3. La portada: `node fabrica.mjs portada <video> --titular "Why the *ugly guy* gets more dates" --segundo 12.4`, con un
-   titular de 5 a 9 palabras (en color, lo que va entre asteriscos) y el momento más llamativo. Mírala, y vuelve a lanzar
+3. La portada: `node fabrica.mjs portada <video> --titular "Why the ugly guy wins" --segundo 12.4`, con un
+   titular de 2 a 5 palabras (sale en mayúsculas sobre el fotograma desenfocado) y un momento de colores vivos. Mírala, y vuelve a lanzar
    `render`, o hazla antes del render: se queda guardada en `guion.json`.
 4. Al creador: el vídeo y una o dos líneas. Nada de cómo se hace por dentro.
 

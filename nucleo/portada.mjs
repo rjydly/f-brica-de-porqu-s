@@ -1,63 +1,43 @@
-// La portada (miniatura): fondo negro, la marca, un titular corto con lo importante en color y, debajo, el mejor momento
-// del vídeo a lo ancho. Todo lo que importa cae dentro del recorte 3:4 con que Instagram enseña el perfil (de y=240 a 1680).
+// La portada (miniatura): un fotograma del vídeo desenfocado y oscuro, un titular muy corto en mayúsculas y la marca debajo.
+// Todo va en el centro: Instagram recorta la miniatura a 3:4 en el perfil (de y=240 a 1680) y YouTube tapa los bordes.
 import { createCanvas } from "@napi-rs/canvas";
 import { writeFileSync } from "node:fs";
 import { H, W } from "./base.mjs";
 import { pinta, prepara } from "./fotograma.mjs";
+import { marca } from "./marca.mjs";
 
-const COLOR = "#ffc531", LETRA = "figtree-700", ARRIBA = 262, ABAJO = 1690, RADIO = 50, MARGEN = 84;
+const LETRA = "figtree-700", ANCHO = 920, RADIO = 96, HUECO = 40, NIEBLA = 34, SOMBRA = 0.48;
 
-// «Why the *ugly guy* gets *more dates*» → palabras, cada una con su color.
-export function trozos(titular) {
-  const sale = [];
-  String(titular).split("*").forEach((x, i) => { for (const w of x.trim().split(/\s+/).filter(Boolean)) sale.push({ w, marcada: i % 2 === 1 }); });
-  // un signo suelto detrás de un asterisco va pegado a su palabra
-  return sale.reduce((r, x) => { if (r.length && /^[?!.,:;…]+$/.test(x.w)) r.at(-1).w += x.w; else r.push({ ...x }); return r; }, []);
-}
+// Tal como sale escrito: en mayúsculas, sin asteriscos ni punto final.
+export const rotulo = (titular) => String(titular ?? "").replace(/\*/g, "").replace(/\s+/g, " ").trim().replace(/\.$/, "").toUpperCase();
 
-function lineas(c, palabras, ancho) {
-  const espacio = c.measureText(" ").width, sale = [[]];
-  let x = 0;
-  for (const p of palabras) {
-    const w = c.measureText(p.w).width;
-    if (x && x + espacio + w > ancho) { sale.push([]); x = 0; }
-    sale.at(-1).push({ ...p, ancho: w });
-    x += (x ? espacio : 0) + w;
-  }
-  return { sale, espacio };
-}
-
-// Reparte las líneas para que queden parecidas (que no quede una palabra sola en la última).
-function parejas(c, palabras) {
-  const tope = W - 2 * MARGEN, n = lineas(c, palabras, tope).sale.length;
-  let ancho = tope;
-  while (ancho > 300 && lineas(c, palabras, ancho - 12).sale.length === n) ancho -= 12;
-  return lineas(c, palabras, ancho);
-}
-
-function marca(c, x, y) {
-  c.fillStyle = COLOR; c.beginPath(); c.arc(x, y, RADIO, 0, 7); c.fill();
-  c.fillStyle = "#ffffff"; c.textAlign = "center"; c.textBaseline = "alphabetic"; c.font = `74px "figtree-800"`;
-  c.fillText("?", x, y + 26);
+// Las líneas, lo más parecidas posible (que no quede una palabra sola en la última).
+function lineas(c, texto) {
+  const parte = (tope) => texto.split(" ").reduce((l, w) => { const x = l.length ? `${l.at(-1)} ${w}` : w; if (l.length && c.measureText(x).width <= tope) l[l.length - 1] = x; else l.push(w); return l; }, []);
+  const n = parte(ANCHO).length;
+  let tope = ANCHO;
+  while (tope > 300 && parte(tope - 12).length === n) tope -= 12;
+  return parte(tope);
 }
 
 export function portada(v, { titular, segundo }, ruta) {
-  const L = createCanvas(W, H), c = L.getContext("2d"), palabras = trozos(titular);
+  const L = createCanvas(W, H), c = L.getContext("2d"), texto = rotulo(titular);
+  const t = Math.max(0, Math.min(v.dura - 1 / 60, segundo ?? 1.2)), m = NIEBLA * 3;
   c.fillStyle = "#000000"; c.fillRect(0, 0, W, H);
-  marca(c, W / 2, ARRIBA + RADIO);
-  let tam = 84, r;
-  for (; tam > 50; tam -= 4) { c.font = `${tam}px "${LETRA}"`; r = parejas(c, palabras); if (r.sale.length <= 3) break; }
-  c.textAlign = "left"; c.textBaseline = "alphabetic";
-  let y = ARRIBA + 2 * RADIO + 28;
-  for (const l of r.sale) {
-    y += tam * 1.16;
-    let x = (W - l.reduce((s, p) => s + p.ancho, 0) - r.espacio * (l.length - 1)) / 2;
-    for (const p of l) { c.fillStyle = p.marcada ? COLOR : "#ffffff"; c.fillText(p.w, x, y - tam * 0.2); x += p.ancho + r.espacio; }
-  }
-  // la imagen: a lo ancho, sin subtítulos; del fotograma se quita lo de arriba (su sitio) y lo de abajo (los botones)
-  const y0 = Math.round(y + 44), alto = ABAJO - y0, t = Math.max(0, Math.min(v.dura - 1 / 60, segundo ?? 1.2));
-  const centro = 1010, sy = Math.max(0, Math.min(H - alto, centro - alto / 2));
-  c.drawImage(pinta(v, prepara(v), t, { subtitulos: false }), 0, sy, W, alto, 0, y0, W, alto);
+  c.filter = `blur(${NIEBLA}px)`;
+  c.drawImage(pinta(v, prepara(v), t, { subtitulos: false }), -m, -m * H / W, W + 2 * m, H + 2 * m * H / W); // un poco más grande: los bordes no se aclaran
+  c.filter = "none";
+  c.fillStyle = `rgba(0,0,0,${SOMBRA})`; c.fillRect(0, 0, W, H);
+
+  let tam = 82, l;
+  for (; ; tam -= 4) { c.font = `${tam}px "${LETRA}"`; l = lineas(c, texto); if (tam <= 54 || (l.length <= 3 && l.every((x) => c.measureText(x).width <= ANCHO))) break; }
+  const paso = tam * 1.17, alto = l.length * paso + HUECO + 2 * RADIO;
+  let y = (H - alto) / 2;
+  c.textAlign = "center"; c.textBaseline = "alphabetic"; c.fillStyle = "#ffffff";
+  c.shadowColor = "rgba(0,0,0,0.6)"; c.shadowBlur = 10; c.shadowOffsetY = 4;
+  for (const x of l) { c.fillText(x, W / 2, y + tam * 0.92); y += paso; }
+  c.shadowColor = "transparent"; c.shadowBlur = 0; c.shadowOffsetY = 0;
+  marca(c, W / 2, y + HUECO + RADIO, RADIO);
   writeFileSync(ruta, L.toBuffer("image/jpeg", 92));
   return ruta;
 }
