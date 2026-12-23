@@ -81,7 +81,7 @@ createServer((req, res) => {
       console.error(`TAVILY ${q.topic} ${q.query}`);
       return manda({ results: [1, 2, 3].map((i) => ({ title: `Página ${i}`, url: `https://ejemplo${i}.org/${encodeURIComponent(q.query)}`, content: "un resumen", raw_content: q.include_raw_content ? `La cáscara del maíz de palomitas aguanta el vapor hasta que revienta, dice la página ${i}. `.repeat(8) : null })) });
     }
-    if (req.url === "/or/models") return manda({ data: [{ id: "nvidia/nemotron-3-ultra-550b-a55b:free", top_provider: { max_completion_tokens: 65536 } }] });
+    if (req.url === "/or/models") return manda({ data: [{ id: "z-ai/glm-5.3:free", top_provider: { max_completion_tokens: 65536 } }] });
     if (req.url === "/or/chat/completions") {
       if (req.headers.authorization !== "Bearer falsa") return manda({ error: { code: 401, message: "No auth" } }, 401);
       const j = JSON.parse(b), u = j.messages.at(-1).content, k = vez("or");

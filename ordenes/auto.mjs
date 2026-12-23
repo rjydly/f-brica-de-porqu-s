@@ -187,7 +187,7 @@ const hechosAntes = () => {
   return ["Oil fire? Never use water (el ejemplo)", ...todos().filter(({ estado }) => Date.parse(estado.creado) > limite && estado.pregunta).map(({ estado }) => [estado.titulo, estado.pregunta].filter(Boolean).join(" · "))];
 };
 
-class Trabajo {
+export class Trabajo {
   constructor(g, { dir, estado }) {
     this.g = g; this.dir = dir; this.e = estado;
     this.usoPrevio = estado.uso || [];
@@ -547,6 +547,7 @@ ${r.frases.map((x) => x.dice.trim()).join(" ")}
   informe(cabecera) {
     const uso = [...this.usoPrevio, ...this.g.uso], miles = (n) => `${(n / 1000).toFixed(1)}k`;
     const suma = (k) => uso.reduce((s, x) => s + (x[k] || 0), 0);
+    for (const x of this.g.fuera?.avisos || []) if (!this.e.notas.includes(x)) this.e.notas.push(x);
     const mas = uso.reduce((a, x) => Math.max(a, (x.salida || 0) + (x.piensa || 0)), 0);
     this.resumen = [
       cabecera, `Per a ${P.REDES[this.red]}`, this.e.pregunta ? `«${this.e.pregunta}»` : "", this.dir ? basename(this.dir) : "", "",
@@ -603,7 +604,7 @@ async function muestra() {
     lineas.push(`La clau de Gemini va bé. Text: ${await nombres(g.modelos)}. Dibuix: ${await nombres(g.modelosDibujo)}. Veu: ${await nombres([MODELO_VOZ])}.`);
     if (g.fuera) {
       const r = await g.fuera.genera("prova", { sistema: "Contestas en una palabra.", contents: [{ role: "user", parts: [{ text: "Di hola." }] }] }, []);
-      lineas.push(r ? `OpenRouter va bé: els textos els fa ${r.modelo}.` : `OpenRouter no respon${g.fuera.agotado ? ` (${g.fuera.agotado})` : ""}: mentrestant, els textos els fa Gemini 3.8 Flash.`);
+      lineas.push(r ? `OpenRouter va bé: els textos els fa ${r.modelo}.` : `OpenRouter no respon${g.fuera.agotado ? ` (${g.fuera.agotado})` : ""}: mentrestant, els textos els fa Gemini 3.8 Flash.`, ...g.fuera.avisos);
     } else lineas.push("Sense OpenRouter (falta el secret OPENROUTER_API_KEY, opcional): els textos els fa Gemini 3.8 Flash.");
   } else lineas.push("Falta el secret GEMINI_API_KEY: sense ell no es poden fer vídeos nous.");
   if (hayWeb()) {

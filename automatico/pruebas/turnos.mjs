@@ -7,7 +7,7 @@ import { join } from "node:path";
 import { json } from "../../nucleo/base.mjs";
 import { aplica, separa } from "../archivos.mjs";
 import { Gemini } from "../gemini.mjs";
-import { OpenRouter } from "../openrouter.mjs";
+import { MODELOS_TEXTO, OpenRouter } from "../openrouter.mjs";
 import { diaCuota, orden, toca } from "../toca.mjs";
 
 const v = mkdtempSync(join(tmpdir(), "turnos-")), a = (x) => new Date(`2026-12-${x}Z`), pon = (n, e) => { mkdirSync(join(v, n), { recursive: true }); json.escribe(join(v, n, "auto.json"), { hechos: ["render"], intentos: 1, red: "youtube", ...e }); };
@@ -41,11 +41,12 @@ assert.match(aplica("nada", []).mal, /ningún bloque/);
 
 // Uno sin cuota y el otro saturado (hasta descansando de antes): se espera al que queda
 const pedidos = [];
-let vuelve = 3, otros = 0;
+let vuelve = 3, otros = 0, catalogo = [];
+const gratis = (id, elo, mas) => ({ id, context_length: 1e6, top_provider: { max_completion_tokens: 65536 }, benchmarks: { design_arena: [1, 2, 3].map(() => ({ arena: "models", elo })) }, ...mas });
 const s = createServer((req, res) => {
   req.resume(); req.on("end", () => {
     const manda = (x, n = 200) => { res.writeHead(n, { "content-type": "application/json" }); res.end(JSON.stringify(x)); };
-    if (req.url === "/or/models") return manda({ data: [{ id: "a/b:free" }] });
+    if (req.url === "/or/models") return manda({ data: [{ id: "a/b:free" }, ...catalogo] });
     if (req.url === "/or/chat/completions") { otros++; return manda({ error: { code: 429, message: "Rate limit exceeded: free-models-per-day" } }, 429); }
     if (req.url.startsWith("/models?")) return manda({ models: ["uno", "dos"].map((x) => ({ name: `models/${x}`, supportedGenerationMethods: ["generateContent"] })) });
     const m = /models\/(\w+):/.exec(req.url)[1];
@@ -68,6 +69,16 @@ try {
   h.modelosDibujo = ["uno"]; h.fuera = new OpenRouter("x", { modelos: ["a/b:free"] });
   for (const dibujo of [true, false, false]) assert.equal((await h.chat("s", { dibujo }).di("x", "x")).modelo, "uno");
   assert.equal(otros, 1);
+  // Los modelos gratuitos van rotando: si se va el preferido, el mejor de los que dan la talla; si no hay, Gemini
+  delete process.env.OPENROUTER_MODELOS;
+  const elige = async (...x) => { catalogo = x; const o = new OpenRouter("x"); return { ids: await o.elige().then((y) => y.map((m) => m.id), () => []), avisos: o.avisos.join(" ") }; };
+  const flojo = gratis("x/flojo:free", 1118), bueno = gratis("x/bueno:free", 1260), mejor = gratis("x/mejor:free", 1300);
+  assert.deepEqual(await elige(flojo, bueno, gratis(MODELOS_TEXTO, 1270)), { ids: [MODELOS_TEXTO, "x/bueno:free"], avisos: "" });
+  const sin = await elige(flojo, bueno, mejor, gratis("x/de-pago", 1400), gratis("x/corto:free", 1400, { context_length: 32e3 }));
+  assert.deepEqual(sin.ids, ["x/mejor:free", "x/bueno:free"]);
+  assert.match(sin.avisos, /ja no és gratis.*x\/mejor/);
+  assert.deepEqual((await elige(flojo)).ids, []);
+  assert.match((await elige(gratis(MODELOS_TEXTO, 1270, { expiration_date: new Date(Date.now() + 5 * 864e5).toISOString().slice(0, 10) }))).avisos, /deixarà de ser gratis/);
   vuelve = 99;
   await assert.rejects(new Gemini("falsa", { modelos: ["uno", "dos"] }).chat("s").di("plan", "x"), (e) => e.ajeno === true && !e.cuota);
   await assert.rejects(new Gemini("falsa", { modelos: ["dos"] }).chat("s").di("plan", "x"), (e) => e.ajeno === true && e.cuota === true);

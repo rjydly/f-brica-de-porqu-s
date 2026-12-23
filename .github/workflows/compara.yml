@@ -1,0 +1,45 @@
+name: Comparar models de text
+
+# Fa el guió, el pla i els sons d'un vídeo que ja està fet amb els models gratuïts d'OpenRouter que diguis, per llegir-los
+# al costat dels de Gemini (surten al registre). No toca cap vídeo ni gasta quota de Gemini. Cada model en gasta de 4 a 10
+# de les 50 peticions diàries.
+on:
+  workflow_dispatch:
+    inputs:
+      models:
+        description: "Models, com a llista"
+        default: '["z-ai/glm-5.3:free"]'
+      passos:
+        description: "guion, plan, efectos"
+        default: "guion,plan,efectos"
+      video:
+        description: "La carpeta de videos/"
+        default: "2026-12-22-power-line-car"
+
+permissions:
+  contents: read
+
+jobs:
+  compara:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        model: ${{ fromJSON(inputs.models) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/prepara
+        with:
+          veu: "no"
+      - env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+          MODEL: ${{ matrix.model }}
+          PASSOS: ${{ inputs.passos }}
+          VIDEO: ${{ inputs.video }}
+        run: |
+          [ -n "$OPENROUTER_API_KEY" ] || { echo "::error::Falta el secret OPENROUTER_API_KEY"; exit 1; }
+          node automatico/compara.mjs "$MODEL" "$PASSOS" "$VIDEO"
