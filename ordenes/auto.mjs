@@ -11,7 +11,7 @@ import * as telegram from "../automatico/telegram.mjs";
 import { referente } from "../automatico/referente.mjs";
 import { hayWeb, paginas, viral } from "../automatico/tavily.mjs";
 import { actualidad, fuentes, oficiales, recorta } from "../automatico/wikipedia.mjs";
-import { INTENTOS, diaCuota, toca } from "../automatico/toca.mjs";
+import { INTENTOS, diaCuota, orden, toca } from "../automatico/toca.mjs";
 import { corre as guion } from "./guion.mjs";
 import { creaVideo } from "./nuevo.mjs";
 import { corre as voz } from "./voz.mjs";
@@ -179,7 +179,7 @@ function todos() {
   if (!existsSync(VIDEOS)) return [];
   return readdirSync(VIDEOS).sort().map((x) => join(VIDEOS, x)).filter((d) => existsSync(join(d, "auto.json"))).map((dir) => ({ dir, estado: json.lee(join(dir, "auto.json")) }));
 }
-const aMedias = (red, vistos = new Set()) => todos().filter(({ dir, estado }) => !vistos.has(dir) && (!red || (estado.red || "youtube") === red) && !estado.hechos.includes("render") && estado.intentos < INTENTOS)[0]; // el más antiguo primero
+const aMedias = (red, vistos = new Set()) => todos().filter(({ dir, estado }) => !vistos.has(dir) && (!red || (estado.red || "youtube") === red) && !estado.hechos.includes("render") && estado.intentos < INTENTOS).sort(orden)[0];
 const hechosAntes = () => {
   const limite = Date.now() - DIAS_SIN_REPETIR * 864e5;
   return ["Oil fire? Never use water (el ejemplo)", ...todos().filter(({ estado }) => Date.parse(estado.creado) > limite && estado.pregunta).map(({ estado }) => [estado.titulo, estado.pregunta].filter(Boolean).join(" · "))];
@@ -236,7 +236,7 @@ class Trabajo {
     if (!f.length && formato.fuentes === "amb") para("Sin fuentes, este vídeo no se cuenta. Se intenta otra vez en la próxima ejecución.");
     if (!f.length && formato.fuentes !== "sense") this.nota("No he trobat fonts: el guió va sense fonts, repassa les dades abans de publicar-lo.");
     const chat = this.chatGuion || this.g.chat(P.sistemaGuion(this)), esquema = { esquema: P.ESQUEMA_GUION };
-    let r = this.lee(await chat.di("guion", P.pideGuion({ pregunta: this.e.pregunta, titulo: this.e.titulo, fuentes: f, cierre: process.env.CIERRE || CIERRE, idioma: this.idioma, formato }), esquema));
+    let r = this.lee(await chat.di("guion", P.pideGuion({ idea: this.e.idea, pregunta: this.e.pregunta, titulo: this.e.titulo, fuentes: f, cierre: process.env.CIERRE || CIERRE, idioma: this.idioma, formato }), esquema));
     r = this.lee(await chat.di("guion · repaso", P.repasaGuion(problemasGuion(r, f, this.idioma, formato)), esquema));
     let quedan = problemasGuion(r, f, this.idioma, formato);
     if (quedan.length && this.g.quedan() > 14) {
