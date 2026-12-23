@@ -9,7 +9,8 @@
   "hechos": [
     "tema",
     "guion",
-    "voz"
+    "voz",
+    "plan"
   ],
   "intentos": 0,
   "notas": [],
@@ -44,6 +45,14 @@
       "entrada": 45995,
       "salida": 5399,
       "piensa": 27212,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "piezas",
+      "modelo": "gemini-4-helium",
+      "entrada": 48970,
+      "salida": 29816,
+      "piensa": 11040,
       "fin": "STOP"
     }
   ],

@@ -9,4 +9,5 @@ guion · gemini-3.8-flash · 8.2k entrada, 1.3k sortida, 8.9k pensant
 guion · repaso · gemini-3.8-flash · 18.5k entrada, 1.3k sortida, 4.9k pensant  
 voz · gemini-3.8-flash-tts · 0.2k entrada, 1.3k sortida, 0.0k pensant  
 plan · gemini-4-hydrogen · 46.0k entrada, 5.4k sortida, 27.2k pensant  
-Total: 4 respostes · 72.9k entrada · 50.3k sortida. La més llarga: 32.6k de 65,5k.
+piezas · gemini-4-helium · 49.0k entrada, 29.8k sortida, 11.0k pensant  
+Total: 5 respostes · 121.8k entrada · 91.2k sortida. La més llarga: 40.9k de 65,5k.
