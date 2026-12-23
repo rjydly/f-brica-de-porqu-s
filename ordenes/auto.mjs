@@ -1,10 +1,11 @@
-// auto: el vídeo entero sin nadie delante. Gemini (gratis, con la clave de Google AI Studio) busca el tema, escribe el
-// guion, pone la voz, dibuja las escenas y las corrige mirando sus láminas; el motor prueba todo y hace el render.
+// auto: el vídeo entero sin nadie delante. Un modelo gratuito (de OpenRouter o Gemini 3.8 Flash) busca el tema y escribe el
+// guion, el plan y los sonidos; Gemini pone la voz, dibuja las escenas y las corrige mirando sus láminas; el motor lo prueba
+// todo y hace el render.
 import { appendFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
 import { CASA, Parada, carpetaVideo, config, ff, hoy, json, para, secretos, sinTildes } from "../nucleo/base.mjs";
 import { normal } from "../nucleo/voz-viva.js";
-import { aparte, fabrica, separa, vigila } from "../automatico/archivos.mjs";
+import { aparte, aplica, fabrica, separa, vigila } from "../automatico/archivos.mjs";
 import { Gemini, MODELO_VOZ } from "../automatico/gemini.mjs";
 import * as P from "../automatico/prompts.mjs";
 import * as telegram from "../automatico/telegram.mjs";
@@ -30,14 +31,15 @@ queden esperan ahí a la siguiente vez. --pendientes: termina lo que haya a medi
 --diario: lo que toque a esta hora (lo pendiente y el vídeo de hoy de cada red); es lo que se lanza cada hora.
 --hasta: se para después de ese paso; la siguiente vez sigue desde ahí.
 --publicable <video>: vuelve a hacer el render de un vídeo terminado y lo deja en salida/, listo para «publica».
---muestra: no gasta cuota; mira las claves, hace el render del vídeo de ejemplo y manda el resultado por Telegram.
+--muestra: no gasta cuota de dibujo; mira las claves, hace el render del vídeo de ejemplo y manda el resultado por Telegram.
+Con OPENROUTER_API_KEY (gratis: https://openrouter.ai/settings/keys), los textos los hace un modelo de OpenRouter.
 Con TAVILY_API_KEY (gratis: https://app.tavily.com), además busca en la web.
 Se ajusta con variables: XARXA, REFERENT, IDIOMA, ESTILO, NICHO, CIERRE, EFECTOS, RONDAS, GEMINI_VOZ, GEMINI_MODELOS, GEMINI_PENSAMIENTO,
-GEMINI_LLAMADAS (README.md).
+GEMINI_LLAMADAS, OPENROUTER_MODELOS (README.md).
 `;
 
 const PASOS = ["tema", "guion", "voz", "plan", "escenas", "repaso", "efectos", "render"];
-const DIAS_SIN_REPETIR = 120, POR_TANDA = 3;
+const DIAS_SIN_REPETIR = 120, POR_TANDA = 8; // escenas en una respuesta: con 8 caben de sobra en los 65.536 tokens de salida
 const VIDEOS = join(CASA, "videos"), COLA = join(VIDEOS, "cola.json"), ESTADO = join(VIDEOS, "estat.json");
 const CIERRE = "«Envíaselo a quien...» (en inglés, «Send this to someone who...»), adaptado al tema, en una frase corta con algo de humor.";
 
@@ -306,35 +308,41 @@ ${r.frases.map((x) => x.dice.trim()).join(" ")}
   }
 
   // ---------------------------------------------------------------- 3 · el dibujo
-  // La conversación del dibujo. Si se sigue otro día, empieza con lo que ya estaba escrito.
-  chat() {
-    if (!this.chatDibujo) {
-      vozEnWav(this.dir);
-      this.chatDibujo = this.g.chat(P.sistemaDibujo(this), this.g.modelosDibujo);
-      this.delante = [P.encargo(this.dir), ...(existsSync(this.ruta("escenas.json")) ? [P.yaHecho(this.dir)] : [])];
-    }
-    return this.chatDibujo;
+  // Abre la conversación de un paso, con el encargo y lo que ya está escrito y nada más: en un solo chat para todo, cada
+  // mensaje volvía a mandar todos los de antes. dibujo: con los Gemini 4; si no, es un texto.
+  abre(sistema, { dibujo = true } = {}) {
+    vozEnWav(this.dir);
+    this.chat = this.g.chat(sistema, { dibujo });
+    this.delante = [P.encargo(this.dir), ...(existsSync(this.ruta("escenas.json")) ? [P.yaHecho(this.dir)] : [])];
   }
 
   // Pide archivos y los guarda. Si la respuesta se corta por el límite de salida, sigue en otro mensaje.
-  // Devuelve { rutas, errores } (errores: lo que no se ha guardado y por qué).
-  // repaso: es opcional (no espera a un modelo saturado) y no acepta un archivo que vuelve recortado.
-  async archivos(etapa, partes, permite, { repaso = false, modelos } = {}) {
-    const chat = this.chat(), errores = [], rutas = [], completos = new Map();
+  // Devuelve { rutas, errores, texto } (errores: lo que no se ha guardado y por qué).
+  // repaso: es opcional (espera poco a un modelo saturado) y no acepta un archivo que vuelve recortado.
+  async archivos(etapa, partes, permite, { repaso = false } = {}) {
+    const errores = [], rutas = [], completos = new Map(), parches = new Map();
+    let dicho = "";
     let pide = [...(this.delante || []), ...[].concat(partes)];
     for (let i = 0; i < 4; i++) {
       if (this.g.quedan() <= 0) para(`Se han gastado las ${this.g.tope} peticiones de esta vez (GEMINI_LLAMADAS).`);
-      const r = await chat.di(i ? `${etapa} · sigue` : etapa, pide, { opcional: repaso, ...(modelos ? { modelos } : {}) });
+      const r = await this.chat.di(i ? `${etapa} · sigue` : etapa, pide, { opcional: repaso });
+      dicho += `${r.texto}\n`;
       this.delante = null;
       if (repaso) r.texto = r.texto.replace(/^\W*PORTADA:\s*([\d.]+).*$/m, (_, s) => { this.portada({ segundo: Number(s) }); return ""; });
-      const { archivos, aMedias } = separa(r.texto, r);
+      const { archivos, cambios, aMedias } = separa(r.texto, r);
       for (const [k, x] of archivos) completos.set(ruta(k), x);
+      for (const [k, x] of cambios) parches.set(ruta(k), [...(parches.get(ruta(k)) || []), ...x]);
       if (r.cortado) { pide = [P.seCorto([...completos.keys()], aMedias && ruta(aMedias))]; continue; }
-      if (!completos.size && !/^\W*NADA\W*$/i.test(r.texto.trim()) && i < 2) { pide = [P.sinArchivos]; continue; }
+      if (!completos.size && !parches.size && !/^\W*NADA\W*$/i.test(r.texto.trim()) && i < 2) { pide = [P.sinArchivos]; continue; }
       break;
     }
+    // los cambios, sobre el archivo que acaba de llegar o sobre el que ya había
+    for (const [k, bloques] of parches) {
+      const hay = completos.get(k) ?? (existsSync(this.ruta(k)) ? readFileSync(this.ruta(k), "utf8") : null), r = hay === null ? { mal: "Ese archivo no existe todavía." } : aplica(hay, bloques);
+      if (r.mal) { completos.delete(k); errores.push({ archivo: k, error: r.mal }); } else completos.set(k, r.texto);
+    }
     for (const [k, x] of completos) {
-      if (!permite(k)) { console.log(`  no pedido, no se guarda: ${k}`); continue; }
+      if (!permite(k, parches.has(k))) { console.log(`  no pedido, no se guarda: ${k}`); continue; }
       const mal = vigila(k, x);
       if (repaso && existsSync(this.ruta(k)) && x.length < 0.6 * readFileSync(this.ruta(k), "utf8").length) mal.push("Ha vuelto mucho más corto que antes: tiene que ir entero.");
       if (mal.length) { errores.push({ archivo: k, error: mal.join("\n") }); continue; }
@@ -343,7 +351,7 @@ ${r.frases.map((x) => x.dice.trim()).join(" ")}
       rutas.push(k);
     }
     console.log(`  ${rutas.length ? rutas.join(", ") : "sin cambios"}`);
-    return { rutas, errores };
+    return { rutas, errores, texto: dicho };
   }
 
   async prueba(...args) {
@@ -371,9 +379,13 @@ ${r.frases.map((x) => x.dice.trim()).join(" ")}
   }
 
   async plan() {
-    // primero se piensa el vídeo entero y después, en otro mensaje, se dibujan sus piezas
-    if (!existsSync(this.ruta("escenas.json"))) await this.pideHasta("plan", [P.pidePlan(), ...this.laminas()], ["plan.md", "escenas.json"]);
-    const p = await this.pideHasta("piezas", P.pideComun(), ["video/comun.js"], ["plan.md", "escenas.json"]);
+    // primero se piensa el vídeo entero, que es escribir, y después se dibujan sus piezas
+    if (!existsSync(this.ruta("escenas.json"))) {
+      this.abre(P.sistemaDibujo(this), { dibujo: false });
+      await this.pideHasta("plan", [P.pidePlan(), ...this.laminas()], ["plan.md", "escenas.json"]);
+    }
+    this.abre(P.sistemaDibujo(this));
+    const p = await this.pideHasta("piezas", [P.pideComun(), ...this.laminas()], ["video/comun.js"], ["plan.md", "escenas.json"]);
     json.escribe(this.ruta("escenas.json"), this.plan_().map((s, i) => ({ ...s, empieza: i ? s.empieza : 0, desde: p.escenas[i].empieza, hasta: p.escenas[i].acaba })));
   }
 
@@ -402,14 +414,17 @@ ${r.frases.map((x) => x.dice.trim()).join(" ")}
 
   async escenas() {
     mkdirSync(this.ruta("video", "escenas"), { recursive: true });
-    const permite = (r) => r === "video/comun.js" || this.plan_().some((s) => r === `video/escenas/${s.archivo}`);
+    // las piezas comunes no se vuelven a escribir enteras: solo se les cambian líneas
+    const permite = (r, parche) => (parche && r === "video/comun.js") || this.plan_().some((s) => r === `video/escenas/${s.archivo}`);
     const falta = (s) => !existsSync(this.ruta("video", "escenas", s.archivo));
     let hoja = null;
     for (;;) {
-      const tanda = this.plan_().filter(falta).slice(0, POR_TANDA);
+      const quedan = this.plan_().filter(falta), tanda = quedan.slice(0, quedan.length > POR_TANDA ? Math.ceil(quedan.length / 2) : POR_TANDA);
       if (!tanda.length) break;
-      const antes = this.foto(), nombre = tanda.map((s) => s.archivo.slice(0, 2)).join("-");
-      let r = await this.archivos(`escenas ${nombre}`, [P.pideEscenas(tanda, !hoja), ...(hoja ? [{ jpg: readFileSync(hoja) }] : [])], permite);
+      if (!hoja && quedan.length < this.plan_().length) hoja = (await this.prueba("escenas", this.plan_().filter((s) => !falta(s)).map((s) => s.archivo.replace(".js", "")).join(","))).hoja || null; // se sigue otro día
+      this.abre(P.sistemaDibujo(this));
+      const antes = this.foto(), n = (s) => s.archivo.slice(0, 2), nombre = tanda.length > 1 ? `${n(tanda[0])}-${n(tanda.at(-1))}` : n(tanda[0]);
+      let r = await this.archivos(`escenas ${nombre}`, [P.pideEscenas(tanda, quedan.length === this.plan_().length), ...(hoja ? [{ jpg: readFileSync(hoja) }] : [])], permite);
       let p = await this.compruebaTanda(tanda, r.errores);
       for (let i = 0; p.errores.length && i < 2; i++) {
         this.dice(p.errores);
@@ -458,6 +473,7 @@ ${r.frases.map((x) => x.dice.trim()).join(" ")}
     for (let ronda = 1; ronda <= rondas; ronda++) {
       if (this.g.quedan() < 4) { this.nota("Sense peticions per a més repassos."); break; }
       const m = await fabrica("repaso", this.dir), p = await this.prueba("escenas");
+      this.abre(P.sistemaDibujo({ ...this, corto: true }));
       if (!m.ok) para(`El repaso ha fallado: ${(m.errores || m.salida).slice(-600)}`);
       const texto = m.salida.split("\nLáminas:")[0].trim() + (p.avisos.length ? "\n" + p.avisos.map((x) => `  - ${x}`).join("\n") : "");
       const antes = this.foto();
@@ -467,7 +483,7 @@ ${r.frases.map((x) => x.dice.trim()).join(" ")}
       try { r = await this.archivos(`repaso ${ronda}`, [...fotos, P.pideRepaso(texto, [...antes.keys()].filter((k) => k !== "efectos.js").join(", "), this.portada().titular)], permite, { repaso: true }); }
       catch (err) { this.nota(`Repàs ${ronda} no fet: ${String(err.message).split("\n")[0]}`); break; } // el vídeo ya funciona: se queda como está
       if (!r.rutas.length && !r.errores.length) break;
-      const cambios = r.rutas.map((k) => /^\/\/ REPASO:\s*(.+)$/m.exec(readFileSync(this.ruta(k), "utf8"))?.[1] || `${k}, sense explicació`);
+      const dice = [...r.texto.matchAll(/^\W*REPASO:\s*(.+?)\W*$/gm)].map((x) => x[1]), cambios = dice.length ? dice : r.rutas.map((k) => `${k}, sense explicació`);
       if (await this.oVuelve(`repaso ${ronda}`, r, antes, permite)) this.nota(`Repàs ${ronda}, corregit: ${cambios.join(" · ")}`);
       else { this.nota(`Els canvis del repàs ${ronda} trencaven el vídeo i s'han desfet.`); break; }
       this.guarda();
@@ -488,15 +504,16 @@ ${r.frases.map((x) => x.dice.trim()).join(" ")}
 
   async efectos() {
     if (/^(no|0|false)$/i.test(process.env.EFECTOS || "")) return;
-    const permite = (r) => r === "efectos.js", modelos = this.g.modelos; // los sonidos no son dibujo: vale cualquiera
+    const permite = (r) => r === "efectos.js";
+    this.abre(P.sistemaEfectos(), { dibujo: false }); // con el código de las escenas, para poner cada sonido en su momento
     try {
-      let r = await this.archivos("efectos", P.pideEfectos(), permite, { modelos });
+      let r = await this.archivos("efectos", P.pideEfectos(), permite);
       for (let i = 0; ; i++) {
         const m = r.errores.length || !r.rutas.length ? { ok: false, errores: r.errores[0]?.error || "Falta efectos.js" } : await fabrica("efectos", this.dir);
         const avisos = m.ok ? m.salida.split("\n").filter((l) => /^Más de 2 s sin|^  aviso:/.test(l)) : [];
         if (m.ok && (i || avisos.length < 2)) return;
         if (i >= 2) throw new Error(m.errores.slice(-300));
-        r = await this.archivos("efectos · arreglo", P.pideArreglo([{ archivo: "efectos.js", error: m.ok ? avisos.join("\n") : (m.errores || m.salida).trim().split("\n").slice(0, 12).join("\n") }]), permite, { modelos });
+        r = await this.archivos("efectos · arreglo", P.pideArreglo([{ archivo: "efectos.js", error: m.ok ? avisos.join("\n") : (m.errores || m.salida).trim().split("\n").slice(0, 12).join("\n") }]), permite);
         if (m.ok && !r.rutas.length && !r.errores.length) return; // los avisos no son un error
       }
     } catch (err) {
@@ -508,13 +525,14 @@ ${r.frases.map((x) => x.dice.trim()).join(" ")}
 
   // ---------------------------------------------------------------- 5 · el vídeo
   async render() {
-    this.chat(); // la voz en wav, si se sigue otro día
+    vozEnWav(this.dir); // si se sigue otro día
     if (existsSync(this.ruta("efectos.js"))) { const m = await fabrica("efectos", this.dir); if (!m.ok) { rmSync(this.ruta("efectos.js")); this.nota("Els efectes de so fallaven i s'han tret."); } }
     let m = await fabrica("render", this.dir);
     if (!m.ok) { // un fotograma que la prueba no miró
       const permite = (r) => r === "video/comun.js" || (r.startsWith("video/escenas/") && existsSync(this.ruta(r)));
       const error = (m.errores || m.salida).trim().split("\n").slice(0, 14).join("\n");
       console.log(error);
+      this.abre(P.sistemaDibujo({ ...this, corto: true }));
       const r = await this.archivos("render · arreglo", P.pideArreglo([{ archivo: "(el render, en un fotograma que no se había probado)", error }]), permite);
       const p = await this.prueba("escenas");
       if (r.errores.length || p.errores.length) para(`El render falla: ${error}`);
@@ -583,6 +601,10 @@ async function muestra() {
   if (process.env.GEMINI_API_KEY) {
     const g = new Gemini(process.env.GEMINI_API_KEY), nombres = async (x) => (await g.elige(x)).map((m) => m.name.split("/").pop()).join(", ");
     lineas.push(`La clau de Gemini va bé. Text: ${await nombres(g.modelos)}. Dibuix: ${await nombres(g.modelosDibujo)}. Veu: ${await nombres([MODELO_VOZ])}.`);
+    if (g.fuera) {
+      const r = await g.fuera.genera("prova", { sistema: "Contestas en una palabra.", contents: [{ role: "user", parts: [{ text: "Di hola." }] }] }, []);
+      lineas.push(r ? `OpenRouter va bé: els textos els fa ${r.modelo}.` : `OpenRouter no respon${g.fuera.agotado ? ` (${g.fuera.agotado})` : ""}: mentrestant, els textos els fa Gemini 3.8 Flash.`);
+    } else lineas.push("Sense OpenRouter (falta el secret OPENROUTER_API_KEY, opcional): els textos els fa Gemini 3.8 Flash.");
   } else lineas.push("Falta el secret GEMINI_API_KEY: sense ell no es poden fer vídeos nous.");
   if (hayWeb()) {
     let falla = "";

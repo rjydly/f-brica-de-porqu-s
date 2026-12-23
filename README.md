@@ -3,7 +3,7 @@
 Cada dia, GitHub Actions fa dos vídeos verticals dibuixats de 40-60 segons, amb personatges, un per a YouTube i un per a
 Instagram, cadascun amb els temes que funcionen a la seva xarxa: tria el tema, busca les
 fonts, escriu el guió, hi posa la veu, el dibuixa amb codi, se'l mira, el corregeix i te l'envia per Telegram. Tot surt
-de l'API gratuïta de Google AI Studio. No publica res pel seu compte.
+de les API gratuïtes de Google AI Studio i, si vols, d'OpenRouter.
 
 També es pot continuar fent servir a l'ordinador amb Claude Code, com abans: això ho explica `CLAUDE.md`.
 
@@ -15,6 +15,9 @@ També es pot continuar fent servir a l'ordinador amb Claude Code, com abans: ai
    - `TELEGRAM_BOT_TOKEN` i `TELEGRAM_CHAT_ID`: per rebre cada vídeo en acabar, amb el text del post i, en un altre
      missatge, l'informe. Serveixen els mateixos que a Oops History. Sense ells, l'execució t'avisa i el vídeo queda a
      la seva pàgina, a *Artifacts* (14 dies).
+   - `OPENROUTER_API_KEY` (opcional): els textos (tema, guió, pla i sons) els fa Nemotron 3 Ultra, i la quota de Gemini queda
+     per dibuixar. Crea la clau a <https://openrouter.ai/settings/keys>: són 50 peticions gratis al dia, i un vídeo en
+     gasta unes cinc. Sense la clau, o si no respon, els fa Gemini 3.8 Flash, que té quota a part dels Gemini 4.
    - `TAVILY_API_KEY` (opcional): la cerca web. Crea la clau a <https://app.tavily.com>, sense targeta: 1.000 cerques
      gratis al mes, i cada vídeo en fa com a molt cinc. Serveix per saber què és viral aquesta setmana i per trobar dades
      que la Viquipèdia no té. Sense la clau, tot funciona com abans.
@@ -71,30 +74,31 @@ sense comprovar, el missatge de Telegram ho diu a dalt de tot. **Mira'l sempre a
 
 ## Com es reparteix la feina
 
-| Pas | Què fa Gemini | Què fa el motor |
-|---|---|---|
-| Tema i guió | 3 missatges: tema, guió, revisió | Baixa les fonts (Wikipedia i pàgines oficials) i comprova que cada cita hi surti de debò |
-| Veu | 1 petició de veu | Whisper mesura quan sona cada paraula; si la veu es menja text, en demana una altra |
-| Pla | 2 missatges: primer el pla de tot el vídeo, sense codi, repassat amb una llista de qualitat; després, les peces comunes | Comprova que cada escena comenci en una paraula del guió |
-| Escenes | de 3 en 3, en 3 o 4 missatges | Executa el codi, dibuixa cada escena i torna els errors perquè els corregeixi |
-| Repàs | 1 missatge, mirant fotogrames grans del que ha dibuixat al costat dels de l'exemple. Només corregeix errors clamorosos | Si un canvi trenca res, el desfà |
-| Efectes de so | 1 missatge | Cap efecte passa d'un sostre per sota de la veu. Mescla i render a 60 fps |
+| Pas | Qui el fa | Peticions | Què fa el motor |
+|---|---|---|---|
+| Tema, guió i revisió | OpenRouter (o Gemini 3.8 Flash) | 3 | Baixa les fonts (Wikipedia i pàgines oficials) i comprova que cada cita hi surti de debò |
+| Veu | Gemini 3.8 Flash TTS | 1 | Whisper mesura quan sona cada paraula; si la veu es menja text, en demana una altra |
+| Pla del vídeo, sense codi | OpenRouter (o Gemini 3.8 Flash) | 1 | Comprova que cada escena comenci en una paraula del guió |
+| Peces comunes | Gemini 4 | 1 | Comprova que el codi carregui |
+| Escenes | Gemini 4 | 1 o 2 | Executa el codi, dibuixa cada escena i, si falla, en demana només les línies que cal canviar |
+| Repàs, mirant fotogrames grans | Gemini 4 | 1 | Si un canvi trenca res, el desfà. Només s'arreglen errors clamorosos |
+| Efectes de so | OpenRouter (o Gemini 3.8 Flash) | 1 | Cap efecte passa d'un sostre per sota de la veu. Mescla i render a 60 fps |
 
-Són unes 12-16 peticions de text per vídeo. Totes les del dibuix són **un sol xat**: l'API no recorda res, o sigui que a
-cada missatge se li torna a enviar tota la conversa. El límit de sortida (65.536 tokens) és **per resposta**, no per
-conversa. Per això el codi va repartit en missatges i, si una resposta es talla, el que ja és sencer es guarda i se li
-demana la resta.
+Són unes 9 o 10 peticions per vídeo, i només 3 o 4 (més algun arranjament) gasten la quota dels Gemini 4. **Cada pas és una
+conversa nova**, que porta només el que necessita: l'API no recorda res, i en un sol xat cada missatge tornava a enviar tots
+els anteriors. El límit de sortida (65.536 tokens) és **per resposta**: si una es talla, el que ja és sencer es guarda i se
+li demana la resta.
 
-**Si un model està saturat**, contesta el següent i el saturat descansa 10 minuts: cada intent fallit també gasta quota.
-Si ho estan tots, s'espera 2, 5, 10, 20 i 30 minuts i es torna a començar per la llista.
+**Si un model està saturat**, contesta el següent i el saturat descansa una hora: cada intent fallit també gasta quota. Si ho
+estan tots, s'espera 2, 5, 15 i 30 minuts, i cada cop se'n prova només un.
 
 **La veu** és sempre la de Gemini 3.8 Flash TTS. Si està saturada, s'espera; si s'acaba la seva quota, el vídeo continua
 l'endemà. Mai no es canvia per un altre model.
 
-**El dibuix** només el fan els Gemini 4. El nivell gratuït dona 20 peticions al dia per model, i un vídeo en gasta unes 11:
+**El dibuix** només el fan els Gemini 4. El nivell gratuït dona 20 peticions al dia per model:
 si no n'hi ha prou, el vídeo continua l'endemà en comptes de sortir pitjor.
 
-**Si s'acaba la quota** de Gemini 4 Hydrogen, la mateixa conversa continua amb Gemini 4 Helium. Si s'acaben totes, el que
+**Si s'acaba la quota** de Gemini 4 Helium, la mateixa conversa continua amb Gemini 4 Hydrogen. Si s'acaben totes, el que
 ja està fet es desa a `videos/` i l'execució següent continua des d'allà. Quedar-se sense quota no compta com a intent;
 si falla per una altra cosa, ho prova fins a 4 vegades.
 
@@ -123,8 +127,9 @@ projecte diferent a AI Studio, cadascun té la seva. La teva es veu a <https://a
 | `XARXES_INSTAGRAM` | `instagram,tiktok,facebook,threads` | On es publiquen els fets per a Instagram. També hi ha `pinterest` (amb `PINTEREST_TAULER`, el nom del tauler), `linkedin` i `bluesky`, per bundle.social |
 | `EFECTOS` | sí | `no` per treure els sons |
 | `RONDAS` | `1` | Quants repassos amb captures es fan (`0`, cap) |
-| `GEMINI_MODELOS` | `gemini-4-hydrogen,gemini-4-helium\|gemini-helium,gemini-3.8-flash` | Ordre dels models (`a\|b` són dos noms del mateix) |
-| `GEMINI_MODELOS_DIBUJO` | `gemini-4-hydrogen,gemini-4-helium\|gemini-helium` | Els que dibuixen. Els anteriors ho fan pitjor |
+| `OPENROUTER_MODELOS` | `nvidia/nemotron-3-ultra-550b-a55b:free` i, de reserva, `z-ai/glm-5.3:free` i `prime-intellect/intellect-4:free` | Els models d'OpenRouter per als textos, en ordre i separats per comes. Cal que acabin en `:free` |
+| `GEMINI_MODELOS` | `gemini-3.8-flash` | Els de Gemini per als textos (`a\|b` són dos noms del mateix) |
+| `GEMINI_MODELOS_DIBUJO` | `gemini-4-helium\|gemini-helium,gemini-4-hydrogen` | Els que dibuixen. Els anteriors ho fan pitjor |
 | `GEMINI_PENSAMIENTO` | `XHIGH` | `LOW`, `MEDIUM`, `HIGH`, `XHIGH`. Si pensant es queda sense lloc per respondre, baixa sol |
 | `GEMINI_LLAMADAS` | `24` | Màxim de peticions de text per execució |
 | `GEMINI_RPM` | `5` | Peticions per minut |

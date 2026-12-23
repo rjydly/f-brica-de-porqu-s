@@ -4,20 +4,51 @@ import { spawn } from "node:child_process";
 import { join } from "node:path";
 import { CASA } from "../nucleo/base.mjs";
 
-// === ARCHIVO video/escenas/01-x.js ===  ...  === FIN ===
-// Devuelve { archivos: Map(ruta → texto), aMedias: ruta | null } (a medias: el que se quedó sin cerrar).
+// === ARCHIVO video/escenas/01-x.js ===  ...  === FIN ===     el archivo entero
+// === CAMBIO video/comun.js ===  <<<<<<< ANTES ... ======= ... >>>>>>> DESPUES  === FIN ===     solo unas líneas
+// Devuelve { archivos: Map(ruta → texto), cambios: Map(ruta → [{ antes, despues }]), aMedias: ruta | null } (a medias: el que
+// se quedó sin cerrar).
 export function separa(texto, { cortado = false } = {}) {
-  const archivos = new Map();
-  let ruta = null, lineas = [], aMedias = null;
-  const cierra = () => { if (ruta) archivos.set(ruta, limpia(lineas)); ruta = null; lineas = []; };
+  const archivos = new Map(), cambios = new Map();
+  let ruta = null, parche = false, lineas = [], aMedias = null;
+  const cierra = () => {
+    if (ruta && parche) cambios.set(ruta, [...(cambios.get(ruta) || []), ...bloques(lineas)]);
+    else if (ruta) archivos.set(ruta, limpia(lineas));
+    ruta = null; lineas = [];
+  };
   for (const linea of texto.split(/\r?\n/)) {
-    const m = /^\s*={3,}\s*ARCHIVO:?\s+`?([\w./-]+)`?\s*={3,}\s*$/.exec(linea);
-    if (m) { cierra(); ruta = m[1].replace(/^\.\//, ""); continue; }
+    const m = /^\s*={3,}\s*(ARCHIVO|CAMBIO):?\s+`?([\w./-]+)`?\s*={3,}\s*$/.exec(linea);
+    if (m) { cierra(); parche = m[1] === "CAMBIO"; ruta = m[2].replace(/^\.\//, ""); continue; }
     if (/^\s*={3,}\s*FIN\s*={3,}\s*$/.test(linea)) { cierra(); continue; }
     if (ruta) lineas.push(linea);
   }
   if (ruta && cortado) aMedias = ruta; else cierra();
-  return { archivos, aMedias };
+  return { archivos, cambios, aMedias };
+}
+function bloques(lineas) {
+  const sale = [];
+  let b = null, en = "";
+  for (const l of lineas) {
+    if (/^\s*<{5,}/.test(l)) { b = { antes: [], despues: [] }; en = "antes"; }
+    else if (b && en === "antes" && /^\s*={5,}\s*$/.test(l)) en = "despues";
+    else if (b && /^\s*>{5,}/.test(l)) { sale.push({ antes: b.antes.join("\n"), despues: b.despues.join("\n") }); b = null; }
+    else if (b) b[en].push(l);
+  }
+  return sale;
+}
+// Pone unos cambios en un archivo. Devuelve { texto } o { mal }: lo de antes tiene que estar, y una sola vez.
+export function aplica(texto, cambios) {
+  if (!cambios.length) return { mal: "El CAMBIO no lleva ningún bloque <<<<<<< ANTES ... ======= ... >>>>>>> DESPUES." };
+  for (const { antes, despues } of cambios) {
+    const suyas = texto.split("\n"), busca = antes.split("\n"), igual = (f) => suyas.map((_, i) => i).filter((i) => busca.every((l, k) => suyas[i + k] !== undefined && f(suyas[i + k]) === f(l)));
+    if (!antes.trim()) return { mal: "Un bloque ANTES está vacío: pon ahí las líneas que hay ahora." };
+    let en = igual((l) => l.trimEnd());
+    if (!en.length) en = igual((l) => l.trim()); // con otra sangría también vale
+    if (en.length !== 1) return { mal: `Estas líneas de ANTES ${en.length ? `están ${en.length} veces: añade alguna de alrededor` : "no están en el archivo: cópialas tal cual"}:\n${antes.slice(0, 400)}` };
+    suyas.splice(en[0], busca.length, ...(despues ? despues.split("\n") : []));
+    texto = suyas.join("\n");
+  }
+  return { texto };
 }
 function limpia(lineas) {
   const l = [...lineas];

@@ -47,14 +47,14 @@ function copia() {
   return casa;
 }
 const puerto = 8790 + (process.pid % 100), env = { ...process.env, GEMINI_API_KEY: "falsa", GEMINI_API_BASE: `http://127.0.0.1:${puerto}`, GEMINI_ESPERA: "0", NO_PROXY: "127.0.0.1", no_proxy: "127.0.0.1", IDEA: "", XARXA: "instagram", ESTILO: "casa", IDIOMA: "es",
-  TELEGRAM_BOT_TOKEN: "falso", TELEGRAM_CHAT_ID: "1", TELEGRAM_API_BASE: `http://127.0.0.1:${puerto}`, TAVILY_API_KEY: "falsa", TAVILY_API_BASE: `http://127.0.0.1:${puerto}` };
+  OPENROUTER_API_KEY: "falsa", OPENROUTER_API_BASE: `http://127.0.0.1:${puerto}/or`, TELEGRAM_BOT_TOKEN: "falso", TELEGRAM_CHAT_ID: "1", TELEGRAM_API_BASE: `http://127.0.0.1:${puerto}`, TAVILY_API_KEY: "falsa", TAVILY_API_BASE: `http://127.0.0.1:${puerto}` };
 // Sin cuota a medio camino, en una copia sin vídeos: la cola guarda lo que falta y el intento no cuenta.
 {
   const casa = copia();
   const f = spawn(process.execPath, [join(CASA, "automatico", "pruebas", "gemini-falso.mjs"), String(puerto + 100)], { stdio: ["ignore", "pipe", "inherit"], env: { ...process.env, SIN_CUOTA: "1" } });
   try {
     await new Promise((ok) => f.stdout.once("data", ok));
-    const va = (...a) => spawnSync(process.execPath, [join(casa, "fabrica.mjs"), "auto", ...a], { encoding: "utf8", env: { ...env, GEMINI_API_BASE: `http://127.0.0.1:${puerto + 100}`, TELEGRAM_BOT_TOKEN: "", TELEGRAM_CHAT_ID: "" } });
+    const va = (...a) => spawnSync(process.execPath, [join(casa, "fabrica.mjs"), "auto", ...a], { encoding: "utf8", env: { ...env, GEMINI_API_BASE: `http://127.0.0.1:${puerto + 100}`, OPENROUTER_API_KEY: "", TELEGRAM_BOT_TOKEN: "", TELEGRAM_CHAT_ID: "" } });
     const deja = () => { const [v] = readdirSync(join(casa, "videos")).filter((x) => x !== "cola.json"); return [json.lee(join(casa, "videos", v, "auto.json")), json.lee(join(casa, "videos", "cola.json"))]; };
     const x = va("A: por qué uno | F: qué dos");
     assert.equal(x.status, 1, x.stdout + x.stderr);
@@ -103,7 +103,12 @@ try {
   assert.ok(e.notas.some((x) => x.includes("08-suena")));
   assert.equal(e.uso.filter((x) => x.etapa === "piezas").length, 1);
   assert.ok(existsSync(join(dir, "revisar", "capturas")), "el repaso mira fotogramas grandes");
-  assert.ok(e.uso.some((x) => x.fin === "MAX_TOKENS") && e.uso.some((x) => x.modelo === "gemini-helium"));
+  assert.ok(e.uso.some((x) => x.fin === "MAX_TOKENS"));
+  const de = (m) => [...new Set(e.uso.filter((x) => m.test(x.modelo)).map((x) => x.etapa.split(" ")[0]))];
+  assert.deepEqual(de(/nemotron/), ["tema", "guion", "plan", "efectos"], "los textos, con OpenRouter");
+  assert.deepEqual(de(/^gemini-(4|helium)/), ["piezas", "escenas", "repaso"], "la cuota de los que dibujan es para dibujar");
+  assert.ok(de(/helium/).length && de(/hydrogen/).length, "si a uno se le acaba la cuota, sigue el otro");
+  assert.match(readFileSync(join(dir, "video", "escenas", escenas.find((x) => x.startsWith("05"))), "utf8"), /^(?![\s\S]*empieza2\))/, "el arreglo cambia solo sus líneas");
   assert.ok(e.notas.some((x) => x.includes("s'han desfet")), "un repaso que rompe se deshace");
   assert.ok(existsSync(join(dir, "efectos.js")));
   assert.deepEqual(json.lee(join(dir, "guion.json")).portada, { titular: "Por qué *explotan* las *palomitas*", segundo: 9.5 });
