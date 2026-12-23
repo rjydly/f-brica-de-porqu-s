@@ -4,9 +4,11 @@
   "red": "instagram",
   "creado": "2026-12-22",
   "hechos": [
-    "tema"
+    "tema",
+    "guion",
+    "voz"
   ],
-  "intentos": 0,
+  "intentos": 1,
   "notas": [],
   "uso": [
     {
@@ -23,6 +25,30 @@
       "entrada": 14705,
       "salida": 1436,
       "piensa": 3658,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "guion",
+      "modelo": "gemini-4-helium",
+      "entrada": 15032,
+      "salida": 3465,
+      "piensa": 33928,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "guion · repaso",
+      "modelo": "gemini-4-helium",
+      "entrada": 52644,
+      "salida": 2941,
+      "piensa": 15279,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "voz",
+      "modelo": "gemini-3.8-flash-tts",
+      "entrada": 181,
+      "salida": 1185,
+      "piensa": 0,
       "fin": "STOP"
     }
   ],
@@ -47,5 +73,6 @@
     }
   ],
   "paginas": [],
-  "error": "S'ha acabat la quota gratuïta de Gemini d'avui. Es renova a les 9 del matí (hora de Barcelona)."
+  "error": "S'ha acabat la quota gratuïta de Gemini d'avui. Es renova a les 9 del matí (hora de Barcelona).",
+  "dudas": false
 }

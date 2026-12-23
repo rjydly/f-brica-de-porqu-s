@@ -5,10 +5,18 @@
   "hechos": [
     "tema",
     "guion",
-    "voz"
+    "voz",
+    "plan",
+    "escenas",
+    "repaso",
+    "efectos",
+    "render"
   ],
-  "intentos": 0,
-  "notas": [],
+  "intentos": 1,
+  "notas": [
+    "Repàs 1 no fet: repaso 1: ningún modelo ha respondido.",
+    "Possibles salts d'imatge als segons 13.37, 36.23."
+  ],
   "uso": [
     {
       "etapa": "tema",
@@ -40,6 +48,78 @@
       "entrada": 194,
       "salida": 1297,
       "piensa": 0,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "plan",
+      "modelo": "gemini-4-helium",
+      "entrada": 46381,
+      "salida": 6414,
+      "piensa": 18028,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "piezas",
+      "modelo": "gemini-4-helium",
+      "entrada": 68817,
+      "salida": 29087,
+      "piensa": 7977,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "escenas 01-02-03",
+      "modelo": "gemini-4-helium",
+      "entrada": 106251,
+      "salida": 5385,
+      "piensa": 7413,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "escenas 01-02-03 · arreglo",
+      "modelo": "gemini-4-helium",
+      "entrada": 119486,
+      "salida": 28991,
+      "piensa": 1923,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "escenas 04-05-06",
+      "modelo": "gemini-4-helium",
+      "entrada": 151932,
+      "salida": 40539,
+      "piensa": 7427,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "escenas 07-08-09",
+      "modelo": "gemini-4-helium",
+      "entrada": 200343,
+      "salida": 5212,
+      "piensa": 7003,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "escenas 10-11-12",
+      "modelo": "gemini-4-hydrogen",
+      "entrada": 213008,
+      "salida": 14542,
+      "piensa": 8650,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "escenas 13",
+      "modelo": "gemini-4-helium",
+      "entrada": 231041,
+      "salida": 8562,
+      "piensa": 3746,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "efectos",
+      "modelo": "gemini-4-helium",
+      "entrada": 247535,
+      "salida": 3793,
+      "piensa": 6776,
       "fin": "STOP"
     }
   ],

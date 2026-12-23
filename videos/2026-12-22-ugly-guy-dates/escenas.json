@@ -1,0 +1,16 @@
+[
+  { "archivo": "01-espejo.js", "empieza": 0, "frases": [1], "que": "Alex se mira engreído en el espejo gigante mientras Sam pasa detrás y tres personas corren hacia Sam con corazones y sobres." },
+  { "archivo": "02-regla.js", "empieza": "wait@2", "frases": [2], "que": "En plano corto bajo de la calle, Sam parte de una patada el cartel rojo RULE y Alex abraza el suyo intacto temblando." },
+  { "archivo": "03-tarima.js", "empieza": "people@3", "frases": [3], "que": "En la tarima de la plaza, Alex brillante recibe una bombilla y libros flotantes mientras la gente aplaude con bocadillos." },
+  { "archivo": "04-vanidad.js", "empieza": "yet@4", "frases": [4], "que": "En primer plano contra cortinas rojas, Alex se admira en un espejo de mano mientras la barra MODESTY cae a rojo y la gente se va." },
+  { "archivo": "05-cafeteria.js", "empieza": "so@5", "frases": [5], "que": "Frente a la cafetería, Alex pasa una vez sin que nadie lo note, pero Sam pasa varias veces saludando y todos lo celebran." },
+  { "archivo": "06-saco.js", "empieza": "just@6", "frases": [6], "que": "La cámara recorre el aula desde la pizarra hasta la mesa del fondo donde cae un saco negro gigante sobre el estudiante." },
+  { "archivo": "07-clase.js", "empieza": "only@7", "frases": [7], "que": "En primer plano de la mesa del saco negro, asoman dos pies y los compañeros pasan de hostiles a curiosos y luego abrazan el saco." },
+  { "archivo": "08-pasillo.js", "empieza": "it@8", "frases": [8], "que": "En el pasillo con el calendario de 10 a 20, Sam agrada cada vez más hasta que llega alguien enfadado cuya nube roja se duplica y huye." },
+  { "archivo": "09-plato-1966.js", "empieza": "in@9", "frases": [9], "que": "En el plató retro de 1966, Dev golpea su taza gigante con el codo y derrama un enorme charco de café avergonzado." },
+  { "archivo": "10-noventa-y-dos.js", "empieza": "92@9", "frases": [9], "que": "En plano cerrado del lado izquierdo, el marcador brilla en 92%, los evaluadores aplauden con + y la barra APPEAL sube en verde." },
+  { "archivo": "11-treinta.js", "empieza": "yet@10", "frases": [10], "que": "En plano cerrado del lado derecho, Ben con 30% también tira su café, los evaluadores sacan - y la barra APPEAL se desploma en rojo." },
+  { "archivo": "12-campana.js", "empieza": "flaws@11", "frases": [11], "que": "Pantalla partida arriba y abajo: arriba Sam con mancha de café ríe cercano (HUMAN); abajo Alex en campana de cristal aleja a la gente (DISTANT)." },
+  { "archivo": "13-progreso.js", "empieza": "so@12", "frases": [12], "que": "De vuelta en la calle, Alex rompe la campana, coge libros y un trofeo de cartón, camina, resbala riendo y le ofrecen el brazo." },
+  { "archivo": "14-mensaje.js", "empieza": "send@13", "frases": [13], "que": "En el dormitorio que pasa de día a noche, Teo suda frente a un móvil gigante escribiendo y borrando hi tres veces hasta desplomarse." }
+]

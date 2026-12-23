@@ -1,0 +1,123 @@
+[
+  {
+    "archivo": "01-cine.js",
+    "empieza": 0,
+    "frases": [
+      1
+    ],
+    "que": "En el cine un gusano irrumpe en la pantalla y caen 2 rollos y el libro 1969 junto a Teo asustado.",
+    "desde": 0,
+    "hasta": 3.967
+  },
+  {
+    "archivo": "02-minuto.js",
+    "empieza": "or@2",
+    "frases": [
+      2,
+      3
+    ],
+    "que": "Teo aparta rollos y libro, agarra el cronómetro 1:00 y la pantalla naranja revela al héroe temblando bajo un ?",
+    "desde": 3.967,
+    "hasta": 8.607
+  },
+  {
+    "archivo": "03-arrakis.js",
+    "empieza": "movie@4",
+    "frases": [
+      4
+    ],
+    "que": "MOVIE 1: Paul cae en las dunas de Arrakis bajo dos soles y detrás emerge la silueta de un gusano de arena.",
+    "desde": 8.607,
+    "hasta": 11.867
+  },
+  {
+    "archivo": "04-especia.js",
+    "empieza": "arrakis@5",
+    "frases": [
+      5
+    ],
+    "que": "En la sala espacial el frasco de especia despeja el mapa enredado y una nave cruza por la ruta recta.",
+    "desde": 11.867,
+    "hasta": 15.507
+  },
+  {
+    "archivo": "05-traicion.js",
+    "empieza": "the@6",
+    "frases": [
+      6
+    ],
+    "que": "Al atardecer el emperador señala a Paul, dos guerreros negros le roban la bandera azul y Paul huye a una cueva.",
+    "desde": 15.507,
+    "hasta": 18.387
+  },
+  {
+    "archivo": "06-fremen.js",
+    "empieza": "in@7",
+    "frases": [
+      7
+    ],
+    "que": "MOVIE 2: Paul corre cansado hacia la tribu Fremen al sol y Chani le pone una capa arena igual a la suya.",
+    "desde": 18.387,
+    "hasta": 21.087
+  },
+  {
+    "archivo": "07-profecia.js",
+    "empieza": "some@8",
+    "frases": [
+      8
+    ],
+    "que": "Bajo una estrella de noche unos Fremen dudan, otros celebran, Paul alza el puño y su sombra se vuelve gigante.",
+    "desde": 21.087,
+    "hasta": 24.207
+  },
+  {
+    "archivo": "08-trono.js",
+    "empieza": "he@9",
+    "frases": [
+      9
+    ],
+    "que": "En la sala del trono Paul patea una espada, alza la especia y se sienta mientras le cae la corona.",
+    "desde": 24.207,
+    "hasta": 27.287
+  },
+  {
+    "archivo": "09-salto.js",
+    "empieza": "then@10",
+    "frases": [
+      10
+    ],
+    "que": "Un calendario arranca hojas hasta +17 YEARS y al alejarse el trono es enorme y frío con Paul solo.",
+    "desde": 27.287,
+    "hasta": 30.867
+  },
+  {
+    "archivo": "10-guerra.js",
+    "empieza": "winning@11",
+    "frases": [
+      11
+    ],
+    "que": "El mapa galáctico arde de planeta en planeta hasta 61 BILLION y Paul no logra empujar el contador abajo.",
+    "desde": 30.867,
+    "hasta": 35.087
+  },
+  {
+    "archivo": "11-chani.js",
+    "empieza": "haunted@12",
+    "frases": [
+      12
+    ],
+    "que": "Pantalla dividida: Paul cierra las puertas y se esconde mientras Chani y los Fremen corren en rebelión.",
+    "desde": 35.087,
+    "hasta": 38.727
+  },
+  {
+    "archivo": "12-palomitas.js",
+    "empieza": "send@13",
+    "frases": [
+      13
+    ],
+    "que": "De vuelta en el cine, Bruno abraza perdido un cubo de gusano con palomitas y Teo ríe señalando el 1:00.",
+    "desde": 38.727,
+    "hasta": 42.86
+  }
+]

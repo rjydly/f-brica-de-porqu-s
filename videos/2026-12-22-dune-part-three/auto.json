@@ -6,10 +6,18 @@
   "hechos": [
     "tema",
     "guion",
-    "voz"
+    "voz",
+    "plan",
+    "escenas",
+    "repaso",
+    "efectos",
+    "render"
   ],
-  "intentos": 0,
-  "notas": [],
+  "intentos": 1,
+  "notas": [
+    "Repàs 1 no fet: repaso 1: ningún modelo ha respondido.",
+    "Possibles salts d'imatge als segons 18.97, 19.97, 20.07."
+  ],
   "uso": [
     {
       "etapa": "tema",
@@ -42,6 +50,70 @@
       "salida": 1058,
       "piensa": 0,
       "fin": "STOP"
+    },
+    {
+      "etapa": "plan",
+      "modelo": "gemini-4-helium",
+      "entrada": 46424,
+      "salida": 7209,
+      "piensa": 21755,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "piezas",
+      "modelo": "gemini-4-helium",
+      "entrada": 73382,
+      "salida": 20188,
+      "piensa": 4421,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "escenas 01-02-03",
+      "modelo": "gemini-4-helium",
+      "entrada": 98394,
+      "salida": 9553,
+      "piensa": 7442,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "escenas 04-05-06",
+      "modelo": "gemini-4-helium",
+      "entrada": 116924,
+      "salida": 37691,
+      "piensa": 9037,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "escenas 04-05-06 · arreglo",
+      "modelo": "gemini-4-helium",
+      "entrada": 162908,
+      "salida": 23964,
+      "piensa": 787,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "escenas 07-08-09",
+      "modelo": "gemini-4-helium",
+      "entrada": 189186,
+      "salida": 10879,
+      "piensa": 5825,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "escenas 10-11-12",
+      "modelo": "gemini-4-helium",
+      "entrada": 206346,
+      "salida": 14314,
+      "piensa": 6065,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "efectos",
+      "modelo": "gemini-4-helium",
+      "entrada": 230911,
+      "salida": 2990,
+      "piensa": 5683,
+      "fin": "STOP"
     }
   ],
   "pregunta": "What do you actually need to know before Dune: Part Three?",
@@ -69,6 +141,5 @@
     }
   ],
   "paginas": [],
-  "dudas": false,
-  "error": "S'ha acabat la quota gratuïta de Gemini d'avui. Es renova a les 9 del matí (hora de Barcelona)."
+  "dudas": false
 }

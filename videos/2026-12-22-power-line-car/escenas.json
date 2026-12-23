@@ -1,0 +1,132 @@
+[
+  {
+    "archivo": "01-cae.js",
+    "empieza": 0,
+    "frases": [
+      1
+    ],
+    "que": "Bajo lluvia, un poste de madera se parte y el cable cae chispeando sobre el coche rojo de Teo.",
+    "desde": 0,
+    "hasta": 1.967
+  },
+  {
+    "archivo": "02-no-salgas.js",
+    "empieza": "never@2",
+    "frases": [
+      2
+    ],
+    "que": "Teo abre la puerta para bajar y una gran equis roja lo frena mientras el cable parece muerto.",
+    "desde": 1.967,
+    "hasta": 5.147
+  },
+  {
+    "archivo": "03-persona.js",
+    "empieza": "and@3",
+    "frases": [
+      3
+    ],
+    "que": "La carretera se abre y la silueta de Nora corre hacia el coche con un signo de interrogación.",
+    "desde": 5.147,
+    "hasta": 7.787
+  },
+  {
+    "archivo": "04-corriente.js",
+    "empieza": "getting@4",
+    "frases": [
+      4
+    ],
+    "que": "Desde dentro, Teo va a empujar la manilla pero toda la carrocería arde en azul eléctrico.",
+    "desde": 7.787,
+    "hasta": 11.227
+  },
+  {
+    "archivo": "05-voltios.js",
+    "empieza": "neighborhood@5",
+    "frases": [
+      5
+    ],
+    "que": "Sobre fondo claro se compara un poste de 4,000 a 34,500 V contra un enchufe diminuto de 120 V.",
+    "desde": 11.227,
+    "hasta": 18.547
+  },
+  {
+    "archivo": "06-camino.js",
+    "empieza": "the@6",
+    "frases": [
+      6
+    ],
+    "que": "Una silueta amarilla translúcida toca coche y asfalto y un rayo la cruza mientras Teo sigue dentro.",
+    "desde": 18.547,
+    "hasta": 23.427
+  },
+  {
+    "archivo": "07-anillos.js",
+    "empieza": "voltage@7",
+    "frases": [
+      7
+    ],
+    "que": "Vista aérea con anillos de voltaje de 35 pies que superan 3 coches y se extienden con charcos.",
+    "desde": 23.427,
+    "hasta": 28.247
+  },
+  {
+    "archivo": "08-paso.js",
+    "empieza": "it@8",
+    "frases": [
+      8
+    ],
+    "que": "En vista 3/4, una zancada une dos anillos de distinto voltaje, salta un rayo y el corazón se detiene.",
+    "desde": 28.247,
+    "hasta": 32.967
+  },
+  {
+    "archivo": "09-llama.js",
+    "empieza": "stay@9",
+    "frases": [
+      9
+    ],
+    "que": "Teo cierra la puerta, aparta los brazos del metal y acerca un móvil grande mostrando 911.",
+    "desde": 32.967,
+    "hasta": 34.867
+  },
+  {
+    "archivo": "10-salta.js",
+    "empieza": "only@10",
+    "frases": [
+      10
+    ],
+    "que": "Con borde naranja e incendio bajo el capó, Teo salta sin tocar metal, aterriza con pies juntos y los desliza.",
+    "desde": 34.867,
+    "hasta": 41.147
+  },
+  {
+    "archivo": "11-revive.js",
+    "empieza": "even@11",
+    "frases": [
+      11
+    ],
+    "que": "Un reloj cuenta segundos junto al cable quieto en el asfalto y de golpe vuelve a estallar vivo.",
+    "desde": 41.147,
+    "hasta": 44.287
+  },
+  {
+    "archivo": "12-frena.js",
+    "empieza": "that@12",
+    "frases": [
+      12
+    ],
+    "que": "Teo golpea el cristal gritando STOP y Nora frena en seco justo antes de los anillos luminosos.",
+    "desde": 44.287,
+    "hasta": 49.067
+  },
+  {
+    "archivo": "13-cinturon.js",
+    "empieza": "send@13",
+    "frases": [
+      13
+    ],
+    "que": "En calle soleada sin peligro, Bruno se desabrocha antes de parar y cierra al ver el cartel WAIT de Teo.",
+    "desde": 49.067,
+    "hasta": 52.56
+  }
+]

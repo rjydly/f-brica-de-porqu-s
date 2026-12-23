@@ -1,17 +1,68 @@
 {
-  "titulo": "Why does the ugly guy get more dates than you?",
-  "idioma": "es",
+  "titulo": "Why the ugly guy gets more dates than you",
+  "idioma": "en",
   "estilo": "viva",
   "subtitulos": "arriba",
   "frases": [
     {
-      "dice": "",
-      "resalta": "",
+      "dice": "Why does the ugly guy get more dates than you?",
+      "resalta": "ugly",
       "gancho": true
     },
     {
-      "dice": "",
-      "resalta": ""
+      "dice": "Wait, he breaks one rule you probably still follow.",
+      "resalta": "rule",
+      "gancho": true
+    },
+    {
+      "dice": "People tend to see attractive folks as smarter and more social.",
+      "resalta": "smarter"
+    },
+    {
+      "dice": "Yet people also tend to view them as vain and less modest.",
+      "resalta": "vain"
+    },
+    {
+      "dice": "So looks aren't everything, since people tend to like familiar faces.",
+      "resalta": "familiar"
+    },
+    {
+      "dice": "Just ask the student who sat in class inside a black bag.",
+      "resalta": "bag"
+    },
+    {
+      "dice": "Only his feet showed, yet hostile classmates grew curious, then friendly.",
+      "resalta": "friendly"
+    },
+    {
+      "dice": "It typically peaks around 10 to 20 times, unless they dislike you.",
+      "resalta": "dislike"
+    },
+    {
+      "dice": "In 1966, spilling coffee made a 92 percent scorer seem more attractive.",
+      "resalta": "coffee"
+    },
+    {
+      "dice": "Yet a 30 percent scorer did the same, and lost appeal.",
+      "resalta": "lost"
+    },
+    {
+      "dice": "Flaws can make capable people feel human, not distant.",
+      "resalta": "human"
+    },
+    {
+      "dice": "So stop acting flawless, build skill, and show up often.",
+      "resalta": "flawless"
+    },
+    {
+      "dice": "Send this to someone who still rehearses texting hi for hours.",
+      "resalta": "rehearses"
     }
-  ]
+  ],
+  "portada": {
+    "titular": "Why the *ugly guy* gets *more dates*"
+  },
+  "voz": {
+    "idioma": "en"
+  }
 }
