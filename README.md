@@ -15,7 +15,7 @@ També es pot continuar fent servir a l'ordinador amb Claude Code, com abans: ai
    - `TELEGRAM_BOT_TOKEN` i `TELEGRAM_CHAT_ID`: per rebre cada vídeo en acabar, amb el text del post i, en un altre
      missatge, l'informe. Serveixen els mateixos que a Oops History. Sense ells, l'execució t'avisa i el vídeo queda a
      la seva pàgina, a *Artifacts* (14 dies).
-   - `OPENROUTER_API_KEY` (opcional): els textos (tema, guió, pla i sons) els fa Nemotron 3 Ultra, i la quota de Gemini queda
+   - `OPENROUTER_API_KEY` (opcional): els textos (tema, guió, pla i sons) els fa GLM 5.3, i la quota de Gemini queda
      per dibuixar. Crea la clau a <https://openrouter.ai/settings/keys>: són 50 peticions gratis al dia, i un vídeo en
      gasta unes cinc. Sense la clau, o si no respon, els fa Gemini 3.8 Flash, que té quota a part dels Gemini 4.
    - `TAVILY_API_KEY` (opcional): la cerca web. Crea la clau a <https://app.tavily.com>, sense targeta: 1.000 cerques
@@ -98,6 +98,11 @@ l'endemà. Mai no es canvia per un altre model.
 **El dibuix** només el fan els Gemini 4. El nivell gratuït dona 20 peticions al dia per model:
 si no n'hi ha prou, el vídeo continua l'endemà en comptes de sortir pitjor.
 
+**Si OpenRouter retira el model**, no cal fer res: a cada vídeo es mira quins hi ha gratis i, si el de sempre ja no hi és, es
+tria sol el millor dels que donen la talla (per la nota de Design Arena que publica el mateix OpenRouter). Si no n'hi ha cap,
+escriu Gemini 3.8 Flash. L'informe de Telegram avisa quan un model ha marxat o és a punt de marxar. Per comparar-ne de nous amb
+els encàrrecs de veritat: *Actions → Comparar models de text*.
+
 **Si s'acaba la quota** de Gemini 4 Helium, la mateixa conversa continua amb Gemini 4 Hydrogen. Si s'acaben totes, el que
 ja està fet es desa a `videos/` i l'execució següent continua des d'allà. Quedar-se sense quota no compta com a intent;
 si falla per una altra cosa, ho prova fins a 4 vegades.
@@ -127,7 +132,7 @@ projecte diferent a AI Studio, cadascun té la seva. La teva es veu a <https://a
 | `XARXES_INSTAGRAM` | `instagram,tiktok,facebook,threads` | On es publiquen els fets per a Instagram. També hi ha `pinterest` (amb `PINTEREST_TAULER`, el nom del tauler), `linkedin` i `bluesky`, per bundle.social |
 | `EFECTOS` | sí | `no` per treure els sons |
 | `RONDAS` | `1` | Quants repassos amb captures es fan (`0`, cap) |
-| `OPENROUTER_MODELOS` | `nvidia/nemotron-3-ultra-550b-a55b:free` i, de reserva, `z-ai/glm-5.3:free` i `prime-intellect/intellect-4:free` | Els models d'OpenRouter per als textos, en ordre i separats per comes. Cal que acabin en `:free` |
+| `OPENROUTER_MODELOS` | `z-ai/glm-5.3:free` | Els models d'OpenRouter per als textos, en ordre i separats per comes. Cal que acabin en `:free` |
 | `GEMINI_MODELOS` | `gemini-3.8-flash` | Els de Gemini per als textos (`a\|b` són dos noms del mateix) |
 | `GEMINI_MODELOS_DIBUJO` | `gemini-4-helium\|gemini-helium,gemini-4-hydrogen` | Els que dibuixen. Els anteriors ho fan pitjor |
 | `GEMINI_PENSAMIENTO` | `XHIGH` | `LOW`, `MEDIUM`, `HIGH`, `XHIGH`. Si pensant es queda sense lloc per respondre, baixa sol |

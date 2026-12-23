@@ -105,7 +105,7 @@ try {
   assert.ok(existsSync(join(dir, "revisar", "capturas")), "el repaso mira fotogramas grandes");
   assert.ok(e.uso.some((x) => x.fin === "MAX_TOKENS"));
   const de = (m) => [...new Set(e.uso.filter((x) => m.test(x.modelo)).map((x) => x.etapa.split(" ")[0]))];
-  assert.deepEqual(de(/nemotron/), ["tema", "guion", "plan", "efectos"], "los textos, con OpenRouter");
+  assert.deepEqual(de(/glm/), ["tema", "guion", "plan", "efectos"], "los textos, con OpenRouter");
   assert.deepEqual(de(/^gemini-(4|helium)/), ["piezas", "escenas", "repaso"], "la cuota de los que dibujan es para dibujar");
   assert.ok(de(/helium/).length && de(/hydrogen/).length, "si a uno se le acaba la cuota, sigue el otro");
   assert.match(readFileSync(join(dir, "video", "escenas", escenas.find((x) => x.startsWith("05"))), "utf8"), /^(?![\s\S]*empieza2\))/, "el arreglo cambia solo sus líneas");

@@ -4,8 +4,10 @@
 import { EnvHttpProxyAgent, fetch } from "undici";
 
 const API = () => process.env.OPENROUTER_API_BASE || "https://openrouter.ai/api/v1";
-// Los de detrás, por si el primero no contesta. El que OpenRouter retire se salta solo.
-export const MODELOS_TEXTO = "nvidia/nemotron-3-ultra-550b-a55b:free,z-ai/glm-5.3:free,prime-intellect/intellect-4:free";
+// El preferido. Los gratuitos van rotando: si lo retiran, elige() busca solo otro que esté a la altura y, si no hay, escribe
+// Gemini 3.8 Flash. NOTA es el mínimo en Design Arena, que viene en la misma lista de OpenRouter (Gemini 3.8 Flash: ~1290).
+export const MODELOS_TEXTO = "z-ai/glm-5.3:free";
+const NOTA = 1200, DIAS_AVISO = 14;
 const red = new EnvHttpProxyAgent({ headersTimeout: 0, bodyTimeout: 0 });
 const TOPE = 15 * 60e3, SALIDA = 65536, ESPERAS = [20, 60]; // segundos entre intentos con el mismo modelo
 const espera = (s) => new Promise((r) => setTimeout(r, s * 1000 * Number(process.env.GEMINI_ESPERA ?? 1)));
@@ -32,11 +34,17 @@ function saca(texto, esquema) {
   return mal ? { mal } : { json: JSON.stringify(x) };
 }
 
+// La nota media de un modelo en Design Arena (0 si no la tiene), y si sirve para escribir aquí.
+const nota = (m) => { const x = (m.benchmarks?.design_arena || []).filter((y) => y.arena === "models").map((y) => y.elo); return x.length < 3 ? 0 : x.reduce((a, b) => a + b, 0) / x.length; };
+const sirve = (m) => m.id.endsWith(":free") && !m.id.startsWith("~") && m.context_length >= 128e3 && (m.top_provider?.max_completion_tokens || 0) >= 32e3 && nota(m) >= NOTA;
+
 export class OpenRouter {
   constructor(clave, { modelos } = {}) {
     this.clave = clave;
     this.modelos = modelos || String(process.env.OPENROUTER_MODELOS || MODELOS_TEXTO).split(",").map((x) => x.trim()).filter(Boolean);
+    this.busca = !modelos; // con una lista dada, solo esos
     this.agotado = ""; // por qué ya no se usa hoy
+    this.avisos = []; // lo que el creador tiene que saber: un modelo que ya no está o que se va
   }
 
   async _http(ruta, cuerpo) {
@@ -50,14 +58,22 @@ export class OpenRouter {
     } catch (err) { return { status: 0, j: {}, que: `sin conexión: ${err.cause?.code || err.message}` }; }
   }
 
-  // Los que existen, con su límite de salida. No gasta cuota.
+  // Los que se pueden usar hoy: los de la lista que siguen siendo gratis y, detrás, los demás que dan la talla, del mejor al
+  // peor. No gasta cuota.
   async elige() {
     if (!this._hay) {
       const r = await this._http("models");
       if (r.status !== 200) throw new Error(`HTTP ${r.status} ${r.que}`);
-      const hay = new Map((r.j.data || []).map((m) => [m.id, m]));
-      this._hay = this.modelos.filter((m) => hay.has(m)).map((id) => ({ id, salida: Math.min(SALIDA, hay.get(id).top_provider?.max_completion_tokens || SALIDA) }));
-      if (!this._hay.length) throw new Error(`no existe ${this.modelos.join(", ")} (openrouter.ai/models?max_price=0)`);
+      const todos = r.j.data || [], de = (id) => todos.find((m) => m.id === id), suyos = this.modelos.filter(de);
+      const otros = this.busca ? todos.filter((m) => !suyos.includes(m.id) && sirve(m)).sort((a, b) => nota(b) - nota(a)).slice(0, 2).map((m) => m.id) : [];
+      this._hay = [...suyos, ...otros].map((id) => ({ id, salida: Math.min(SALIDA, de(id).top_provider?.max_completion_tokens || SALIDA) }));
+      const ahora = this._hay[0]?.id || "Gemini 3.8 Flash";
+      for (const id of this.modelos) {
+        const dias = de(id)?.expiration_date ? (new Date(de(id).expiration_date) - Date.now()) / 864e5 : Infinity;
+        if (!de(id)) this.avisos.push(`${id} ja no és gratis a OpenRouter: ara els textos els fa ${ahora}.`);
+        else if (dias < DIAS_AVISO) this.avisos.push(`${id} deixarà de ser gratis a OpenRouter el ${de(id).expiration_date}. Després es triarà sol el millor que hi hagi.`);
+      }
+      if (!this._hay.length) throw new Error(`no hay ningún modelo gratuito a la altura (${this.modelos.join(", ")} ya no está)`);
     }
     return this._hay;
   }
