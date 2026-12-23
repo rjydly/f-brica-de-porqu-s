@@ -1,0 +1,15 @@
+[
+  { "archivo": "01-gancho.js", "empieza": 0, "frases": [1], "que": "Bruno senala a cámara a Toby serio con gafas mientras caen cajas de regalo y nieve." },
+  { "archivo": "02-pizarra.js", "empieza": "here@2", "frases": [2], "que": "Bruno desenrolla la pizarra con hilos rojos uniendo fotos del Polo Norte con Toby y sello SECRET." },
+  { "archivo": "03-calendario.js", "empieza": "step@3", "frases": [3], "que": "Bruno senala el calendario gigante de diciembre y rodea con un circulo rojo el dia 24." },
+  { "archivo": "04-alertas.js", "empieza": "they@4", "frases": [4], "que": "Toby sonrie en la cena mientras su movil gigante vibra con alertas urgentes de reno." },
+  { "archivo": "05-preparados.js", "empieza": "step@5", "frases": [5], "que": "Los dos amigos sentados en el suelo frente a cajas vacias y un rollo gigante de papel brillante." },
+  { "archivo": "06-envolver.js", "empieza": "you@6", "frases": [6], "que": "Bruno cae enredado en cinta adhesiva mientras Toby apila a toda velocidad una piramide de regalos." },
+  { "archivo": "07-estanteria.js", "empieza": "step@7", "frases": [7, 8], "que": "Bruno senala la balda superior; Toby no llega al saltar pero nombra cada caja de memoria." },
+  { "archivo": "08-gorro.js", "empieza": "step@9", "frases": [9], "que": "Bruno descuelga el gorro verde puntiagudo y lo examina de cerca con una lupa gigante." },
+  { "archivo": "09-puesto.js", "empieza": "it@10", "frases": [10], "que": "Primer plano de Toby poniendose el gorro verde que le encaja perfecto mientras guina un ojo." },
+  { "archivo": "10-cuaderno.js", "empieza": "and@11", "frases": [11], "que": "Bruno asoma tras el sofa, abre el baul secreto y saca asustado el cuaderno dorado brillante." },
+  { "archivo": "11-taller.js", "empieza": "they@12", "frases": [12], "que": "Toby con gorro verde y silbato dirige a filas de elfos en el taller nevado y alza la lista." },
+  { "archivo": "12-lista.js", "empieza": "after@13", "frases": [13], "que": "Bruno se lleva las manos a la cabeza aterrado al ver YOU en rojo arriba de la NAUGHTY LIST." },
+  { "archivo": "13-trineo.js", "empieza": "send@14", "frases": [14], "que": "Toby salta el balcon nevado hacia un trineo volador, se pone gafas de sol y despega soltando cajas." }
+]

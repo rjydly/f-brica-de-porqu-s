@@ -7,14 +7,51 @@
   "deCola": true,
   "urgente": true,
   "hechos": [
-    "tema"
+    "tema",
+    "guion",
+    "voz"
   ],
   "intentos": 0,
   "notas": [],
-  "uso": [],
+  "uso": [
+    {
+      "etapa": "guion",
+      "modelo": "gemini-3.8-flash",
+      "entrada": 8156,
+      "salida": 1265,
+      "piensa": 8903,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "guion · repaso",
+      "modelo": "gemini-3.8-flash",
+      "entrada": 18546,
+      "salida": 1325,
+      "piensa": 4943,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "voz",
+      "modelo": "gemini-3.8-flash-tts",
+      "entrada": 173,
+      "salida": 1290,
+      "piensa": 0,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "plan",
+      "modelo": "gemini-4-hydrogen",
+      "entrada": 45995,
+      "salida": 5399,
+      "piensa": 27212,
+      "fin": "STOP"
+    }
+  ],
   "pregunta": "Why doesn't your short friend get Christmas off?",
   "titulo": "Your short friend doesn't get Christmas off",
   "busquedas": [],
   "paginas": [],
-  "web": []
+  "web": [],
+  "dudas": false,
+  "error": "S'ha acabat la quota gratuïta de Gemini d'avui. Es renova a les 9 del matí (hora de Barcelona)."
 }

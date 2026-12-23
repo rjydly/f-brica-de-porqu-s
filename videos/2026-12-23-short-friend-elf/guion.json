@@ -1,17 +1,72 @@
 {
-  "titulo": "Why doesn't your short friend get Christmas off?",
-  "idioma": "es",
+  "titulo": "Your short friend doesn't get Christmas off",
+  "idioma": "en",
   "estilo": "viva",
   "subtitulos": "arriba",
   "frases": [
     {
-      "dice": "",
-      "resalta": "",
+      "dice": "Your short friend doesn't get Christmas off.",
+      "resalta": "Christmas",
       "gancho": true
     },
     {
-      "dice": "",
-      "resalta": ""
+      "dice": "Here is the absurd guide to expose their secret North Pole job.",
+      "resalta": "secret",
+      "gancho": true
+    },
+    {
+      "dice": "Step one, check their calendar on December 24.",
+      "resalta": "calendar"
+    },
+    {
+      "dice": "They claim family dinner, but urgent reindeer alerts keep buzzing on their phone.",
+      "resalta": "reindeer"
+    },
+    {
+      "dice": "Step two, watch them wrap presents.",
+      "resalta": "presents"
+    },
+    {
+      "dice": "You wrestle with tape while they fold crisp corners at factory speed.",
+      "resalta": "factory"
+    },
+    {
+      "dice": "Step three, ask about the top shelf.",
+      "resalta": "shelf"
+    },
+    {
+      "dice": "They cannot reach it, yet know every single box up there by heart.",
+      "resalta": "reach"
+    },
+    {
+      "dice": "Step four, check that pointy green hat.",
+      "resalta": "pointy"
+    },
+    {
+      "dice": "It looks like holiday decor, but it fits their head like a glove.",
+      "resalta": "fits"
+    },
+    {
+      "dice": "And everything was going perfectly until you opened their golden notebook.",
+      "resalta": "notebook"
+    },
+    {
+      "dice": "They run the entire North Pole workshop and manage the naughty list.",
+      "resalta": "workshop"
+    },
+    {
+      "dice": "After a full year of your short jokes, your name is at the top.",
+      "resalta": "jokes"
+    },
+    {
+      "dice": "Send this to your short friend before their night shift starts.",
+      "resalta": "shift"
     }
-  ]
+  ],
+  "portada": {
+    "titular": "Why your *short friend* works on *Christmas Eve*"
+  },
+  "voz": {
+    "idioma": "en"
+  }
 }
