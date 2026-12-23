@@ -7,7 +7,7 @@ import { join } from "node:path";
 import { json } from "../../nucleo/base.mjs";
 import { aplica, separa } from "../archivos.mjs";
 import { Gemini } from "../gemini.mjs";
-import { MODELOS_TEXTO, OpenRouter } from "../openrouter.mjs";
+import { MODELOS_TEXTO, OpenRouter, saca } from "../openrouter.mjs";
 import { diaCuota, orden, toca } from "../toca.mjs";
 
 const v = mkdtempSync(join(tmpdir(), "turnos-")), a = (x) => new Date(`2026-12-${x}Z`), pon = (n, e) => { mkdirSync(join(v, n), { recursive: true }); json.escribe(join(v, n, "auto.json"), { hechos: ["render"], intentos: 1, red: "youtube", ...e }); };
@@ -38,6 +38,9 @@ assert.equal(aplica("uno\ndos\ntres\nfin", c).texto, "  UNO\n  más\ndos\nfin");
 assert.match(aplica("uno\nuno\ntres", c).mal, /2 veces/);
 assert.match(aplica("nada", c).mal, /no están/);
 assert.match(aplica("nada", []).mal, /ningún bloque/);
+
+// Un JSON sin los «false» vale
+assert.equal(saca('Aquí va: {"l":[{"a":"x"}]}', { type: "object", required: ["l"], properties: { l: { type: "array", items: { type: "object", required: ["a", "b"], properties: { a: { type: "string" }, b: { type: "boolean" } } } } } }).json, '{"l":[{"a":"x","b":false}]}');
 
 // Uno sin cuota y el otro saturado (hasta descansando de antes): se espera al que queda
 const pedidos = [];

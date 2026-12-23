@@ -28,6 +28,11 @@ for (const paso of cuales.split(",").map((x) => x.trim()).filter((x) => QUITA[x]
   };
   const t = new Trabajo(g, { dir, estado: { ...estado, uso: [], notas: [], hechos: [] } }), desde = Date.now();
   let mal = "";
+  if (paso === "plan") { // solo el plan: las piezas que vienen detrás son dibujo, y las hace Gemini 4
+    const pide = t.pideHasta.bind(t);
+    let p;
+    t.pideHasta = async (...x) => (p ??= await pide(...x));
+  }
   try {
     if (paso === "guion" && !existsSync(join(dir, "guion.json"))) cpSync(join(CASA, "videos", video, "guion.json"), join(dir, "guion.json"));
     await t[paso]();

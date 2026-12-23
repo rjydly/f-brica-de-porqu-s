@@ -24,12 +24,21 @@ export function falta(x, e, donde = "la respuesta") {
   return e.enum && !e.enum.includes(x) ? `${donde} tiene que ser uno de estos: ${e.enum.join(", ")}` : "";
 }
 
+// Un sí o no que falta es un no: los modelos se saltan los «false».
+function completa(x, e) {
+  if (e.type === "array" && Array.isArray(x)) x.forEach((y) => completa(y, e.items));
+  if (e.type === "object" && x && typeof x === "object") for (const [k, v] of Object.entries(e.properties)) { if (v.type === "boolean") x[k] ??= false; else completa(x[k], v); }
+}
+// El esquema como lo piden las respuestas estructuradas: ningún campo de más.
+const cerrado = (e) => (e.type === "object" ? { ...e, additionalProperties: false, required: Object.keys(e.properties), properties: Object.fromEntries(Object.entries(e.properties).map(([k, v]) => [k, cerrado(v)])) } : e.type === "array" ? { ...e, items: cerrado(e.items) } : e);
+
 // El JSON de una respuesta, aunque venga entre ``` o con una frase delante.
-function saca(texto, esquema) {
+export function saca(texto, esquema) {
   const i = texto.indexOf("{"), j = texto.lastIndexOf("}");
   if (i < 0 || j < i) return { mal: "no hay ningún JSON" };
   let x;
   try { x = JSON.parse(texto.slice(i, j + 1)); } catch (err) { return { mal: `el JSON no es válido (${err.message})` }; }
+  completa(x, esquema);
   const mal = falta(x, esquema);
   return mal ? { mal } : { json: JSON.stringify(x) };
 }
@@ -69,7 +78,7 @@ export class OpenRouter {
       if (r.status !== 200) throw new Error(`HTTP ${r.status} ${r.que}`);
       const todos = r.j.data || [], de = (id) => todos.find((m) => m.id === id), suyos = this.modelos.filter(de);
       const otros = this.busca ? todos.filter((m) => !suyos.includes(m.id) && sirve(m)).sort((a, b) => nota(b) - nota(a)).slice(0, 2).map((m) => m.id) : [];
-      this._hay = [...suyos, ...otros].map((id) => ({ id, salida: Math.min(SALIDA, de(id).top_provider?.max_completion_tokens || SALIDA) }));
+      this._hay = [...suyos, ...otros].map((id) => ({ id, json: (de(id).supported_parameters || []).includes("structured_outputs"), salida: Math.min(SALIDA, de(id).top_provider?.max_completion_tokens || SALIDA) }));
       const ahora = this._hay[0]?.id || "Gemini 3.8 Flash";
       for (const id of this.modelos) {
         const dias = de(id)?.expiration_date ? (new Date(de(id).expiration_date) - Date.now()) / 864e5 : Infinity;
@@ -90,9 +99,9 @@ export class OpenRouter {
     let modelos;
     try { modelos = await this.elige(); } catch (err) { avisa(err.message); this.agotado = err.message; return null; }
     for (const m of modelos) {
-      let repite = 0;
-      for (let i = 0; i <= ESPERAS.length; i++) {
-        const r = await this._http("chat/completions", { model: m.id, messages: mensajes, max_tokens: m.salida, reasoning: { effort: "high" } });
+      let repite = 0, conJson = esquema && m.json;
+      for (let i = 0; i <= ESPERAS.length;) {
+        const r = await this._http("chat/completions", { model: m.id, messages: mensajes, max_tokens: m.salida, reasoning: { effort: "high" }, ...(conJson ? { response_format: { type: "json_schema", json_schema: { name: "respuesta", strict: true, schema: cerrado(esquema) } } } : {}) });
         if (r.status === 200) {
           const c = r.j.choices?.[0], texto = String(c?.message?.content || "").trim(), u = r.j.usage || {}, piensa = u.completion_tokens_details?.reasoning_tokens || 0, fin = c?.finish_reason || "SIN RESPUESTA";
           const linea = { etapa, modelo: m.id.split("/").pop(), entrada: u.prompt_tokens || 0, salida: Math.max(0, (u.completion_tokens || 0) - piensa), piensa, fin: fin === "stop" ? "STOP" : fin === "length" ? "MAX_TOKENS" : fin };
@@ -107,8 +116,10 @@ export class OpenRouter {
         }
         avisa(`${m.id}: HTTP ${r.status} ${r.que}`);
         if ([401, 402, 403].includes(r.status) || (r.status === 429 && /per-day|daily|per day/i.test(r.que))) { this.agotado = r.que || `HTTP ${r.status}`; return null; }
+        if (conJson && [400, 404, 422].includes(r.status)) { conJson = false; continue; } // sin respuesta estructurada: el esquema ya va en el mensaje
         if (![0, 408, 429].includes(r.status) && r.status < 500) break; // este modelo no lo quiere: el siguiente
         if (i < ESPERAS.length) await espera(ESPERAS[i]);
+        i++;
       }
       if (repite && esquema) mensajes.splice(1 + contents.length); // el siguiente modelo empieza limpio
     }
