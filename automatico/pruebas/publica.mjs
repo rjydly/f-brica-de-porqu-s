@@ -8,10 +8,10 @@ import { join } from "node:path";
 import { createCanvas } from "@napi-rs/canvas";
 import { writeFileSync } from "node:fs";
 import { ff, json } from "../../nucleo/base.mjs";
-import { trozos } from "../../nucleo/portada.mjs";
+import { rotulo } from "../../nucleo/portada.mjs";
 import { conecta, publica } from "../publica.mjs";
 
-assert.deepEqual(trozos("Why the *ugly guy* gets *more dates*?").map((x) => (x.marcada ? `[${x.w}]` : x.w)).join(" "), "Why the [ugly] [guy] gets [more] [dates?]");
+assert.equal(rotulo(" Why the *ugly guy*  wins. "), "WHY THE UGLY GUY WINS");
 
 const pedidos = [], modo = { bundle: "bien", zernio: "bien" };
 let base;

@@ -43,7 +43,7 @@ export const ESQUEMA_GUION = objeto({
   ganchos: listaDe(objeto({ frases: listaDe(texto("una frase"), "dos o tres frases cortas"), primer_segundo: texto("lo que se ve del fotograma 0 al segundo 1"), pega: texto("lo más flojo de este gancho") }), "dos ganchos distintos"),
   elegido: { type: "string", enum: ["A", "B"], description: "el que antes pararía el pulgar de alguien" },
   titulo: texto("el título, corto"),
-  portada: texto("el titular de la miniatura, en el idioma del vídeo: de 5 a 9 palabras que hagan pulsar, sin punto final ni emojis, sin prometer nada que el vídeo no cuente, con los dos trozos que más llaman entre asteriscos. Por ejemplo: Why the *ugly guy* gets *more dates* than you"),
+  portada: texto("el titular de la miniatura, en el idioma del vídeo: de 2 a 5 palabras cortas que dejen con las ganas (como mucho 28 letras), sin punto final ni emojis, sin contar la respuesta ni prometer nada que el vídeo no cuente; saldrá en mayúsculas. Por ejemplo: Why the ugly guy wins · Never hide under a bridge · Dune in one minute"),
   frases: listaDe(objeto({ dice: texto("la frase, tal como se lee en voz alta"), resalta: texto("UNA palabra de la frase, tal como está escrita en ella"), se_ve: texto("lo que pasa en pantalla de su primera palabra a la última"), gancho: { type: "boolean", description: "true solo en las del gancho elegido, que son las primeras" } }), "el guion entero, frase a frase"),
   sitios: listaDe(texto("un sitio y las frases que pasan en él"), "los sitios"),
   pie: listaDe(texto("una línea"), "el texto del post: dos líneas, sin hashtags"),
@@ -213,7 +213,7 @@ No toques nada por obligación: ni pulir, ni gustos, ni más detalle, ni rehacer
 Lo que ha medido el motor, solo como pista (un aviso no es un fallo):
 ${salida}
 
-La primera línea de tu respuesta, siempre, es \`PORTADA: 12.4\`: el segundo del fotograma, de los que ves, que irá en la miniatura debajo del titular «${titular}». El que más para el pulgar y mejor lo cuenta: algo grande y en marcha o una cara con mucha expresión, entero y sin nada roto. De él solo se verá la parte del centro.
+La primera línea de tu respuesta, siempre, es \`PORTADA: 12.4\`: el segundo del fotograma, de los que ves, que irá en la miniatura, desenfocado y oscuro, detrás del titular «${titular}». El que mejor se reconoce aun borroso: una o dos cosas grandes, con colores vivos y distintos entre sí.
 
 Si no hay ningún fallo clamoroso, detrás de esa línea contesta solo: NADA
 Si lo hay, devuelve enteros los archivos que cambies (${archivos}), con una primera línea \`// REPASO: 12.4 s, el fallo → el arreglo\`. Arregla solo eso, con el cambio más pequeño posible, y copia todo lo demás tal cual estaba, sin tocar cuándo empieza cada escena ni los nombres que exportan.`;

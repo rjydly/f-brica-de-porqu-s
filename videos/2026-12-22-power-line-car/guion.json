@@ -61,7 +61,8 @@
     }
   ],
   "portada": {
-    "titular": "*Live wire* on your car? *Never step out*"
+    "titular": "Live wire on your car",
+    "segundo": 0.9
   },
   "voz": {
     "idioma": "en"
