@@ -6,6 +6,8 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 export const INTENTOS = 4;
+// De los que están a medias, primero los que tienen fecha («urgente»: true en su auto.json) y luego el más antiguo.
+export const orden = (a, b) => !!b.estado.urgente - !!a.estado.urgente || (a.dir < b.dir ? -1 : 1);
 // Un vídeo nuevo al día de cada red, desde esta hora de California (la cuota de Gemini se renueva allí a medianoche).
 const HORAS = { youtube: 2, instagram: 6 }; // las 11 y las 15 en Barcelona
 const enCalifornia = (d) => new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Angeles", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", hourCycle: "h23" }).format(d).split(", ");

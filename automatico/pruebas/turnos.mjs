@@ -6,7 +6,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { json } from "../../nucleo/base.mjs";
 import { Gemini } from "../gemini.mjs";
-import { diaCuota, toca } from "../toca.mjs";
+import { diaCuota, orden, toca } from "../toca.mjs";
 
 const v = mkdtempSync(join(tmpdir(), "turnos-")), a = (x) => new Date(`2026-12-${x}Z`), pon = (n, e) => { mkdirSync(join(v, n), { recursive: true }); json.escribe(join(v, n, "auto.json"), { hechos: ["render"], intentos: 1, red: "youtube", ...e }); };
 const nuevas = (d) => toca(v, a(d)).nuevas.join();
@@ -27,6 +27,8 @@ try {
   json.escribe(join(v, "estat.json"), { sinCuota: "2026-12-23" });
   assert.deepEqual([toca(v, a("24T03:00")).pendiente, toca(v, a("24T08:13")).pendiente], [false, true]);
 } finally { rmSync(v, { recursive: true, force: true }); }
+
+assert.deepEqual([{ dir: "b", estado: {} }, { dir: "c", estado: { urgente: true } }, { dir: "a", estado: {} }].sort(orden).map((x) => x.dir), ["c", "a", "b"], "primero el que tiene fecha");
 
 // Uno sin cuota y el otro saturado (hasta descansando de antes): se espera al que queda
 const pedidos = [];
