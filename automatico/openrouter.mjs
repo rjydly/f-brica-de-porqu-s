@@ -9,7 +9,7 @@ const API = () => process.env.OPENROUTER_API_BASE || "https://openrouter.ai/api/
 export const MODELOS_TEXTO = "z-ai/glm-5.3:free";
 const NOTA = 1200, DIAS_AVISO = 14;
 const red = new EnvHttpProxyAgent({ headersTimeout: 0, bodyTimeout: 0 });
-const TOPE = 15 * 60e3, SALIDA = 65536, ESPERAS = [20, 60]; // segundos entre intentos con el mismo modelo
+const TOPE = 15 * 60e3, SALIDA = 65536, ESPERAS = [30, 120, 300]; // segundos entre intentos con el mismo modelo: los gratuitos se saturan a ratos
 const espera = (s) => new Promise((r) => setTimeout(r, s * 1000 * Number(process.env.GEMINI_ESPERA ?? 1)));
 
 // Qué le falta a un valor para tener la forma del esquema: "" si está bien.
@@ -57,6 +57,9 @@ export class OpenRouter {
       return { status: e && r.ok ? Number(e.code) || 502 : r.status, j, que: e ? String([e.message, e.metadata?.raw].filter(Boolean).join(" · ")).slice(0, 300) : r.ok ? "" : texto.slice(0, 200) };
     } catch (err) { return { status: 0, j: {}, que: `sin conexión: ${err.cause?.code || err.message}` }; }
   }
+
+  // Cuántas peticiones gratuitas quedan hoy (se renuevan a las 00:00 UTC), o null.
+  async quedan() { return (await this._http("key")).j.data?.free_model_daily_requests ?? null; }
 
   // Los que se pueden usar hoy: los de la lista que siguen siendo gratis y, detrás, los demás que dan la talla, del mejor al
   // peor. No gasta cuota.
