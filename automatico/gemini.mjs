@@ -1,20 +1,22 @@
 // El cliente de la API gratuita de Gemini (Google AI Studio): modelos, cuota, conversaciones y voz.
 //
-// La API no recuerda nada entre llamadas: una conversación es mandar cada vez todo lo anterior. Eso hace Chat. Como cada
-// respuesta tiene su propio límite de salida (65.536 tokens), un trabajo largo se reparte en varios mensajes del mismo
-// chat y nunca se queda corto.
+// La API no recuerda nada entre llamadas: una conversación es mandar cada vez todo lo anterior. Eso hace Chat. Por eso cada
+// paso del vídeo abre la suya, solo con lo que necesita. Cada respuesta tiene su propio límite de salida (65.536 tokens).
 //
 // Cuota del nivel gratuito: Google la cuenta por proyecto y modelo (peticiones por minuto, tokens de entrada por minuto
 // y peticiones por día). Aquí se espacian las llamadas para no pasarse por minuto y, si a un modelo se le acaba el día o
 // no responde, sigue el siguiente de la lista con la misma conversación.
 import { EnvHttpProxyAgent, fetch } from "undici";
 import { Parada, para } from "../nucleo/base.mjs";
+import { OpenRouter } from "./openrouter.mjs";
 
 const API = () => process.env.GEMINI_API_BASE || "https://generativelanguage.googleapis.com/v1beta";
 // "a|b": dos nombres del mismo modelo (Google llama a Helium de las dos formas); vale el primero que exista
-export const MODELOS = "gemini-4-hydrogen,gemini-4-helium|gemini-helium,gemini-3.8-flash";
-// Dibujar, solo con los Gemini 4: con los de antes el vídeo sale, pero feo. Si no pueden, se espera a mañana.
-export const MODELOS_DIBUJO = "gemini-4-hydrogen,gemini-4-helium|gemini-helium";
+// Los textos: primero OpenRouter, si hay clave (openrouter.mjs); si no, este, que no gasta la cuota de los que dibujan.
+export const MODELOS = "gemini-3.8-flash";
+// Dibujar, solo con los Gemini 4: con los de antes el vídeo sale, pero feo. Si no pueden, se espera a mañana. Primero Helium:
+// Hydrogen está saturado casi siempre, y cada intento gasta cuota aunque falle.
+export const MODELOS_DIBUJO = "gemini-4-helium|gemini-helium,gemini-4-hydrogen";
 export const MODELO_VOZ = "gemini-3.8-flash-tts"; // la voz de todos los vídeos es esta: no hay otra de reserva
 const NIVELES = ["XHIGH", "HIGH", "MEDIUM", "LOW"];
 // una respuesta larga tarda minutos en empezar a llegar: sin los 5 minutos de tope que trae fetch
@@ -29,10 +31,10 @@ const espera = (ms) => new Promise((r) => setTimeout(r, ms * Number(process.env.
 // Un fallo que se arregla cambiando de modelo.
 class Falla extends Error { constructor(m, saturado = false, cuota = false) { super(m); this.saturado = saturado; this.cuota = cuota; } }
 // Si todos los modelos están saturados (5xx o sin conexión), cuánto se espera antes de volver a empezar por el primero.
-// Cada vuelta gasta una petición por modelo, y solo hay 20 al día: pocas vueltas y largas.
-const ESPERAS = [120, 300, 600, 1200, 1800];
+// Cada vuelta gasta una petición, y solo hay 20 al día por modelo: pocas vueltas y largas.
+const ESPERAS = [120, 300, 900, 1800];
 // Un 503 también gasta una petición del día: el modelo saturado se deja descansar este rato y contesta el siguiente.
-const DESCANSO = 10 * 60e3;
+const DESCANSO = 60 * 60e3;
 
 export class Gemini {
   constructor(clave, op = {}) {
@@ -46,6 +48,7 @@ export class Gemini {
     this.tpm = Number(process.env.GEMINI_TPM) || 250000;
     this.tope = Number(process.env.GEMINI_LLAMADAS) || 24;   // respuestas de texto por vídeo
     this.llamadas = 0;
+    this.fuera = process.env.OPENROUTER_API_KEY ? new OpenRouter(process.env.OPENROUTER_API_KEY) : null;
     this.uso = [];                                            // una línea por respuesta, para el informe
     this.agotados = new Set();                                // modelos sin cuota hoy
     this.saturados = new Map();                               // modelo → hasta cuándo descansa
@@ -56,7 +59,7 @@ export class Gemini {
   // Otro vídeo con la misma clave: la cuenta de respuestas empieza de cero; lo que se sabe de los modelos, no.
   otro() {
     const g = new Gemini(this.clave, { modelos: this.modelos, pensamiento: this.nivel });
-    for (const k of ["agotados", "saturados", "niveles", "historia", "_modelos"]) g[k] = this[k];
+    for (const k of ["fuera", "agotados", "saturados", "niveles", "historia", "_modelos"]) g[k] = this[k];
     return g;
   }
 
@@ -158,9 +161,12 @@ export class Gemini {
 
   // Manda `contents` (la conversación entera) y devuelve { texto, partes, modelo, cortado }.
   // esquema: si se da, la respuesta es JSON con esa forma. cortado: se acabó el límite de salida a media respuesta.
-  // opcional: si los modelos están saturados, falla enseguida en vez de esperar.
+  // opcional: si los modelos están saturados, espera poco y falla.
+  // textos: lo intenta antes OpenRouter, si hay clave.
   async genera(etapa, op) {
-    for (const seg of [...(op.opcional ? [] : ESPERAS), null]) {
+    const suyo = op.textos && this.fuera ? await this.fuera.genera(etapa, op, this.uso) : null;
+    if (suyo) { this.llamadas++; return suyo; }
+    for (const seg of [...(op.opcional ? ESPERAS.slice(0, 2) : ESPERAS), null]) {
       const fallos = [], r = await this._ronda(etapa, op, fallos);
       if (r) return r;
       // la cuota agotada no se arregla esperando unos minutos; la saturación, sí
@@ -180,7 +186,9 @@ export class Gemini {
   async _ronda(etapa, { sistema, contents, esquema, modelos }, fallos) {
     const quedan = (await this.elige(modelos || this.modelos)).filter((x) => !this.agotados.has(corto(x)));
     const libres = quedan.filter((x) => !(this.saturados.get(corto(x)) > Date.now()));
-    for (const m of libres.length ? libres : quedan) {
+    // si descansan todos, se prueba solo el que lleva más rato descansando: cada intento cuenta
+    const turno = libres.length ? libres : [...quedan].sort((a, b) => this.saturados.get(corto(a)) - this.saturados.get(corto(b))).slice(0, 1);
+    for (const m of turno) {
       const cuerpo = {
         systemInstruction: { parts: [{ text: sistema }] }, contents,
         generationConfig: { maxOutputTokens: Math.min(Number(m.outputTokenLimit) || 65536, 65536) },
@@ -211,7 +219,8 @@ export class Gemini {
     return null;
   }
 
-  chat(sistema, modelos) { return new Chat(this, sistema, modelos); }
+  // De textos (OpenRouter y, si no, Gemini 3.8 Flash) o, con dibujo, solo de los Gemini 4.
+  chat(sistema, { dibujo = false } = {}) { return new Chat(this, sistema, dibujo); }
 
   // La voz: el texto tal cual y, aparte, cómo se dice (así no lo lee en voz alta). Devuelve { audio, mime, modelo }.
   // Siempre el mismo modelo, pase lo que pase: si está saturado se espera, y si se acaba su cuota se sigue otro día.
@@ -243,13 +252,13 @@ export class Gemini {
 // Una conversación: cada mensaje lleva detrás todos los anteriores, con las respuestas tal y como llegaron (con sus
 // firmas de pensamiento). Las imágenes solo van en su mensaje: después se quitan, para que el chat no engorde. Si un modelo se queda sin cuota, el siguiente la continúa.
 export class Chat {
-  constructor(gemini, sistema, modelos) { this.g = gemini; this.sistema = sistema; this.modelos = modelos; this.contents = []; }
+  constructor(gemini, sistema, dibujo) { this.g = gemini; this.sistema = sistema; this.dibujo = dibujo; this.contents = []; }
 
   // partes: texto o lista de textos e imágenes ({ jpg: Buffer }).
-  async di(etapa, partes, { esquema, opcional, modelos = this.modelos } = {}) {
+  async di(etapa, partes, { esquema, opcional } = {}) {
     const mias = [].concat(partes).map((p) => (typeof p === "string" ? { text: p } : { inlineData: { mimeType: "image/jpeg", data: p.jpg.toString("base64") } }));
     const contents = [...this.contents, { role: "user", parts: mias }];
-    const r = await this.g.genera(etapa, { sistema: this.sistema, contents, esquema, opcional, modelos });
+    const r = await this.g.genera(etapa, { sistema: this.sistema, contents, esquema, opcional, textos: !this.dibujo, modelos: this.dibujo ? this.g.modelosDibujo : this.g.modelos });
     this.contents = [...this.contents, { role: "user", parts: mias.map((p) => (p.inlineData ? { text: "(una imagen que ya has visto)" } : p)) }, { role: "model", parts: r.partes }];
     return r;
   }

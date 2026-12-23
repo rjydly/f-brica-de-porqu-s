@@ -1,5 +1,5 @@
 // Lo que se le dice a Gemini. El método, las guías, los pinceles y el ejemplo se leen de sus archivos: si cambian allí,
-// cambia lo que recibe. Son dos conversaciones: la del guion (JSON) y la del dibujo (archivos).
+// cambia lo que recibe. Cada paso es una conversación nueva, con solo lo que necesita: así no se paga otra vez lo de antes.
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { CASA, json } from "../nucleo/base.mjs";
@@ -103,7 +103,19 @@ Solo archivos enteros, uno detrás de otro, cada uno entre estas dos líneas y s
 (el archivo completo)
 === FIN ===
 
-Solo los archivos que se te piden en cada mensaje. Nunca un trozo ni un «...resto igual»: el archivo se guarda tal cual y se ejecuta. Cuando se te pida corregir y no haya nada que corregir, contesta solo: NADA`;
+Solo los archivos que se te piden en cada mensaje. Nunca un «...resto igual»: el archivo se guarda tal cual y se ejecuta.
+
+Para corregir un archivo que ya existe no lo repitas: manda solo las líneas que cambian, con uno o más bloques así dentro del mismo CAMBIO:
+
+=== CAMBIO video/comun.js ===
+<<<<<<< ANTES
+(las líneas de ahora, copiadas letra por letra: las justas para que solo aparezcan una vez en el archivo)
+=======
+(cómo quedan)
+>>>>>>> DESPUES
+=== FIN ===
+
+Cuando se te pida corregir y no haya nada que corregir, contesta solo: NADA`;
 
 const LIMITES = `# Lo que puede y no puede hacer el código
 - JavaScript de módulo. Se importa solo "#pincel", "#estilo", "#voz" y, desde una escena, "../comun.js". Las escenas no se importan entre ellas.
@@ -121,9 +133,10 @@ export const ejemploDe = (estilo) => join("ejemplo", estilo === "viva" ? "aceite
 const personas = () => { const s = lee("pinceles", "persona.js"), nombres = (de, a) => [...s.slice(s.indexOf(de), s.indexOf(a)).matchAll(/^  (\w+): [({](.*)$/gm)].map(([l, n]) => `${n}${/ \/\/ (.+)$/.exec(l) ? ` (${/ \/\/ (.+)$/.exec(l)[1]})` : ""}`).join(", ");
   return `${s.slice(0, s.indexOf("import "))}\n${s.slice(s.indexOf("export const GENTE"), s.indexOf("// Medidas de un cuerpo"))}\n// Los pelos: largo, corto, rizado, mono (moño), afro, punta, calvo. La piel: clara, media, morena, oscura. Además, si hace falta: gorro (gorra, lana, casco de obra, corona) con colorGorro, gafas: true, barba: true, mochila: true o un color.\n// p.POSES: ${nombres("export const POSES", "// ojo: cuánto")}\n// p.CARAS: ${nombres("export const CARAS", "const mez")}`; };
 
-export function sistemaDibujo({ estilo, preferencias }) {
+// corto: para corregir lo que ya está dibujado basta con las reglas y las funciones, sin el método ni el ejemplo.
+export function sistemaDibujo({ estilo, preferencias, corto = false }) {
   const ej = ejemploDe(estilo);
-  return `Dibujas con código los vídeos de Fábrica de Porqués. Trabajas solo y por mensajes: primero el plan y lo que comparten las escenas; luego las escenas, de pocas en pocas; luego los arreglos, mirando láminas de lo que has dibujado; al final, los sonidos. Lo que escribes se ejecuta tal cual, así que cada archivo va entero y sin errores. El nivel es el del ejemplo: cosas grandes, con sus piezas de verdad, moviéndose todo el rato porque lo dice la voz.
+  return `Dibujas con código los vídeos de Fábrica de Porqués. Trabajas solo y por pasos: el plan; lo que comparten las escenas; las escenas, en una o dos tandas; y los arreglos, mirando láminas de lo que se ha dibujado. En cada paso recibes lo que ya está hecho y haces solo lo que se te pide. Lo que escribes se ejecuta tal cual: sin errores. El nivel es el del ejemplo: cosas grandes, con sus piezas de verdad, moviéndose todo el rato porque lo dice la voz.
 ${preferencias ? `\nLo que quiere el creador para todos sus vídeos (manda sobre lo demás):\n${preferencias}\n` : ""}
 ${FORMATO}
 
@@ -131,9 +144,9 @@ ${LIMITES}
 
 ${LISTA}
 
-# El método
+${corto ? "" : `# El método
 ${pasos(4, 7)}
-
+`}
 ${lee("guia", "dibujo.md").split("## Mirar lo que se dibuja")[0]}
 
 # El código de los pinceles (#pincel): estas funciones y ninguna más
@@ -144,15 +157,19 @@ ${archivo("pinceles/persona.js (solo cómo se usa)", personas())}
 # El código de los estilos (#estilo): lo común y el de este vídeo, «${estilo}»
 ${archivo("estilos/comun.js", lee("estilos", "comun.js"))}
 
-${archivo(`estilos/${estilo}/estilo.js`, lee("estilos", estilo, "estilo.js"))}
+${archivo(`estilos/${estilo}/estilo.js`, lee("estilos", estilo, "estilo.js"))}${corto ? "" : `
 
 # El vídeo de ejemplo, entero. Enseña cómo se construye y hasta dónde se llega: sus dibujos no se copian a otro tema
 ${archivo("plan.md", lee(ej, "plan.md"))}
 
 ${archivo("video/comun.js", lee(ej, "video", "comun.js"))}
 
-${readdirSync(join(CASA, ej, "video", "escenas")).sort().map((f) => archivo(`video/escenas/${f}`, lee(ej, "video", "escenas", f))).join("\n\n")}`;
+${readdirSync(join(CASA, ej, "video", "escenas")).sort().map((f) => archivo(`video/escenas/${f}`, lee(ej, "video", "escenas", f))).join("\n\n")}`}`;
 }
+
+export const sistemaEfectos = () => `Pones los sonidos a los vídeos de Fábrica de Porqués, que están dibujados con código. Trabajas solo: lo que escribes se ejecuta tal cual.
+
+${FORMATO}`;
 
 // El guion y el segundo de cada palabra: lo que hay que dibujar.
 export function encargo(dir) {
@@ -191,17 +208,17 @@ Ahora eres quien dirige: todavía no escribas código. Escribe dos archivos:
 
 Antes de contestar, repasa el plan con la lista de calidad y rehaz las escenas más flojas: manda solo la versión final.`;
 
-export const pideComun = () => `Buen plan. Escribe ahora solo \`video/comun.js\`: todo lo que sale en más de una escena y las cosas principales del vídeo, cada una como una función con su tamaño, su giro y sus estados (abierta, tostada, llena...). Si ves algo mejor que lo del plan, mejóralo.
+export const pideComun = () => `Las láminas son el ejemplo terminado, para que veas el nivel, y las personas que hay. El plan ya está hecho. Escribe ahora solo \`video/comun.js\`: todo lo que sale en más de una escena y las cosas principales del vídeo, cada una como una función con su tamaño, su giro y sus estados (abierta, tostada, llena...). Si ves algo mejor que lo del plan, mejóralo.
 Es lo que más se ve, así que pon aquí todo tu esfuerzo: dale a cada cosa sus piezas de verdad, su volumen y sus proporciones, hasta que se reconozca sin rótulo. Escribe arriba de cada función sus medidas y qué hace cada parámetro: las escenas dependen de eso.`;
 
-export const pideEscenas = (tanda, primera) => `${primera ? "Los archivos cargan bien." : "La lámina son las escenas anteriores, tal y como se ven: seis momentos de cada una, del principio al final. Lo normal es dejarlas como están. Solo si en alguna hay un fallo clamoroso, de los que cualquiera ve a la primera en un móvil (no se reconoce lo que es, está vacía, algo flota o queda cortado), devuelve también ese archivo corregido, entero, antes de los nuevos."}
+export const pideEscenas = (tanda, primera) => `${primera ? "El plan y las piezas cargan bien." : "La lámina son las escenas que ya están hechas, tal y como se ven (seis momentos de cada una), y arriba tienes su código. No las repitas: las tuyas son del mismo vídeo, con la misma gente, los mismos sitios, tamaños y colores."}
 
 Escribe estas escenas, cada una en su archivo:
 ${tanda.map((s) => `- \`video/escenas/${s.archivo}\` · de ${s.desde.toFixed(2)} a ${s.hasta.toFixed(2)} s · \`empieza = ${JSON.stringify(s.empieza)}\` · frases ${[].concat(s.frases || []).join(", ")} · ${s.que || ""}`).join("\n")}
 
 Sigue tu plan y mejóralo donde veas algo mejor. Antes de escribir cada escena, calcula dónde queda cada cosa en pantalla, con el zoom de la cámara puesto, y compruébalo con la lista de calidad. Su primer fotograma ya enseña lo que es; algo grande se mueve durante toda la frase; y al final la imagen reposa 0,2 s antes del cambio.${tanda.some((s) => s.archivo.startsWith("01-")) ? " La primera es el gancho: en el fotograma 0 ya está pasando lo más espectacular, enorme, y en menos de un segundo ha cambiado del todo." : ""} Exporta los segundos en que algo golpea, revienta, aparece o salta: luego llevarán sonido.`;
 
-export const pideArreglo = (errores) => `Eso no funciona todavía. Devuelve enteros y corregidos solo los archivos que haga falta tocar:
+export const pideArreglo = (errores) => `Eso no funciona todavía. Corrígelo con el cambio más pequeño posible: solo las líneas que fallan, en un CAMBIO por archivo. Entero, solo un archivo que falte o que esté casi todo mal; \`video/comun.js\`, nunca entero.
 
 ${errores.map((e) => `### ${e.archivo}\n${e.error}`).join("\n\n")}`;
 
@@ -216,7 +233,7 @@ ${salida}
 La primera línea de tu respuesta, siempre, es \`PORTADA: 12.4\`: el segundo del fotograma, de los que ves, que irá en la miniatura, desenfocado y oscuro, detrás del titular «${titular}». El que mejor se reconoce aun borroso: una o dos cosas grandes, con colores vivos y distintos entre sí.
 
 Si no hay ningún fallo clamoroso, detrás de esa línea contesta solo: NADA
-Si lo hay, devuelve enteros los archivos que cambies (${archivos}), con una primera línea \`// REPASO: 12.4 s, el fallo → el arreglo\`. Arregla solo eso, con el cambio más pequeño posible, y copia todo lo demás tal cual estaba, sin tocar cuándo empieza cada escena ni los nombres que exportan.`;
+Si lo hay, un CAMBIO con solo las líneas que cambian de cada archivo que toques (${archivos}) y, delante de cada uno, una línea \`REPASO: 12.4 s, el fallo → el arreglo\`. Arregla solo eso, con el cambio más pequeño posible, sin tocar cuándo empieza cada escena ni los nombres que exportan.`;
 
 export const pideEfectos = () => `La imagen está terminada. Falta \`efectos.js\`, con los sonidos.
 
