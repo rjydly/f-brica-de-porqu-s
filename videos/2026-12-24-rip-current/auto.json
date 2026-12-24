@@ -6,7 +6,13 @@
   "titulo": "CAUGHT IN A RIP CURRENT? NEVER SWIM TO SHORE",
   "hechos": [
     "tema",
-    "guion"
+    "guion",
+    "voz",
+    "plan",
+    "escenas",
+    "repaso",
+    "efectos",
+    "render"
   ],
   "intentos": 1,
   "notas": [],

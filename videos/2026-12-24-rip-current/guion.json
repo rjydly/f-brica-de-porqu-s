@@ -4,7 +4,8 @@
   "estilo": "viva",
   "subtitulos": "arriba",
   "portada": {
-    "titular": "Never swim to shore"
+    "titular": "Never swim to shore",
+    "segundo": 1
   },
   "voz": {
     "idioma": "en"
