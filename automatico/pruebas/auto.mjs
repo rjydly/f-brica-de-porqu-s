@@ -25,6 +25,7 @@ assert.ok(esOficial("https://www.weather.gov/safety/lightning") && ["http://weat
 assert.equal(aTexto("<head><style>x</style></head><p>Don&#39;t   run.</p><script>a<b</script><li>Go <b>in</b></li>"), "Don't run.\nGo in");
 assert.deepEqual(leeReferente('<script>var ytInitialData = {"a":[{"shortsLockupViewModel":{"accessibilityText":"HOT, COLD? NEVER RUN, 1.3 million views - play Short"}}]};</script>'), [{ titulo: "HOT, COLD? NEVER RUN", vistas: 1300000 }]);
 for (const red of Object.keys(P.REDES)) assert.ok(P.sistemaGuion({ idioma: "en", red }).includes(P.temasDe(red)));
+for (const red of Object.keys(P.REDES)) assert.ok(P.sistemaGuion({ idioma: "en", red }).includes("Your short friend writes it."), "el guion aprobado llega a quien escribe");
 const { todos: fs, torn } = P.formatos("instagram");
 assert.ok(fs.size >= 5 && torn.length >= fs.size && torn[0] === "A" && [...fs.keys()].every((x) => torn.includes(x)), "los formatos de Instagram se leen y todos tienen turno");
 assert.equal(P.formatoDe("youtube").fuentes, "amb");

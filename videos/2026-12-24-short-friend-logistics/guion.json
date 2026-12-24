@@ -1,0 +1,100 @@
+{
+  "titulo": "Your short friend doesn't get Christmas off",
+  "idioma": "en",
+  "estilo": "viva",
+  "subtitulos": "arriba",
+  "frases": [
+    {
+      "dice": "Your short friend doesn't get Christmas off.",
+      "resalta": "Christmas",
+      "gancho": true
+    },
+    {
+      "dice": "There are four signs, and you've been ignoring the worst one all year.",
+      "resalta": "worst",
+      "gancho": true
+    },
+    {
+      "dice": "Sign one. Ask what they do in December.",
+      "resalta": "December"
+    },
+    {
+      "dice": "They say logistics.",
+      "resalta": "logistics"
+    },
+    {
+      "dice": "They never say for how many houses.",
+      "resalta": "houses"
+    },
+    {
+      "dice": "Sign two. Wrap a present next to them.",
+      "resalta": "present"
+    },
+    {
+      "dice": "You need 40 minutes, and the tape ends up in your hair.",
+      "resalta": "tape"
+    },
+    {
+      "dice": "They need 9 seconds.",
+      "resalta": "seconds"
+    },
+    {
+      "dice": "With a bow.",
+      "resalta": "bow"
+    },
+    {
+      "dice": "Sign three. Ask about their boss.",
+      "resalta": "boss"
+    },
+    {
+      "dice": "Big beard, works one night a year, and takes all the credit.",
+      "resalta": "credit"
+    },
+    {
+      "dice": "Sign four. Make a joke about their height.",
+      "resalta": "height"
+    },
+    {
+      "dice": "They don't get mad.",
+      "resalta": "mad"
+    },
+    {
+      "dice": "They smile, and write it down.",
+      "resalta": "write"
+    },
+    {
+      "dice": "And everything was going perfectly until the morning of December 25th.",
+      "resalta": "perfectly"
+    },
+    {
+      "dice": "Everyone gets a present, and yours has the most beautiful bow of all.",
+      "resalta": "beautiful"
+    },
+    {
+      "dice": "Inside, there's a piece of coal.",
+      "resalta": "coal"
+    },
+    {
+      "dice": "And a list of every short joke you made this year, with the date and the time.",
+      "resalta": "list"
+    },
+    {
+      "dice": "Because Santa only signs the naughty list.",
+      "resalta": "signs"
+    },
+    {
+      "dice": "Your short friend writes it.",
+      "resalta": "writes"
+    },
+    {
+      "dice": "Send this to your short friend while there's still time to say sorry.",
+      "resalta": "sorry"
+    }
+  ],
+  "portada": {
+    "titular": "Check your short friend"
+  },
+  "voz": {
+    "idioma": "en"
+  }
+}
