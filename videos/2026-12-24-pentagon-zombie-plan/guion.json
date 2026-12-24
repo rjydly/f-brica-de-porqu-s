@@ -1,0 +1,88 @@
+{
+  "titulo": "What the Pentagon Tells You to Do in a Zombie Outbreak",
+  "idioma": "en",
+  "estilo": "viva",
+  "subtitulos": "arriba",
+  "frases": [
+    {
+      "dice": "What does the Pentagon actually tell you to do during a zombie outbreak?",
+      "resalta": "outbreak",
+      "gancho": true
+    },
+    {
+      "dice": "The military wrote a real plan, and your first instinct is what gets you caught.",
+      "resalta": "caught",
+      "gancho": true
+    },
+    {
+      "dice": "Minute 1.",
+      "resalta": "Minute"
+    },
+    {
+      "dice": "Do not touch your car keys.",
+      "resalta": "keys"
+    },
+    {
+      "dice": "Highways jam instantly, and everyone stuck outside gets trapped.",
+      "resalta": "trapped"
+    },
+    {
+      "dice": "Bring your family inside and lock every window and door.",
+      "resalta": "lock"
+    },
+    {
+      "dice": "Hour 1.",
+      "resalta": "Hour"
+    },
+    {
+      "dice": "Move everyone into an interior room with no windows.",
+      "resalta": "interior"
+    },
+    {
+      "dice": "Turn off the air conditioning and vents so outside air never enters.",
+      "resalta": "vents"
+    },
+    {
+      "dice": "Hour 2.",
+      "resalta": "2"
+    },
+    {
+      "dice": "Fill your bathtub and sinks before water pressure collapses.",
+      "resalta": "bathtub"
+    },
+    {
+      "dice": "Emergency guidelines require 1 gallon of water per person per day for several days.",
+      "resalta": "gallon"
+    },
+    {
+      "dice": "Day 3.",
+      "resalta": "3"
+    },
+    {
+      "dice": "The real Pentagon plan assumes you must survive on your own for days.",
+      "resalta": "Pentagon"
+    },
+    {
+      "dice": "You survive by staying invisible in the dark.",
+      "resalta": "invisible"
+    },
+    {
+      "dice": "No weapons.",
+      "resalta": "weapons"
+    },
+    {
+      "dice": "Just locked doors and clean water.",
+      "resalta": "water"
+    },
+    {
+      "dice": "Send this to someone who would run outside to fight.",
+      "resalta": "fight"
+    }
+  ],
+  "portada": {
+    "titular": "SURVIVE HOUR ONE"
+  },
+  "voz": {
+    "idioma": "en"
+  }
+}

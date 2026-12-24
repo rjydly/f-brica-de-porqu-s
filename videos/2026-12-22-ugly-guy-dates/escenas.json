@@ -1,0 +1,138 @@
+[
+  {
+    "archivo": "01-puerta.js",
+    "empieza": 0,
+    "frases": [
+      1,
+      2
+    ],
+    "que": "Bruno sale solo del club mientras Teo baila dentro con dos chicas",
+    "desde": 0,
+    "hasta": 3.287
+  },
+  {
+    "archivo": "02-acera.js",
+    "empieza": "and@2",
+    "frases": [
+      2
+    ],
+    "que": "Bruno camina solo por la acera vacía frustrado con el reloj de 40 minutos",
+    "desde": 3.287,
+    "hasta": 6.447
+  },
+  {
+    "archivo": "03-mandibula.js",
+    "empieza": "you@3",
+    "frases": [
+      3,
+      4
+    ],
+    "que": "Bruno presume de mandíbula bajo el foco hasta que cae el cartel de WRONG",
+    "desde": 6.447,
+    "hasta": 11.127
+  },
+  {
+    "archivo": "04-escala.js",
+    "empieza": "psychologists@5",
+    "frases": [
+      5
+    ],
+    "que": "La hipótesis del emparejamiento con tarjetas 10-10 y 6-6",
+    "desde": 11.127,
+    "hasta": 15.107
+  },
+  {
+    "archivo": "05-rechazo.js",
+    "empieza": "avoid@5",
+    "frases": [
+      5,
+      6
+    ],
+    "que": "Nora intenta acercarse a Bruno pero retrocede con pánico al rechazo",
+    "desde": 15.107,
+    "hasta": 19.167
+  },
+  {
+    "archivo": "06-etiquetas.js",
+    "empieza": "studies@7",
+    "frases": [
+      7
+    ],
+    "que": "Sellos gigantes de VAIN y ALOOF aplastan a Bruno ante los murmullos de la gente",
+    "desde": 19.167,
+    "hasta": 23.587
+  },
+  {
+    "archivo": "07-amigo.js",
+    "empieza": "that@8",
+    "frases": [
+      8
+    ],
+    "que": "Teo entra al club tropezando con simpatía y una gran sonrisa ganadora",
+    "desde": 23.587,
+    "hasta": 25.687
+  },
+  {
+    "archivo": "08-cercano.js",
+    "empieza": "he@9",
+    "frases": [
+      9
+    ],
+    "que": "Samir e Iris invitan a Teo a su mesa redonda con un choque de manos",
+    "desde": 25.687,
+    "hasta": 28.767
+  },
+  {
+    "archivo": "09-exposicion.js",
+    "empieza": "then@10",
+    "frases": [
+      10,
+      11
+    ],
+    "que": "El efecto de mera exposición irradia ondas doradas desde el pecho de Teo",
+    "desde": 28.767,
+    "hasta": 33.227
+  },
+  {
+    "archivo": "10-repeticion.js",
+    "empieza": "cuts@11",
+    "frases": [
+      11,
+      12
+    ],
+    "que": "Ver a Teo varias veces reduce el miedo y dispara el medidor de atracción",
+    "desde": 33.227,
+    "hasta": 37.027
+  },
+  {
+    "archivo": "11-contraste.js",
+    "empieza": "while@13",
+    "frases": [
+      13
+    ],
+    "que": "Pantalla dividida entre Bruno vigilando su chaqueta y Teo riendo a carcajadas",
+    "desde": 37.027,
+    "hasta": 41.527
+  },
+  {
+    "archivo": "12-muro.js",
+    "empieza": "perfection@14",
+    "frases": [
+      14,
+      15
+    ],
+    "que": "El muro de ladrillos que aísla a Bruno se hace pedazos cuando Teo aparece",
+    "desde": 41.527,
+    "hasta": 44.487
+  },
+  {
+    "archivo": "13-espejo.js",
+    "empieza": "send@16",
+    "frases": [
+      16
+    ],
+    "que": "Bruno en el baño mirándose al espejo de bolsillo cada 5 minutos",
+    "desde": 44.487,
+    "hasta": 47.76
+  }
+]
