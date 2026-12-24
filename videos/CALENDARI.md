@@ -13,8 +13,12 @@ Vídeos a punt: 6 de YouTube i 5 d'Instagram.
 
 ## S'estan fent
 
+- Instagram: [How to leave a party without saying goodbye](2026-12-24-leave-the-party/)
 - Instagram: [New Year is on January 1 because of a wall in Spain](2026-12-24-new-year-wall/)
+- YouTube: [STUCK IN QUICKSAND? NEVER PULL YOUR LEG](2026-12-24-quicksand/)
 - YouTube: [SMELL GAS? NEVER TOUCH THE LIGHT SWITCH](2026-12-24-smell-gas/)
+- YouTube: [SMOKE ALARM AT NIGHT? NEVER JUST OPEN THE DOOR](2026-12-24-smoke-alarm/)
+- Instagram: [Why do they text back the second you stop caring?](2026-12-24-text-back/)
 - YouTube: [FELL THROUGH THE ICE? NEVER CLIMB FORWARD](2026-12-24-thin-ice/)
 - Instagram: [The Pentagon has a real plan for zombies](2026-12-24-zombie-plan-chickens/)
 

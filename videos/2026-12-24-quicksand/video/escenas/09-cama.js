@@ -1,0 +1,15 @@
+// «So stop. Breathe. And lean back. Slowly. Like you’re getting into bed.» Teo se queda quieto, respira hondo, y se deja caer hacia atrás despacio; aparecen una almohada y un antifaz.
+import * as p from "#pincel";
+import { estilo as e } from "#estilo";
+import { voz } from "#voz";
+import { aro, charco, hombre, playa, texto } from "../comun.js";
+const f = voz.frase(9);
+export const empieza = "so@9", PARA = f.en("stop"), RESPIRA = f.en("breathe"), ATRAS = f.en("lean"), CAMA = f.en("bed");
+export function tumbado(c, x, y, t, { alto = 900, cara = "contento", piernas = 1, antifaz = 0, almohada = 0, giro = 0, manoI, manoD } = {}) { c.save(); c.translate(x, y); c.rotate(giro); e.objeto(c, (c) => { if (almohada > 0) { c.save(); c.translate(-alto * 0.33, 20); c.scale(almohada, almohada); e.caja(c, -190, -70, 330, 150, 60, "#ffffff"); c.restore(); } }); c.save(); c.rotate(-Math.PI / 2); const r = {}; e.objeto(c, (c) => { Object.assign(r, p.persona(c, e, { x: 0, suelo: alto * 0.56, alto, quien: p.GENTE.teo && { ...p.GENTE.teo, ropa: "#ff7a3d", franja: "#ffd23c", pantalon: "#3a5bbf" }, pose: "quieto", cara, t, ...(manoI ? { manoI } : {}), ...(manoD ? { manoD } : {}) })); if (antifaz) { const [X, Y] = r.cabeza, R = r.radio; e.caja(c, X - R * 0.95, Y - R * 0.3, R * 1.9, R * 0.5, R * 0.22, "#7a5cff"); } }); c.restore(); c.restore(); }
+export function pinta(c, t) {
+  const u = p.suaviza(p.rango(t, ATRAS, CAMA - 0.1)), quieto = p.rango(t, PARA - 0.05, PARA + 0.1), hin = 0.03 * Math.sin(p.rango(t, RESPIRA - 0.1, RESPIRA + 0.6) * Math.PI), w = Math.sin(t * 20) * (1 - quieto), k = t > CAMA - 0.05 ? p.rebota(p.rango(t, CAMA - 0.05, CAMA + 0.16)) : 0, ag = 8 * Math.sin(t * 4);
+  p.pantalla(c, { x: 540, y: p.mezcla(1120, 1200, u), zoom: p.recorrido([[f.desde, 1.16], [RESPIRA, 1.24], [ATRAS, 1.12], [CAMA, 1], [f.hasta + 0.5, 1.1]])(t) }, () => {
+    playa(c, t); charco(c, 540, 1700, 500, t, (c) => { if (u < 0.55) { c.save(); c.translate(540, 1700); c.rotate(-1.1 * u); c.translate(-540, -1700); hombre(c, { x: 540 + 10 * w, suelo: 2150 - 160 * u, alto: 960 * (1 + hin), pose: "quieto", cara: quieto < 1 ? "grito" : t > RESPIRA - 0.05 && t < ATRAS ? "listo" : "contento", giro: 0.1 * w, t }); c.restore(); } }); if (u < 0.55) aro(c, 540, 1700, 200, t); if (u >= 0.55) { const q = p.rango(u, 0.55, 1); tumbado(c, 560, p.mezcla(1560, 1640, q) + ag, t, { giro: 0.5 * (1 - q), cara: "contento", antifaz: k > 0 ? 1 : 0, almohada: k }); } if (t > RESPIRA - 0.05 && t < ATRAS + 0.2) for (let i = 0; i < 3; i++) { const q = p.rango(t, RESPIRA + 0.1 + i * 0.1, RESPIRA + 0.9 + i * 0.1); if (q > 0 && q < 1) { c.save(); c.globalAlpha = 1 - q; c.fillStyle = "#fff"; p.nube(c, 700 + 220 * q, 1190 - 40 * i, 120 + 90 * q, 60); c.fill(); c.restore(); } } if (t > PARA - 0.05 && t < RESPIRA - 0.05) texto(c, 540, 740, "STOP", 200, { color: "#ff3b4e", contorno: "#fff", k: p.rebota(p.rango(t, PARA - 0.05, PARA + 0.12)) });
+    if (k > 0) for (let i = 0; i < 3; i++) { const q = (t * 0.8 + i / 3) % 1; texto(c, 240 + 80 * q, 1390 - 300 * q, "Z", 70 + 60 * q, { color: "#fff", contorno: "#1f1b3d", k: Math.sin(Math.PI * q) }); }
+  });
+}

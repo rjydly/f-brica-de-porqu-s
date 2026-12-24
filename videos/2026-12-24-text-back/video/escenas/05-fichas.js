@@ -1,0 +1,17 @@
+// «In one experiment, women read what some guys thought of them. This one likes you a lot. This one, so-so.» Un fichero: cae la ficha de Teo, con corazones; cae la de Samir, que se encoge de hombros.
+import * as p from "#pincel";
+import { estilo as e } from "#estilo";
+import { voz } from "#voz";
+import { LOLA, SAMIR, TEO, corazones, estallido, gente, rayos, texto } from "../comun.js";
+const f = voz.frase(5), estos = (voz.palabras ?? []).filter((q) => q.frase === 5 && /^this/i.test(q.dice));
+export const empieza = "in@5", UNO = (estos[0]?.desde ?? f.en("this")) - 0.02, DOS = (estos[1]?.desde ?? f.hasta - 0.7) - 0.02;
+export function ficha(c, x, y, s, k, ang, col, dentro) { if (k <= 0) return; e.objeto(c, (c) => { c.save(); c.translate(x, y); c.rotate(ang); c.scale(s * k, s * k); e.caja(c, -230, -320, 460, 640, 34, "#fffdf6"); c.save(); c.beginPath(); c.roundRect(-196, -286, 392, 400, 22); c.clip(); c.fillStyle = col; c.fillRect(-200, -290, 400, 410); dentro(c); c.restore(); c.restore(); }); }
+export function corazon(c, x, y, s, col = "#ff4f86") { e.pieza(c, (g) => { g.beginPath(); g.moveTo(x, y + 40 * s); g.bezierCurveTo(x - 80 * s, y - 10 * s, x - 44 * s, y - 64 * s, x, y - 24 * s); g.bezierCurveTo(x + 44 * s, y - 64 * s, x + 80 * s, y - 10 * s, x, y + 40 * s); g.closePath(); }, col, { grosor: 7 }); }
+export function teo(c, t, x, y, s, k, ang = 0) { ficha(c, x, y, s, k, ang, "#ffc2d6", (c) => p.persona(c, e, { x: 0, suelo: 540, alto: 830, quien: TEO, pose: "quieto", cara: "contento", giro: 0.08 * Math.sin(t * 7), t })); if (k > 0) { c.save(); c.translate(x, y); c.rotate(ang); c.scale(s * k, s * k); e.objeto(c, (c) => { for (let i = 0; i < 3; i++) corazon(c, -120 + i * 120, 210, 1.15 + 0.12 * Math.sin(t * 9 + i)); }); c.restore(); } }
+export function samir(c, t, x, y, s, k, ang = 0) { ficha(c, x, y, s, k, ang, "#cfe0f2", (c) => p.persona(c, e, { x: 0, suelo: 540 - 14 * Math.abs(Math.sin(t * 5)), alto: 830, quien: SAMIR, pose: "quieto", cara: "duda", giro: 0.06 * Math.sin(t * 4), t })); if (k > 0) { c.save(); c.translate(x, y); c.rotate(ang); c.scale(s * k, s * k); e.objeto(c, (c) => { corazon(c, -120, 210, 1.15); corazon(c, 0, 210, 1.05, "#c9cfe2"); corazon(c, 120, 210, 1.05, "#c9cfe2"); }); c.restore(); } }
+export function pinta(c, t) {
+  const a = t > UNO ? p.rebota(p.rango(t, UNO, UNO + 0.2)) : 0, b = t > DOS ? p.rebota(p.rango(t, DOS, DOS + 0.2)) : 0, g = p.suaviza(p.rango(t, DOS - 0.25, DOS + 0.05)), v = p.suaviza(p.rango(t, UNO - 0.3, UNO)), w = Math.sin(t * 7);
+  p.pantalla(c, { x: 540, y: 1100, zoom: p.recorrido([[f.desde, 1.14], [UNO, 1.02], [DOS, 1], [f.hasta + 0.4, 1.08]])(t) }, () => {
+    rayos(c, t, "#6f5ae0", "#7a66ea"); if (v < 1) { c.save(); c.translate(0, 1300 * v); const r = gente(c, LOLA, { x: 540, suelo: 1960, alto: 1040, pose: "quieto", cara: "listo", mira: Math.sin(t * 6), miraY: 0.7, giro: 0.05 * w, t, manoI: [380, 1520], manoD: [700, 1520] }); e.objeto(c, (c) => { e.caja(c, 330, 1430 + 6 * w, 420, 300, 18, "#e8bd6a"); e.caja(c, 350, 1396 + 6 * w, 170, 60, 12, "#d6a64c"); }); texto(c, 540, 1590 + 6 * w, "TOP SECRET", 64, { color: "#c9303f", ang: -0.05 }); c.restore(); } teo(c, t, p.mezcla(540, 290, g), p.mezcla(1150, 1010, g), p.mezcla(1.3, 1.02, g), a, -0.05 + 0.02 * w); samir(c, t, 780, 1330, 1.02, b, 0.05 - 0.02 * w); if (a > 0) corazones(c, p.mezcla(540, 290, g), 900, t, { n: 5, ancho: 420, alto: 330 }); estallido(c, 540, 1150, 640, p.rango(t, UNO, UNO + 0.18), "#fff"); estallido(c, 780, 1330, 520, p.rango(t, DOS, DOS + 0.18), "#fff");
+  });
+}

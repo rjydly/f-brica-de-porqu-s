@@ -1,0 +1,16 @@
+// «So here it comes. Hey, stranger.» El mensaje «hey, stranger» baja en paracaídas con unas gafas de sol y un ramo; Iris y su móvil lo ven aterrizar.
+import * as p from "#pincel";
+import { estilo as e } from "#estilo";
+import { voz } from "#voz";
+import { IRIS, bocadillo, estallido, gente, ojos, polvo, sombra, tiembla } from "../comun.js";
+const f = voz.frase(13);
+export const empieza = "so@13", LLEGA = f.en("comes"), HEY = f.en("hey");
+export function pinta(c, t) {
+  const u = p.rango(t, f.desde, HEY), ya = t > HEY, y = p.mezcla(250, 1320, u * (2 - u)), x = 690 + 60 * Math.sin(t * 3) * (1 - u), w = Math.sin(t * 7), [a, b] = tiembla(t, HEY, 0.35, 20), k = ya ? p.rango(t, HEY, HEY + 0.35) : 0;
+  p.pantalla(c, { x: 540 + a, y: 1110 + b, zoom: p.recorrido([[f.desde, 1], [HEY, 1.04], [f.hasta + 0.5, 1.18]])(t) }, () => {
+    c.fillStyle = "#8fd6ff"; c.fillRect(-900, -900, 2900, 3700); c.fillStyle = "#fff"; for (let i = 0; i < 4; i++) { p.nube(c, -200 + ((i * 420 + t * 50) % 1700), 640 + ((i * 230) % 500) - 100 * u, 240, 95); c.fill(); } c.fillStyle = "#7fd06b"; c.fillRect(-900, 1700, 2900, 1500); c.fillStyle = "#6fc05c"; for (let i = 0; i < 20; i++) { p.ovalo(c, -100 + ((i * 263) % 1300), 1760 + ((i * 97) % 400), 46, 11); c.fill(); }
+    if (!ya || k < 1) { c.save(); c.translate(x + 240 * k, y + 400 * k * k); c.rotate(0.12 * Math.sin(t * 3) * (1 - u) + 1.1 * k); c.globalAlpha = 1 - 0.3 * k; e.objeto(c, (c) => { c.strokeStyle = "#1f1b3d"; c.lineWidth = 7; for (const q of [-300, -110, 110, 300]) { c.beginPath(); c.moveTo(q, -330); c.lineTo(q * 0.6, -60); c.stroke(); } e.pieza(c, (g) => { g.beginPath(); g.moveTo(-330, -320); g.quadraticCurveTo(-310, -640, 0, -640); g.quadraticCurveTo(310, -640, 330, -320); for (let i = 0; i < 3; i++) g.quadraticCurveTo(220 - i * 220, -380, 110 - i * 220, -320); g.closePath(); }, "#ff5c9c"); c.fillStyle = "#ffd0e0"; c.beginPath(); c.moveTo(-110, -320); c.quadraticCurveTo(-120, -600, 0, -634); c.quadraticCurveTo(120, -600, 110, -320); c.quadraticCurveTo(0, -380, -110, -320); c.fill(); }); c.restore(); }
+    c.save(); c.translate(x, y); c.rotate(0.05 * w); c.scale(0.88, 0.88); e.objeto(c, (c) => { e.caja(c, -330, -100, 660, 210, 90, "#ffffff"); e.pieza(c, (g) => p.poligono(g, [[-280, 70], [-330, 190], [-190, 104]]), "#fff"); }); c.fillStyle = "#fff"; c.fillRect(-270, 50, 90, 46); if (ya) { c.font = e.letra("fuerte", 92); c.fillStyle = "#1f1b3d"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText("hey, stranger", 0, 8); } else { c.fillStyle = "#1f1b3d"; for (let i = 0; i < 3; i++) { p.circulo(c, -80 + i * 80, 4 - 24 * Math.max(0, Math.sin(t * 10 - i)), 26); c.fill(); } } e.objeto(c, (c) => { c.save(); c.translate(330, 60); c.rotate(0.3 + 0.1 * w); e.pieza(c, (g) => p.poligonoRedondo(g, [[-50, -30], [50, -30], [0, 110]], 10), "#fff6df"); for (const [m, n] of [[-34, -54], [0, -84], [34, -54]]) e.bola(c, m, n, 30, "#ff5c5c", { grosor: 7 }); c.restore(); }); c.restore();
+    sombra(c, 190, 1936, 170); gente(c, IRIS, { x: 190, suelo: 1930, alto: 820, pose: "quieto", cara: ya ? "duda" : "susto", mira: 1, miraY: ya ? -0.2 : -1, giro: 0.04 * w, t }); estallido(c, 690, 1330, 520, p.rango(t, HEY, HEY + 0.18), "#fff"); for (const q of [-1, 1]) polvo(c, 690 + q * 200, 1720, 200, p.rango(t, HEY, HEY + 0.5), { dir: q });
+  });
+}

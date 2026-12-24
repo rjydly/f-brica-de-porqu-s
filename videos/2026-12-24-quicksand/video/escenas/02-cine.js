@@ -1,0 +1,14 @@
+// «I know. In the movies, you’re about to disappear.» En el cine: en la pantalla solo queda un sombrero sobre la arena, con música triste; el público llora a chorros y se suena.
+import * as p from "#pincel";
+import { estilo as e } from "#estilo";
+import { voz } from "#voz";
+import { IRIS, LOLA, SAMIR, charco } from "../comun.js";
+const f = voz.frase(2);
+export const empieza = "i@2", CINE = f.en("movies"), ADIOS = f.en("disappear");
+export function pinta(c, t) {
+  const h = p.recorrido([[f.desde, 0], [CINE, 60], [ADIOS, 330], [f.hasta + 0.4, 420]])(t), w = Math.sin(t * 9);
+  p.pantalla(c, { x: 540, y: 1080, zoom: p.recorrido([[f.desde, 1.2], [CINE, 1.02], [f.hasta + 0.5, 1.12]])(t) }, () => {
+    c.fillStyle = "#231c3f"; c.fillRect(-900, -900, 2900, 3700); e.objeto(c, (c) => { for (const q of [-1, 1]) e.caja(c, 540 + q * 620 - 100, 500, 200, 1200, 30, "#a02a48"); e.caja(c, 40, 620, 1000, 700, 20, "#101020"); }); c.save(); c.beginPath(); c.rect(66, 646, 948, 648); c.clip(); c.fillStyle = "#d8cdb4"; c.fillRect(0, 600, 1100, 420); c.fillStyle = "#b8ab8a"; c.fillRect(0, 1000, 1100, 400); for (const [x, s] of [[190, 1], [880, 0.8]]) { c.fillStyle = "#6f6650"; c.beginPath(); c.roundRect(x - 26 * s, 1020 - 260 * s, 52 * s, 260 * s, 26); c.roundRect(x - 96 * s, 1020 - 180 * s, 44 * s, 90 * s, 20); c.roundRect(x + 52 * s, 1020 - 210 * s, 44 * s, 100 * s, 20); c.fill(); } charco(c, 540, 1170, 330, t, (c) => { const r = {}; e.objeto(c, (c) => { Object.assign(r, p.persona(c, e, { x: 540, suelo: 1420 + h, alto: 560, quien: { ...p.GENTE.samir, piel: "#d8c3a0", colorPelo: "#4a4434", ropa: "#8f8468", franja: "#6f6650", pantalon: "#5a523e" }, pose: "arriba", cara: "grito", giro: 0.06 * w, t })); const [X, Y] = r.cabeza, R = r.radio, y = Math.min(Y - R * 0.6, 1150); e.pieza(c, (g) => p.ovalo(g, X, y, R * 1.6, R * 0.26), "#6b5a38"); e.caja(c, X - R * 0.75, y - R * 0.85, R * 1.5, R * 0.85, 26, "#6b5a38"); }); }); c.save(); c.globalAlpha = 0.12 + 0.05 * Math.sin(t * 40); c.fillStyle = "#fff"; for (let i = 0; i < 4; i++) c.fillRect(90 + ((i * 311 + Math.floor(t * 12) * 97) % 900), 640, 5, 660); c.restore(); c.restore();
+    c.save(); c.globalAlpha = 0.13; c.fillStyle = "#fff3c4"; p.poligono(c, [[540, 2300], [60, 640], [1020, 640]]); c.fill(); c.restore(); [[190, IRIS, 0], [540, SAMIR, 1], [890, LOLA, 2]].forEach(([x, q, i]) => { const b = 16 * Math.abs(Math.sin(t * 8 + i)); e.objeto(c, (c) => { e.caja(c, x - 170, 1650, 340, 700, 60, "#c9303f"); const r = p.persona(c, e, { x, suelo: 2260 - b, alto: 820, quien: q, pose: i === 1 ? "arriba" : "quieto", cara: "triste", giro: 0.06 * Math.sin(t * 7 + i), t: t + i }), [X, Y] = r.cabeza, R = r.radio; for (const m of [-1, 1]) for (let k = 0; k < 3; k++) { const u = (t * 1.8 + k / 3 + i * 0.2) % 1; e.bola(c, X + m * (R * 0.6 + 130 * u), Y - 60 * u + 210 * u * u, 15, "#7fd4ff", { grosor: 5 }); } }); });
+  });
+}

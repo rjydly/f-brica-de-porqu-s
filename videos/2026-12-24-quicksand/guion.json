@@ -1,0 +1,85 @@
+{
+  "titulo": "STUCK IN QUICKSAND? NEVER PULL YOUR LEG",
+  "idioma": "en",
+  "estilo": "viva",
+  "subtitulos": "arriba",
+  "portada": {
+    "titular": "Never pull your leg"
+  },
+  "voz": {
+    "idioma": "en"
+  },
+  "frases": [
+    {
+      "dice": "You're stuck in quicksand. Never pull your leg out.",
+      "resalta": "never",
+      "gancho": true
+    },
+    {
+      "dice": "I know. In the movies, you're about to disappear.",
+      "resalta": "movies",
+      "gancho": true
+    },
+    {
+      "dice": "You're not. You float.",
+      "resalta": "float",
+      "gancho": true
+    },
+    {
+      "dice": "Quicksand is twice as heavy as your body. So you stop sinking around your waist.",
+      "resalta": "twice"
+    },
+    {
+      "dice": "The real problem is your foot.",
+      "resalta": "foot"
+    },
+    {
+      "dice": "When you pull, the sand packs around it, and grabs.",
+      "resalta": "grabs"
+    },
+    {
+      "dice": "Pulling it out takes as much force as lifting a car.",
+      "resalta": "car"
+    },
+    {
+      "dice": "And the more you fight, the deeper you go.",
+      "resalta": "deeper"
+    },
+    {
+      "dice": "So stop. Breathe. And lean back. Slowly. Like you're getting into bed.",
+      "resalta": "back"
+    },
+    {
+      "dice": "Now you're lying on top of it.",
+      "resalta": "top"
+    },
+    {
+      "dice": "Then wiggle your legs. Tiny, slow moves.",
+      "resalta": "wiggle"
+    },
+    {
+      "dice": "The water comes back in. And the sand lets go.",
+      "resalta": "water"
+    },
+    {
+      "dice": "One leg. Then the other.",
+      "resalta": "other"
+    },
+    {
+      "dice": "But don't take all day. The dangerous part is the tide.",
+      "resalta": "tide"
+    },
+    {
+      "dice": "So call for help early. Even if it's embarrassing.",
+      "resalta": "embarrassing"
+    },
+    {
+      "dice": "Stop. Lean back. Wiggle. Float.",
+      "resalta": "float"
+    },
+    {
+      "dice": "Send this to the friend who always says, I know a shortcut.",
+      "resalta": "shortcut"
+    }
+  ]
+}
