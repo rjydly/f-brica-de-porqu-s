@@ -12,6 +12,7 @@ export const BRUNO = {
   zapatos: "#181628",
 };
 export const TEO = {
+  gafas: true,
   ...p.GENTE.teo,
   ropa: "#17b3a3",
   franja: "#e8f8f5",
@@ -498,7 +499,7 @@ export function calleAcera(c, t, { camX = 0, luzFarola = 1 } = {}) {
 // ── Sitio 2: Interior del club (pista, barra, lounge) ──────────────────────────
 // barra: dibuja estantería iluminada atrás. sofa: dibuja sofá de fondo.
 // foco: 0..1 foco cenital blanco en focoX. aura: 0..1 resplandor dorado en auraCentro.
-export function interiorClub(c, t, { barra = false, sofa = false, foco = 0, focoX = 540, luces = 1, aura = 0, auraCentro = [540, 1180] } = {}) {
+export function interiorClub(c, t, { barra = false, sofa = false, bolaDisco = true, foco = 0, focoX = 540, luces = 1, aura = 0, auraCentro = [540, 1180] } = {}) {
   // Pared profunda violeta con paneles acústicos
   c.fillStyle = "#221636";
   c.fillRect(-500, -300, 2100, 2500);
@@ -535,9 +536,9 @@ export function interiorClub(c, t, { barra = false, sofa = false, foco = 0, foco
   // Bola de discoteca
   c.fillStyle = "#484266";
   c.fillRect(536, 190, 8, 52);
-  e.bola(c, 540, 266, 44, "#c8d4f0", { plano: true, grosor: 5 });
+  if (bolaDisco) e.bola(c, 540, 266, 44, "#c8d4f0", { plano: true, grosor: 5 });
   c.fillStyle = "#ffffff";
-  for (let i = 0; i < 6; i++) {
+  if (bolaDisco) for (let i = 0; i < 6; i++) {
     p.circulo(c, 520 + ((i * 19 + t * 20) % 44), 248 + (i % 3) * 16, 6);
     c.fill();
   }
@@ -1325,4 +1326,53 @@ export function botonCompartir(c, x, y, r = 74, { pulso = 0 } = {}) {
     c.stroke();
     c.restore();
   });
+}
+
+// ── Lo del movimiento: bailar, correr, polvo, corazones, el taxi ───────────────
+// Alguien que baila: bota, se balancea y levanta los brazos. fase: para que no vayan todos a la vez.
+export function baila(c, t, { x, suelo, alto, fase = 0, fuerza = 1, ...resto }) {
+  const w = t * 9 + fase, bota = Math.abs(Math.sin(w)) * alto * 0.055 * fuerza;
+  sombra(c, x, suelo + 6, alto * 0.17 * (1 - bota / alto));
+  return p.persona(c, e, { x: x + Math.sin(w / 2) * alto * 0.02, suelo: suelo - bota, alto, giro: 0.09 * fuerza * Math.sin(w / 2), pose: "arriba", cara: "contento", t: t + fase, ...resto });
+}
+export function polvo(c, x, y, r, u, { dir = 1, color = "#d9d3ee" } = {}) {
+  if (u <= 0 || u >= 1) return;
+  c.save(); c.globalAlpha *= 1 - u; c.fillStyle = color;
+  for (let i = 0; i < 7; i++) { p.circulo(c, x + dir * r * (0.3 + i * 0.26) * p.llega(u), y - r * (0.1 + 0.32 * ((i * 0.618) % 1)) * p.llega(u), r * (0.16 + 0.17 * ((i * 0.37) % 1)) * (0.5 + u)); c.fill(); }
+  c.restore();
+}
+// Rayas de velocidad de lado a lado.
+export function rayas(c, t, { y0 = 560, y1 = 1500, n = 12, dir = 1, color = "rgba(255,255,255,0.5)", v = 2600 } = {}) {
+  const r = p.azar("rayas"); c.save(); c.strokeStyle = color; c.lineCap = "round";
+  for (let i = 0; i < n; i++) { const L = r.entre(120, 380), y = r.entre(y0, y1), x = ((((r() * 1700 + dir * t * v * r.entre(0.7, 1.2)) % 1700) + 1700) % 1700) - 350; c.lineWidth = r.entre(5, 13); c.beginPath(); c.moveTo(x, y); c.lineTo(x + L, y); c.stroke(); }
+  c.restore();
+}
+export function corazones(c, x, y, t, { n = 6, ancho = 260, alto = 420, tam = 62, desde = -9 } = {}) {
+  for (let i = 0; i < n; i++) { const u = (t * 0.75 + i / n) % 1, nace = t - u / 0.75; if (nace < desde) continue; const X = x + (((i * 0.618) % 1) - 0.5) * ancho + 26 * Math.sin(t * 4 + i * 2); c.save(); c.globalAlpha *= Math.min(1, 3 * (1 - u)); const w = tam * (0.6 + 0.5 * ((i * 0.37) % 1)) * p.llega(Math.min(1, u * 4)); if (w > 6) e.pieza(c, (g) => p.corazon(g, X, y - u * alto, w), i % 2 ? "#ff4d9e" : "#ff5c5c", { grosor: 5 }); c.restore(); }
+}
+export function confeti(c, x, y, t, t0, { n = 40, fuerza = 900, semilla = "conf" } = {}) {
+  const u = t - t0; if (u <= 0 || u > 2.6) return; const r = p.azar(semilla);
+  for (let i = 0; i < n; i++) { const a = -Math.PI * r.entre(0.12, 0.88), v = fuerza * r.entre(0.45, 1.15), X = x + Math.cos(a) * v * u * (1 - u * 0.16), Y = y + Math.sin(a) * v * u + 760 * u * u; c.save(); c.translate(X, Y); c.rotate(u * r.entre(-9, 9)); c.scale(1, Math.cos(u * r.entre(7, 13))); c.fillStyle = r.uno(["#ff5c5c", "#ffc93c", "#4cc9f0", "#63c132", "#ff4d9e", "#ffffff"]); c.fillRect(-13, -8, 26, 16); c.restore(); }
+}
+// El taxi amarillo de lado, mirando a la derecha. (x, y): el centro de sus bajos. dentro: quien va asomado a las ventanas.
+export function taxi(c, x, y, w, t, dentro) {
+  const s = w / 900, bota = 5 * Math.sin(t * 22);
+  c.save(); c.translate(x, y + bota * s); c.scale(s, s);
+  e.objeto(c, (c) => {
+    e.pieza(c, (g) => p.poligonoRedondo(g, [[-250, -220], [-170, -400], [120, -400], [240, -220]], 26), "#2b2f4a");
+    if (dentro) { c.save(); c.beginPath(); c.rect(-700, -900, 1400, 680); c.clip(); dentro(c); c.restore(); }
+    e.pieza(c, (g) => p.poligonoRedondo(g, [[-440, -60], [-440, -215], [-270, -235], [262, -235], [440, -200], [440, -60]], 34), "#ffc93c");
+    c.lineWidth = 26; c.lineCap = "round"; for (const [col, g] of [[e.color.contorno, 38], ["#ffc93c", 24]]) { c.strokeStyle = col; c.lineWidth = g; c.beginPath(); c.moveTo(-256, -230); c.lineTo(-172, -402); c.lineTo(122, -402); c.lineTo(246, -230); c.moveTo(-34, -402); c.lineTo(-34, -230); c.stroke(); }
+    c.fillStyle = e.color.contorno; for (let i = 0; i < 22; i++) if (i % 2) c.fillRect(-430 + i * 39, -160, 39, 22); else c.fillRect(-430 + i * 39, -138, 39, 22);
+    e.caja(c, -110, -468, 160, 58, 14, "#ffffff"); c.fillStyle = e.color.contorno; c.font = e.letra("fuerte", 46); c.textAlign = "center"; c.textBaseline = "middle"; c.fillText("TAXI", -30, -436);
+    e.pieza(c, (g) => p.ovalo(g, 418, -165, 22, 30), "#fff3b0", { grosor: 6 }); e.caja(c, -444, -196, 24, 60, 10, "#ff3b4e", { plano: true, grosor: 5 });
+    for (const X of [-272, 268]) { e.bola(c, X, -48, 84, "#23233f"); e.bola(c, X, -48, 42, "metal", { grosor: 5 }); c.save(); c.translate(X, -48); c.rotate(t * 16); c.fillStyle = e.color.contorno; for (let i = 0; i < 5; i++) { c.rotate((Math.PI * 2) / 5); c.fillRect(-4, -36, 8, 18); } c.restore(); }
+  });
+  c.restore();
+}
+export function letrero(c, x, y, s, tam, { fondo = "#ffffff", color = "#1f1b3d", k = 1, ang = 0 } = {}) {
+  if (k <= 0) return;
+  c.save(); c.translate(x, y); c.rotate(ang); c.scale(k, k); c.font = e.letra("fuerte", tam); const w = c.measureText(s).width + tam * 0.9;
+  e.objeto(c, (c) => { e.caja(c, -w / 2, -tam * 0.75, w, tam * 1.5, tam * 0.4, fondo); c.fillStyle = color; c.font = e.letra("fuerte", tam); c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(s, 0, tam * 0.05); });
+  c.restore();
 }

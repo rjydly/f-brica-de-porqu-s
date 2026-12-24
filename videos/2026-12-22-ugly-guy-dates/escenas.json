@@ -3,136 +3,158 @@
     "archivo": "01-puerta.js",
     "empieza": 0,
     "frases": [
-      1,
-      2
+      1
     ],
-    "que": "Bruno sale solo del club mientras Teo baila dentro con dos chicas",
+    "que": "Bruno posa en la puerta; Teo sale corriendo del club con Nora y Lola, lo hacen girar como una peonza y se van.",
     "desde": 0,
-    "hasta": 3.287
+    "hasta": 2.2666666666666666
   },
   {
-    "archivo": "02-acera.js",
-    "empieza": "and@2",
+    "archivo": "02-peina.js",
+    "empieza": "you@2",
     "frases": [
       2
     ],
-    "que": "Bruno camina solo por la acera vacía frustrado con el reloj de 40 minutos",
-    "desde": 3.287,
-    "hasta": 6.447
+    "que": "En el baño, a toda velocidad: el peine no para, el reloj corre y la laca lo llena todo.",
+    "desde": 2.2666666666666666,
+    "hasta": 4.1866666666666665
   },
   {
-    "archivo": "03-mandibula.js",
+    "archivo": "03-charco.js",
+    "empieza": "and@2",
+    "frases": [],
+    "que": "Camina por la acera; pasa el taxi con Teo y las chicas, y el charco le cae encima entero.",
+    "desde": 4.1866666666666665,
+    "hasta": 6.446666666666667
+  },
+  {
+    "archivo": "04-mandibula.js",
     "empieza": "you@3",
     "frases": [
       3,
       4
     ],
-    "que": "Bruno presume de mandíbula bajo el foco hasta que cae el cartel de WRONG",
-    "desde": 6.447,
-    "hasta": 11.127
+    "que": "Su mandíbula corta una copa y revienta globos; en «Wrong» le cae la bola de discoteca.",
+    "desde": 6.446666666666667,
+    "hasta": 11.126666666666667
   },
   {
-    "archivo": "04-escala.js",
+    "archivo": "05-cinta.js",
     "empieza": "psychologists@5",
     "frases": [
       5
     ],
-    "que": "La hipótesis del emparejamiento con tarjetas 10-10 y 6-6",
-    "desde": 11.127,
-    "hasta": 15.107
+    "que": "Una cinta de laboratorio: los seises se atraen y chocan en un abrazo; el diez pasa solo y todos se apartan.",
+    "desde": 11.126666666666667,
+    "hasta": 14.426666666666668
   },
   {
-    "archivo": "05-rechazo.js",
-    "empieza": "avoid@5",
+    "archivo": "06-frena.js",
+    "empieza": "actively@5",
+    "frases": [],
+    "que": "Nora corre hacia él, frena en seco con chispas y huye; y detrás de ella, todos los demás.",
+    "desde": 14.426666666666668,
+    "hasta": 17.806666666666665
+  },
+  {
+    "archivo": "07-no.js",
+    "empieza": "they@6",
     "frases": [
-      5,
       6
     ],
-    "que": "Nora intenta acercarse a Bruno pero retrocede con pánico al rechazo",
-    "desde": 15.107,
-    "hasta": 19.167
+    "que": "En su cabeza: Nora, diminuta, esquiva una lluvia de «NO» gigantes que caen como piedras.",
+    "desde": 17.806666666666665,
+    "hasta": 19.166666666666664
   },
   {
-    "archivo": "06-etiquetas.js",
+    "archivo": "08-rumor.js",
     "empieza": "studies@7",
     "frases": [
       7
     ],
-    "que": "Sellos gigantes de VAIN y ALOOF aplastan a Bruno ante los murmullos de la gente",
-    "desde": 19.167,
-    "hasta": 23.587
+    "que": "El cotilleo corre de oreja a oreja por toda la barra hasta él, y dos sellos lo aplastan.",
+    "desde": 19.166666666666664,
+    "hasta": 23.586666666666666
   },
   {
-    "archivo": "07-amigo.js",
+    "archivo": "09-tropieza.js",
     "empieza": "that@8",
     "frases": [
       8
     ],
-    "que": "Teo entra al club tropezando con simpatía y una gran sonrisa ganadora",
-    "desde": 23.587,
-    "hasta": 25.687
+    "que": "Teo entra corriendo, tropieza con un taburete, vuela, patina de barriga y se levanta con los brazos en alto.",
+    "desde": 23.586666666666666,
+    "hasta": 25.686666666666664
   },
   {
-    "archivo": "08-cercano.js",
+    "archivo": "10-llegan.js",
     "empieza": "he@9",
     "frases": [
       9
     ],
-    "que": "Samir e Iris invitan a Teo a su mesa redonda con un choque de manos",
-    "desde": 25.687,
-    "hasta": 28.767
+    "que": "Teo saluda desde su mesa y la gente llega corriendo, uno por palabra, hasta que no cabe nadie más.",
+    "desde": 25.686666666666664,
+    "hasta": 28.766666666666666
   },
   {
-    "archivo": "09-exposicion.js",
+    "archivo": "11-palanca.js",
     "empieza": "then@10",
     "frases": [
-      10,
+      10
+    ],
+    "que": "Teo se apoya sin querer en una palanca: se enciende el letrero y una onda dorada cambia las caras a su paso.",
+    "desde": 28.766666666666666,
+    "hasta": 31.426666666666666
+  },
+  {
+    "archivo": "12-otravez.js",
+    "empieza": "research@11",
+    "frases": [
       11
     ],
-    "que": "El efecto de mera exposición irradia ondas doradas desde el pecho de Teo",
-    "desde": 28.767,
-    "hasta": 33.227
+    "que": "Teo aparece en la parada, en el ascensor y en el café: Nora pasa del susto al flechazo.",
+    "desde": 31.426666666666666,
+    "hasta": 35.66666666666667
   },
   {
-    "archivo": "10-repeticion.js",
-    "empieza": "cuts@11",
+    "archivo": "13-aparece.js",
+    "empieza": "he@12",
     "frases": [
-      11,
       12
     ],
-    "que": "Ver a Teo varias veces reduce el miedo y dispara el medidor de atracción",
-    "desde": 33.227,
-    "hasta": 37.027
+    "que": "Como un topo: asoma por la izquierda, por la derecha y, en «up», gigante desde abajo.",
+    "desde": 35.66666666666667,
+    "hasta": 37.02666666666667
   },
   {
-    "archivo": "11-contraste.js",
+    "archivo": "14-conga.js",
     "empieza": "while@13",
     "frases": [
       13
     ],
-    "que": "Pantalla dividida entre Bruno vigilando su chaqueta y Teo riendo a carcajadas",
-    "desde": 37.027,
-    "hasta": 41.527
+    "que": "Bruno pegado a la pared, criando telarañas; la conga de Teo le pasa por delante y se le lleva la chaqueta.",
+    "desde": 37.02666666666667,
+    "hasta": 41.52666666666667
   },
   {
-    "archivo": "12-muro.js",
+    "archivo": "15-muro.js",
     "empieza": "perfection@14",
     "frases": [
       14,
       15
     ],
-    "que": "El muro de ladrillos que aísla a Bruno se hace pedazos cuando Teo aparece",
-    "desde": 41.527,
-    "hasta": 44.487
+    "que": "Los ladrillos se apilan solos alrededor de Bruno; Teo atraviesa el muro corriendo y acaban todos bailando.",
+    "desde": 41.52666666666667,
+    "hasta": 44.48666666666667
   },
   {
-    "archivo": "13-espejo.js",
+    "archivo": "16-espejo.js",
     "empieza": "send@16",
     "frases": [
       16
     ],
-    "que": "Bruno en el baño mirándose al espejo de bolsillo cada 5 minutos",
-    "desde": 44.487,
+    "que": "Bruno posa ante el espejo; su reflejo lo imita, mira el reloj, bosteza y se marcha.",
+    "desde": 44.48666666666667,
     "hasta": 47.76
   }
 ]
