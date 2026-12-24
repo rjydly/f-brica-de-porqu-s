@@ -1,0 +1,14 @@
+// «It’s not magic. And it’s not your new haircut.» Iris se prueba una melena dorada enorme que ondea al viento con brillos; el espejo, con cara, dice que no.
+import * as p from "#pincel";
+import { estilo as e } from "#estilo";
+import { voz } from "#voz";
+import { IRIS, gente, ojos, prohibido, sala, sombra } from "../comun.js";
+const f = voz.frase(2);
+export const empieza = "it's@2", MAGIA = f.en("magic"), PELO = f.en("haircut");
+export function pinta(c, t) {
+  const k = p.rango(t, MAGIA + 0.15, MAGIA + 0.4), no = 0.09 * Math.sin(t * 13) * (t > PELO - 0.1 ? 1 : 0), w = Math.sin(t * 7), v = 1 - k;
+  p.pantalla(c, { x: 540, y: 1090, zoom: p.recorrido([[f.desde, 1.16], [MAGIA, 1.1], [PELO, 1.04], [f.hasta + 0.4, 1.18]])(t) }, () => {
+    sala(c, t, { pared: "#c9b6ff", raya: "#bfa9fb", suelo: "#8a78c4" }); e.objeto(c, (c) => { c.save(); c.translate(800, 1240); c.rotate(no); e.pieza(c, (g) => p.ovalo(g, 0, 0, 250, 390), "#ffc93c"); e.pieza(c, (g) => p.ovalo(g, 0, 0, 206, 342), "#dff4ff"); ojos(c, 0, -40, 1.5, t, { boca: t > PELO - 0.1 ? "raya" : "feliz", mira: t > PELO - 0.1 ? 0.8 * Math.sin(t * 13) : -1 }); c.restore(); e.caja(c, 770, 1630, 60, 260, 14, "#c98a3c"); e.caja(c, 660, 1870, 280, 40, 18, "#c98a3c"); });
+    const X = 330, R = 172, Y = 1220; if (k > 0) e.objeto(c, (c) => { c.save(); c.translate(X, Y); c.scale(p.rebota(k), p.rebota(k)); e.pieza(c, (g) => { g.beginPath(); g.moveTo(R * 0.9, -R * 0.8); g.quadraticCurveTo(-R * 0.4, -R * 2.1, -R * 1.5, -R * 0.9 + 20 * w); for (let i = 0; i < 4; i++) g.quadraticCurveTo(-R * (2.4 + 0.2 * (i % 2)) - 30 * Math.sin(t * 9 + i), -R * 0.4 + i * R * 0.62, -R * 1.7 - 24 * Math.sin(t * 9 + i), i * R * 0.62); g.quadraticCurveTo(-R * 0.4, R * 2.6, R * 0.3, R * 1.1); g.closePath(); }, "#ffc93c"); c.restore(); }); sombra(c, X, 1916, 170); const r = gente(c, IRIS, { x: X, suelo: 1910, alto: 900, pose: "jarras", cara: k > 0 ? (t > PELO + 0.1 ? "duda" : "contento") : "listo", mira: 1, giro: 0.09 * w, t }); const [m, n] = r.cabeza, q = r.radio; if (k > 0) e.objeto(c, (c) => { c.save(); c.translate(m, n); c.scale(p.rebota(k), p.rebota(k)); e.pieza(c, (g) => { g.beginPath(); g.moveTo(-q * 1.1, q * 0.1); g.quadraticCurveTo(-q * 1.4, -q * 1.5, 0, -q * 1.5); g.quadraticCurveTo(q * 1.4, -q * 1.5, q * 1.1, q * 0.1); g.quadraticCurveTo(q * 0.9, -q * 0.6, q * 0.1, -q * 0.62); g.quadraticCurveTo(-q * 0.8, -q * 0.56, -q * 1.1, q * 0.1); g.closePath(); }, "#ffc93c"); c.restore(); }); if (t < MAGIA + 0.3) for (let i = 0; i < 9; i++) { const u = (t * 1.1 + i / 9) % 1, g = i * 0.7 + t; e.pieza(c, (h) => p.estrella(h, X + (90 + 230 * u) * Math.cos(g), 1200 + (90 + 230 * u) * Math.sin(g), 4, 40 * (1 - u) + 6, 13 * (1 - u) + 3, t * 3), "#fff6b8", { grosor: 6 }); } prohibido(c, 330, 1300, 200, t > MAGIA - 0.05 && t < MAGIA + 0.35 ? p.rebota(p.rango(t, MAGIA - 0.05, MAGIA + 0.1)) : 0);
+  });
+}

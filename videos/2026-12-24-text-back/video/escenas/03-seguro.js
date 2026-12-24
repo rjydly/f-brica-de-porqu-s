@@ -1,0 +1,15 @@
+// «One. When you answer in two seconds, they’re sure of you.» Bruno, en la hamaca, manda un «hi»; al instante le caen encima tres mensajes enormes; bosteza.
+import * as p from "#pincel";
+import { estilo as e } from "#estilo";
+import { voz } from "#voz";
+import { BRUNO, bocadillo, estallido, movil, rayos, texto } from "../comun.js";
+const f = voz.frase(3);
+export const empieza = "one@3", RESPONDE = f.en("answer"), SEGURO = f.en("sure");
+export function pinta(c, t) {
+  const m = Math.sin(t * 2.6), kU = p.rebota(p.rango(t, f.desde, f.desde + 0.16)) * (1 - p.rango(t, f.en("when") - 0.05, f.en("when") + 0.1)), H = [["hi!!!", 300, 760, "#"], ["miss you", 660, 930], ["did you eat??", 480, 1110]], T = (i) => RESPONDE + i * 0.17, z = t > SEGURO - 0.1;
+  p.pantalla(c, { x: 540, y: 1110, zoom: p.recorrido([[f.desde, 1.04], [RESPONDE, 1.1], [SEGURO, 1.02], [f.hasta + 0.4, 1.14]])(t) }, () => {
+    c.fillStyle = "#8fe0c4"; c.fillRect(-900, -900, 2900, 3700); c.fillStyle = "#fff3b0"; p.circulo(c, 880, 640, 90); c.fill(); c.fillStyle = "#5fc49a"; c.fillRect(-900, 1760, 2900, 1400); e.objeto(c, (c) => { for (const [x, q] of [[30, 1], [1050, -1]]) { c.strokeStyle = "#1f1b3d"; c.lineWidth = 84; c.lineCap = "round"; c.beginPath(); c.moveTo(x, 1900); c.quadraticCurveTo(x + q * 40, 1400, x - q * 10, 1000); c.stroke(); c.strokeStyle = "#a8703c"; c.lineWidth = 62; c.stroke(); for (let i = 0; i < 5; i++) { const a = -2.7 + i * 0.6 + 0.05 * Math.sin(t * 3 + i); e.pieza(c, (g) => p.ovalo(g, x + 130 * Math.cos(a), 960 + 100 * Math.sin(a), 150, 38, a), "#2fae66"); } } });
+    c.save(); c.translate(540, 900); c.rotate(0.07 * m); c.translate(-540, -900); c.strokeStyle = "#1f1b3d"; c.lineWidth = 14; for (const [a, b] of [[50, 200], [1030, 880]]) { c.beginPath(); c.moveTo(a, 1230); c.lineTo(b, 1500); c.stroke(); } c.save(); c.translate(560, 1530); c.rotate(-Math.PI / 2 + 0.16); e.objeto(c, (c) => { const r = p.persona(c, e, { x: 0, suelo: 430, alto: 820, quien: BRUNO, pose: "quieto", cara: z ? "dormido" : t > RESPONDE ? "listo" : "contento", t }); }); c.restore(); e.objeto(c, (c) => e.pieza(c, (g) => { g.beginPath(); g.moveTo(180, 1490); g.quadraticCurveTo(540, 1720, 900, 1490); g.quadraticCurveTo(880, 1760, 540, 1800); g.quadraticCurveTo(200, 1760, 180, 1490); g.closePath(); }, "#ff7a9c")); c.restore(); if (kU > 0) texto(c, 540, 880, "1", 380, { color: "#fff", contorno: "#1f1b3d", k: kU });
+    bocadillo(c, 780, 1200, "hi", 100, t > f.en("when") ? p.rebota(p.rango(t, f.en("when"), f.en("when") + 0.15)) * (t < T(2) + 0.1 ? 1 : 0) : 0, { mio: 1 }); H.forEach(([s, x, y], i) => { if (t > T(i)) { bocadillo(c, x, y + 10 * Math.sin(t * 7 + i), s, 104, p.rebota(p.rango(t, T(i), T(i) + 0.16)), { ang: 0.05 * Math.sin(t * 5 + i * 2) }); estallido(c, x, y, 300, p.rango(t, T(i), T(i) + 0.18), "#fff"); } }); if (z) for (let i = 0; i < 2; i++) { const q = (t * 0.8 + i / 2) % 1; texto(c, 190 + 60 * q, 1390 - 230 * q, "Z", 110, { color: "#fff", contorno: "#1f1b3d", k: Math.sin(Math.PI * q) }); }
+  });
+}

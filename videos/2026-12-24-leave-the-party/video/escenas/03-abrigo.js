@@ -1,0 +1,15 @@
+// «Step one. The coat. Never leave it on the bed with the others. Hide it by the door.» La montaña de abrigos ronca y se traga el suyo; en la entrada, el abrigo hace de planta, en una maceta.
+import * as p from "#pincel";
+import { estilo as e } from "#estilo";
+import { voz } from "#voz";
+import { SAMIR, abrigo, fiesta, gente, paso, planta, prohibido, puerta, sombra, texto } from "../comun.js";
+const f = voz.frase(3);
+export const empieza = "step@3", ABRIGO = f.en("coat"), NUNCA = f.en("never"), CAMA = f.en("bed"), ESCONDE = f.en("hide");
+export function pinta(c, t) {
+  const v = p.suaviza(p.rango(t, ESCONDE - 0.35, ESCONDE + 0.1)), r = 1 + 0.045 * Math.sin(t * 4), w = Math.sin(t * 7), s = p.rango(t, NUNCA + 0.2, CAMA), hojas = p.rango(t, ESCONDE + 0.2, ESCONDE + 0.45);
+  p.pantalla(c, { x: p.mezcla(540, 1840, v), y: 1110, zoom: p.recorrido([[f.desde, 1.06], [ABRIGO, 1.1], [CAMA, 1.02], [ESCONDE, 1], [f.hasta + 0.4, 1.12]])(t) }, () => {
+    fiesta(c, t, { pared: "#4a6fb0", raya: "#5379ba", suelo: "#3a4f80", luces: 0 }); e.objeto(c, (c) => { e.caja(c, 60, 1250, 70, 640, 20, "#8a5a44"); e.caja(c, 90, 1640, 940, 230, 40, "#ffe9c9"); }); const cs = ["#ff7a3d", "#a06bff", "#c9303f", "#4cc9f0", "#ffc93c", "#7a4a2a", "#ff9ad0"]; c.save(); c.translate(580, 1680); c.scale(1 / Math.sqrt(r), r); e.objeto(c, (c) => { [[-280, 20, -0.9], [260, 20, 0.9], [-150, -60, -0.5], [150, -60, 0.5], [0, -20, 0.05], [-70, -190, -0.25], [90, -200, 0.3]].forEach(([x, y, a], i) => abrigo(c, x, y, 1.05, t, { col: cs[i], ang: a })); ojos3(c, t); }); c.restore(); for (let i = 0; i < 3; i++) { const q = (t * 0.6 + i / 3) % 1; texto(c, 800 + 90 * q, 1100 - 330 * q, "Z", 90 + 80 * q, { color: "#fff", contorno: "#1f1b3d", k: Math.sin(Math.PI * q) }); } if (t < NUNCA + 0.1 || s < 1) e.objeto(c, (c) => abrigo(c, p.mezcla(320, 560, s), p.mezcla(1210, 1560, s * s) + 14 * w - 180 * Math.sin(Math.PI * s), 0.95 * (1 - 0.5 * p.rango(s, 0.7, 1)), t, { cara: 1, boca: t > NUNCA ? "o" : "feliz", mira: 1, ang: 0.08 * w + s * 1.4 })); if (t > CAMA - 0.1) prohibido(c, 560, 1450, 250, p.rebota(p.rango(t, CAMA - 0.05, CAMA + 0.14)));
+    puerta(c, 2110, 1760, 0.98, 0); sombra(c, 1640, 1876, 190); planta(c, 1640, 1870, 1.15, t); e.objeto(c, (c) => { abrigo(c, 1640, 1690 + 6 * w, 1.15, t, { cara: 1, boca: "raya", mira: Math.sin(t * 3) > 0 ? 1 : -1, ang: 0.03 * w }); if (hojas > 0) for (let i = 0; i < 5; i++) { c.save(); c.translate(1640, 1300); c.rotate(-1.1 + i * 0.55 + 0.06 * Math.sin(t * 5 + i)); c.scale(p.rebota(hojas), p.rebota(hojas)); e.pieza(c, (g) => { g.beginPath(); g.moveTo(0, 20); g.quadraticCurveTo(-74, -120, 0, -260); g.quadraticCurveTo(74, -120, 0, 20); g.closePath(); }, "#5fd07a"); c.restore(); } }); paso(c, t, f.desde + 0.05, 1, 1 - v);
+  });
+}
+function ojos3(c, t) { c.strokeStyle = "#1f1b3d"; c.lineWidth = 14; c.lineCap = "round"; for (const q of [-1, 1]) { c.beginPath(); c.arc(q * 74, -250, 34, 0.3, 2.84); c.stroke(); } c.fillStyle = "#7a1f3a"; p.ovalo(c, 0, -160, 40, 26 + 22 * Math.max(0, Math.sin(t * 4))); c.fill(); c.stroke(); }

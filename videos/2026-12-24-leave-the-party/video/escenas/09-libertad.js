@@ -1,0 +1,17 @@
+// «Door. Elevator. Street. Freedom.» Cuatro planos rapidísimos: la puerta, el ascensor, la calle y los brazos abiertos bajo fuegos artificiales.
+import * as p from "#pincel";
+import { estilo as e } from "#estilo";
+import { voz } from "#voz";
+import { SAMIR, gente, noche, puerta, rayas, sombra, texto, estallido } from "../comun.js";
+const f = voz.frase(9);
+export const empieza = "door@9", PLANOS = ["door", "elevator", "street", "freedom"].map((q) => f.en(q));
+export function pinta(c, t) {
+  const n = Math.max(0, PLANOS.filter((T) => t >= T - 0.05).length - 1), T = n ? PLANOS[n] - 0.05 : f.desde, u = t - T, w = Math.sin(t * 8), z = p.llega(p.rango(u, 0, 0.25));
+  p.pantalla(c, { x: 540, y: 1110, zoom: 1.2 - 0.16 * z + 0.09 * u }, () => {
+    if (n === 0) { c.fillStyle = "#ffb85c"; c.fillRect(-900, -900, 2900, 3700); c.fillStyle = "#c97a3c"; c.fillRect(-900, 1800, 2900, 1400); puerta(c, 640, 1860, 1.25, p.rango(u, 0, 0.3), "#4cc9f0", "#5a3f9c"); sombra(c, 400 - 90 * z, 1936, 170); gente(c, SAMIR, { x: 480 - 140 * z, suelo: 1930, alto: 920, pose: "camina", ritmo: 1.3, cara: "listo", mira: -1, t }); }
+    if (n === 1) { c.fillStyle = "#8a9ac0"; c.fillRect(-900, -900, 2900, 3700); e.objeto(c, (c) => { e.caja(c, 130, 700, 820, 1260, 20, "#5a6598"); c.fillStyle = "#ffe9c9"; c.fillRect(170, 740, 740, 1220); }); gente(c, SAMIR, { x: 540, suelo: 1950, alto: 940, pose: "jarras", cara: "contento", mira: Math.sin(t * 4), giro: 0.09 * Math.sin(t * 11), t }); e.objeto(c, (c) => { const a = 370 * (1 - 0.72 * p.rango(u, 0.1, 0.7)); e.caja(c, 170 - a * 0.5, 740, a * 0.5 + 200 - a * 0.5, 1220, 6, "#c5cbdd"); e.caja(c, 710 + a * 0.5, 740, 200, 1220, 6, "#c5cbdd"); e.caja(c, 440, 590, 200, 90, 16, "#1f1b3d"); }); c.fillStyle = "#ff5c6c"; p.poligono(c, [[510, 612 + 14 * ((t * 3) % 1)], [570, 612 + 14 * ((t * 3) % 1)], [540, 652 + 14 * ((t * 3) % 1)]]); c.fill(); }
+    if (n === 2) { noche(c, t); const d = u * 900; e.objeto(c, (c) => { for (let i = 0; i < 6; i++) { const X = ((((i * 360 - d) % 2160) + 2160) % 2160) - 700; e.caja(c, X, 900 + 90 * (i % 3), 330, 900, 10, ["#4a5aa8", "#6a4a98", "#3f6f98"][i % 3]); for (let k = 0; k < 6; k++) { c.fillStyle = (i + k) % 3 ? "#ffd98a" : "#2a3270"; c.fillRect(X + 50 + (k % 2) * 130, 980 + 90 * (i % 3) + (k >> 1) * 170, 84, 100); } } }); c.fillStyle = "#4b4f72"; c.fillRect(-900, 1760, 2900, 1400); rayas(c, t, { dir: -1, n: 9, y0: 1000, y1: 1900 }); sombra(c, 520, 1926, 170); gente(c, SAMIR, { x: 520, suelo: 1920, alto: 920, pose: "corre", ritmo: 1.4, cara: "contento", mira: 1, t }); }
+    if (n === 3) { noche(c, t); const cs = ["#ff5c9c", "#4cc9f0", "#ffe27a", "#7dffb0"]; for (let i = 0; i < 6; i++) { const q = (t * 0.9 + i * 0.29) % 1, X = 120 + ((i * 383) % 860), Y = 640 + ((i * 211) % 420); c.save(); c.globalAlpha = 1 - q; c.strokeStyle = cs[i % 4]; c.lineWidth = 14; c.lineCap = "round"; for (let k = 0; k < 10; k++) { const a = k * 0.628, r = 210 * p.llega(q); c.beginPath(); c.moveTo(X + r * 0.7 * Math.cos(a), Y + r * 0.7 * Math.sin(a)); c.lineTo(X + r * Math.cos(a), Y + r * Math.sin(a)); c.stroke(); } c.restore(); } c.fillStyle = "#5fae5c"; c.beginPath(); c.ellipse(540, 2150, 1100, 330, 0, 0, 7); c.fill(); gente(c, SAMIR, { x: 540, suelo: 1900 - 60 * Math.abs(Math.sin(t * 5)), alto: 960, pose: "arriba", cara: "contento", giro: 0.07 * w, t }); }
+    c.save(); c.globalAlpha = 0.55 * (1 - p.rango(u, 0, 0.12)); c.fillStyle = "#fff"; if (n) c.fillRect(-900, -900, 2900, 3700); c.restore();
+  });
+}

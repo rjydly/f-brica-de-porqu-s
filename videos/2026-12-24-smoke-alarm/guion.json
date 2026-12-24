@@ -1,0 +1,81 @@
+{
+  "titulo": "SMOKE ALARM AT NIGHT? NEVER JUST OPEN THE DOOR",
+  "idioma": "en",
+  "estilo": "viva",
+  "subtitulos": "arriba",
+  "portada": {
+    "titular": "Never just open the door"
+  },
+  "voz": {
+    "idioma": "en"
+  },
+  "frases": [
+    {
+      "dice": "The smoke alarm wakes you up. Never just open the door.",
+      "resalta": "never",
+      "gancho": true
+    },
+    {
+      "dice": "Touch it first. The door, and the knob.",
+      "resalta": "touch",
+      "gancho": true
+    },
+    {
+      "dice": "If it's hot, the fire is right behind it. Waiting.",
+      "resalta": "behind",
+      "gancho": true
+    },
+    {
+      "dice": "And fire is fast. In thirty seconds, a tiny flame can turn into a big one.",
+      "resalta": "thirty"
+    },
+    {
+      "dice": "But the flames aren't the worst part. The smoke is.",
+      "resalta": "smoke"
+    },
+    {
+      "dice": "It's black. It's poison. And it makes you sleepy.",
+      "resalta": "sleepy"
+    },
+    {
+      "dice": "So if the door is cold, open it slowly. And get down on the floor.",
+      "resalta": "slowly"
+    },
+    {
+      "dice": "Up at your eyes, the air can hit six hundred degrees. Down here, one hundred.",
+      "resalta": "six"
+    },
+    {
+      "dice": "So you crawl. Under the smoke. All the way out.",
+      "resalta": "crawl"
+    },
+    {
+      "dice": "Now, if the door is hot, leave it closed. Take your second way out.",
+      "resalta": "closed"
+    },
+    {
+      "dice": "No second way out? Then block the smoke. Clothes under the door.",
+      "resalta": "clothes"
+    },
+    {
+      "dice": "Call for help. And wave a light at the window.",
+      "resalta": "wave"
+    },
+    {
+      "dice": "And the cat? Don't go back for it. Tell the firefighters.",
+      "resalta": "cat"
+    },
+    {
+      "dice": "Touch. Crawl. Close. Wave.",
+      "resalta": "touch"
+    },
+    {
+      "dice": "And tonight, sleep with your bedroom door closed. That's the free trick.",
+      "resalta": "tonight"
+    },
+    {
+      "dice": "Send this to whoever took the batteries out of the smoke alarm.",
+      "resalta": "batteries"
+    }
+  ]
+}

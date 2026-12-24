@@ -1,0 +1,80 @@
+{
+  "titulo": "Why do they text back the second you stop caring?",
+  "idioma": "en",
+  "estilo": "viva",
+  "subtitulos": "arriba",
+  "portada": {
+    "titular": "Why they text back"
+  },
+  "voz": {
+    "idioma": "en"
+  },
+  "frases": [
+    {
+      "dice": "Why do they text back the second you stop caring?",
+      "resalta": "second",
+      "gancho": true
+    },
+    {
+      "dice": "It's not magic. And it's not your new haircut.",
+      "resalta": "haircut",
+      "gancho": true
+    },
+    {
+      "dice": "One. When you answer in two seconds, they're sure of you.",
+      "resalta": "sure"
+    },
+    {
+      "dice": "And nobody thinks about what they're sure of. Nobody misses their fridge.",
+      "resalta": "fridge"
+    },
+    {
+      "dice": "In one experiment, women read what some guys thought of them. This one likes you a lot. This one, so-so.",
+      "resalta": "experiment"
+    },
+    {
+      "dice": "And this one? We're not telling you.",
+      "resalta": "telling"
+    },
+    {
+      "dice": "Guess who they couldn't stop thinking about.",
+      "resalta": "guess"
+    },
+    {
+      "dice": "Two. Cookies.",
+      "resalta": "cookies"
+    },
+    {
+      "dice": "Scientists gave people ten cookies. Then they took eight away.",
+      "resalta": "eight"
+    },
+    {
+      "dice": "Same cookies. But now they looked like the best cookies in the world.",
+      "resalta": "best"
+    },
+    {
+      "dice": "You were ten cookies. Good morning. Good night. Did you eat?",
+      "resalta": "ten"
+    },
+    {
+      "dice": "Then one day, silence. And their phone feels too quiet.",
+      "resalta": "quiet"
+    },
+    {
+      "dice": "So here it comes. Hey, stranger.",
+      "resalta": "stranger"
+    },
+    {
+      "dice": "But here's the part nobody tells you. They didn't miss you. They missed the cookies.",
+      "resalta": "missed"
+    },
+    {
+      "dice": "Somebody who really likes you doesn't need an empty jar.",
+      "resalta": "empty"
+    },
+    {
+      "dice": "Send this to the friend who just got a, hey, stranger. Before they answer.",
+      "resalta": "before"
+    }
+  ]
+}

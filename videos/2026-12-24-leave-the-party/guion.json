@@ -1,0 +1,80 @@
+{
+  "titulo": "How to leave a party without saying goodbye",
+  "idioma": "en",
+  "estilo": "viva",
+  "subtitulos": "arriba",
+  "portada": {
+    "titular": "Leave without goodbye"
+  },
+  "voz": {
+    "idioma": "en"
+  },
+  "frases": [
+    {
+      "dice": "How to leave a party without saying goodbye to anyone.",
+      "resalta": "without",
+      "gancho": true
+    },
+    {
+      "dice": "Do this wrong, and you're there until four in the morning.",
+      "resalta": "four",
+      "gancho": true
+    },
+    {
+      "dice": "Step one. The coat. Never leave it on the bed with the others. Hide it by the door.",
+      "resalta": "coat"
+    },
+    {
+      "dice": "Step two. The glass. Walk around with an empty glass. Nobody stops a person who needs water.",
+      "resalta": "glass"
+    },
+    {
+      "dice": "Step three. The bathroom. Say you're going to the bathroom.",
+      "resalta": "bathroom"
+    },
+    {
+      "dice": "Nobody asks how long. And nobody wants to know.",
+      "resalta": "nobody"
+    },
+    {
+      "dice": "Step four. The dog. Say goodbye to the dog. He can keep a secret.",
+      "resalta": "dog"
+    },
+    {
+      "dice": "Now walk. Don't run. Running looks like escaping.",
+      "resalta": "walk"
+    },
+    {
+      "dice": "Door. Elevator. Street. Freedom.",
+      "resalta": "freedom"
+    },
+    {
+      "dice": "And everything was going perfectly until you looked at your hand.",
+      "resalta": "hand"
+    },
+    {
+      "dice": "You still have the glass. And your keys are where the glass was.",
+      "resalta": "keys"
+    },
+    {
+      "dice": "So you ring the bell. The music stops.",
+      "resalta": "bell"
+    },
+    {
+      "dice": "And everybody yells, you came back!",
+      "resalta": "back"
+    },
+    {
+      "dice": "Now you have to say goodbye to all of them. One by one. With hugs.",
+      "resalta": "hugs"
+    },
+    {
+      "dice": "It's four in the morning. Only the dog knows the truth.",
+      "resalta": "truth"
+    },
+    {
+      "dice": "Send this to the friend who says, I'm just going to the bathroom.",
+      "resalta": "friend"
+    }
+  ]
+}

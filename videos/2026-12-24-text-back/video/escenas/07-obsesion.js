@@ -1,0 +1,16 @@
+// «Guess who they couldn’t stop thinking about.» Lola en la ducha, en clase, en el dentista: tres planos seguidos con el mismo interrogante flotando encima de la cabeza, cada vez más grande.
+import * as p from "#pincel";
+import { estilo as e } from "#estilo";
+import { voz } from "#voz";
+import { LOLA, NORA, gente, sala, sombra, texto } from "../comun.js";
+const f = voz.frase(7);
+export const empieza = "guess@7", CLASE = f.en("couldn't"), DENTISTA = f.en("thinking");
+export function pinta(c, t) {
+  const n = t < CLASE ? 0 : t < DENTISTA ? 1 : 2, T = [f.desde, CLASE, DENTISTA][n], u = t - T, w = Math.sin(t * 8), k = p.rebota(p.rango(u, 0, 0.18));
+  p.pantalla(c, { x: 540, y: 1120, zoom: 1.03 + 0.12 * u }, () => {
+    if (n === 0) { c.fillStyle = "#9fdcf2"; c.fillRect(-900, -900, 2900, 3700); c.strokeStyle = "#8accE6"; c.lineWidth = 8; for (let i = 0; i < 16; i++) { c.beginPath(); c.moveTo(-300 + i * 120, -100); c.lineTo(-300 + i * 120, 2400); c.moveTo(-300, i * 160); c.lineTo(1400, i * 160); c.stroke(); } e.objeto(c, (c) => { e.caja(c, 760, 560, 36, 420, 14, "#c5cbdd"); e.caja(c, 560, 560, 236, 36, 14, "#c5cbdd"); e.pieza(c, (g) => p.poligonoRedondo(g, [[500, 660], [640, 660], [600, 596], [540, 596]], 10), "#c5cbdd"); }); c.strokeStyle = "#e6faff"; c.lineWidth = 9; c.lineCap = "round"; for (let i = 0; i < 18; i++) { const q = (t * 2.4 + i / 18) % 1, X = 430 + ((i * 97) % 290); c.beginPath(); c.moveTo(X, 690 + 700 * q); c.lineTo(X, 740 + 700 * q); c.stroke(); } gente(c, { ...LOLA, ropa: "#ffffff", franja: "#ffd0dc" }, { x: 540, suelo: 2020, alto: 980, pose: "quieto", cara: "listo", miraY: -1, giro: 0.06 * w, t, manoI: [410, 1340 + 20 * w], manoD: [670, 1340 - 20 * w] }); c.fillStyle = "#fff"; for (let i = 0; i < 14; i++) { p.circulo(c, 200 + i * 54, 1990 + 20 * Math.sin(i * 2 + t * 2), 62); c.fill(); } }
+    if (n === 1) { sala(c, t, { pared: "#2f7a62", raya: "#2b7059", suelo: "#c98a52", y: 1700 }); texto(c, 560, 830, "2 + 2 = ?", 150, { color: "#e6fff2" }); sombra(c, 540, 1950, 300); gente(c, LOLA, { x: 540, suelo: 2100, alto: 980, pose: "quieto", cara: "duda", miraY: -1, giro: 0.05 * w, t, manoD: [690, 1540] }); e.objeto(c, (c) => { e.caja(c, 160, 1700, 760, 70, 18, "#e8b56b"); e.caja(c, 200, 1768, 680, 400, 10, "#c98a3c"); c.save(); c.translate(420, 1660); c.rotate(-0.06); e.caja(c, -120, -40, 240, 70, 8, "#fff"); c.restore(); }); }
+    if (n === 2) { sala(c, t, { pared: "#dff6f0", raya: "#d0efe6", suelo: "#8fc9bb", y: 1700 }); e.objeto(c, (c) => { e.caja(c, 300, 1240, 520, 640, 90, "#4cc9f0"); e.caja(c, 180, 1840, 760, 70, 30, "#c5cbdd"); }); gente(c, LOLA, { x: 540, suelo: 2090, alto: 960, pose: "quieto", cara: "grito", miraY: -1, giro: 0.05 * w, t }); sombra(c, 930, 1956, 130); const r = gente(c, { ...NORA, ropa: "#ffffff", franja: "#4cc9f0" }, { x: 930, suelo: 1950, alto: 820, pose: "quieto", cara: "duda", mira: -1, t, giro: 0.03 * w, manoI: [740, 1420 + 10 * w] }); e.objeto(c, (c) => { const [X, Y] = r.manoI; c.save(); c.translate(X, Y); c.rotate(-1.1); e.caja(c, -10, -130, 20, 140, 8, "#c5cbdd"); e.bola(c, 0, -140, 28, "#eaf7ff", { grosor: 7 }); c.restore(); }); }
+    texto(c, 540 + 30 * w, 900 - n * 10, "?", 250 + n * 60 + 20 * w, { color: "#ffe27a", contorno: "#1f1b3d", k, ang: 0.12 * w });
+  });
+}
