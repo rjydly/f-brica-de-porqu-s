@@ -85,7 +85,7 @@ function tarjetaLogistics(c, x, y, w, h, u) {
     // Banda verde a la izquierda
     e.caja(g, -w / 2, -h / 2, w * 0.14, h, 12, "#1f7a4c", { plano: true, grosor: 6 });
     // Pequeño icono de caja dorada
-    e.caja(g, -w / 2 + w * 0.22, -h * 0.24, 34, 30, 5, "#ffc93c", { plano: true, grosor: 4 });
+    e.caja(g, -w / 2 + w * 0.22, -h * 0.36, 34, 30, 5, "#ffc93c", { plano: true, grosor: 4 });
     // Líneas decorativas limpias (sin inventar palabras)
     g.fillStyle = "#c9d4e5";
     p.rectRedondo(g, -w / 2 + w * 0.39, -h * 0.18, w * 0.48, 10, 5);
@@ -231,7 +231,7 @@ export function pinta(c, t) {
     }
 
     // Teo: a la izquierda preguntando; cuando se abre el mapa, se aparta para dejarlo entero
-    const teoX = 260 - 295 * enMapa;
+    const teoX = 225 - 260 * enMapa;
     sombra(c, teoX, 1665, 170);
     e.objeto(c, (g) => {
       p.persona(g, e, {
@@ -246,6 +246,7 @@ export function pinta(c, t) {
         habla: t > F3.en("ask") && t < F3.hasta,
         t,
         manoI: [teoX - 155, 1295],
+        ...(enMapa < 0.3 && t > F3.en("ask") && t < FREEZE + 0.2 ? { manoD: [teoX + 330, 1250] } : {}),
         delante: (gg, r) => vasoBar(gg, r.manoI[0], r.manoI[1] - 48, 92, { color: "#e85c4a" }),
       });
     });
@@ -260,10 +261,10 @@ export function pinta(c, t) {
 
     const manoI = enMapa > 0.08
       ? [p.mezcla(665, samX - 225, brazoTapa), p.mezcla(1270, 1185 + 10 * Math.sin(t * 14), brazoTapa)]
-      : [665, congelado ? 1235 : 1265 + 8 * Math.sin(t * 2)];
+      : (tarjetaU > 0.02 ? [586, 1378] : [665, congelado ? 1235 : 1265 + 8 * Math.sin(t * 2)]);
     const manoD = enMapa > 0.08
       ? [p.mezcla(845, samX + 225, brazoTapa), p.mezcla(1310, 1185 - 10 * Math.sin(t * 14), brazoTapa)]
-      : (tarjetaU > 0.02 ? [845, 1295] : undefined);
+      : (tarjetaU > 0.02 ? [930, 1362] : undefined);
 
     e.objeto(c, (g) => {
       p.persona(g, e, {
@@ -282,11 +283,12 @@ export function pinta(c, t) {
         ...(manoD ? { manoD } : {}),
         delante: (gg, r) => {
           corbata(gg, r);
-          if (enMapa < 0.15) vasoBar(gg, r.manoI[0] - 8, r.manoI[1] - 42, 88, { ang: congelado ? 0.18 : 0.04 });
-          if (tarjetaU > 0.01) tarjetaLogistics(gg, 758, 1295, 290, 166, tarjetaU);
+          if (enMapa < 0.15 && t < 9.3) vasoBar(gg, r.manoI[0] - 8, r.manoI[1] - 42, 88, { ang: congelado ? 0.18 : 0.04 });
         },
       });
     });
+    // La tarjeta, delante de los brazos: los dedos asoman por los lados y la palabra se lee entera
+    if (tarjetaU > 0.01) tarjetaLogistics(c, 758, 1300, 366, 208, tarjetaU);
   });
 
   // Placa «SIGN 1» en frase 3

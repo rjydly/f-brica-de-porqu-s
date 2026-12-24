@@ -108,8 +108,8 @@ export function pinta(c, t) {
     c.fill();
 
     // Teo de rodillas en la nieve, tiznado, ofreciendo el peor regalo envuelto de la historia
-    const giftX = 435 + 32 * ofreceU;
-    const giftY = 1320 + 6 * Math.sin(t * 5) * (1 - p.rango(t, 54.4, 54.9));
+    const giftX = 440 + 50 * ofreceU;
+    const giftY = 1405 + 6 * Math.sin(t * 5) * (1 - p.rango(t, 54.4, 54.9));
     sombra(c, 295, 1645, 175);
     e.objeto(c, (g) => {
       p.persona(g, e, {
@@ -123,15 +123,15 @@ export function pinta(c, t) {
         miraY: 0.08,
         sudor: true,
         t,
-        manoI: [giftX - 58, giftY + 28],
-        manoD: [giftX + 42, giftY + 28],
+        manoI: [giftX - 62, giftY + 74],
+        manoD: [giftX + 48, giftY + 80],
         delante: (gg, r) => {
           pijamaDetalle(gg, r);
           tizne(gg, r, 1);
-          regaloFeo(gg, giftX, giftY, 198, 152, { ang: 0.08 + 0.02 * Math.sin(t * 4) });
         },
       });
     });
+    regaloFeo(c, giftX, giftY, 198, 152, { ang: 0.08 + 0.02 * Math.sin(t * 4) });
     // Sam en la nieve con su gorro verde: mira el desastre, suspira y tacha un renglón
     sombra(c, 785, 1630, 130);
     const notaLift = p.llega(p.rango(t, SUSPIRO - 0.12, TACHA - 0.06));
