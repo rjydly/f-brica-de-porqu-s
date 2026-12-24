@@ -156,12 +156,33 @@ e.objeto(c, (c) => p.persona(c, e, { x: 300, suelo: 1600, alto: 1000, quien: "no
 - **Grande:** de 900 a 1100 de alto si se ve entera; 1600 o más en primer plano, con los pies fuera de la pantalla. La
   cabeza ocupa casi la mitad del cuerpo: déjala por debajo de los subtítulos.
 - **Coger algo:** `manoD: [x, y]` lleva la mano a su sitio y `delante: (c, r) => ...` dibuja la cosa en `r.manoD`, bajo los
-  dedos. Si la mano no llega, acerca a la persona: el brazo no se estira.
+  dedos.
 - **De una postura a otra,** `pose: ["quieto", "corre", u]`, con u de 0 a 1 en unas décimas: nunca de golpe, salvo en un golpe.
+  La mano hace un arco por fuera, como un brazo de verdad.
 - **Gente al fondo** con `p.multitud` cuando el sitio la tendría (la calle, la clase, el metro, una fiesta): miran, se asustan
   o se ríen de lo que le pasa al protagonista. Más pequeña que él y sin taparlo.
 - **El móvil** con `p.movil` y `p.globo`, grande, cuando se habla de mensajes, contactos o de mandar algo.
+- **Los brazos:** lo de abajo.
 - **Un sitio de verdad detrás** y su sombra en el suelo. Quien vuelve a salir lleva la misma ropa.
+
+### Los brazos
+
+El motor (`pinceles/brazo.js`) no deja dibujar un brazo imposible: si una escena pide uno, pone el más parecido que se puede hacer.
+Para que quede donde quieres, pide lo que un brazo hace. Se mide desde el hombro, que está a 0,51 · alto del suelo y a 0,10 · alto
+del centro, hacia su lado:
+
+| | Lo que puede |
+|---|---|
+| Hasta dónde llega la mano | a 0,28 · alto del hombro. Si la cosa está más lejos, acerca a la persona: el brazo no se estira |
+| El codo | se dobla de 23° a 140°, y nunca al revés. No se elige: cae hacia fuera con el brazo colgando, hacia abajo con la mano a un lado y hacia fuera con la mano arriba |
+| De frente | el codo no cruza el pecho, y la mano llega como mucho al otro hombro |
+| De perfil (`corre`, `camina`, `empuja`) | el hombro va de 65° hacia atrás a 175° por delante, y el codo solo se dobla hacia delante |
+| Al señalar (`senala`) | casi recto, con el codo a 60° como mucho, y sin pasar por delante de la cara. Lo señalado, a 0,24 · alto del hombro o más lejos: si está más cerca, separa a la persona |
+| De un sitio a otro | en 0,25 s como mínimo. Si la escena cambia de `pose` o de `manoD` de golpe, el motor reparte el salto |
+
+- Una mano quieta se queda quieta. Que tiemble o golpee, con menos de 0,05 · alto de recorrido y no más de tres veces por segundo.
+- Lo que lleva en la mano se dibuja en `delante`, en `r.manoD`, y nunca en unas coordenadas aparte: así va siempre con ella.
+- Cada mano, en su lado: `manoI` a la izquierda de la pantalla y `manoD` a la derecha. Cruzadas, solo en `boca`, `cuello`, `piensa` o `tiembla`.
 
 Cuando el tema es una persona famosa, una marca o un sitio real, una foto real (con su licencia, apuntada en `notas.md`)
 puesta en la escena es mejor que un muñeco: `const f = await p.imagen("ruta.jpg")` arriba y `p.foto(c, f, ...)`

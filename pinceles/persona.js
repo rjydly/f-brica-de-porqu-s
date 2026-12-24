@@ -8,10 +8,13 @@
 //   cara       una de p.CARAS     mira: de -1 (izquierda) a 1 (derecha), hacia dónde mira y camina; miraY: de -1 (arriba) a 1 (abajo)
 //   t          el segundo: respira, parpadea, corre o tiembla solo       ritmo: 1 normal, 2 el doble de rápido
 //   habla: true mueve la boca · sudor: true · tinte: ["#6fa8ff", 0.4] tiñe la piel (frío, rojo, humo) · giro: gira el cuerpo entero, en radianes
-//   manoI, manoD: [x, y] de la pantalla   lleva esa mano ahí (la I es la de la izquierda de la pantalla), si el brazo llega (0,28 · alto desde el hombro)
+//   manoI, manoD: [x, y] de la pantalla   lleva esa mano ahí (la I es la de la izquierda de la pantalla). El brazo solo hace lo que
+//              haría uno de verdad (brazo.js): llega a 0,28 · alto del hombro y el codo cae solo a su sitio. Si está más lejos, la mano se
+//              queda donde puede: acerca a la persona. Con «senala» el brazo va estirado: separa a la persona, de 0,24 a 0,28 · alto
 //   delante: (c, r) => {}   dibuja lo que sujeta, por encima del cuerpo y por debajo de sus dedos: en r.manoD o r.manoI
-// Devuelve { cabeza, boca, pecho, manoI, manoD, pieI, pieD, radio } en la pantalla: para pegarle cosas (radio: el de la cabeza).
+// Devuelve { cabeza, boca, pecho, manoI, manoD, codoI, codoD, hombroI, hombroD, pieI, pieD, radio } en la pantalla: para pegarle cosas (radio: el de la cabeza).
 // Va dentro de e.objeto. Varias personas: de lejos (suelo más arriba, más pequeñas) a cerca.
+import { LIMITES, arco, codoDe, enArco, ladoLibre, limita, memoria, porAngulos, quienEs, sinSaltos } from "./brazo.js";
 import { luminancia, mezclaColor, oscurece } from "./color.js";
 import { rectRedondo, circulo, ovalo, gota } from "./formas.js";
 
@@ -28,20 +31,20 @@ export const GENTE = {
 };
 
 // Medidas de un cuerpo de 1000 de alto, con el suelo en 0 y hacia arriba en negativo.
-const M = { cadera: 300, hombro: 535, cabeza: 765, rx: 190, ry: 198, ancho: 118, brazo: 146, pierna: 135, gb: 60, gp: 82 };
+const M = { cadera: 300, hombro: 535, cabeza: 765, rx: 190, ry: 198, ancho: 118, brazo: LIMITES.largo, pierna: 135, gb: 60, gp: 82 };
 const S = Math.sin, C = Math.cos, TAU = Math.PI * 2;
 
 // Cada pose: manos y pies respecto a su sitio (los hombros y el suelo). cx, cy mueven la cadera; ladea, el tronco; cab, la cabeza.
 const base = (f) => ({ cx: 0, cy: 7 * S(f * 2.2), ladea: 0, cab: 0.02 * S(f * 1.3), giro: 0, sube: 0, manoI: [-62, 252 + 5 * S(f * 2.2)], manoD: [62, 252 + 5 * S(f * 2.2)], pieI: [-66, 0], pieD: [66, 0], codo: 1, perfil: 0 });
 export const POSES = {
   quieto: (f) => base(f),
-  camina: (f, m) => { const w = f * 6.5, z = (k) => [S(w + k) * 105 * m, -Math.max(0, C(w + k)) * 55]; return { ...base(f), cy: -10 * Math.abs(C(w)), ladea: 0.04 * m, manoI: [-20 - S(w) * 125 * m, 235], manoD: [20 + S(w) * 125 * m, 235], pieI: z(0), pieD: z(Math.PI), perfil: 0.7 }; },
-  corre: (f, m) => { const w = f * 12.5, z = (k) => [(S(w + k) * 175 - 10) * m, -Math.max(0, C(w + k)) * 135]; return { ...base(f), cy: -26 * Math.abs(C(w)), ladea: 0.17 * m, cab: 0.05 * m, manoI: [(60 - S(w) * 170) * m, 75 - S(w) * 50], manoD: [(60 + S(w) * 170) * m, 75 + S(w) * 50], pieI: z(0), pieD: z(Math.PI), codo: -m, perfil: 1 }; },
+  camina: (f, m) => { const w = f * 6.5, z = (k) => [S(w + k) * 105 * m, -Math.max(0, C(w + k)) * 55]; return { ...base(f), cy: -10 * Math.abs(C(w)), ladea: 0.04 * m, manoI: porAngulos(-4 - 26 * S(w), 32 - 8 * S(w), m), manoD: porAngulos(-4 + 26 * S(w), 32 + 8 * S(w), m), pieI: z(0), pieD: z(Math.PI), perfil: 0.7 }; },
+  corre: (f, m) => { const w = f * 12.5, z = (k) => [(S(w + k) * 175 - 10) * m, -Math.max(0, C(w + k)) * 135]; return { ...base(f), cy: -26 * Math.abs(C(w)), ladea: 0.17 * m, cab: 0.05 * m, manoI: porAngulos(-8 - 48 * S(w), 98 - 12 * S(w), m), manoD: porAngulos(-8 + 48 * S(w), 98 + 12 * S(w), m), pieI: z(0), pieD: z(Math.PI), perfil: 1 }; },
   agachado: (f, m) => ({ ...base(f), cy: 165, ladea: 0.16 * m, manoI: [-15, 190], manoD: [55, 190], pieI: [-105, 0], pieD: [105, 0] }),
   cubierto: (f) => ({ ...base(f), cy: 178 + 3 * S(f * 21), ladea: 0, cab: 0.03 * S(f * 23), manoI: [10, -272], manoD: [-10, -272], pieI: [-115, 0], pieD: [115, 0], codo: -1, encima: true, hunde: 128 }), // de rodillas, con las manos sobre la cabeza
   sentado: (f) => ({ ...base(f), cy: 232 + 3 * S(f * 2.2), manoI: [-6, 255], manoD: [6, 255], pieI: [-92, 0], pieD: [92, 0], rodillas: true }),
   tumbado: (f, m) => ({ ...base(f), giro: (-Math.PI / 2) * m, manoI: [-60, 200], manoD: [60, 200], pieI: [-60, 0], pieD: [60, 0] }),
-  senala: (f, m) => ({ ...base(f), cab: 0.05 * m, ...(m >= 0 ? { manoD: [262, 5 + 6 * S(f * 3)] } : { manoI: [-262, 5 + 6 * S(f * 3)] }) }),
+  senala: (f, m) => ({ ...base(f), cab: 0.05 * m, ...(m >= 0 ? { manoD: [268, -8 + 6 * S(f * 3)], codoD: -1, senalaD: true } : { manoI: [-268, -8 + 6 * S(f * 3)], codoI: -1, senalaI: true }) }),
   arriba: (f) => ({ ...base(f), manoI: [-150, -242 + 10 * S(f * 9)], manoD: [150, -242 - 10 * S(f * 9)], codo: -1 }),
   saluda: (f) => ({ ...base(f), manoD: [178 + 38 * S(f * 9), -215], codo: 1, codoD: -1 }),
   cuello: (f) => ({ ...base(f), cy: 14 + 5 * S(f * 14), ladea: 0.05 * S(f * 3), cab: 0.05 * S(f * 11), manoI: [72, 6], manoD: [-72, 6], codo: 1, encima: true }), // se lleva las manos a la garganta
@@ -50,7 +53,7 @@ export const POSES = {
   piensa: (f) => ({ ...base(f), cab: 0.07, manoI: [90, 95], manoD: [-62, -48], encima: true }),
   jarras: (f) => ({ ...base(f), manoI: [8, 175], manoD: [-8, 175], abre: 1 }),
   tiembla: (f) => ({ ...base(f), cx: 5 * S(f * 47), cy: 12, cab: 0.03 * S(f * 41), manoI: [150, 85], manoD: [-150, 110], pieI: [-48, 0], pieD: [48, 0], encima: true }), // abrazado a sí mismo
-  empuja: (f, m) => ({ ...base(f), cx: -40 * m, cy: 35, ladea: 0.24 * m, manoI: [(m > 0 ? 255 : -190), 0], manoD: [(m > 0 ? 190 : -255), 20], pieI: [-120 * m - 20, 0], pieD: [60 * m + 20, 0], perfil: 0.7 }),
+  empuja: (f, m) => ({ ...base(f), cx: -40 * m, cy: 35, ladea: 0.24 * m, manoI: porAngulos(66, 34, m), manoD: porAngulos(54, 46, m), pieI: [-120 * m - 20, 0], pieD: [60 * m + 20, 0], perfil: 0.7 }),
   salta: (f) => ({ ...base(f), sube: 120, manoI: [-165, -150], manoD: [165, -150], pieI: [-120, -40], pieD: [120, -70], codo: -1 }),
   cae: (f) => ({ ...base(f), sube: 60, giro: 0.25 * S(f * 3), manoI: [-190, -120 + 45 * S(f * 17)], manoD: [190, -120 - 45 * S(f * 17)], pieI: [-120 + 25 * S(f * 13), -70], pieD: [120, -40 + 25 * S(f * 15)], codo: -1 }),
   nada: (f) => ({ ...base(f), cy: 8 * S(f * 3), manoI: [-215, -40 + 55 * S(f * 6)], manoD: [215, -40 - 55 * S(f * 6)], pieI: [-60 + 35 * S(f * 7), -20], pieD: [60 + 35 * S(f * 7), -20], codo: -1 }),
@@ -77,10 +80,15 @@ const mez = (a, b, u) => a + (b - a) * u, par = (a, b, u) => [mez(a[0], b[0], u)
 function junta(a, b, u) {
   const f = { ...(u < 0.5 ? a : b) };
   for (const k of ["cx", "cy", "ladea", "cab", "giro", "sube", "perfil"]) f[k] = mez(a[k], b[k], u);
-  for (const k of ["manoI", "manoD", "pieI", "pieD"]) f[k] = par(a[k], b[k], u);
+  for (const k of ["pieI", "pieD"]) f[k] = par(a[k], b[k], u);
+  for (const [k, m] of [["I", -1], ["D", 1]]) {
+    const z = arco([m * a[`mano${k}`][0], a[`mano${k}`][1]], [m * b[`mano${k}`][0], b[`mano${k}`][1]], u);
+    f[`mano${k}`] = [m * z[0], z[1]];
+    f[`codo${k}`] = mez(a[`codo${k}`] ?? a.codo, b[`codo${k}`] ?? b.codo, u);
+  }
   return f;
 }
-// El codo o la rodilla entre dos puntos, con los dos huesos de largo l. lado: hacia dónde se dobla. Devuelve [medio, fin].
+// La rodilla entre dos puntos, con los dos huesos de largo l. lado: hacia dónde se dobla. Devuelve [medio, fin].
 function dobla([x0, y0], [x1, y1], l, lado) {
   let dx = x1 - x0, dy = y1 - y0, d = Math.hypot(dx, dy) || 1;
   const tope = 1.96 * l;
@@ -100,6 +108,10 @@ export function persona(c, e, { x = 540, suelo = 1400, alto = 800, quien = "nora
   const s = alto / 1000, tinta = e.color.contorno || e.color.oscuro, g = Math.max(3.2 / s, 9);
   let piel = PIEL[q.piel] || q.piel; if (tinte) piel = mezclaColor(piel, tinte[0], tinte[1]);
   const pielS = oscurece(piel, 0.13), pelo = q.colorPelo, ropa = q.ropa;
+  // si la escena cambia de postura de golpe, el cuerpo tarda un instante en llegar (brazo.js)
+  const yo = quienEs(q), CUERPO = ["cx", "cy", "sube", "ladea", "cab", "giro", "perfil"];
+  const cu = sinSaltos(yo && `${yo}|cuerpo`, [...CUERPO.map((k) => P[k]), ...P.pieI, ...P.pieD], [30, 30, 40, 0.12, 0.12, 0.2, 0.3, 55, 55, 55, 55], 60 * Math.max(1, ritmo));
+  CUERPO.forEach((k, i) => { P[k] = cu[i]; }); P.pieI = cu.slice(7, 9); P.pieD = cu.slice(9, 11);
   const total = P.giro + giro, tumba = Math.abs(S(P.giro));
   c.save();
   c.translate(x, suelo); c.scale(s, s);
@@ -121,9 +133,17 @@ export function persona(c, e, { x = 540, suelo = 1400, alto = 800, quien = "nora
   const gira = ([dx, dy], a) => [cad[0] + dx * C(a) - dy * S(a), cad[1] + dx * S(a) + dy * C(a)];
   const estrecha = 1 - 0.3 * P.perfil, homI = gira([-(M.ancho - 14) * estrecha, -tron + 28], P.ladea), homD = gira([(M.ancho - 14) * estrecha, -tron + 28], P.ladea);
   const cuello = gira([0, -tron], P.ladea), cen = gira([0, -tron - (M.cabeza - M.hombro) + (P.hunde || 0)], P.ladea * 0.6);
-  const dI = manoI ? aCuerpo(manoI) : [homI[0] + P.manoI[0], homI[1] + P.manoI[1]], dD = manoD ? aCuerpo(manoD) : [homD[0] + P.manoD[0], homD[1] + P.manoD[1]];
-  const cuelga = (h, m, si, l) => (si ? (m[0] > h[0] ? 1 : -1) : l); // con la mano en un sitio, el codo cae hacia abajo
-  const [coI, maI] = dobla(homI, dI, M.brazo, cuelga(homI, dI, manoI, P.codo)), [coD, maD] = dobla(homD, dD, M.brazo, cuelga(homD, dD, manoD, -(P.codoD ?? P.codo)));
+  // cada brazo, medido desde su hombro y hacia fuera del cuerpo: la mano que se pide, la que puede ser y el codo que le toca
+  const deLado = Math.max(0, Math.min(1, (P.perfil - 0.2) / 0.4)), frente = mira < 0 ? -1 : 1;
+  const pideBrazo = (l, ho, mano) => {
+    const sg = l === "I" ? -1 : 1, m = mano ? aCuerpo(mano) : [ho[0] + P[`mano${l}`][0], ho[1] + P[`mano${l}`][1]], pide = [sg * (m[0] - ho[0]), m[1] - ho[1]];
+    const op = { perfil: deLado, f: sg * frente }, lado = mez(mano ? ladoLibre(pide) : P[`codo${l}`] ?? P.codo, -sg * frente, deLado);
+    const puede = limita(pide, lado, { ...op, senala: !!P[`senala${l}`] });
+    if (mano && memoria.quejas) { const falta = Math.hypot(puede[0] - pide[0], puede[1] - pide[1]); if (falta > 60) memoria.quejas({ mano: l, falta: falta * s, cerca: Math.hypot(...pide) < Math.hypot(...puede) }); }
+    const [u, v, z] = sinSaltos(yo && `${yo}|${l}`, [...puede, lado], [45, 45, 0.5], 60 * Math.max(1, ritmo), enArco);
+    return codoDe([u, v], z, op).map(([a, b]) => [ho[0] + sg * a, ho[1] + b]);
+  };
+  const [coI, maI] = pideBrazo("I", homI, manoI), [coD, maD] = pideBrazo("D", homD, manoD);
   const pi = [P.pieI[0], P.pieI[1] - 26], pd = [P.pieD[0], P.pieD[1] - 26];
   const caI = [cad[0] - 54 * estrecha, cad[1] - 10], caD = [cad[0] + 54 * estrecha, cad[1] - 10], ml = P.perfil > 0.5 ? (mira < 0 ? 1 : -1) : 0;
   const [roI, toI] = P.rodillas ? [[-128, -188], pi] : dobla(caI, pi, M.pierna, ml || 1), [roD, toD] = P.rodillas ? [[128, -188], pd] : dobla(caD, pd, M.pierna, ml || -1);
@@ -244,7 +264,7 @@ export function persona(c, e, { x = 540, suelo = 1400, alto = 800, quien = "nora
     if (q.gafas) { for (const l of [-1, 1]) { c.lineWidth = 12; c.strokeStyle = tinta; circulo(c, l * 78 + mx, oy, 68); c.stroke(); } raya([[mx - 12, oy - 6], [mx + 12, oy - 6]], 12, tinta); }
     if (sudor) for (const [a, b, r, f] of [[-150, -70, 22, 0], [160, -40, 18, 0.5]]) { const u = (t * 0.8 * ritmo + f) % 1; c.save(); c.globalAlpha *= S(Math.PI * u); rel((h) => gota(h, a, b + u * 110, r), "#8fdcff"); c.restore(); }
   });
-  const pts = { cabeza: aPantalla(cen), boca: aPantalla([cen[0] + mx, cen[1] + 118]), pecho: aPantalla(par(cad, cuello, 0.6)), manoI: aPantalla(maI), manoD: aPantalla(maD), pieI: aPantalla(toI), pieD: aPantalla(toD), radio: rx * s };
+  const pts = { cabeza: aPantalla(cen), boca: aPantalla([cen[0] + mx, cen[1] + 118]), pecho: aPantalla(par(cad, cuello, 0.6)), manoI: aPantalla(maI), manoD: aPantalla(maD), codoI: aPantalla(coI), codoD: aPantalla(coD), hombroI: aPantalla(homI), hombroD: aPantalla(homD), pieI: aPantalla(toI), pieD: aPantalla(toD), radio: rx * s };
   if (delante) { c.restore(); c.save(); delante(c, pts); c.restore(); c.save(); c.setTransform(m0); c.lineJoin = c.lineCap = "round"; }
   pon("I"); pon("D");
   c.restore();
