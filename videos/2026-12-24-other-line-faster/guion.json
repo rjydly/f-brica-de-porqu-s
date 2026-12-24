@@ -4,7 +4,8 @@
   "estilo": "viva",
   "subtitulos": "arriba",
   "portada": {
-    "titular": "The other line"
+    "titular": "The other line",
+    "segundo": 1.9
   },
   "voz": {
     "idioma": "en"

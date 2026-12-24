@@ -4,7 +4,8 @@
   "estilo": "viva",
   "subtitulos": "arriba",
   "portada": {
-    "titular": "\"5 minutes away\""
+    "titular": "\"5 minutes away\"",
+    "segundo": 39.35
   },
   "voz": {
     "idioma": "en"
