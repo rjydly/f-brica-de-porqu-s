@@ -14,6 +14,7 @@ import { huella } from "../nucleo/analisis.mjs";
 import { guarda, lamina, reparte } from "../nucleo/laminas.mjs";
 import { abre, cuando } from "../nucleo/video.mjs";
 import { rellenaVoz, voz } from "../nucleo/voz-viva.js";
+import { memoria } from "../pinceles/brazo.js";
 
 const [dir, que, cuales = ""] = process.argv.slice(2);
 const errores = [], avisos = [];
@@ -85,9 +86,12 @@ for (const s of v.escenas) {
   for (let t = s.empieza + 0.25; t < s.hasta - 0.02; t += 0.25) ts.push(t);
   ts.push(s.hasta - 0.02);
   const inicio = performance.now();
-  let vacios = 0, quietos = 0, antes = null;
+  let vacios = 0, quietos = 0, antes = null, ahora = 0;
+  const lejos = [], cerca = []; // las manos que se piden donde un brazo no llega
+  memoria.quejas = (q) => (q.cerca ? cerca : lejos).push({ ...q, t: ahora });
   try {
     for (const t of ts) {
+      ahora = t;
       const h = huella(v, est, t);
       const media = h.reduce((a, b) => a + b, 0) / h.length, vario = h.reduce((a, b) => a + (Math.abs(b - media) > 14 ? 1 : 0), 0) / h.length;
       if (vario < 0.05) vacios++;
@@ -96,6 +100,7 @@ for (const s of v.escenas) {
     }
   } catch (err) { errores.push({ archivo: `video/escenas/${s.archivo}`, error: explica(err) }); continue; }
   const ms = (performance.now() - inicio) / ts.length;
+  for (const [l, que] of [[lejos, "no llega a donde le pides: acerca a la persona"], [cerca, "señala algo que tiene encima: separa a la persona"]]) if (l.length > 1) { const p = l.reduce((a, b) => (b.falta > a.falta ? b : a)); avisos.push(`${s.id}: a los ${p.t.toFixed(1)} s la mano${p.mano} ${que} unos ${Math.round(p.falta)} px.`); }
   if (ms > 250) avisos.push(`${s.id}: cada fotograma tarda ${Math.round(ms)} ms (máximo 100). Menos e.objeto por partícula: júntalas en uno solo.`);
   if (vacios > ts.length * 0.2) avisos.push(`${s.id}: la pantalla está casi vacía en ${vacios} de ${ts.length} momentos. Más grande y con su sitio dibujado.`);
   if (quietos > ts.length * 0.35) avisos.push(`${s.id}: no se mueve nada en ${quietos} de ${ts.length} momentos. La cosa principal tiene que hacer algo toda la frase.`);

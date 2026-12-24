@@ -10,7 +10,7 @@ const mini = createCanvas(PW, PH), gm = mini.getContext("2d");
 
 // El fotograma t en pequeño y en grises, sin subtítulos.
 export function huella(v, est, t) {
-  gm.drawImage(pinta(v, est, Math.max(0, Math.min(v.dura - 1 / 120, t)), { subtitulos: false }), 0, 0, PW, PH);
+  gm.drawImage(pinta(v, est, Math.max(0, Math.min(v.dura - 1 / 120, t)), { subtitulos: false, memoria: false }), 0, 0, PW, PH);
   const d = gm.getImageData(0, 0, PW, PH).data, out = new Float32Array(PW * PH);
   for (let i = 0; i < out.length; i++) out[i] = 0.3 * d[4 * i] + 0.59 * d[4 * i + 1] + 0.11 * d[4 * i + 2];
   return out;
@@ -60,7 +60,7 @@ export function subtitulosIlegibles(v, est, paso = 0.25) {
   const y0 = v.guion.subtitulos === "abajo" ? ZONA.abajo : ZONA.arriba, malos = [];
   let desde = null;
   for (let t = 0; t < v.dura; t += paso) {
-    pinta(v, est, t, { subtitulos: false });
+    pinta(v, est, t, { subtitulos: false, memoria: false });
     const d = est.c.getImageData(ZONA.izquierda, y0, ZONA.ancho, 170).data;
     let s = 0, n = 0;
     for (let i = 0; i < d.length; i += 20) { s += 0.3 * d[i] + 0.59 * d[i + 1] + 0.11 * d[i + 2]; n++; }

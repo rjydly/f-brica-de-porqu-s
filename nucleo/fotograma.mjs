@@ -5,6 +5,7 @@ import { estilo } from "./estilo-vivo.js";
 import { escenaEn, PASOS } from "./video.mjs";
 import { golpes, pintaSubtitulos } from "./subtitulos.mjs";
 import { suaviza } from "../pinceles/tiempo.js";
+import { abreMemoria, cierraMemoria, faltan } from "../pinceles/brazo.js";
 
 export function prepara(v) {
   const lienzo = createCanvas(W, H), aux = createCanvas(W, H);
@@ -19,20 +20,30 @@ function limpia(c) {
   c.fillStyle = estilo.color?.fondo || "#000"; c.fillRect(0, 0, W, H);
 }
 
-function escena(s, c, t) {
+let borrador = null;
+// memoria: las personas saben de dónde vienen sus manos (pinceles/brazo.js). Si no se viene del fotograma de antes, se dibujan en un
+// lienzo de nada los que faltan. Sin ella va más rápido y basta para ver si algo falla.
+function escena(s, c, t, memoria = true) {
+  if (memoria) for (const x of faltan(s.id, s.empieza, t)) {
+    borrador ??= createCanvas(1, 1).getContext("2d");
+    borrador.save(); abreMemoria(s.id, x);
+    try { s.pinta(borrador, x); } catch { /* si falla, ya lo dirá el suyo */ } finally { cierraMemoria(); borrador.restore(); }
+  }
   limpia(c);
   c.save();
+  if (memoria) abreMemoria(s.id, t);
   try { s.pinta(c, t); }
   catch (err) { err.message = `escena ${s.id}, segundo ${t.toFixed(3)}: ${err.message}`; throw err; }
+  finally { cierraMemoria(); }
   c.restore();
 }
 
-export function pinta(v, est, t, { subtitulos = true } = {}) {
+export function pinta(v, est, t, { subtitulos = true, memoria = true } = {}) {
   const i = escenaEn(v, t), s = v.escenas[i], dura = PASOS[s.paso];
-  escena(s, est.c, t);
+  escena(s, est.c, t, memoria);
   if (dura && i > 0 && t < s.empieza + dura) {
     const u = suaviza((t - s.empieza) / dura), ca = est.aux.getContext("2d");
-    escena(v.escenas[i - 1], ca, t);
+    escena(v.escenas[i - 1], ca, t, memoria);
     est.c.save(); est.c.setTransform(1, 0, 0, 1, 0, 0);
     if (s.paso === "funde") { est.c.globalAlpha = 1 - u; est.c.drawImage(est.aux, 0, 0); }
     else { // barrido: lo de antes se va tapado de izquierda a derecha por lo nuevo
