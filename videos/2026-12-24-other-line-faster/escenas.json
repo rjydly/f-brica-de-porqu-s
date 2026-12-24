@@ -1,0 +1,172 @@
+[
+  {
+    "archivo": "01-colas.js",
+    "empieza": 0,
+    "frases": [
+      1
+    ],
+    "que": "Tres colas: la de arriba y la de abajo pasan a toda velocidad; en la de en medio, a Nora la adelanta un caracol.",
+    "desde": 0,
+    "hasta": 2.626666666666667
+  },
+  {
+    "archivo": "02-camara.js",
+    "empieza": "it's@2",
+    "frases": [
+      2
+    ],
+    "que": "Nora mira a un lado y a otro; la cámara de seguridad gira, la encuentra, hace zoom y le guiña el ojo.",
+    "desde": 2.626666666666667,
+    "hasta": 5.386666666666667
+  },
+  {
+    "archivo": "03-elige.js",
+    "empieza": "there@3",
+    "frases": [
+      3
+    ],
+    "que": "Caen los números 1, 2 y 3; Nora corre a una, a otra... y se tira a la de en medio.",
+    "desde": 5.386666666666667,
+    "hasta": 7.666666666666667
+  },
+  {
+    "archivo": "04-ruleta.js",
+    "empieza": "the@4",
+    "frases": [
+      4
+    ],
+    "que": "Una ruleta de tres: la copa solo está en un trozo; gira, casi, casi... y cae en el caracol.",
+    "desde": 7.666666666666667,
+    "hasta": 10.466666666666667
+  },
+  {
+    "archivo": "05-platano.js",
+    "empieza": "so@5",
+    "frases": [
+      5
+    ],
+    "que": "El abuelo, con un solo plátano, esprinta y rompe la cinta de meta; Nora lo ve pasar con la boca abierta.",
+    "desde": 10.466666666666667,
+    "hasta": 14.366666666666667
+  },
+  {
+    "archivo": "06-gana.js",
+    "empieza": "but@6",
+    "frases": [
+      6
+    ],
+    "que": "Nora pasa por la caja como un cohete, mirando el móvil; le cae la copa en el carro, la aplauden... y ni se entera.",
+    "desde": 14.366666666666667,
+    "hasta": 17.306666666666665
+  },
+  {
+    "archivo": "07-nadie.js",
+    "empieza": "nobody@7",
+    "frases": [
+      7
+    ],
+    "que": "Nora lo cuenta subida a la silla como una final; en la mesa, tres caras de palo y una que cae en el plato.",
+    "desde": 17.306666666666665,
+    "hasta": 21.566666666666666
+  },
+  {
+    "archivo": "08-chicle.js",
+    "empieza": "and@8",
+    "frases": [
+      8
+    ],
+    "que": "Un cerebro con brazos agarra el reloj y lo estira como un chicle.",
+    "desde": 21.566666666666666,
+    "hasta": 23.946666666666665
+  },
+  {
+    "archivo": "09-barras.js",
+    "empieza": "people@9",
+    "frases": [
+      9
+    ],
+    "que": "Dos barras; la de «lo que crees» se dispara y se lleva a Nora hacia arriba.",
+    "desde": 23.946666666666665,
+    "hasta": 27.626666666666665
+  },
+  {
+    "archivo": "10-eterno.js",
+    "empieza": "because@10",
+    "frases": [
+      10
+    ],
+    "que": "El sol y la luna pasan volando por la ventana mientras a Nora le crece una barba blanca hasta el suelo.",
+    "desde": 27.626666666666665,
+    "hasta": 30.726666666666667
+  },
+  {
+    "archivo": "11-ascensor.js",
+    "empieza": "that's@11",
+    "frases": [
+      11
+    ],
+    "que": "Teo posa y se peina en el espejo mientras los pisos pasan volando; se abren las puertas y hay público.",
+    "desde": 30.726666666666667,
+    "hasta": 35.18666666666667
+  },
+  {
+    "archivo": "12-houston.js",
+    "empieza": "in@12",
+    "frases": [
+      12
+    ],
+    "que": "Pasajeros furiosos ante una cinta vacía; la puerta de embarque echa a correr con patas hacia el horizonte.",
+    "desde": 35.18666666666667,
+    "hasta": 40.46666666666667
+  },
+  {
+    "archivo": "13-anda.js",
+    "empieza": "now@13",
+    "frases": [
+      13
+    ],
+    "que": "Todos caminan tan contentos por un pasillo sin fin, y su maleta les alcanza sola; el buzón de quejas se queda vacío.",
+    "desde": 40.46666666666667,
+    "hasta": 43.446666666666665
+  },
+  {
+    "archivo": "14-choco.js",
+    "empieza": "and@14",
+    "frases": [
+      14
+    ],
+    "que": "Una chocolatina baila en el mostrador y le guiña el ojo; Nora se la lleva de un zarpazo y ya tiene la boca llena.",
+    "desde": 43.446666666666665,
+    "hasta": 46.30666666666667
+  },
+  {
+    "archivo": "15-anteojeras.js",
+    "empieza": "so@15",
+    "frases": [
+      15
+    ],
+    "que": "Nora se cala unas anteojeras de caballo y sale al galope detrás de una zanahoria, mientras a los lados bailan las otras colas.",
+    "desde": 46.30666666666667,
+    "hasta": 48.66666666666667
+  },
+  {
+    "archivo": "16-envidia.js",
+    "empieza": "because@16",
+    "frases": [
+      16
+    ],
+    "que": "La cámara vuela de cola en cola: el abuelo mira a Nora con prismáticos, Teo mira al abuelo, Iris mira a Teo... y Nora mira a Iris.",
+    "desde": 48.66666666666667,
+    "hasta": 51.946666666666665
+  },
+  {
+    "archivo": "17-cambia.js",
+    "empieza": "send@17",
+    "frases": [
+      17
+    ],
+    "que": "Teo salta de cola en cola; la que deja sale disparada y la que coge se congela.",
+    "desde": 51.946666666666665,
+    "hasta": 55.44
+  }
+]

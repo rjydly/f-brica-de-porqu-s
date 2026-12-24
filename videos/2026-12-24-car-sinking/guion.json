@@ -4,7 +4,8 @@
   "estilo": "viva",
   "subtitulos": "arriba",
   "portada": {
-    "titular": "Never grab your phone"
+    "titular": "Never grab your phone",
+    "segundo": 24
   },
   "voz": {
     "idioma": "en"

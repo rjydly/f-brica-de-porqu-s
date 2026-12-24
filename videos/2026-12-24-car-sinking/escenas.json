@@ -1,0 +1,145 @@
+[
+  {
+    "archivo": "01-cae.js",
+    "empieza": 0,
+    "frases": [
+      1
+    ],
+    "que": "El coche vuela desde la orilla, cae de morro al lago y empieza a hundirse; el móvil, prohibido.",
+    "desde": 0,
+    "hasta": 2.606666666666667
+  },
+  {
+    "archivo": "02-sube.js",
+    "empieza": "i@2",
+    "frases": [
+      2,
+      3
+    ],
+    "que": "Nora llama; con cada parte del cuerpo el agua da un salto.",
+    "desde": 2.606666666666667,
+    "hasta": 9.166666666666666
+  },
+  {
+    "archivo": "03-puerta.js",
+    "empieza": "so@4",
+    "frases": [
+      4,
+      5
+    ],
+    "que": "Empuja con las manos, con el hombro y con el pie; la cámara sale: cuatro gigantes de agua empujan desde fuera.",
+    "desde": 9.166666666666666,
+    "hasta": 14.706666666666667
+  },
+  {
+    "archivo": "04-flota.js",
+    "empieza": "but@6",
+    "frases": [
+      6
+    ],
+    "que": "Desde fuera: el coche cabecea en la superficie como un corcho y las ventanas se iluminan en verde.",
+    "desde": 14.706666666666667,
+    "hasta": 18.506666666666664
+  },
+  {
+    "archivo": "05-olvida.js",
+    "empieza": "so@7",
+    "frases": [
+      7
+    ],
+    "que": "Nora lanza el móvil por la ventana, un pato lo ve pasar, y caen cuatro casillas vacías.",
+    "desde": 18.506666666666664,
+    "hasta": 21.086666666666666
+  },
+  {
+    "archivo": "06-cinturon.js",
+    "empieza": "seatbelts@8",
+    "frases": [
+      8
+    ],
+    "que": "El cinturón de cerca: el pulgar, el clic, y sale disparado.",
+    "desde": 21.086666666666666,
+    "hasta": 22.726666666666667
+  },
+  {
+    "archivo": "07-ventana.js",
+    "empieza": "windows@9",
+    "frases": [
+      9
+    ],
+    "que": "El cristal baja a toda prisa; Nora tira de la manilla por costumbre y un NO le para la mano.",
+    "desde": 22.726666666666667,
+    "hasta": 24.866666666666664
+  },
+  {
+    "archivo": "08-peque.js",
+    "empieza": "children@10",
+    "frases": [
+      10
+    ],
+    "que": "Leo, atado en su sillita con el agua a la barriga; las correas saltan y sale con su flotador de pato.",
+    "desde": 24.866666666666664,
+    "hasta": 26.186666666666664
+  },
+  {
+    "archivo": "09-fuera.js",
+    "empieza": "and@11",
+    "frases": [
+      11,
+      12
+    ],
+    "que": "Fuera: Leo sale por la ventana al techo, y Nora detrás.",
+    "desde": 26.186666666666664,
+    "hasta": 26.926666666666666
+  },
+  {
+    "archivo": "10-ciencia.js",
+    "empieza": "scientist@12",
+    "frases": [
+      13
+    ],
+    "que": "Una grúa suelta coches con voluntarios que saludan; el científico apunta, y saca un cartel tapado.",
+    "desde": 26.926666666666666,
+    "hasta": 32.64666666666667
+  },
+  {
+    "archivo": "11-regla.js",
+    "empieza": "don't@14",
+    "frases": [
+      14
+    ],
+    "que": "Cuatro golpes: cada palabra cae como un cartel y aplasta un poco más el móvil.",
+    "desde": 32.64666666666667,
+    "hasta": 34.38666666666667
+  },
+  {
+    "archivo": "12-hierba.js",
+    "empieza": "you@15",
+    "frases": [
+      15
+    ],
+    "que": "A salvo en la orilla, con mantas: Leo salta, Nora llama y el coche hace glu, glu.",
+    "desde": 34.38666666666667,
+    "hasta": 35.72666666666667
+  },
+  {
+    "archivo": "13-repaso.js",
+    "empieza": "seatbelts@16",
+    "frases": [
+      16
+    ],
+    "que": "Las cuatro a toda velocidad: cada casilla ocupa la pantalla y se encaja en su sitio.",
+    "desde": 35.72666666666667,
+    "hasta": 38.406666666666666
+  },
+  {
+    "archivo": "14-envia.js",
+    "empieza": "send@17",
+    "frases": [
+      17
+    ],
+    "que": "Teo conduce y Nora, al lado, le mete el vídeo en la cara; él baja y sube la ventanilla, por si acaso.",
+    "desde": 38.406666666666666,
+    "hasta": 41.2
+  }
+]
