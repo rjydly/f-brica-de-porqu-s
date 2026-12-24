@@ -1,0 +1,52 @@
+// Qué día saldrá cada vídeo terminado: los que diga produccio.json («alDia») por red y día, desde mañana. No publica nada.
+// Se calcula cada vez con lo que hay en videos/: si pasa un día sin publicar, todo se corre un día y nunca queda un hueco atrás.
+// En el auto.json de un vídeo: caduca (último día en que tiene sentido: va delante, y si no llega se aparta) y descartado.
+// Sin dependencias, como toca.mjs.
+import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+
+export const INTENTOS = 4; // las veces que se intenta un vídeo que falla
+export const REDES = { youtube: "YouTube", instagram: "Instagram" };
+export const lee = (r, nada) => (existsSync(r) ? JSON.parse(readFileSync(r, "utf8")) : nada);
+export const produccion = (videos) => ({ activa: true, alDia: 2, ...lee(join(videos, "..", "produccio.json"), {}) });
+const suma = (dia, n) => new Date(Date.parse(dia) + n * 864e5).toISOString().slice(0, 10);
+const enBarcelona = (d) => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Madrid", year: "numeric", month: "2-digit", day: "2-digit" }).format(d);
+export const enLetra = (dia) => new Intl.DateTimeFormat("ca-ES", { timeZone: "UTC", weekday: "long", day: "numeric", month: "long" }).format(new Date(dia));
+
+export const todos = (videos) => (existsSync(videos) ? readdirSync(videos).sort().map((nombre) => ({ nombre, estado: lee(join(videos, nombre, "auto.json")) })).filter((x) => x.estado) : []);
+
+// { listos: [{ nombre, estado, red, dia, turno }], tarde: [los que caducan antes de su día], libre: { red: el primer día con sitio } }
+export function calendario(videos, d = new Date()) {
+  const { alDia } = produccion(videos), primero = suma(enBarcelona(d), 1), listos = [], tarde = [], libre = {};
+  for (const red of Object.keys(REDES)) {
+    const suyos = todos(videos).filter(({ nombre, estado: e }) => (e.red || "youtube") === red && e.hechos.includes("render") && !e.descartado && !existsSync(join(videos, nombre, "publicado.json")))
+      .sort((a, b) => (a.estado.caduca || "9").localeCompare(b.estado.caduca || "9") || (a.estado.creado || "").localeCompare(b.estado.creado || "") || (a.nombre < b.nombre ? -1 : 1));
+    let n = 0;
+    for (const x of suyos) {
+      const dia = suma(primero, Math.floor(n / alDia));
+      if (x.estado.caduca && x.estado.caduca < dia) tarde.push({ ...x, red });
+      else listos.push({ ...x, red, dia, turno: (n++ % alDia) + 1 });
+    }
+    libre[red] = suma(primero, Math.floor(n / alDia));
+  }
+  return { listos, tarde, libre };
+}
+
+export function escribeCalendario(videos, d = new Date()) {
+  const { alDia } = produccion(videos), { listos, tarde } = calendario(videos, d), redes = Object.keys(REDES);
+  const enlace = ({ nombre, estado: e }) => `[${String(e.titulo || e.pregunta || nombre).replace(/[|[\]\n]/g, " ")}](${nombre}/)${e.dudas ? " ⚠️" : ""}`;
+  const dias = [...new Set(listos.map((x) => x.dia))].sort(), turnos = Array.from({ length: alDia }, (_, i) => i + 1);
+  const columnas = redes.flatMap((red) => turnos.map((turno) => ({ red, turno })));
+  const mitad = todos(videos).filter(({ estado: e }) => !e.hechos.includes("render") && !e.descartado && e.intentos < INTENTOS);
+  writeFileSync(join(videos, "CALENDARI.md"), `# Calendari
+
+Ho escriu la fàbrica sola (\`automatico/calendario.mjs\`). És només un pla: **res d'això no està programat ni publicat.** Si passa un
+dia sense publicar, tot es corre un dia. ⚠️ vol dir que hi ha alguna dada per comprovar.
+
+Vídeos a punt: ${redes.map((r) => `${listos.filter((x) => x.red === r).length} ${{ youtube: "de YouTube", instagram: "d'Instagram" }[r]}`).join(" i ")}.
+
+| Dia | ${columnas.map((x) => `${REDES[x.red]} ${x.turno}`).join(" | ")} |
+|---|${columnas.map(() => "---|").join("")}
+${dias.map((dia) => `| ${enLetra(dia)} | ${columnas.map((k) => { const x = listos.find((y) => y.dia === dia && y.red === k.red && y.turno === k.turno); return x ? enlace(x) : "—"; }).join(" | ")} |`).join("\n")}
+${mitad.length ? `\n## S'estan fent\n\n${mitad.map((x) => `- ${REDES[x.estado.red || "youtube"]}: ${enlace(x)}`).join("\n")}\n` : ""}${tarde.length ? `\n## Ja no hi arriben a temps\n\n${tarde.map((x) => `- ${REDES[x.red]}: ${enlace(x)}, que tenia sentit fins al ${enLetra(x.estado.caduca)}`).join("\n")}\n` : ""}`);
+}

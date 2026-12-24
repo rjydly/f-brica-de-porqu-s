@@ -1,6 +1,6 @@
-// node automatico/pruebas/turnos.mjs   Qué toca a cada hora, y las esperas cuando un modelo no tiene cuota y el otro está saturado.
+// node automatico/pruebas/turnos.mjs   Qué toca hacer, el calendario y las esperas cuando un modelo no tiene cuota y el otro está saturado.
 import assert from "node:assert/strict";
-import { mkdirSync, mkdtempSync, rmSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -8,27 +8,36 @@ import { json } from "../../nucleo/base.mjs";
 import { aplica, separa } from "../archivos.mjs";
 import { Gemini } from "../gemini.mjs";
 import { MODELOS_TEXTO, OpenRouter, saca } from "../openrouter.mjs";
+import { calendario, escribeCalendario } from "../calendario.mjs";
 import { diaCuota, orden, toca } from "../toca.mjs";
 
-const v = mkdtempSync(join(tmpdir(), "turnos-")), a = (x) => new Date(`2026-12-${x}Z`), pon = (n, e) => { mkdirSync(join(v, n), { recursive: true }); json.escribe(join(v, n, "auto.json"), { hechos: ["render"], intentos: 1, red: "youtube", ...e }); };
-const nuevas = (d) => toca(v, a(d)).nuevas.join();
+const tmp = mkdtempSync(join(tmpdir(), "turnos-")), v = join(tmp, "videos"), a = (x) => new Date(`2026-12-${x}Z`), hoy = a("23T10:13");
+const pon = (n, e) => { mkdirSync(join(v, n), { recursive: true }); json.escribe(join(v, n, "auto.json"), { hechos: ["render"], intentos: 1, red: "youtube", creado: "2026-12-20", ...e }); };
 try {
   assert.equal(diaCuota(a("24T03:00")), "2026-12-23", "el día es el de California");
-  assert.deepEqual([nuevas("23T08:13"), nuevas("23T10:13"), nuevas("23T14:13"), nuevas("24T03:00")], ["", "youtube", "youtube,instagram", "youtube,instagram"]);
-  pon("a", { dia: "2026-12-23" });
-  assert.deepEqual([nuevas("23T10:13"), nuevas("24T03:00"), nuevas("24T10:13")], ["", "instagram", "youtube"]);
-  pon("b", { dia: "2026-12-23", red: "instagram", deCola: true });
-  assert.equal(nuevas("23T14:13"), "instagram", "uno de la cola no es el del día");
-  assert.equal(toca(v, a("23T10:13")).pendiente, false);
-  pon("c", { hechos: ["tema"], dia: "2026-12-22" });
-  assert.equal(toca(v, a("23T08:13")).pendiente, true);
-  pon("c", { hechos: ["tema"], dia: "2026-12-22", intentos: 4 });
-  assert.equal(toca(v, a("23T08:13")).pendiente, false);
+  // Vídeos sin parar: para la red que tenga menos guardados
+  assert.deepEqual([toca(v, hoy).red, toca(v, hoy).pendiente], ["youtube", false]);
+  pon("a");
+  assert.equal(toca(v, hoy).red, "instagram");
+  pon("b", { red: "instagram", hechos: ["tema"] });
+  assert.deepEqual([toca(v, hoy).red, toca(v, hoy).pendiente], ["youtube", true], "uno a medias también cuenta");
+  pon("b", { red: "instagram", hechos: ["tema"], intentos: 4 });
+  assert.deepEqual([toca(v, hoy).red, toca(v, hoy).pendiente], ["instagram", false], "uno que ha fallado cuatro veces, no");
   json.escribe(join(v, "cola.json"), [{ red: "instagram", idea: "x" }]);
-  assert.equal(toca(v, a("23T08:13")).pendiente, true);
+  assert.equal(toca(v, hoy).pendiente, true);
   json.escribe(join(v, "estat.json"), { sinCuota: "2026-12-23" });
-  assert.deepEqual([toca(v, a("24T03:00")).pendiente, toca(v, a("24T08:13")).pendiente], [false, true]);
-} finally { rmSync(v, { recursive: true, force: true }); }
+  assert.deepEqual([toca(v, a("24T03:00")).red, toca(v, a("24T08:13")).red], [null, "youtube"], "sin cuota, hasta el día siguiente");
+  json.escribe(join(tmp, "produccio.json"), { activa: false });
+  assert.deepEqual([toca(v, a("24T08:13")).red, toca(v, a("24T08:13")).pendiente], [null, false], "parada, ni lo que está a medias");
+  // El calendario: dos al día por red desde mañana; lo que caduca, delante, y si no llega, aparte
+  json.escribe(join(tmp, "produccio.json"), { activa: true, alDia: 2 });
+  pon("c", { creado: "2026-12-21" }); pon("d", { creado: "2026-12-22" }); pon("e", { creado: "2026-12-22", caduca: "2026-12-24" }); pon("f", { caduca: "2026-12-23" }); pon("g", { descartado: "x" }); pon("h"); json.escribe(join(v, "h", "publicado.json"), {});
+  const k = calendario(v, hoy);
+  assert.deepEqual(k.listos.map((x) => `${x.nombre} ${x.dia} ${x.turno}`), ["e 2026-12-24 1", "a 2026-12-24 2", "c 2026-12-25 1", "d 2026-12-25 2"]);
+  assert.deepEqual([k.tarde.map((x) => x.nombre), k.libre], [["f"], { youtube: "2026-12-26", instagram: "2026-12-24" }]);
+  escribeCalendario(v, hoy);
+  assert.match(readFileSync(join(v, "CALENDARI.md"), "utf8"), /\| dijous, 24 de desembre \| \[e\]\(e\/\) \| \[a\]\(a\/\) \| — \| — \|[\s\S]*Ja no hi arriben a temps[\s\S]*\[f\]/);
+} finally { rmSync(tmp, { recursive: true, force: true }); }
 
 assert.deepEqual([{ dir: "b", estado: {} }, { dir: "c", estado: { urgente: true } }, { dir: "a", estado: {} }].sort(orden).map((x) => x.dir), ["c", "a", "b"], "primero el que tiene fecha");
 

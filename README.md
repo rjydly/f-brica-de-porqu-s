@@ -1,7 +1,7 @@
 # Fábrica de Porqués, automàtica i gratuïta
 
-Cada dia, GitHub Actions fa dos vídeos verticals dibuixats de 40-60 segons, amb personatges, un per a YouTube i un per a
-Instagram, cadascun amb els temes que funcionen a la seva xarxa: tria el tema, busca les
+GitHub Actions fa vídeos sense parar, verticals, dibuixats, de 40-60 segons i amb personatges, mentre queda quota gratuïta: per a
+YouTube i per a Instagram, cadascun amb els temes que funcionen a la seva xarxa: tria el tema, busca les
 fonts, escriu el guió, hi posa la veu, el dibuixa amb codi, se'l mira, el corregeix i te l'envia per Telegram. Tot surt
 de les API gratuïtes de Google AI Studio i, si vols, d'OpenRouter.
 
@@ -24,10 +24,14 @@ També es pot continuar fent servir a l'ordinador amb Claude Code, com abans: ai
 3. **Prova-ho:** *Actions → Vídeo diari → Run workflow*, amb el mode `prova`. Comprova les claus i renderitza l'exemple
    sense gastar quota. Després, el mode `video`, amb una idea si vols.
 
-A partir d'aquí, cada hora es mira què toca: primer s'acaba el que hagi quedat a mitges i la cua, i després es fa un vídeo
-nou al dia per a cada xarxa (YouTube des de les 11 del matí i Instagram des de les 3 de la tarda, hora de Barcelona). Si la
-quota no arriba, continua l'endemà. Perquè GitHub mostri el botó i faci servir l'horari, el
+A partir d'aquí, es fan vídeos sense parar: primer s'acaba el que hagi quedat a mitges i la cua, i després se'n fa un de nou
+rere l'altre, sempre per a la xarxa que en té menys de guardats. Quan s'acaba la quota del dia, continua l'endemà (es renova a les
+9 del matí, hora de Barcelona). **Per aturar-ho**, posa `"activa": false` a `produccio.json`. Perquè GitHub mostri el botó i faci servir l'horari, el
 workflow ha d'estar a la branca principal.
+
+**El calendari** és a `videos/CALENDARI.md`: quin dia sortiria cada vídeo acabat, a 2 al dia per xarxa (`alDia`, a
+`produccio.json`). És un pla, no programa res: si passa un dia sense publicar, tot es corre un dia. A l'`auto.json` d'un vídeo,
+`caduca` (una data) el posa davant i l'aparta si no hi arriba a temps, i `descartado` el treu.
 
 ## Publicar a les xarxes, gratis
 
@@ -50,10 +54,9 @@ miniatura com a primer fotograma, i a Instagram i TikTok es tria aquell. Threads
 **Abans:** l'Instagram ha de ser un compte professional (creador o empresa), el Facebook ha de ser una pàgina, i el canal de
 YouTube ha d'estar verificat amb el telèfon (<https://www.youtube.com/verify>) o no accepta miniatures.
 
-**Com es fa servir:** amb el mode `prova` t'arriba per Telegram quins comptes hi ha connectats. Quan hi ha les claus,
-cada vídeo nou es publica sol en acabar, i t'arriben els enllaços. Els que tinguin dades sense comprovar s'esperen que els
-miris: per publicar-los, o per publicar-ne un d'antic, *Run workflow* amb el mode `publica` i el nom de la seva carpeta. Per
-aturar-ho tot, crea la variable `PUBLICA` amb el valor `no`.
+**Com es fa servir:** amb el mode `prova` t'arriba per Telegram quins comptes hi ha connectats. **Ara mateix no es
+publica res sol.** Per publicar un vídeo, *Run workflow* amb el mode `publica` i el nom de la seva carpeta. Si crees la variable
+`PUBLICA` amb el valor `si`, cada vídeo nou sortirà en acabar, menys els que tinguin dades sense comprovar.
 
 ## Els temes de cada xarxa
 
@@ -65,7 +68,7 @@ El que es fa a cada xarxa està escrit a `temas/`: quins temes, quina forma té 
 - **`temas/instagram.md`: coses que envies a un amic.** Surt de l'anàlisi dels sis reels més vistos del canal de referència.
   Alterna sis formats, segons la línia `Torn:` del fitxer: **A** el perquè social («Why does the ugly
   guy get more dates than you?»), el principal; **B** el truc; **C** el tutorial de broma; **D** la comparació absurda; **E**
-  l'actualitat, que tria entre el més llegit ahir a la Viquipèdia i el que és viral a la web; **F** l'apocalipsi. Per demanar-ne un, posa la lletra davant de la idea a
+  l'actualitat, que tria entre el més llegit ahir a la Viquipèdia i el que és viral a la web (només si el demanes: els vídeos es guarden, i quan sortís ja seria vell); **F** l'apocalipsi. Per demanar-ne un, posa la lletra davant de la idea a
   *Run workflow* («A: why does the ugly guy get more dates»), i separa amb `|` per fer-ne uns quants seguits. Canvia l'ordre, els noms o les paraules i ho segueix.
 
 Qui escriu el guió també llegeix dos guions acabats: `ejemplo/palomitas` (com s'explica una cosa) i `ejemplo/elfos` (com es fa
@@ -110,8 +113,8 @@ els encàrrecs de veritat: *Actions → Comparar models de text*.
 ja està fet es desa a `videos/` i l'execució següent continua des d'allà. Quedar-se sense quota no compta com a intent;
 si falla per una altra cosa, ho prova fins a 4 vegades.
 
-**La cua**: les idees que demanes separades amb `|` s'apunten a `videos/cola.json` i es fan una darrere l'altra. Cada
-matí, amb la quota acabada de renovar, s'acaba el que hagi quedat a mitges i la cua.
+**La cua**: les idees que demanes separades amb `|` s'apunten a `videos/cola.json` i es fan una darrere l'altra, abans dels
+vídeos nous.
 
 La quota és per projecte de Google, no per clau. Si Oops History fa servir el mateix projecte, la comparteixen; amb un
 projecte diferent a AI Studio, cadascun té la seva. La teva es veu a <https://aistudio.google.com/rate-limit>.
@@ -130,7 +133,7 @@ projecte diferent a AI Studio, cadascun té la seva. La teva es veu a <https://a
 | `CIERRE` | «Send this to someone who...» | L'última frase |
 | `GEMINI_VOZ` | `Puck` | La mateixa que a Oops History. N'hi ha més: `Charon`, `Kore`, `Fenrir`, `Aoede`, `Leda`, `Orus`, `Zephyr`... |
 | `GEMINI_TONO` | cap | Com a Oops History, només s'envia el text, sense instruccions d'estil. Aquí en podries afegir |
-| `PUBLICA` | sí | `no`: els vídeos només t'arriben per Telegram, i els publiques tu amb el mode `publica` |
+| `PUBLICA` | no | `si`: cada vídeo es publica sol en acabar. Si no, t'arriben per Telegram i els publiques amb el mode `publica` |
 | `XARXES_YOUTUBE` | `youtube` | On es publiquen els vídeos fets per a YouTube |
 | `XARXES_INSTAGRAM` | `instagram,tiktok,facebook,threads` | On es publiquen els fets per a Instagram. També hi ha `pinterest` (amb `PINTEREST_TAULER`, el nom del tauler), `linkedin` i `bluesky`, per bundle.social |
 | `EFECTOS` | sí | `no` per treure els sons |

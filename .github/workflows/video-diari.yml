@@ -2,10 +2,10 @@ name: Vídeo diari
 
 on:
   schedule:
-    # GitHub llança els horaris amb hores de retard, o se'ls salta. Per això es mira cada hora i automatico/toca.mjs decideix:
-    # primer el que ha quedat a mitges i la cua, i després un vídeo nou al dia per xarxa (YouTube des de les 11, Instagram
-    # des de les 15, hora de Barcelona). Si no toca res, acaba en uns segons.
-    - cron: "13 8-22 * * *"
+    # Vídeos sense parar, mentre quedi quota: primer el que ha quedat a mitges i la cua, i després de nous. S'atura amb
+    # «activa»: false a produccio.json. GitHub llança els horaris amb hores de retard, o se'ls salta: per això es mira
+    # sovint, i si no toca res (automatico/toca.mjs) acaba en uns segons.
+    - cron: "13,43 * * * *"
   workflow_dispatch:
     inputs:
       mode:
@@ -55,6 +55,7 @@ jobs:
       - uses: actions/checkout@v4
         if: env.TE_CLAU == 'true' || env.MODE == 'prova' || env.MODE == 'publica'
         with:
+          ref: ${{ github.ref_name }} # el d'ara i no el de quan es va posar a la cua: mentre esperava, l'execució d'abans ha desat vídeos
           persist-credentials: false # el codi que escriu Gemini s'executa en aquesta màquina: sense cap credencial a mà
 
       - name: Toca fer alguna cosa?
@@ -68,6 +69,7 @@ jobs:
 
       - name: Fer el vídeo
         id: fes
+        timeout-minutes: 330 # abans que s'acabi el temps de la feina, per poder desar el que ja està fet
         if: steps.toca.outputs.fer == 'true'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -116,7 +118,7 @@ jobs:
           git commit -m "Vídeo automàtic $(date -u +%F) [skip ci]"
           remot="https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
           for i in 1 2 3; do
-            git pull --rebase "$remot" "${{ github.ref_name }}" && git push "$remot" "HEAD:${{ github.ref_name }}" && exit 0
+            git pull --rebase -X theirs "$remot" "${{ github.ref_name }}" && git push "$remot" "HEAD:${{ github.ref_name }}" && exit 0 # si xoquen, val el d'aquesta execució
             sleep 5
           done
           exit 1
@@ -137,12 +139,12 @@ jobs:
         run: if ls salida/*/publicar.json >/dev/null 2>&1; then echo "publicable=true" >> "$GITHUB_OUTPUT"; fi
 
   # A part, en una altra màquina: aquí hi ha les claus de les xarxes i no s'executa res del que ha escrit Gemini.
-  # Cada vídeo es publica sol en acabar, si no és que la variable PUBLICA és «no». Amb el mode «publica», el que demanes; amb «prova», només mira els comptes.
+  # De moment no es publica res: es guarden i es planifiquen a videos/CALENDARI.md. Amb la variable PUBLICA = «si», cada vídeo sortiria sol en acabar. Amb el mode «publica», el que demanes; amb «prova», només mira els comptes.
   publica:
     needs: video
     if: >-
       always() && !cancelled() && (inputs.mode == 'prova' ||
-      (needs.video.outputs.publicable == 'true' && (inputs.mode == 'publica' || vars.PUBLICA != 'no')))
+      (needs.video.outputs.publicable == 'true' && (inputs.mode == 'publica' || vars.PUBLICA == 'si')))
     runs-on: ubuntu-latest
     timeout-minutes: 90
     env:
