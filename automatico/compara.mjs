@@ -28,6 +28,11 @@ for (const paso of cuales.split(",").map((x) => x.trim()).filter((x) => QUITA[x]
   };
   const t = new Trabajo(g, { dir, estado: { ...estado, uso: [], notas: [], hechos: [] } }), desde = Date.now();
   let mal = "";
+  if (paso === "plan") { // solo el plan: las piezas que vienen detrás son dibujo, y las hace Gemini 4
+    const pide = t.pideHasta.bind(t);
+    let p;
+    t.pideHasta = async (...x) => (p ??= await pide(...x));
+  }
   try {
     if (paso === "guion" && !existsSync(join(dir, "guion.json"))) cpSync(join(CASA, "videos", video, "guion.json"), join(dir, "guion.json"));
     await t[paso]();
@@ -37,4 +42,4 @@ for (const paso of cuales.split(",").map((x) => x.trim()).filter((x) => QUITA[x]
   resumen.push(`${paso}: ${mal ? `NO (${mal})` : "sí"} · ${g.uso.length} respuestas · ${Math.round((Date.now() - desde) / 1000)} s · ${suma("entrada")} de entrada, ${suma("salida")} de salida, ${suma("piensa")} pensando${t.e.notas.map((x) => `\n    nota: ${x}`).join("")}`);
   rmSync(dir, { recursive: true, force: true });
 }
-console.log(`\n===== ${modelo}\n${resumen.join("\n")}`);
+console.log(`\n===== ${modelo}\n${resumen.join("\n")}\npeticiones gratuitas de hoy: ${JSON.stringify(await new OpenRouter(process.env.OPENROUTER_API_KEY).quedan())}`);
