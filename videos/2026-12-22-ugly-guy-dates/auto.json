@@ -4,9 +4,7 @@
   "red": "instagram",
   "creado": "2026-12-22",
   "hechos": [
-    "tema",
-    "guion",
-    "voz"
+    "tema"
   ],
   "intentos": 1,
   "notas": [],
@@ -73,6 +71,5 @@
     }
   ],
   "paginas": [],
-  "error": "piezas: ningún modelo ha respondido.\ngemini-4-hydrogen: HTTP 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
   "dudas": false
 }
