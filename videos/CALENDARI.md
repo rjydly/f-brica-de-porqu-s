@@ -21,6 +21,10 @@ Vídeos a punt: 6 de YouTube i 5 d'Instagram.
 - Instagram: [Why do they text back the second you stop caring?](2026-12-24-text-back/)
 - YouTube: [FELL THROUGH THE ICE? NEVER CLIMB FORWARD](2026-12-24-thin-ice/)
 - Instagram: [The Pentagon has a real plan for zombies](2026-12-24-zombie-plan-chickens/)
+- YouTube: [BEES CHASING YOU? NEVER JUMP IN THE WATER](2026-12-25-bees-chase/)
+- YouTube: [CAUGHT IN LIGHTNING? NEVER LIE FLAT](2026-12-25-lightning-flat/)
+- Instagram: [One word gets you to the front of the line](2026-12-25-one-word-line/)
+- Instagram: [Why does everyone stare at the stain on your shirt?](2026-12-25-stain-stare/)
 
 ## Ja no hi arriben a temps
 

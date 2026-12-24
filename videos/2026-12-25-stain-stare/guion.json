@@ -1,0 +1,76 @@
+{
+  "titulo": "Why does everyone stare at the stain on your shirt?",
+  "idioma": "en",
+  "estilo": "viva",
+  "subtitulos": "arriba",
+  "portada": {
+    "titular": "Everyone saw the stain"
+  },
+  "voz": {
+    "idioma": "en"
+  },
+  "frases": [
+    {
+      "dice": "Why does everyone stare at the stain on your shirt?",
+      "resalta": "stain",
+      "gancho": true
+    },
+    {
+      "dice": "You walk in. Everybody saw it. Everybody. Even the plant.",
+      "resalta": "plant",
+      "gancho": true
+    },
+    {
+      "dice": "So you do the arm thing. The bag thing. The walk along the wall.",
+      "resalta": "wall"
+    },
+    {
+      "dice": "Scientists tested this. They put students in a really embarrassing T-shirt.",
+      "resalta": "embarrassing"
+    },
+    {
+      "dice": "And sent them into a room full of people.",
+      "resalta": "room"
+    },
+    {
+      "dice": "How many noticed? The students guessed, about half.",
+      "resalta": "half"
+    },
+    {
+      "dice": "The real number? About a quarter.",
+      "resalta": "quarter"
+    },
+    {
+      "dice": "And that was a giant face on a T-shirt. Yours is ketchup.",
+      "resalta": "ketchup"
+    },
+    {
+      "dice": "Because in your head, there's a spotlight. And it's always on you.",
+      "resalta": "spotlight"
+    },
+    {
+      "dice": "But everybody else has one too. On themselves.",
+      "resalta": "everybody"
+    },
+    {
+      "dice": "He thinks you saw his haircut. She's still thinking about something she said in 2019.",
+      "resalta": "haircut"
+    },
+    {
+      "dice": "And your boss had spinach in his teeth all day. You didn't notice. You were hiding a stain.",
+      "resalta": "spinach"
+    },
+    {
+      "dice": "So next time you trip, or spill, or tell the waiter, you too...",
+      "resalta": "waiter"
+    },
+    {
+      "dice": "Relax. Almost nobody saw it. They're busy with their own stain.",
+      "resalta": "relax"
+    },
+    {
+      "dice": "Send this to the friend who's still thinking about what they said at that party.",
+      "resalta": "party"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+// «So next time you trip, or spill, or tell the waiter, you too...» Tres golpes: el tropezón, el café por los aires y el «you too» al camarero.
+import * as p from "#pincel";
+import { estilo as e } from "#estilo";
+import { voz } from "#voz";
+import { BRUNO, SAMIR, bocadillo, estallido, fondo, gente, rayos, sombra, polvo, tiembla } from "../comun.js";
+const f = voz.frase(13);
+export const empieza = "so@13", CAE = f.en("trip"), TIRA = f.en("spill"), TU = f.en("you", 2) ?? f.hasta - 0.5, CAMARERO = f.en("waiter");
+export function pinta(c, t) {
+  const n = t < TIRA - 0.3 ? 0 : t < CAMARERO - 0.6 ? 1 : 2, T = [f.desde, TIRA - 0.3, CAMARERO - 0.6][n], w = Math.sin(t * 7), [a, b] = tiembla(t, n ? TIRA : CAE + 0.25, 0.35, 24), Y2 = f.hasta - 0.55;
+  p.pantalla(c, { x: 540 + a, y: 1130 + b, zoom: 1.1 - 0.08 * p.llega(p.rango(t, T, T + 0.3)) + 0.05 * (t - T) }, () => {
+    if (n === 0) { fondo(c, "#9fd8a8", "#94d09e", 1800, "#6b9e78"); const u = p.rango(t, CAE - 0.1, CAE + 0.3), x = p.mezcla(180, 560, p.rango(t, f.desde - 0.2, CAE + 0.3)); e.objeto(c, (c) => e.pieza(c, (g) => { g.beginPath(); g.moveTo(430, 1900); g.quadraticCurveTo(500, 1800 + 20 * w, 580, 1900); g.closePath(); }, "#e8734a")); sombra(c, x, 1906, 180); c.save(); c.translate(x, 1900); c.rotate(1.25 * u * u); gente(c, BRUNO, { x: 0, suelo: 0, alto: 900, pose: u > 0 ? "cae" : "camina", ritmo: 1.2, cara: u > 0 ? "grito" : "contento", mira: 1, t }); c.restore(); polvo(c, 880, 1900, 280, p.rango(t, CAE + 0.28, CAE + 0.7)); }
+    if (n === 1) { rayos(c, t, "#f2a65a", "#f5b26e"); const u = p.rango(t, TIRA, TIRA + 0.6); sombra(c, 540, 1956, 190); gente(c, BRUNO, { x: 540, suelo: 1950, alto: 1060, pose: "quieto", cara: u > 0 ? "grito" : "contento", mira: 1, giro: 0.05 * w - 0.08 * u, t, manoD: [780, 1420 - 60 * u] }); const X = 800, Y = 1400 - 230 * Math.sin(Math.PI * u); e.objeto(c, (c) => { c.save(); c.translate(X, Y); c.rotate(u * 5); e.caja(c, -62, -90, 124, 150, 20, "#fff"); c.restore(); }); if (u > 0) for (let i = 0; i < 11; i++) { const g = -2.9 + i * 0.27, d = 420 * u; e.bola(c, X - 60 + d * Math.cos(g), Y - 40 + d * Math.sin(g) + 420 * u * u, 30 - (i % 3) * 7, "#8a5230", { grosor: 7 }); } }
+    if (n === 2) { fondo(c, "#c9484e", "#c03f46", 1840, "#7a2f3a"); sombra(c, 790, 1906, 170); gente(c, { ...SAMIR, ropa: "#2b2a45", franja: "#ffffff" }, { x: 790, suelo: 1900, alto: 960, pose: "quieto", cara: t > Y2 ? "duda" : "contento", mira: -1, giro: 0.04 * w, t, manoD: [960, 1400] }); e.objeto(c, (c) => { e.caja(c, 830, 1330 + 8 * w, 260, 26, 12, "#c5cbdd"); e.pieza(c, (g) => { g.beginPath(); g.arc(960, 1330 + 8 * w, 100, Math.PI, 0); g.closePath(); }, "#e3e8f5"); }); gente(c, BRUNO, { x: 290, suelo: 2030, alto: 960, pose: "quieto", cara: t > Y2 + 0.25 ? "susto" : "contento", mira: 1, giro: 0.05 * w, t }); e.objeto(c, (c) => { e.caja(c, 20, 1750, 640, 60, 24, "#fff"); e.caja(c, 60, 1810, 560, 500, 10, "#f3e2c0"); }); if (t < Y2) bocadillo(c, 760, 800, "Enjoy!", 100, p.rebota(p.rango(t, T + 0.1, T + 0.3)), { lado: 1 }); if (t > Y2 - 0.05) bocadillo(c, 380, 850, "You too!", 124, p.rebota(p.rango(t, Y2 - 0.05, Y2 + 0.14)), { ang: -0.04 }); }
+  });
+}
