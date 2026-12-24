@@ -1,0 +1,99 @@
+{
+  "idea": "The Pentagon really wrote a plan for a zombie apocalypse (CONPLAN 8888), and the CDC has a zombie survival guide. What would you have to do in the first hours?",
+  "formato": "F",
+  "red": "instagram",
+  "creado": "2026-12-24",
+  "dia": "2026-12-24",
+  "hechos": [
+    "tema",
+    "guion",
+    "voz"
+  ],
+  "intentos": 0,
+  "notas": [],
+  "uso": [
+    {
+      "etapa": "tema",
+      "modelo": "gemini-3.8-flash",
+      "entrada": 10472,
+      "salida": 934,
+      "piensa": 2481,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "guion",
+      "modelo": "gemini-3.8-flash",
+      "entrada": 28686,
+      "salida": 2550,
+      "piensa": 10569,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "guion · repaso",
+      "modelo": "gemini-3.8-flash",
+      "entrada": 42231,
+      "salida": 2765,
+      "piensa": 12322,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "voz",
+      "modelo": "gemini-3.8-flash-tts",
+      "entrada": 170,
+      "salida": 1213,
+      "piensa": 0,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "voz",
+      "modelo": "gemini-3.8-flash-tts",
+      "entrada": 170,
+      "salida": 1170,
+      "piensa": 0,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "plan",
+      "modelo": "gemini-3.8-flash",
+      "entrada": 47230,
+      "salida": 3790,
+      "piensa": 7061,
+      "fin": "STOP"
+    }
+  ],
+  "deCola": true,
+  "pregunta": "What does the Pentagon actually tell you to do during a zombie outbreak?",
+  "titulo": "What the Pentagon Tells You to Do in a Zombie Outbreak",
+  "busquedas": [
+    {
+      "idioma": "en",
+      "texto": "CONPLAN 8888"
+    },
+    {
+      "idioma": "en",
+      "texto": "Zombie preparedness"
+    },
+    {
+      "idioma": "es",
+      "texto": "CONPLAN 8888"
+    },
+    {
+      "idioma": "en",
+      "texto": "United States Strategic Command"
+    }
+  ],
+  "paginas": [
+    "https://www.cdc.gov/cpr/zombies/",
+    "https://www.ready.gov/shelter",
+    "https://www.ready.gov/kit",
+    "https://www.ready.gov/evacuation",
+    "https://www.redcross.org/get-help/how-to-prepare-for-emergencies/survival-kit-supplies.html"
+  ],
+  "web": [
+    "CONPLAN 8888 unclassified document USSTRATCOM phases",
+    "CDC zombie preparedness campaign 72 hour kit checklist",
+    "Pentagon CONPLAN 8888 rules of engagement civilians"
+  ],
+  "dudas": false,
+  "error": "piezas: ningún modelo ha respondido.\ngemini-4-hydrogen: HTTP 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+}

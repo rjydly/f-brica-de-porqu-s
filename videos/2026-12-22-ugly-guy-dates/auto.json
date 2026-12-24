@@ -4,10 +4,19 @@
   "red": "instagram",
   "creado": "2026-12-22",
   "hechos": [
-    "tema"
+    "tema",
+    "guion",
+    "voz",
+    "plan",
+    "escenas",
+    "repaso",
+    "efectos",
+    "render"
   ],
-  "intentos": 1,
-  "notas": [],
+  "intentos": 2,
+  "notas": [
+    "Repàs 1, corregit: 2.55 s, el cronómetro «40:00» tapa la frente y el peine de Bruno → mover el reloj sobre el toldo derecho despejado y asomar el peine junto al puño · 18.25 s, la nube «NO!» tapa el ojo y la frente de Bruno y su cara queda cortada por el borde → reducir el zoom, desplazar un poco a Bruno hacia dentro y subir y encoger la nube sobre las cabezas · 25.21 s, Lola queda tapada detrás del cuello de Teo y solo le asoma un ojo → correr ligeramente a Teo a la izquierda y situar a Lola junto a Iris a la derecha · 32.22 s, los retratos circulares «×1/×2/×3» de Teo tapan la cabeza de Lola y Nora → encogerlos ligeramente y colocarlos en el hueco sobre sus cabezas y en el panel vacío izquierdo de la barra · 40.51 s, Teo aparece con boca en «O» asustado justo cuando la voz dice «laughing» → quitar habla: true para mantener su sonrisa abierta de risa como Samir e Iris"
+  ],
   "uso": [
     {
       "etapa": "tema",
@@ -47,6 +56,86 @@
       "entrada": 181,
       "salida": 1185,
       "piensa": 0,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "guion",
+      "modelo": "gemini-3.8-flash",
+      "entrada": 16894,
+      "salida": 2062,
+      "piensa": 5542,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "guion · repaso",
+      "modelo": "gemini-3.8-flash",
+      "entrada": 24825,
+      "salida": 2143,
+      "piensa": 6378,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "voz",
+      "modelo": "gemini-3.8-flash-tts",
+      "entrada": 166,
+      "salida": 1177,
+      "piensa": 0,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "plan",
+      "modelo": "gemini-3.8-flash",
+      "entrada": 47046,
+      "salida": 3957,
+      "piensa": 16524,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "piezas",
+      "modelo": "gemini-4-helium",
+      "entrada": 50586,
+      "salida": 24203,
+      "piensa": 4223,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "escenas 01-07",
+      "modelo": "gemini-4-helium",
+      "entrada": 73422,
+      "salida": 17324,
+      "piensa": 21479,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "escenas 01-07 · arreglo",
+      "modelo": "gemini-4-helium",
+      "entrada": 112679,
+      "salida": 92,
+      "piensa": 288,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "escenas 08-13",
+      "modelo": "gemini-4-helium",
+      "entrada": 91796,
+      "salida": 15989,
+      "piensa": 21095,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "repaso 1",
+      "modelo": "gemini-4-helium",
+      "entrada": 117677,
+      "salida": 3443,
+      "piensa": 25332,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "efectos",
+      "modelo": "glm-5.3:free",
+      "entrada": 61195,
+      "salida": 3049,
+      "piensa": 34462,
       "fin": "STOP"
     }
   ],

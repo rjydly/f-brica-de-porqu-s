@@ -10,57 +10,70 @@
       "gancho": true
     },
     {
-      "dice": "Wait, he breaks one rule you probably still follow.",
-      "resalta": "rule",
+      "dice": "You spent 40 minutes fixing your hair, and you are still leaving alone.",
+      "resalta": "alone",
       "gancho": true
     },
     {
-      "dice": "People tend to see attractive folks as smarter and more social.",
-      "resalta": "smarter"
+      "dice": "You assume the sharpest jawline wins the room every single time.",
+      "resalta": "jawline"
     },
     {
-      "dice": "Yet people also tend to view them as vain and less modest.",
-      "resalta": "vain"
+      "dice": "Wrong.",
+      "resalta": "Wrong"
     },
     {
-      "dice": "So looks aren't everything, since people tend to like familiar faces.",
-      "resalta": "familiar"
+      "dice": "Psychologists studying the matching hypothesis discovered that people actively avoid approaching anyone too attractive.",
+      "resalta": "avoid"
     },
     {
-      "dice": "Just ask the student who sat in class inside a black bag.",
-      "resalta": "bag"
+      "dice": "They dread rejection.",
+      "resalta": "rejection"
     },
     {
-      "dice": "Only his feet showed, yet hostile classmates grew curious, then friendly.",
-      "resalta": "friendly"
+      "dice": "Studies also show people secretly view gorgeous strangers as vain and aloof.",
+      "resalta": "aloof"
     },
     {
-      "dice": "It typically peaks around 10 to 20 times, unless they dislike you.",
-      "resalta": "dislike"
+      "dice": "That is where your average friend wins.",
+      "resalta": "wins"
     },
     {
-      "dice": "In 1966, spilling coffee made a 92 percent scorer seem more attractive.",
-      "resalta": "coffee"
+      "dice": "He looks approachable, so people actually dare to talk to him.",
+      "resalta": "dare"
     },
     {
-      "dice": "Yet a 30 percent scorer did the same, and lost appeal.",
-      "resalta": "lost"
+      "dice": "Then he triggers the mere exposure effect.",
+      "resalta": "triggers"
     },
     {
-      "dice": "Flaws can make capable people feel human, not distant.",
-      "resalta": "human"
+      "dice": "Research shows that repeatedly seeing a face cuts down fear and builds attraction.",
+      "resalta": "fear"
     },
     {
-      "dice": "So stop acting flawless, build skill, and show up often.",
-      "resalta": "flawless"
+      "dice": "He just shows up.",
+      "resalta": "shows"
     },
     {
-      "dice": "Send this to someone who still rehearses texting hi for hours.",
-      "resalta": "rehearses"
+      "dice": "While you pose by the wall guarding your jacket, he is already laughing with everyone.",
+      "resalta": "laughing"
+    },
+    {
+      "dice": "Perfection builds a wall.",
+      "resalta": "wall"
+    },
+    {
+      "dice": "Presence breaks it.",
+      "resalta": "breaks"
+    },
+    {
+      "dice": "Send this to the friend who checks the mirror every 5 minutes.",
+      "resalta": "mirror"
     }
   ],
   "portada": {
-    "titular": "Why the ugly guy wins"
+    "titular": "Why the ugly guy wins",
+    "segundo": 25.21
   },
   "voz": {
     "idioma": "en"

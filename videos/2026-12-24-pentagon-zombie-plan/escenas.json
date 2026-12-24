@@ -1,0 +1,80 @@
+[
+  {
+    "archivo": "01-alerta.js",
+    "empieza": 0,
+    "frases": [1],
+    "que": "Alarma roja parpadeante en el salon; Bruno mira sombras por la ventana mientras en la mesa descansa el dossier CONPLAN 8888"
+  },
+  {
+    "archivo": "02-plan.js",
+    "empieza": "military@2",
+    "frases": [2],
+    "que": "La carpeta CONPLAN 8888 se abre mostrando el mapa tactico con anillos de infeccion y una garra atrapando al imprudente"
+  },
+  {
+    "archivo": "03-llaves.js",
+    "empieza": "minute@3",
+    "frases": [3, 4],
+    "que": "El reloj marca minuto 1 y una gran senal de prohibicion tacha las llaves del coche antes de que Bruno las coja"
+  },
+  {
+    "archivo": "04-autopista.js",
+    "empieza": "highways@5",
+    "frases": [5],
+    "que": "Vista aerea de la autopista colapsada por el atasco, coches humeando y la horda rodeando a los conductores atrapados"
+  },
+  {
+    "archivo": "05-puerta.js",
+    "empieza": "bring@6",
+    "frases": [6],
+    "que": "Bruno mete a Iris en casa de un tiron y corre tres cerrojos pesados de acero bloqueando la puerta principal"
+  },
+  {
+    "archivo": "06-refugio.js",
+    "empieza": "hour@7",
+    "frases": [7, 8],
+    "que": "El reloj cambia a hora 1; corren hacia el bano interior sin ventanas y se parapetan de espaldas a la puerta"
+  },
+  {
+    "archivo": "07-ventilacion.js",
+    "empieza": "turn@9",
+    "frases": [9],
+    "que": "Bruno apaga el interruptor del aire acondicionado y las lamas de la rejilla de ventilacion se sellan contra el aire exterior"
+  },
+  {
+    "archivo": "08-banera.js",
+    "empieza": "hour@10",
+    "frases": [10, 11],
+    "que": "El reloj pasa a hora 2; abren los grifos llenando banera y lavabo a borbotones antes de que la presion caiga"
+  },
+  {
+    "archivo": "09-galones.js",
+    "empieza": "emergency@12",
+    "frases": [12],
+    "que": "Garrafas de 1 galon apiladas junto a la banera y calendario marcando 3 dias de reserva imprescindible"
+  },
+  {
+    "archivo": "10-radio.js",
+    "empieza": "day@13",
+    "frases": [13, 14],
+    "que": "El reloj salta a dia 3; una radio a pilas en el lavabo transmite las ordenes del Pentagono mientras ellos aguantan dentro"
+  },
+  {
+    "archivo": "11-oscuridad.js",
+    "empieza": "you@15",
+    "frases": [15],
+    "que": "En penumbra absoluta con una pequena linterna en el suelo, sombras acechan fuera de la puerta sin descubrirlos"
+  },
+  {
+    "archivo": "12-armas.js",
+    "empieza": "no@16",
+    "frases": [16, 17],
+    "que": "Una escopeta queda cancelada por un aspa roja; en su lugar mandan los cerrojos firmes y un vaso de agua limpia"
+  },
+  {
+    "archivo": "13-vecino.js",
+    "empieza": "send@18",
+    "frases": [18],
+    "que": "El vecino Samir sale corriendo a la calle en camiseta con una sarten en alto mientras ellos lo observan negando con la cabeza"
+  }
+]

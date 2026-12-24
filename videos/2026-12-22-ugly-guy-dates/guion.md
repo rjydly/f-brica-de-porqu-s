@@ -1,47 +1,48 @@
 # Why the ugly guy gets more dates than you
 
-**En una frase:** El atractivo físico puede asociarse a vanidad y distancia, mientras que la familiaridad repetida y mostrar errores humanos siendo capaz tienden a hacer a alguien más cercano y querido.
+**En una frase:** People avoid ultra-attractive strangers out of fear of rejection and assume they are vain, while repeated exposure and relatable flaws make an average guy far more approachable.
 
 ## Los dos ganchos
 
 **A (el elegido)**
-> Why does the ugly guy get more dates than you? Wait, he breaks one rule you probably still follow.
+> Why does the ugly guy get more dates than you? You spent 40 minutes fixing your hair, and you are still leaving alone.
 
-Primer segundo: En el fotograma 0, el protagonista está gigante en medio de la calle frente a un espejo enorme arreglándose la chaqueta, mientras justo detrás un tipo sencillo pasa caminando y tres personas corren agitando los brazos hacia él rodeadas de corazones y sobres de cita.
+Primer segundo: En el fotograma 0, en la puerta de un club nocturno, un chico impecable con traje y pelo milimétrico sale solo con las manos en los bolsillos, mientras dentro su amigo despeinado baila con tres chicas.
 
 **B**
-> Why did students befriend a guy inside a black bag? That weird test explains why the ugly guy gets more dates.
+> Why does your average friend always leave the bar with someone? You have the jawline, but he has three psychological tricks working for him.
 
-Primer segundo: En el fotograma 0, un saco negro enorme con solo dos zapatos asomando por debajo cae de golpe sobre la mesa de un aula, mientras tres alumnos lo señalan enfadados y enseguida se lanzan sonriendo a abrazarlo.
+Primer segundo: En el fotograma 0, un chico atractivo se mira la mandíbula en el retrovisor de un coche mientras su amigo normal sube a un taxi riéndose con dos chicas.
 
 ## Frase a frase
 
 | # | Frase | Resalta | Lo que se ve |
 |---|---|---|---|
-| 1 | Why does the ugly guy get more dates than you? | ugly | En el fotograma 0, el protagonista está grande en medio de la calle frente a un espejo enorme, erguido y engreído mientras se acomoda la chaqueta con las dos manos. En «ugly», pasa caminando detrás un tipo sencillo y sonriente de pelo despeinado, y en «dates», tres personas al fondo corren agitando los brazos hacia él rodeadas de corazones y sobres de cita; el protagonista abre la boca asombrado y se lleva las manos a la cabeza. |
-| 2 | Wait, he breaks one rule you probably still follow. | rule | En la misma calle, en «breaks», el tipo sencillo corre y da una patada a un cartel rojo enorme que dice «RULE», partiéndolo en dos pedazos que salen volando. En «follow», el protagonista abraza su propio cartel intacto de «RULE» contra el pecho y tiembla confundido mirando al tipo sencillo. |
-| 3 | People tend to see attractive folks as smarter and more social. | smarter | En la tarima de una plaza, un personaje muy arreglado y brillante sube al centro y sonríe con los brazos en jarra. En «smarter», le aparece encima una bombilla encendida gigante y una pila de libros flotando; en «social», cuatro personas en el fondo saltan y lo rodean aplaudiendo con burbujas de charla. |
-| 4 | Yet people also tend to view them as vain and less modest. | vain | En la misma tarima, en «vain», el personaje brillante levanta un espejo de mano enorme y se queda mirándose embobado sin hacer caso a nadie. En «modest», una barra gigante que dice «MODESTY» a su lado cae de golpe hasta abajo en rojo, y la gente del fondo se da la vuelta encogiéndose de hombros y alejándose despacio. |
-| 5 | So looks aren't everything, since people tend to like familiar faces. | familiar | En la entrada de una cafetería, el personaje brillante pasa una sola vez mirando al suelo y tres personas sentadas ni se mueven. En «familiar», pasa caminando el tipo sencillo una y otra vez saludando con todo el brazo, y las tres personas se giran sonriendo cada vez más grandes y levantan los brazos para saludarlo. |
-| 6 | Just ask the student who sat in class inside a black bag. | bag | En el aula universitaria, la cámara se desliza desde la pizarra hasta la mesa del fondo. En «bag», cae de golpe sobre la mesa un saco negro enorme que tapa por completo a un estudiante sentado dentro. |
-| 7 | Only his feet showed, yet hostile classmates grew curious, then friendly. | friendly | Primer plano de la mesa del aula con el saco negro gigante y un reloj en la pared girando; en «feet», dos zapatos se balancean saliendo por abajo. En «hostile», tres compañeros señalan al saco frunciendo el ceño con nubes de tormenta; en «curious», se agachan acercándose despacio con signos de interrogación gigantes, y en «friendly», saltan sonriendo y abrazan el saco. |
-| 8 | It typically peaks around 10 to 20 times, unless they dislike you. | dislike | En un pasillo frente a un calendario gigante, el tipo sencillo pasa caminando alegre mientras las hojas vuelan de «10» a «20», y una persona al fondo sonríe cada vez más mientras sube una barra verde. En «dislike», aparece al otro lado un personaje que ya empieza enfadado con los brazos cruzados; cada vez que lo vuelve a ver, su nube roja se agranda el doble hasta que se da la vuelta y huye corriendo. |
-| 9 | In 1966, spilling coffee made a 92 percent scorer seem more attractive. | coffee | En el plató retro de concurso de 1966, con un cartel enorme arriba que dice «1966» y dos micrófonos grandes, el concursante izquierdo enciende en verde un marcador que dice «92%» y levanta los brazos. En «coffee», golpea la mesa sin querer con el codo y la taza gigante sale volando derramando un charco marrón enorme; él se lleva las manos a la cara avergonzado. En «attractive», un grupo de evaluadores universitarios al fondo se levanta aplaudiendo con carteles verdes de «+» mientras una barra gigante de «APPEAL» sube hasta arriba. |
-| 10 | Yet a 30 percent scorer did the same, and lost appeal. | lost | En el mismo plató, en el atril derecho, un marcador marca en amarillo «30%» mientras el otro concursante se encoge nervioso. En «same», tropieza con la mesa y derrama su propia taza gigante formando otro charco marrón enorme; en «lost appeal», los evaluadores sostienen carteles rojos de «-», la barra de «APPEAL» cae en rojo hasta el suelo haciendo temblar la pantalla y el concursante se agacha cubriéndose la cabeza. |
-| 11 | Flaws can make capable people feel human, not distant. | human | De vuelta en la calle frente al espejo enorme, la pantalla se parte en dos. A la izquierda, en «human», el tipo sencillo con una mancha grande de café en la camiseta ríe charlando con otra persona que se acerca alegre. A la derecha, en «distant», el protagonista tieso y brillante queda encerrado dentro de una campana de cristal enorme mientras otra persona retrocede despacio y se aleja. |
-| 12 | So stop acting flawless, build skill, and show up often. | flawless | En la misma calle frente al espejo, en «stop», el protagonista empuja y rompe la campana de cristal en pedazos planos que caen al suelo. En «skill», agarra una pila de libros y levanta un trofeo pequeño de cartón; en «show up», sale caminando alegre junto a un calendario que pasa hojas mientras una persona se acerca sonriendo, resbala un poco en el charco de café, se ríe llevándose una mano al pecho y la otra persona le ofrece el brazo. |
-| 13 | Send this to someone who still rehearses texting hi for hours. | rehearses | En un dormitorio con un sofá y una ventana donde el cielo pasa de día a noche, un amigo sentado sostiene un móvil gigante con las dos manos y suda a mares rodeado de relojes flotando. En la pantalla del móvil aparece y se borra una burbuja de chat que dice «hi» tres veces mientras una barra de carga gira sin fin, y el amigo se desploma boca abajo sobre el sofá llevándose las manos a la cabeza. |
+| 1 | Why does the ugly guy get more dates than you? | ugly | En el fotograma 0, en la puerta de un club nocturno, un chico muy apuesto con traje impecable sale cabizbajo; detrás del cristal, su amigo despeinado con camisa arrugada baila en una mesa con dos chicas que le sonríen. |
+| 2 | You spent 40 minutes fixing your hair, and you are still leaving alone. | alone | El chico apuesto camina solo por la acera vacía, se pasa la mano por el pelo perfecto con gesto de frustración y un reloj flotante marca 40 minutos en rojo. |
+| 3 | You assume the sharpest jawline wins the room every single time. | jawline | De vuelta dentro del club, el chico apuesto posa tieso en el centro de la pista, levantando la barbilla con orgullo bajo un foco blanco. |
+| 4 | Wrong. | Wrong | El foco se apaga de golpe, una cruz roja enorme cae del techo sobre él y la música se corta visualmente con ondas rotas. |
+| 5 | Psychologists studying the matching hypothesis discovered that people actively avoid approaching anyone too attractive. | avoid | Una chica camina hacia él con una copa, pero al ver su cara perfecta se frena en seco, da un paso atrás asustada y huye hacia el otro lado. |
+| 6 | They dread rejection. | rejection | La chica se encoge abrazándose el pecho con cara de pánico, mientras imagina una mano gigante que le hace un gesto de desprecio. |
+| 7 | Studies also show people secretly view gorgeous strangers as vain and aloof. | aloof | Sobre el chico apuesto caen dos sellos de tinta gigantes que dicen VAIN y ALOOF, mientras la gente a su alrededor murmura tapándose la boca. |
+| 8 | That is where your average friend wins. | wins | En la otra esquina, el amigo de camisa arrugada entra dando un salto cómico y tropieza suavemente con una silla sin perder la sonrisa. |
+| 9 | He looks approachable, so people actually dare to talk to him. | dare | Dos personas se acercan a él sin dudar, le dan una palmada en la espalda y le ofrecen asiento en su mesa redonda. |
+| 10 | Then he triggers the mere exposure effect. | triggers | Un rótulo retroiluminado parpadea sobre la barra con el texto MERE EXPOSURE EFFECT mientras una luz cálida envuelve al amigo. |
+| 11 | Research shows that repeatedly seeing a face cuts down fear and builds attraction. | fear | El amigo aparece tres veces seguidas en distintas partes del local: primero la gente lo mira seria, luego curiosa y a la tercera lo saludan eufóricos. |
+| 12 | He just shows up. | shows | El amigo cruza la sala con dos refrescos en la mano, chocando los cinco con el camarero y levantando un vaso con un guiño cómico. |
+| 13 | While you pose by the wall guarding your jacket, he is already laughing with everyone. | laughing | Pantalla dividida: a la izquierda, el chico guapo apoyado en una columna sujetando su chaqueta tieso; a la derecha, el amigo normal tirando la cabeza hacia atrás de la risa en un sofá lleno de gente. |
+| 14 | Perfection builds a wall. | wall | Alrededor del chico guapo crece a toda velocidad un muro alto de ladrillos grises que lo deja completamente aislado. |
+| 15 | Presence breaks it. | breaks | El muro se derrumba de golpe y vemos al amigo normal de la mano de una chica saliendo felices del local a la calle iluminada. |
+| 16 | Send this to the friend who checks the mirror every 5 minutes. | mirror | El chico guapo en el baño sacando un espejo de bolsillo cada cinco segundos para colocarse un mechón mientras suspira con cara de tonto. |
 
 ## Los sitios
 
-- La calle con el espejo enorme y la cafetería: frases 1, 2, 11 y 12.
-- La tarima de la plaza: frases 3 y 4.
-- La entrada de la cafetería: frase 5.
-- El aula universitaria con la mesa al fondo: frases 6 y 7.
-- El pasillo con el calendario gigante: frase 8.
-- El plató retro de concurso de 1966: frases 9 y 10.
-- El dormitorio con el sofá y el móvil gigante: frase 13.
+- La puerta del club nocturno y la acera: frases 1 y 2.
+- La pista de baile y la barra del club: frases 3 a 12.
+- La pantalla dividida (columna del club y sofá): frase 13.
+- El muro metafórico: frases 14 y 15.
+- El baño del club frente al espejo: frase 16.
 
 ## Para leer de corrido
 
-Why does the ugly guy get more dates than you? Wait, he breaks one rule you probably still follow. People tend to see attractive folks as smarter and more social. Yet people also tend to view them as vain and less modest. So looks aren't everything, since people tend to like familiar faces. Just ask the student who sat in class inside a black bag. Only his feet showed, yet hostile classmates grew curious, then friendly. It typically peaks around 10 to 20 times, unless they dislike you. In 1966, spilling coffee made a 92 percent scorer seem more attractive. Yet a 30 percent scorer did the same, and lost appeal. Flaws can make capable people feel human, not distant. So stop acting flawless, build skill, and show up often. Send this to someone who still rehearses texting hi for hours.
+Why does the ugly guy get more dates than you? You spent 40 minutes fixing your hair, and you are still leaving alone. You assume the sharpest jawline wins the room every single time. Wrong. Psychologists studying the matching hypothesis discovered that people actively avoid approaching anyone too attractive. They dread rejection. Studies also show people secretly view gorgeous strangers as vain and aloof. That is where your average friend wins. He looks approachable, so people actually dare to talk to him. Then he triggers the mere exposure effect. Research shows that repeatedly seeing a face cuts down fear and builds attraction. He just shows up. While you pose by the wall guarding your jacket, he is already laughing with everyone. Perfection builds a wall. Presence breaks it. Send this to the friend who checks the mirror every 5 minutes.
