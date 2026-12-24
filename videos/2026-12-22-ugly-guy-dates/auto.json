@@ -14,9 +14,7 @@
     "render"
   ],
   "intentos": 2,
-  "notas": [
-    "Repàs 1, corregit: 2.55 s, el cronómetro «40:00» tapa la frente y el peine de Bruno → mover el reloj sobre el toldo derecho despejado y asomar el peine junto al puño · 18.25 s, la nube «NO!» tapa el ojo y la frente de Bruno y su cara queda cortada por el borde → reducir el zoom, desplazar un poco a Bruno hacia dentro y subir y encoger la nube sobre las cabezas · 25.21 s, Lola queda tapada detrás del cuello de Teo y solo le asoma un ojo → correr ligeramente a Teo a la izquierda y situar a Lola junto a Iris a la derecha · 32.22 s, los retratos circulares «×1/×2/×3» de Teo tapan la cabeza de Lola y Nora → encogerlos ligeramente y colocarlos en el hueco sobre sus cabezas y en el panel vacío izquierdo de la barra · 40.51 s, Teo aparece con boca en «O» asustado justo cuando la voz dice «laughing» → quitar habla: true para mantener su sonrisa abierta de risa como Samir e Iris"
-  ],
+  "notas": [],
   "uso": [
     {
       "etapa": "tema",
@@ -160,5 +158,6 @@
     }
   ],
   "paginas": [],
-  "dudas": false
+  "dudas": false,
+  "aMano": true
 }

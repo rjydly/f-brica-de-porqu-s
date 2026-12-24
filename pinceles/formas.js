@@ -103,20 +103,21 @@ export function mano(c, x, y, h, ang = 0, { dobla = 0, izquierda = false } = {})
   const dedos = [ // [x base, largo, ancho] de índice a meñique
     [-17, 40, 13], [-3, 45, 13.5], [11, 41, 13], [24, 32, 11.5],
   ];
-  c.save();
-  c.translate(x, y); c.rotate(ang); c.scale(s * lado, s);
+  // Los puntos se giran a mano: con c.rotate a medio camino, el lienzo giraba la mano entera con el pulgar.
+  const pieza = (rx, ry, w, h2, r, [ox, oy, giro] = [0, 0, 0]) => {
+    const k = Math.min(r, w / 2, h2 / 2), m = k * 0.45, Z = (px, py) => {
+      const a = ox + px * Math.cos(giro) - py * Math.sin(giro), b = oy + px * Math.sin(giro) + py * Math.cos(giro), X = a * s * lado, Y = b * s;
+      return [x + X * Math.cos(ang) - Y * Math.sin(ang), y + X * Math.sin(ang) + Y * Math.cos(ang)];
+    };
+    const curva = (p1, p2, p3) => c.bezierCurveTo(...Z(...p1), ...Z(...p2), ...Z(...p3)), R = rx + w, B = ry + h2;
+    c.moveTo(...Z(rx + k, ry)); c.lineTo(...Z(R - k, ry)); curva([R - m, ry], [R, ry + m], [R, ry + k]);
+    c.lineTo(...Z(R, B - k)); curva([R, B - m], [R - m, B], [R - k, B]);
+    c.lineTo(...Z(rx + k, B)); curva([rx + m, B], [rx, B - m], [rx, B - k]);
+    c.lineTo(...Z(rx, ry + k)); curva([rx, ry + m], [rx + m, ry], [rx + k, ry]); c.closePath();
+  };
   c.beginPath();
-  rectRedondo(c, -24, -52, 58, 56, 18, false);          // la palma
-  rectRedondo(c, -16, -6, 40, 16, 7, false);             // la muñeca
-  for (const [dx, largo, ancho] of dedos) {
-    const l = largo * (1 - 0.55 * dobla);
-    rectRedondo(c, dx - ancho / 2, -52 - l + 6, ancho, l + 8, ancho / 2, false);
-  }
-  c.restore();
-  // el pulgar, aparte y abierto hacia fuera
-  c.save();
-  c.translate(x, y); c.rotate(ang); c.scale(s * lado, s);
-  c.translate(-26, -22); c.rotate(-0.55 + 0.5 * dobla);
-  rectRedondo(c, -7, -38, 15, 42, 7.5, false);
-  c.restore();
+  pieza(-24, -52, 58, 56, 18);          // la palma
+  pieza(-16, -6, 40, 16, 7);             // la muñeca
+  for (const [dx, largo, ancho] of dedos) { const l = largo * (1 - 0.55 * dobla); pieza(dx - ancho / 2, -52 - l + 6, ancho, l + 8, ancho / 2); }
+  pieza(-7, -38, 15, 42, 7.5, [-20, -16, -0.55 + 0.5 * dobla]); // el pulgar, aparte y abierto hacia fuera
 }

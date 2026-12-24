@@ -34,12 +34,17 @@ def lee_audio(ruta):
     return np.frombuffer(crudo, dtype=np.float32)
 
 
-def oye(audio, idioma, texto):
-    from faster_whisper import WhisperModel
+_modelo = None
 
-    modelo = WhisperModel(os.environ.get("WHISPER_MODELO") or "small", device="cpu", compute_type="int8")
-    trozos, _ = modelo.transcribe(audio, language=idioma.split("-")[0], word_timestamps=True, beam_size=5,
-                                  initial_prompt=texto[:800], condition_on_previous_text=False)
+
+def oye(audio, idioma, texto=None):
+    global _modelo
+    if _modelo is None:
+        from faster_whisper import WhisperModel
+
+        _modelo = WhisperModel(os.environ.get("WHISPER_MODELO") or "small", device="cpu", compute_type="int8")
+    trozos, _ = _modelo.transcribe(audio, language=idioma.split("-")[0], word_timestamps=True, beam_size=5,
+                                   initial_prompt=texto[:800] if texto else None, condition_on_previous_text=False)
     return [{"dice": w.word.strip(), "desde": float(w.start), "hasta": float(w.end)}
             for t in trozos for w in (t.words or []) if normal(w.word)]
 
@@ -97,17 +102,88 @@ def alinea(guion, oidas, dura):
     return limpio, iguales / max(1, len(guion))
 
 
+def apiladas(tiempos):
+    """Tramos [i, j) de palabras dichas más deprisa de lo que se puede: Whisper las ha oído pero las ha puesto todas en el mismo instante."""
+    n, malas = len(tiempos), set()
+    for i in range(n - 2):
+        if tiempos[i + 2][0] - tiempos[i][0] < 0.12:
+            malas.update((i, i + 1, i + 2))
+    tramos = []
+    for i in sorted(malas):
+        if tramos and i <= tramos[-1][1] + 2:
+            tramos[-1][1] = i + 1
+        else:
+            tramos.append([i, i + 1])
+    return [(max(0, i - 2), min(n, j + 2)) for i, j in tramos]  # las vecinas tampoco son de fiar
+
+
+def con_voz(audio, desde, hasta):
+    """Los ratos de ese tramo en los que se habla: [(desde, hasta)]."""
+    paso, ratos = SR // 50, []
+    for k in range(int(desde * SR), int(hasta * SR) - paso, paso):
+        if np.sqrt(np.mean(audio[k:k + paso] ** 2)) > 0.012:
+            if ratos and k / SR - ratos[-1][1] < 0.12:
+                ratos[-1][1] = (k + paso) / SR
+            else:
+                ratos.append([k / SR, (k + paso) / SR])
+    return ratos or [[desde, hasta]]
+
+
+def al_sonido(tiempos, audio, desde, hasta):
+    """Una palabra no empieza en un silencio: espera a la voz que viene."""
+    ratos, fuera = con_voz(audio, desde, hasta), []
+    for a, b in tiempos:
+        if not any(x - 0.05 <= a < y for x, y in ratos):
+            a = next((x for x, _ in ratos if x >= a), a)
+        fuera.append((a, max(b, a + 0.06)))
+    return fuera
+
+
+def reparte_en_voz(palabras, audio, desde, hasta):
+    """Último recurso: por letras, pero solo donde hay voz, nunca en los silencios."""
+    ratos = con_voz(audio, desde, hasta)
+    total = sum(b - a for a, b in ratos)
+
+    def donde(u):
+        for a, b in ratos:
+            if u <= b - a + 1e-6:
+                return a + u
+            u -= b - a
+        return ratos[-1][1]
+    return [(donde(a + 1e-3), donde(b)) for a, b in reparte(palabras, 0.0, total)]
+
+
+def repara(guion, tiempos, audio, idioma, dura):
+    """Vuelve a oír, suelto, cada tramo apilado; si sigue mal, lo reparte por donde hay voz."""
+    for i, j in apiladas(tiempos):
+        desde = tiempos[i - 1][1] if i else 0.0
+        hasta = tiempos[j][0] if j < len(tiempos) else dura
+        trozo, nuevos = guion[i:j], None
+        oidas = oye(audio[int(desde * SR):int(hasta * SR)], idioma)
+        if oidas:
+            prueba, coinciden = alinea(trozo, oidas, hasta - desde)
+            if coinciden >= 0.6 and not apiladas(prueba) and prueba[-1][1] <= hasta - desde + 0.3:
+                nuevos = al_sonido([(a + desde, b + desde) for a, b in prueba], audio, desde, hasta)
+        print(f"palabras {i + 1}-{j} apiladas en {tiempos[i][0]:.2f} s: " + ("oídas otra vez" if nuevos else "repartidas por donde hay voz"), file=sys.stderr)
+        tiempos[i:j] = nuevos or reparte_en_voz(trozo, audio, desde, hasta)
+    return tiempos
+
+
 def main():
     ruta, entrada, salida = sys.argv[1:4]
     with open(entrada, encoding="utf-8") as f:
         pedido = json.load(f)
     guion = pedido["palabras"]
     audio = lee_audio(ruta)
-    oidas = oye(audio, pedido.get("idioma") or "es", " ".join(guion))
+    idioma = pedido.get("idioma") or "es"
+    oidas = oye(audio, idioma, " ".join(guion))
     if not oidas:
         sys.exit("Whisper no ha oído ninguna palabra en la voz.")
     k = donde_empieza(guion, oidas)
-    tiempos, coinciden = alinea(guion, oidas[k:], len(audio) / SR)
+    dura = len(audio) / SR
+    tiempos, coinciden = alinea(guion, oidas[k:], dura)
+    if apiladas(tiempos):
+        tiempos = repara(guion, tiempos, audio, idioma, dura)
     with open(salida, "w", encoding="utf-8") as f:
         json.dump({"inicio": oidas[k]["desde"] if k else 0, "oidas": len(oidas), "coinciden": round(coinciden, 3),
                    "palabras": [{"dice": w, "desde": round(a, 3), "hasta": round(b, 3)} for w, (a, b) in zip(guion, tiempos)]},

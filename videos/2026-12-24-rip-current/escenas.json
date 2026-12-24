@@ -1,0 +1,137 @@
+[
+  {
+    "archivo": "01-lejos.js",
+    "empieza": 0,
+    "frases": [
+      1,
+      2
+    ],
+    "que": "Teo delante y la playa encogiéndose; la flecha recta a la orilla, prohibida.",
+    "desde": 0,
+    "hasta": 4.566666666666666
+  },
+  {
+    "archivo": "02-ahi.js",
+    "empieza": "it@3",
+    "frases": [
+      3
+    ],
+    "que": "Desde sus ojos: la playa, su toalla y su amiga saludando, y su mano que casi llega.",
+    "desde": 4.566666666666666,
+    "hasta": 6.886666666666667
+  },
+  {
+    "archivo": "03-rio.js",
+    "empieza": "but@4",
+    "frases": [
+      4
+    ],
+    "que": "Desde arriba: en «rip» aparece el pasillo oscuro y se lo lleva mar adentro.",
+    "desde": 6.886666666666667,
+    "hasta": 10.406666666666666
+  },
+  {
+    "archivo": "04-ocho.js",
+    "empieza": "the@5",
+    "frases": [
+      5,
+      6
+    ],
+    "que": "La corriente como un tren, la cifra, y una nadadora olímpica que también se va hacia atrás.",
+    "desde": 10.406666666666666,
+    "hasta": 14.686666666666667
+  },
+  {
+    "archivo": "05-atras.js",
+    "empieza": "so@7",
+    "frases": [
+      7
+    ],
+    "que": "Teo nada hacia la playa con todas sus fuerzas y la playa se aleja.",
+    "desde": 14.686666666666667,
+    "hasta": 18.706666666666663
+  },
+  {
+    "archivo": "06-cinta.js",
+    "empieza": "its@8",
+    "frases": [
+      8
+    ],
+    "que": "Teo corre en bañador en una cinta de gimnasio llena de agua, cada vez más rápido.",
+    "desde": 18.706666666666663,
+    "hasta": 20.906666666666666
+  },
+  {
+    "archivo": "07-cansa.js",
+    "empieza": "and@9",
+    "frases": [
+      9
+    ],
+    "que": "Su cara de cerca y la batería que se vacía; una ola pequeña no le hace nada.",
+    "desde": 20.906666666666666,
+    "hasta": 25.146666666666665
+  },
+  {
+    "archivo": "08-debajo.js",
+    "empieza": "now@10",
+    "frases": [
+      10
+    ],
+    "que": "El mar cortado: la corriente pasa por arriba con Teo encima; abajo, un pez tranquilo.",
+    "desde": 25.146666666666665,
+    "hasta": 29.046666666666663
+  },
+  {
+    "archivo": "09-lado.js",
+    "empieza": "and@11",
+    "frases": [
+      11,
+      12
+    ],
+    "que": "Desde arriba: los bordes amarillos, muy juntos, y Teo que se gira de lado.",
+    "desde": 29.046666666666663,
+    "hasta": 34.72666666666667
+  },
+  {
+    "archivo": "10-fuera.js",
+    "empieza": "cross@13",
+    "frases": [
+      13,
+      14
+    ],
+    "que": "Cruza la línea y las flechas lo sueltan; vuelve en diagonal hasta la arena.",
+    "desde": 34.72666666666667,
+    "hasta": 38.84666666666667
+  },
+  {
+    "archivo": "11-flota.js",
+    "empieza": "too@15",
+    "frases": [
+      15
+    ],
+    "que": "Teo se tumba boca arriba, levanta un brazo; la socorrista lo ve y corre.",
+    "desde": 38.84666666666667,
+    "hasta": 42.626666666666665
+  },
+  {
+    "archivo": "12-hueco.js",
+    "empieza": "and@16",
+    "frases": [
+      16,
+      17
+    ],
+    "que": "Teo en la arena; el hueco liso entre dos zonas de espuma se ilumina.",
+    "desde": 42.626666666666665,
+    "hasta": 48.98666666666667
+  },
+  {
+    "archivo": "13-amiga.js",
+    "empieza": "send@18",
+    "frases": [
+      18
+    ],
+    "que": "Iris corre feliz hacia el hueco con su flotador; Teo la agarra.",
+    "desde": 48.98666666666667,
+    "hasta": 52.34
+  }
+]

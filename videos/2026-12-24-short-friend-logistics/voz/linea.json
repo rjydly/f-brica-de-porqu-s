@@ -111,15 +111,15 @@
       "dice": "They smile, and write it down.",
       "resalta": "write",
       "gancho": false,
-      "desde": 29.74,
-      "hasta": 30.08
+      "desde": 29.12,
+      "hasta": 31.12
     },
     {
       "n": 15,
       "dice": "And everything was going perfectly until the morning of December 25th.",
       "resalta": "perfectly",
       "gancho": false,
-      "desde": 31.76,
+      "desde": 31.78,
       "hasta": 36.18
     },
     {
@@ -839,57 +839,57 @@
     },
     {
       "dice": "They",
-      "desde": 29.74,
-      "hasta": 29.86,
+      "desde": 29.12,
+      "hasta": 29.82,
       "frase": 14,
       "resaltada": false
     },
     {
       "dice": "smile,",
-      "desde": 29.86,
-      "hasta": 29.98,
+      "desde": 29.82,
+      "hasta": 30.12,
       "frase": 14,
       "resaltada": false
     },
     {
       "dice": "and",
-      "desde": 29.98,
-      "hasta": 30.02,
+      "desde": 30.12,
+      "hasta": 30.62,
       "frase": 14,
       "resaltada": false
     },
     {
       "dice": "write",
-      "desde": 30,
-      "hasta": 30.04,
+      "desde": 30.62,
+      "hasta": 30.82,
       "frase": 14,
       "resaltada": true
     },
     {
       "dice": "it",
-      "desde": 30.02,
-      "hasta": 30.06,
+      "desde": 30.82,
+      "hasta": 30.94,
       "frase": 14,
       "resaltada": false
     },
     {
       "dice": "down.",
-      "desde": 30.04,
-      "hasta": 30.08,
+      "desde": 30.94,
+      "hasta": 31.12,
       "frase": 14,
       "resaltada": false
     },
     {
       "dice": "And",
-      "desde": 31.76,
-      "hasta": 31.9,
+      "desde": 31.78,
+      "hasta": 31.88,
       "frase": 15,
       "resaltada": false
     },
     {
       "dice": "everything",
-      "desde": 31.9,
-      "hasta": 32.54,
+      "desde": 31.88,
+      "hasta": 32.44,
       "frase": 15,
       "resaltada": false
     },

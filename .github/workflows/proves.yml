@@ -21,6 +21,7 @@ jobs:
       - run: node automatico/pruebas/publica.mjs
       - run: node automatico/pruebas/turnos.mjs
       - run: node automatico/pruebas/brazos.mjs
+      - run: python3 automatico/pruebas/palabras.py
       - run: node automatico/pruebas/auto.mjs
       - uses: actions/upload-artifact@v4
         if: always()
