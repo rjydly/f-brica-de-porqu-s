@@ -13,7 +13,14 @@ l'alerta nuclear a l'escola.
   ugly guy get more dates than you?»).
 - **La segona frase puja l'aposta:** o afegeix el poder que tindràs («and you can leave them at a turtle's pace»), o obre una
   pregunta que no es contesta fins al final («almost everyone forgets one thing»).
-- **Parla de tu a tu,** en present, amb frases de tres a dotze paraules. Les curtes van soles: «Step one.», «Don't.»
+- **Parla de tu a tu,** en present, amb frases de tres a dotze paraules. Una de llarga prepara i una de curta remata, tota
+  sola: «Don't.», «With a bow.» En el dels tres nòvios i el de l'alerta nuclear, gairebé la
+  meitat o més són de quatre paraules o menys.
+- **El secret no s'explica:** les pistes l'assenyalen i qui mira el dedueix. Ni la segona frase, ni el títol, ni la miniatura
+  no el diuen abans d'hora.
+- **Detalls concrets,** dits seriosament, dels que algú reconeix a casa seva: «save them as mum, bank and work» fa riure;
+  «be very careful with your phone», no.
+- **El gir es fa amb coses que ja han sortit** (l'ós de peluix, el contacte «Bank»), mai amb un objecte nou.
 - **Ordre que es pot seguir:** passos o números en veu alta, i en pantalla amb la seva etiqueta.
 - **Una broma o un gir cada deu segons,** i el més fort a l'últim terç: quan sembla que s'acaba, canvia.
 - **La imatge exagera el que diu la veu:** qui mira és el protagonista, gran i al mig, amb gent al fons que reacciona. Al
@@ -25,7 +32,7 @@ l'alerta nuclear a l'escola.
 
 El format d'avui te'l dic jo a cada vídeo. Dins del format, tria la cosa que més gent ha viscut i ningú explica en veu alta.
 
-### A · El perquè social · 110-150 paraules · 9-13 frases
+### A · El perquè social · 110-150 paraules · 11-18 frases
 
 El principal. Una injustícia petita de la vida social, l'amor, els amics, la feina o l'escola que tothom ha notat, i la
 psicologia de debò que hi ha a darrere. «Why does the ugly guy get more dates than you?», «Why do they text back when you stop
@@ -38,7 +45,7 @@ suma, més sorprenent. 5. El gir: el que això diu de tu, amb una cosa que pots 
 L'espectador és el que surt perdent al principi i el que entén el truc al final. Mai no es riu de cap cos ni de cap persona de
 debò: el «lleig» és el llest de la història.
 
-### B · El truc · 110-150 paraules · 9-13 frases · amb fonts
+### B · El truc · 110-150 paraules · 10-16 frases · amb fonts
 
 Una cosa que pots fer avui i et dona un poder que no sabies que tenies: amb el mòbil, el router, la nevera, el cotxe, l'avió,
 l'hotel; o una situació extrema on el truc et salva. Ha de ser veritat, legal i fàcil de provar.
@@ -46,11 +53,12 @@ l'hotel; o una situació extrema on el truc et salva. Ha de ser veritat, legal i
 1. El poder, amb la seva imatge. 2. Pas a pas, amb el que veuràs a cada pas. 3. El moment en què descobreixes la cosa. 4. El
 que fas ara, amb una mica de venjança innocent. 5. El dia que torni a passar, ja saps d'on ve. 6. El tancament.
 
-### C · El tutorial de broma · 125-165 paraules · 11-14 frases · sense fonts
+### C · El tutorial de broma · 140-180 paraules · 16-22 frases · sense fonts
 
-Un pla absurd explicat amb tota la serietat, en quatre o cinc passos, que s'ensorra al final. S'avisa a la segona frase que és
-broma. Cada pas és una frase d'instrucció i una de remat. L'últim terç comença amb «And everything was going perfectly until...»,
-i el protagonista en surt perdent d'una manera que no s'esperava ningú i que lliga amb un dels passos.
+Un pla absurd explicat amb tota la serietat, en quatre o cinc passos o senyals, que s'ensorra al final. S'avisa que és broma
+només si algú ho podria imitar i fer mal; si no, la segona frase obre la pregunta que es contesta al final. Cada pas és una
+instrucció curta, el que passa i un remat sol. Un dels passos amaga el gir. L'últim terç comença amb «And everything was going perfectly until...»,
+i el protagonista en surt perdent d'una manera que no s'esperava ningú i que lliga amb un dels passos. L'exemple és el dels elfs.
 
 ### D · La comparació absurda · 60-90 paraules · 6-9 frases
 
@@ -65,7 +73,7 @@ N movies. Or stay here for one minute.» 1. El cost de no saber-ho i la promesa.
 3. La història en ordre, una idea per frase. 4. La peça que ho gira. 5. La resposta. 6. El tancament. Sense destripar el
 final de res que s'acabi d'estrenar, i sense rumors: només el que ja és a la font.
 
-### F · L'apocalipsi · 120-165 paraules · 10-14 frases · amb fonts
+### F · L'apocalipsi · 120-165 paraules · 12-20 frases · amb fonts
 
 El món s'acaba i tu ets al mig: zombis, un apagó mundial, un asteroide, un supervolcà, una tempesta solar, el Sol que s'apaga,
 una alerta nuclear. Comença amb la cosa ja passant, en present i en segona persona, o amb un fet de debò que sembla mentida

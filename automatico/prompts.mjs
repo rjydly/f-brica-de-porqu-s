@@ -64,8 +64,17 @@ ${pasos(1, 2)}
 
 ${lee("guia", "guion.md")}
 
-# Un guion terminado, para ver el nivel (su tema y sus frases no se copian)
-${lee("ejemplo", "palomitas", "guion.md")}`;
+# Dos guiones terminados, para ver el nivel (sus temas, sus chistes y sus frases no se copian)
+
+Primero, uno de los que explican cómo funciona algo. Enseña la cadena de causas:
+
+${lee("ejemplo", "palomitas", "guion.md")}
+
+Y uno de los que se envían a un amigo, aprobado por el creador. De este se aprende la manera de hablar, que vale para todos los formatos: el gancho que abre una pregunta, los detalles concretos, la frase larga que prepara y la corta que remata, y el giro hecho con cosas que ya han salido. Si el vídeo lleva fuentes, todo eso se hace sin inventar ni un dato:
+
+${lee("ejemplo", "elfos", "guion.md")}
+
+${lee("ejemplo", "elfos", "porque.md")}`;
 
 const lista = (l) => l.map((x) => `- ${x}`).join("\n");
 const vistas = (n) => (n >= 1e6 ? `${(n / 1e6).toFixed(1)} M` : `${Math.round(n / 1e3)} mil`);
@@ -93,7 +102,9 @@ export const repasaGuion = (problemas) => `Ahora repásalo como quien no lo ha e
 2. El gancho: la forma que piden los temas de esta red, las cinco pruebas y la lista de «Nunca». ¿Se entiende a la primera? ¿Contesta demasiado pronto?
 3. Cada frase: ¿se ve pasar algo distinto de la anterior? ¿Sobra? ¿La entiende un niño de diez años? ¿Suena a persona al leerla en voz alta?
 4. Cada consejo (lo que hay que hacer y lo que no) ¿está en una fuente, con su cita en «datos»? Si no, fuera. ¿Se respetan «Els límits»?
-5. ¿Hay un segundo «¡anda!» hacia la mitad y el final contesta del todo la pregunta?${problemas.length ? `\n\nY además hay que arreglar esto:\n${problemas.map((x) => `- ${x}`).join("\n")}` : ""}`;
+5. ¿Hay un segundo «¡anda!» hacia la mitad y el final contesta del todo la pregunta?
+6. El secreto: ¿lo cuenta alguna frase, el título o la portada antes de tiempo? ¿La segunda frase anuncia el vídeo en lugar de subir la apuesta? ¿El giro necesita algo que no había salido? Prepáralo antes o cámbialo.
+7. El ritmo: ¿hay frases de menos de seis palabras que rematen, o todas miden lo mismo? ¿Los detalles son concretos, de los que alguien reconoce en su casa, o podrían valer para cualquier vídeo?${problemas.length ? `\n\nY además hay que arreglar esto:\n${problemas.map((x) => `- ${x}`).join("\n")}` : ""}`;
 
 // ---------------------------------------------------------------- el dibujo
 const FORMATO = `# Cómo contestas

@@ -68,6 +68,9 @@ El que es fa a cada xarxa està escrit a `temas/`: quins temes, quina forma té 
   l'actualitat, que tria entre el més llegit ahir a la Viquipèdia i el que és viral a la web; **F** l'apocalipsi. Per demanar-ne un, posa la lletra davant de la idea a
   *Run workflow* («A: why does the ugly guy get more dates»), i separa amb `|` per fer-ne uns quants seguits. Canvia l'ordre, els noms o les paraules i ho segueix.
 
+Qui escriu el guió també llegeix dos guions acabats: `ejemplo/palomitas` (com s'explica una cosa) i `ejemplo/elfos` (com es fa
+una broma: el guió aprovat, i `porque.md`, amb què fallava en el primer). Per ensenyar-li una altra manera, canvia aquests fitxers.
+
 Els consells d'emergència han de sortir d'una font (Wikipedia o pàgines oficials com ready.gov, weather.gov, cdc.gov o
 nhs.uk), amb la cita copiada lletra per lletra. Si no troba cap font, el vídeo de YouTube no es fa; si queda alguna cita
 sense comprovar, el missatge de Telegram ho diu a dalt de tot. **Mira'l sempre abans de publicar-lo.**
