@@ -187,9 +187,9 @@ export function gafasSol(c, r, { mira = 0, miraY = 0, brillo = 0, baja = 0, ang 
   if (opacidad <= 0.01) return;
   const R = r.radio;
   const cx = r.cabeza[0] + mira * R * 0.22;
-  const cy = r.cabeza[1] + R * 0.03 + miraY * R * 0.14 - baja * R * 0.55;
-  const ancho = R * 1.48;
-  const lw = ancho * 0.42, lh = R * 0.42, puente = ancho * 0.1;
+  const cy = r.cabeza[1] + R * 0.06 + miraY * R * 0.14 - baja * R * 0.55;
+  const ancho = R * 1.54;
+  const lw = ancho * 0.43, lh = R * 0.56, puente = ancho * 0.09;
 
   c.save();
   c.globalAlpha *= opacidad;
@@ -201,47 +201,48 @@ export function gafasSol(c, r, { mira = 0, miraY = 0, brillo = 0, baja = 0, ang 
   c.lineWidth = Math.max(5, R * 0.09);
   c.lineCap = "round";
   c.beginPath();
-  c.moveTo(-lw - puente * 0.4, -lh * 0.28);
-  c.lineTo(-R * 0.92, -lh * 0.18);
-  c.moveTo(lw + puente * 0.4, -lh * 0.28);
-  c.lineTo(R * 0.92, -lh * 0.18);
+  c.moveTo(-lw - puente * 0.4, -lh * 0.32);
+  c.lineTo(-R * 0.92, -lh * 0.2);
+  c.moveTo(lw + puente * 0.4, -lh * 0.32);
+  c.lineTo(R * 0.92, -lh * 0.2);
   c.stroke();
 
   // montura y puente
   const lente = (g, s) => {
-    const x0 = s < 0 ? -puente / 2 - lw : puente / 2;
-    const x1 = s < 0 ? -puente / 2 : puente / 2 + lw;
+    const lx = s * (puente / 2 + lw / 2);
+    const xL = lx - lw / 2, xR = lx + lw / 2;
     g.beginPath();
-    g.moveTo(x0, -lh * 0.45);
-    g.lineTo(x1, -lh * 0.45);
-    g.quadraticCurveTo(s < 0 ? x1 + 4 : x1 + 8, -lh * 0.45, s < 0 ? x1 : x1 - 4, lh * 0.05);
-    g.quadraticCurveTo((x0 + x1) / 2, lh * 0.62, s < 0 ? x0 + 6 : x0, lh * 0.12);
+    g.moveTo(xL + lw * 0.06, -lh * 0.5);
+    g.lineTo(xR - lw * 0.06, -lh * 0.5);
+    g.quadraticCurveTo(xR + lw * 0.06, -lh * 0.46, xR - lw * 0.02, lh * 0.22);
+    g.bezierCurveTo(xR - lw * 0.06, lh * 0.66, xL + lw * 0.06, lh * 0.66, xL + lw * 0.02, lh * 0.22);
+    g.quadraticCurveTo(xL - lw * 0.06, -lh * 0.46, xL + lw * 0.06, -lh * 0.5);
     g.closePath();
   };
   c.fillStyle = "#16132e";
-  p.rectRedondo(c, -puente * 0.9, -lh * 0.42, puente * 1.8, lh * 0.26, 6);
+  p.rectRedondo(c, -puente * 0.9, -lh * 0.44, puente * 1.8, lh * 0.24, 6);
   c.fill();
   for (const s of [-1, 1]) {
     e.pieza(c, (g) => lente(g, s), "#1e1b3a", { plano: true, grosor: Math.max(4, R * 0.055) });
     c.save();
     lente(c, s);
     c.clip();
-    const ox = s < 0 ? -puente / 2 - lw * 0.5 : puente / 2 + lw * 0.5;
+    const ox = s * (puente / 2 + lw / 2);
     const des = (brillo % 1) * lw * 0.45 - lw * 0.12;
     c.fillStyle = "rgba(255,255,255,0.68)";
     p.poligono(c, [
-      [ox - lw * 0.28 + des, -lh * 0.55],
-      [ox - lw * 0.04 + des, -lh * 0.55],
-      [ox - lw * 0.34 + des, lh * 0.65],
-      [ox - lw * 0.55 + des, lh * 0.65],
+      [ox - lw * 0.28 + des, -lh * 0.58],
+      [ox - lw * 0.04 + des, -lh * 0.58],
+      [ox - lw * 0.34 + des, lh * 0.72],
+      [ox - lw * 0.55 + des, lh * 0.72],
     ]);
     c.fill();
     c.fillStyle = "rgba(180,220,255,0.38)";
     p.poligono(c, [
-      [ox + lw * 0.06 + des, -lh * 0.55],
-      [ox + lw * 0.17 + des, -lh * 0.55],
-      [ox - lw * 0.12 + des, lh * 0.65],
-      [ox - lw * 0.22 + des, lh * 0.65],
+      [ox + lw * 0.06 + des, -lh * 0.58],
+      [ox + lw * 0.17 + des, -lh * 0.58],
+      [ox - lw * 0.12 + des, lh * 0.72],
+      [ox - lw * 0.22 + des, lh * 0.72],
     ]);
     c.fill();
     c.restore();
@@ -575,18 +576,18 @@ export function cintaTira(c, puntos, { ancho = 26, opacidad = 0.88 } = {}) {
   if (!puntos || puntos.length < 2) return;
   c.save();
   c.globalAlpha *= opacidad;
-  c.lineCap = "round";
+  c.lineCap = "butt";
   c.lineJoin = "round";
   p.linea(c, puntos, true);
-  c.lineWidth = ancho + 10;
-  c.strokeStyle = e.color.contorno;
+  c.lineWidth = ancho + 6;
+  c.strokeStyle = "rgba(31,27,61,0.52)";
   c.stroke();
   p.linea(c, puntos, true);
   c.lineWidth = ancho;
-  c.strokeStyle = "#e3edfa";
+  c.strokeStyle = "rgba(220,238,255,0.86)";
   c.stroke();
   p.linea(c, puntos, true);
-  c.lineWidth = Math.max(4, ancho * 0.32);
+  c.lineWidth = Math.max(3, ancho * 0.3);
   c.strokeStyle = "rgba(255,255,255,0.88)";
   c.stroke();
   c.restore();
@@ -1211,9 +1212,10 @@ export function cuadernoDorado(c, x, y, w, h, { abre = 0, brillo = 0, ang = 0, t
     }
   }
   if (brillo > 0.1) {
-    destello(c, -w * 0.55, -h * 0.45, 34 * brillo, "#fff8b8", t);
-    destello(c, w * 0.52, -h * 0.3, 24 * brillo, "#ffffff", -t * 1.2);
-    destello(c, w * 0.3, h * 0.46, 20 * brillo, "#fff8b8", t * 0.7);
+    const edgeX = abre < 0.08 ? w * 0.55 : w * (0.55 + 0.45 * p.limita(abre));
+    destello(c, -edgeX, -h * 0.45, 34 * brillo, "#fff8b8", t);
+    destello(c, edgeX, abre < 0.08 ? -h * 0.3 : -h * 0.44, 24 * brillo, "#ffffff", -t * 1.2);
+    destello(c, abre < 0.08 ? w * 0.3 : edgeX * 0.85, h * 0.47, 20 * brillo, "#fff8b8", t * 0.7);
   }
   c.restore();
 }

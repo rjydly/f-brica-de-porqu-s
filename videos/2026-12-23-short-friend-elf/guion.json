@@ -64,7 +64,8 @@
     }
   ],
   "portada": {
-    "titular": "Your short friend is an elf"
+    "titular": "Your short friend is an elf",
+    "segundo": 34.82
   },
   "voz": {
     "idioma": "en"

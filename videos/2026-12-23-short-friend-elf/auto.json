@@ -10,10 +10,17 @@
     "tema",
     "guion",
     "voz",
-    "plan"
+    "plan",
+    "escenas",
+    "repaso",
+    "efectos",
+    "render"
   ],
-  "intentos": 0,
-  "notas": [],
+  "intentos": 1,
+  "notas": [
+    "Repàs 1, corregit: 0.8 s, los ojos blancos asoman por debajo de las gafas de sol, la cinta parece tubos rígidos y el destello tapa «LIST» en el cuaderno abierto → gafas más altas, cinta más fina y translúcida, destellos fuera del texto · 10.0 s, la mano y el rotulador tapan el «24» rodeado en el calendario → desplazar la mano abajo a la izquierda para señalar el borde del círculo sin tapar el número · 14.47 s, «REINDEER» se sale fuera de su globo rojo → ajustar el ancho de la burbuja al texto medido · 21.25 s, la cara de Bruno queda cortada en el borde izquierdo y la cinta se enreda con Toby pisando la caja → centrar cámara en 540, separar a Bruno, caja, Toby y pirámide y dejar la cinta sobre Bruno",
+    "Possibles salts d'imatge als segons 12.18, 29.92, 38.48."
+  ],
   "uso": [
     {
       "etapa": "guion",
@@ -54,6 +61,38 @@
       "salida": 29816,
       "piensa": 11040,
       "fin": "STOP"
+    },
+    {
+      "etapa": "escenas 01-07",
+      "modelo": "gemini-4-helium",
+      "entrada": 79883,
+      "salida": 22259,
+      "piensa": 22395,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "escenas 08-13",
+      "modelo": "gemini-4-helium",
+      "entrada": 103196,
+      "salida": 20266,
+      "piensa": 27514,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "repaso 1",
+      "modelo": "gemini-4-helium",
+      "entrada": 133184,
+      "salida": 7583,
+      "piensa": 28049,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "efectos",
+      "modelo": "glm-5.3:free",
+      "entrada": 75068,
+      "salida": 3355,
+      "piensa": 18187,
+      "fin": "STOP"
     }
   ],
   "pregunta": "Why doesn't your short friend get Christmas off?",
@@ -61,6 +100,5 @@
   "busquedas": [],
   "paginas": [],
   "web": [],
-  "dudas": false,
-  "error": "S'ha acabat la quota gratuïta de Gemini d'avui. Es renova a les 9 del matí (hora de Barcelona)."
+  "dudas": false
 }
