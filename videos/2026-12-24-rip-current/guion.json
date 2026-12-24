@@ -1,0 +1,88 @@
+{
+  "titulo": "CAUGHT IN A RIP CURRENT? NEVER SWIM TO SHORE",
+  "idioma": "en",
+  "estilo": "viva",
+  "subtitulos": "arriba",
+  "portada": {
+    "titular": "Never swim to shore"
+  },
+  "voz": {
+    "idioma": "en"
+  },
+  "frases": [
+    {
+      "dice": "You're in the sea, and the beach is getting smaller.",
+      "resalta": "smaller",
+      "gancho": true
+    },
+    {
+      "dice": "Never swim straight back to it.",
+      "resalta": "never",
+      "gancho": true
+    },
+    {
+      "dice": "It feels like the only thing to do. It's right there.",
+      "resalta": "there"
+    },
+    {
+      "dice": "But you're in a rip current, a river running out to sea.",
+      "resalta": "river"
+    },
+    {
+      "dice": "The strong ones move at 8 feet per second.",
+      "resalta": "8"
+    },
+    {
+      "dice": "Nobody on earth swims that fast.",
+      "resalta": "nobody"
+    },
+    {
+      "dice": "So you swim, and you swim, and you're still going backwards.",
+      "resalta": "backwards"
+    },
+    {
+      "dice": "It's a treadmill that never stops.",
+      "resalta": "treadmill"
+    },
+    {
+      "dice": "And that's what beats people. Not the water. Getting tired.",
+      "resalta": "tired"
+    },
+    {
+      "dice": "Now the part almost nobody knows. It can't pull you under.",
+      "resalta": "under"
+    },
+    {
+      "dice": "And it's narrow.",
+      "resalta": "narrow"
+    },
+    {
+      "dice": "So stop fighting. Turn sideways, and swim along the beach.",
+      "resalta": "sideways"
+    },
+    {
+      "dice": "Cross the edge, and it lets you go.",
+      "resalta": "edge"
+    },
+    {
+      "dice": "Then swim back in at an angle.",
+      "resalta": "angle"
+    },
+    {
+      "dice": "Too tired? Float, wave one arm, and shout for help.",
+      "resalta": "float"
+    },
+    {
+      "dice": "And before you go in, look at the waves.",
+      "resalta": "waves"
+    },
+    {
+      "dice": "That calm, dark gap where nothing breaks? That's the river.",
+      "resalta": "gap"
+    },
+    {
+      "dice": "Send this to the friend who always picks the calm spot.",
+      "resalta": "calm"
+    }
+  ]
+}

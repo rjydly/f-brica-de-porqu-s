@@ -1,0 +1,92 @@
+{
+  "titulo": "Your friend is not five minutes away",
+  "idioma": "en",
+  "estilo": "viva",
+  "subtitulos": "arriba",
+  "portada": {
+    "titular": "\"5 minutes away\""
+  },
+  "voz": {
+    "idioma": "en"
+  },
+  "frases": [
+    {
+      "dice": "When your friend says \"five minutes away\", they're in the shower.",
+      "resalta": "shower",
+      "gancho": true
+    },
+    {
+      "dice": "There are four messages, and you won't like who sends the last one.",
+      "resalta": "last",
+      "gancho": true
+    },
+    {
+      "dice": "Message one. On my way.",
+      "resalta": "way"
+    },
+    {
+      "dice": "They are on their way. To the bathroom.",
+      "resalta": "bathroom"
+    },
+    {
+      "dice": "Message two. Five minutes.",
+      "resalta": "five"
+    },
+    {
+      "dice": "It was also five minutes twenty minutes ago.",
+      "resalta": "ago"
+    },
+    {
+      "dice": "And this one is a voice note. You can hear the hair dryer.",
+      "resalta": "dryer"
+    },
+    {
+      "dice": "Message three. Looking for parking.",
+      "resalta": "parking"
+    },
+    {
+      "dice": "They don't have a car.",
+      "resalta": "car"
+    },
+    {
+      "dice": "So you get smart. Dinner's at eight. You tell them seven.",
+      "resalta": "seven"
+    },
+    {
+      "dice": "And it works. Eight o'clock, there they are, out of breath and so, so sorry.",
+      "resalta": "works"
+    },
+    {
+      "dice": "You feel like a genius.",
+      "resalta": "genius"
+    },
+    {
+      "dice": "And everything was going perfectly until last Friday.",
+      "resalta": "Friday"
+    },
+    {
+      "dice": "You said seven. And at seven, the doorbell rang.",
+      "resalta": "doorbell"
+    },
+    {
+      "dice": "On time. With flowers.",
+      "resalta": "flowers"
+    },
+    {
+      "dice": "And you're standing there in a towel, with shampoo in your eyes.",
+      "resalta": "towel"
+    },
+    {
+      "dice": "So you pick up your phone, and you send message four.",
+      "resalta": "four"
+    },
+    {
+      "dice": "Five minutes.",
+      "resalta": "minutes"
+    },
+    {
+      "dice": "Send this to the friend who's reading it in the shower.",
+      "resalta": "reading"
+    }
+  ]
+}
