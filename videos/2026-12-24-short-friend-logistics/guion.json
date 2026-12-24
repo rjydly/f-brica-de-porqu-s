@@ -92,7 +92,8 @@
     }
   ],
   "portada": {
-    "titular": "Check your short friend"
+    "titular": "Check your short friend",
+    "segundo": 19.74
   },
   "voz": {
     "idioma": "en"

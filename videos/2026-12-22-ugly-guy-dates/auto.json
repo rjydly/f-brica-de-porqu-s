@@ -73,6 +73,6 @@
     }
   ],
   "paginas": [],
-  "error": "S'ha acabat la quota gratuïta de Gemini d'avui. Es renova a les 9 del matí (hora de Barcelona).",
+  "error": "piezas: ningún modelo ha respondido.\ngemini-4-hydrogen: HTTP 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
   "dudas": false
 }

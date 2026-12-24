@@ -1,0 +1,140 @@
+[
+  {
+    "archivo": "01-cena.js",
+    "empieza": 0,
+    "frases": [
+      1
+    ],
+    "que": "Cena de Navidad: Sam ya se escapa por la ventana nevada con el gorro verde en la mochila; Teo se queda con el tenedor en el aire.",
+    "desde": 0,
+    "hasta": 2.234
+  },
+  {
+    "archivo": "02-casillas.js",
+    "empieza": "there@2",
+    "frases": [
+      2
+    ],
+    "que": "Teo despliega ante la cámara la hoja con cuatro casillas: tres se marcan de golpe y la cuarta tiembla en rojo.",
+    "desde": 2.234,
+    "hasta": 6.767
+  },
+  {
+    "archivo": "03-bar.js",
+    "empieza": "sign@3",
+    "frases": [
+      3,
+      4,
+      5
+    ],
+    "que": "El bar con luces: la pregunta, el macro con la tarjeta LOGISTICS y el mapa del mundo lleno de casitas que Sam tapa sudando.",
+    "desde": 6.767,
+    "hasta": 12.787
+  },
+  {
+    "archivo": "04-envuelve.js",
+    "empieza": "sign@6",
+    "frases": [
+      6,
+      7
+    ],
+    "que": "El salón junto al árbol: la caja entre los dos, el papel que se desenrolla solo y Teo envuelto en cinta con un trozo en el pelo.",
+    "desde": 12.787,
+    "hasta": 17.727
+  },
+  {
+    "archivo": "05-rapido.js",
+    "empieza": "they@8",
+    "frases": [
+      8,
+      9
+    ],
+    "que": "Las manos de Sam son un borrón, el cronómetro se clava en 9 y el lazo dorado cae y se abre como una flor.",
+    "desde": 17.727,
+    "hasta": 20.327
+  },
+  {
+    "archivo": "06-jefe.js",
+    "empieza": "sign@10",
+    "frases": [
+      10,
+      11
+    ],
+    "que": "Calle nevada: Sam se para en seco y en su nube de pensamiento el jefe de barba duerme, y luego cobra el mérito mientras Sam carga las cajas.",
+    "desde": 20.327,
+    "hasta": 25.867
+  },
+  {
+    "archivo": "07-cocina.js",
+    "empieza": "sign@12",
+    "frases": [
+      12,
+      13,
+      14
+    ],
+    "que": "La cocina: la broma con la regla y las risas, el macro de la cara tranquila y la libreta verde donde escribe sin dejar de mirarnos.",
+    "desde": 25.867,
+    "hasta": 31.727
+  },
+  {
+    "archivo": "08-amanecer.js",
+    "empieza": "and@15",
+    "frases": [
+      15
+    ],
+    "que": "Amanece el 25: Teo baja la escalera en pijama saltando de alegría hacia el árbol.",
+    "desde": 31.727,
+    "hasta": 36.727
+  },
+  {
+    "archivo": "09-regalos.js",
+    "empieza": "everyone@16",
+    "frases": [
+      16
+    ],
+    "que": "La familia abre regalos y el de Teo, enorme, luce el mismo lazo dorado que se abre como una flor.",
+    "desde": 36.727,
+    "hasta": 41.367
+  },
+  {
+    "archivo": "10-carbon.js",
+    "empieza": "inside@17",
+    "frases": [
+      17
+    ],
+    "que": "Levanta la tapa: nube negra, un trozo de carbón y la cara ilusionada que se cae, tiznada.",
+    "desde": 41.367,
+    "hasta": 43.707
+  },
+  {
+    "archivo": "11-lista.js",
+    "empieza": "and@18",
+    "frases": [
+      18
+    ],
+    "que": "De la caja sale una tira de papel sin fin con los chistes del año que cruza la alfombra y lo envuelve.",
+    "desde": 43.707,
+    "hasta": 47.787
+  },
+  {
+    "archivo": "12-despacho.js",
+    "empieza": "because@19",
+    "frases": [
+      19,
+      20
+    ],
+    "que": "Un guante rojo firma la Naughty List; la cámara se abre y detrás de las montañas de hojas, con el gorro verde, está Sam.",
+    "desde": 47.787,
+    "hasta": 51.807
+  },
+  {
+    "archivo": "13-perdon.js",
+    "empieza": "send@21",
+    "frases": [
+      21
+    ],
+    "que": "En la nieve, Teo de rodillas ofrece el regalo peor envuelto del mundo y Sam tacha un renglón de su libreta.",
+    "desde": 51.807,
+    "hasta": 54.9
+  }
+]
