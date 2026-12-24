@@ -1,0 +1,152 @@
+[
+  {
+    "archivo": "01-billetes.js",
+    "empieza": 0,
+    "frases": [
+      1
+    ],
+    "que": "Dos gemelas sobre una montaña de billetes; sus manos de tijera van cortando los que caen; en «scissors» todos se parten.",
+    "desde": 0,
+    "hasta": 4.386666666666667
+  },
+  {
+    "archivo": "02-pizza.js",
+    "empieza": "and@2",
+    "frases": [
+      2
+    ],
+    "que": "En el sofá, dos hermanos miran el último trozo de pizza, que baila sobre la mesa; las miradas echan chispas.",
+    "desde": 4.386666666666667,
+    "hasta": 7.026666666666666
+  },
+  {
+    "archivo": "03-galeria.js",
+    "empieza": "2005@3",
+    "frases": [
+      3
+    ],
+    "que": "El jefe pasea por su galería; los cuadros lo saludan; en cada nombre, el cuadro da un paso al frente.",
+    "desde": 7.026666666666666,
+    "hasta": 12.666666666666666
+  },
+  {
+    "archivo": "04-tira.js",
+    "empieza": "two@4",
+    "frases": [
+      4
+    ],
+    "que": "Dos subastadores tiran del jefe, uno de cada brazo: se estira como un chicle y vuelve; no sabe a quién mirar.",
+    "desde": 12.666666666666666,
+    "hasta": 15.926666666666668
+  },
+  {
+    "archivo": "05-juega.js",
+    "empieza": "so@5",
+    "frases": [
+      5
+    ],
+    "que": "El jefe se planta serio como un juez y saca el puño: PIEDRA... PAPEL... TIJERA, cada uno llena la pantalla.",
+    "desde": 15.926666666666668,
+    "hasta": 19.946666666666665
+  },
+  {
+    "archivo": "06-suerte.js",
+    "empieza": "the@6",
+    "frases": [
+      6
+    ],
+    "que": "El de rojo tira una moneda al aire, se encoge de hombros, y saca papel sin mirar siquiera.",
+    "desde": 19.946666666666665,
+    "hasta": 23.766666666666666
+  },
+  {
+    "archivo": "07-expertas.js",
+    "empieza": "the@7",
+    "frases": [
+      7
+    ],
+    "que": "Sala de juntas: trajes muy serios; las dos sillas del final giran... y son dos niñas sorbiendo zumo, con los pies colgando.",
+    "desde": 23.766666666666666,
+    "hasta": 28.626666666666665
+  },
+  {
+    "archivo": "08-dicen.js",
+    "empieza": "and@8",
+    "frases": [
+      8
+    ],
+    "que": "Las dos levantan la tijera a la vez; detrás, a todos los trajes les sale el mismo pensamiento: una piedra.",
+    "desde": 28.626666666666665,
+    "hasta": 32.42666666666667
+  },
+  {
+    "archivo": "09-pizarra.js",
+    "empieza": "look@9",
+    "frases": [
+      9
+    ],
+    "que": "Pizarra: tu piedra, con miedo; el rival la espera y suelta un papel enorme y confiado, que la va a tapar.",
+    "desde": 32.42666666666667,
+    "hasta": 35.48666666666667
+  },
+  {
+    "archivo": "10-come.js",
+    "empieza": "and@10",
+    "frases": [
+      10
+    ],
+    "que": "La tijera, con hambre, se come la hoja a mordiscos hasta que no queda nada; vuelan recortes.",
+    "desde": 35.48666666666667,
+    "hasta": 37.70666666666667
+  },
+  {
+    "archivo": "11-duelo.js",
+    "empieza": "monday@11",
+    "frases": [
+      11
+    ],
+    "que": "Duelo del oeste al atardecer: MONDAY; una mano saca papel, la otra tijera; ¡zas! Y sobre la casa azul llueven cuadros y billetes.",
+    "desde": 37.70666666666667,
+    "hasta": 42.406666666666666
+  },
+  {
+    "archivo": "12-hermanos.js",
+    "empieza": "so@12",
+    "frases": [
+      12
+    ],
+    "que": "Mesa de por medio, puños arriba y sudor; uno, dos... tijera contra papel, y la pizza vuela a la boca del que sabe.",
+    "desde": 42.406666666666666,
+    "hasta": 45.78666666666667
+  },
+  {
+    "archivo": "13-robot.js",
+    "empieza": "just@13",
+    "frases": [
+      13
+    ],
+    "que": "Una mano robot con un ojo rojo; cinco manos seguidas pasan por delante y pierden todas; el marcador sube sin parar.",
+    "desde": 45.78666666666667,
+    "hasta": 50.70666666666667
+  },
+  {
+    "archivo": "14-trampa.js",
+    "empieza": "it@14",
+    "frases": [
+      14
+    ],
+    "que": "A cámara superlenta: el dedo se mueve un milímetro, el ojo lo ve con un rayo y el robot ya ha cambiado; 1 ms; sello rojo de CHEATING.",
+    "desde": 50.70666666666667,
+    "hasta": 56.32666666666667
+  },
+  {
+    "archivo": "15-despues.js",
+    "empieza": "send@15",
+    "frases": [
+      15
+    ],
+    "que": "El hermano, sin pizza, recibe el vídeo en el móvil; mira despacio su propio puño... y detrás pasa el otro, masticando.",
+    "desde": 56.32666666666667,
+    "hasta": 60.54
+  }
+]

@@ -6,7 +6,13 @@
   "titulo": "ELEVATOR STUCK? NEVER FORCE THE DOORS",
   "hechos": [
     "tema",
-    "guion"
+    "guion",
+    "voz",
+    "plan",
+    "escenas",
+    "repaso",
+    "efectos",
+    "render"
   ],
   "intentos": 1,
   "notas": [],

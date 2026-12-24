@@ -1,0 +1,142 @@
+[
+  {
+    "archivo": "01-freno.js",
+    "empieza": 0,
+    "frases": [
+      1
+    ],
+    "que": "Frenazo entre dos pisos: los tres saltan; Teo mete los dedos en la rendija, tira... y cae el prohibido.",
+    "desde": 0,
+    "hasta": 4.246666666666667
+  },
+  {
+    "archivo": "02-rendija.js",
+    "empieza": "I@2",
+    "frases": [
+      2
+    ],
+    "que": "La rendija, de cerca: detrás hay luz de cielo, rayos y una planta que saluda; a Teo se le ilumina la cara.",
+    "desde": 4.246666666666667,
+    "hasta": 6.586666666666667
+  },
+  {
+    "archivo": "03-arranca.js",
+    "empieza": "but@3",
+    "frases": [
+      3
+    ],
+    "que": "El edificio en corte: el ascensor bosteza y ronca mientras Teo asoma medio cuerpo; abre un ojo, se despereza hacia arriba... y Teo se mete dentro como una tortuga.",
+    "desde": 6.586666666666667,
+    "hasta": 10.946666666666667
+  },
+  {
+    "archivo": "04-castillo.js",
+    "empieza": "so@4",
+    "frases": [
+      4
+    ],
+    "que": "A la cabina le salen almenas, banderas y un foso con cocodrilo: es un castillo, y Teo asoma con corona.",
+    "desde": 10.946666666666667,
+    "hasta": 14.726666666666667
+  },
+  {
+    "archivo": "05-feria.js",
+    "empieza": "and@5",
+    "frases": [
+      5
+    ],
+    "que": "El ascensor de Teo, tranquilo... y la cámara cae por la historia hasta una feria con cartel de 1854: un hombre con chistera, muy alto, saluda.",
+    "desde": 14.726666666666667,
+    "hasta": 18.506666666666664
+  },
+  {
+    "archivo": "06-hacha.js",
+    "empieza": "he@6",
+    "frases": [
+      6
+    ],
+    "que": "La cámara baja hasta el público, sube con vértigo, y un hacha con cara corta la cuerda, hebra a hebra.",
+    "desde": 18.506666666666664,
+    "hasta": 22.326666666666664
+  },
+  {
+    "archivo": "07-frena.js",
+    "empieza": "and@7",
+    "frases": [
+      7
+    ],
+    "que": "Cae un palmo; los dientes muerden el raíl y sueltan chispas; el público se destapa los ojos, salta, y él levanta la chistera.",
+    "desde": 22.326666666666664,
+    "hasta": 24.366666666666664
+  },
+  {
+    "archivo": "08-aire.js",
+    "empieza": "the@8",
+    "frases": [
+      8
+    ],
+    "que": "Teo aguanta la respiración: se hincha, morado, hasta tocar las paredes; en «breathe» se desinfla y sale volando como un globo.",
+    "desde": 24.366666666666664,
+    "hasta": 27.526666666666664
+  },
+  {
+    "archivo": "09-mochila.js",
+    "empieza": "check@9",
+    "frases": [
+      9
+    ],
+    "que": "El botón rojo pide auxilio, aplastado por la mochila de Samir, que silba y mira a otro lado; Nora y Teo la señalan.",
+    "desde": 27.526666666666664,
+    "hasta": 31.166666666666664
+  },
+  {
+    "archivo": "10-alarma.js",
+    "empieza": "no@10",
+    "frases": [
+      10
+    ],
+    "que": "El dedo aprieta la campana y la campana pega saltos; luego los tres aporrean las puertas y gritan como una banda.",
+    "desde": 31.166666666666664,
+    "hasta": 35.98666666666667
+  },
+  {
+    "archivo": "11-nada.js",
+    "empieza": "and@11",
+    "frases": [
+      11
+    ],
+    "que": "Redoble y foco para la parte más difícil... y nada: los tres quietos mirando al techo, una mosca da vueltas y una planta rodadora cruza la cabina.",
+    "desde": 35.98666666666667,
+    "hasta": 39.126666666666665
+  },
+  {
+    "archivo": "12-llave.js",
+    "empieza": "you@12",
+    "frases": [
+      12
+    ],
+    "que": "Los tres en el suelo jugando a las cartas; las puertas se abren con luz de héroe y asoma la técnica con una llave más grande que ella.",
+    "desde": 39.126666666666665,
+    "hasta": 42.34666666666667
+  },
+  {
+    "archivo": "13-fichas.js",
+    "empieza": "button@13",
+    "frases": [
+      13
+    ],
+    "que": "Las cuatro tarjetas, como botones de ascensor.",
+    "desde": 42.34666666666667,
+    "hasta": 45.46666666666667
+  },
+  {
+    "archivo": "14-salto.js",
+    "empieza": "send@14",
+    "frases": [
+      14
+    ],
+    "que": "Bruno, con casco y rodilleras, ensaya el salto en su salón: tres, dos, uno... salta y atraviesa el techo; quedan las piernas pataleando.",
+    "desde": 45.46666666666667,
+    "hasta": 48.1
+  }
+]
