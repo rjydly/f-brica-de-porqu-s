@@ -4,7 +4,8 @@
   "estilo": "viva",
   "subtitulos": "arriba",
   "portada": {
-    "titular": "Never run from a bear"
+    "titular": "Never run from a bear",
+    "segundo": 2.2
   },
   "voz": {
     "idioma": "en"

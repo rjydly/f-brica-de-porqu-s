@@ -4,7 +4,8 @@
   "estilo": "viva",
   "subtitulos": "arriba",
   "portada": {
-    "titular": "Never force the doors"
+    "titular": "Never force the doors",
+    "segundo": 3.2
   },
   "voz": {
     "idioma": "en"

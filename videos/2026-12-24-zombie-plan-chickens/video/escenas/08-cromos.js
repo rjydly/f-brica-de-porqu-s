@@ -1,0 +1,17 @@
+// «There are zombies made by a virus. Zombies made by evil magic.» Un álbum de cromos: se estampa el zombi con mocos y termómetro; se estampa el zombi con sombrero de bruja, soltando chispas.
+import * as p from "#pincel";
+import { estilo as e } from "#estilo";
+import { voz } from "#voz";
+import { fichas, zombi, estallido, texto } from "../comun.js";
+const f = voz.frase(8);
+export const empieza = "there@8", VIRUS = f.en("virus"), MAGIA = f.en("magic"), CROMOS = [f.desde - 0.08, f.en("evil") - 0.5];
+export function cromo(c, x, y, k, ang, col, titulo, dentro) { if (k <= 0) return; e.objeto(c, (c) => { c.save(); c.translate(x, y); c.rotate(ang); c.scale(k, k); e.caja(c, -230, -330, 460, 660, 30, "#fffdf2"); c.save(); c.beginPath(); c.roundRect(-200, -300, 400, 490, 20); c.clip(); c.fillStyle = col; c.fillRect(-200, -300, 400, 490); dentro(c); c.restore(); texto(c, 0, 258, titulo, 92, { color: "#1f1b3d" }); c.restore(); }); }
+export const album = (c, t) => { c.fillStyle = "#7a5cff"; c.fillRect(-900, -900, 2900, 3700); c.fillStyle = "#6d50ee"; c.save(); c.translate(540, 1100); c.rotate(t * 0.06); for (let i = 0; i < 12; i++) { c.beginPath(); c.moveTo(0, 0); c.arc(0, 0, 2200, i * 0.5236, i * 0.5236 + 0.26); c.closePath(); c.fill(); } c.restore(); };
+export const virus = (c, t) => { zombi(c, 0, { x: 0, suelo: 420, alto: 760, t, cara: "ahogo", brazos: 0, anda: 0.6 }); c.fillStyle = "#63c132"; for (const q of [0, 1]) { const m = 34 + 26 * Math.abs(Math.sin(t * 3 + q)); c.beginPath(); c.roundRect(-18 + q * 22, -50, 15, m, 8); c.fill(); } for (let i = 0; i < 5; i++) { const a = t * 0.9 + i * 1.257, X = 160 * Math.cos(a), Y = -170 + 90 * Math.sin(a * 1.3); c.strokeStyle = "#1f1b3d"; c.lineWidth = 7; for (let j = 0; j < 8; j++) { const b = j * 0.785 + t; c.beginPath(); c.moveTo(X, Y); c.lineTo(X + 42 * Math.cos(b), Y + 42 * Math.sin(b)); c.stroke(); } e.bola(c, X, Y, 27, "#ff5c9c", { grosor: 6 }); } };
+export const magia = (c, t) => { const r = zombi(c, 1, { x: 0, suelo: 430, alto: 740, t, cara: "contento", brazos: 0, anda: 0.6, manoD: [130, 60 + 20 * Math.sin(t * 8)] }), [X, Y] = r.cabeza, R = r.radio; e.pieza(c, (g) => p.poligonoRedondo(g, [[X - R * 0.7, Y - R * 0.6], [X + R * 0.7, Y - R * 0.6], [X + R * 0.35 + 10 * Math.sin(t * 6), Y - R * 1.9]], 12), "#4a2a8a"); e.pieza(c, (g) => p.ovalo(g, X, Y - R * 0.6, R * 1.25, R * 0.2), "#4a2a8a"); const [m, n] = r.manoD; c.strokeStyle = "#1f1b3d"; c.lineWidth = 16; c.lineCap = "round"; c.beginPath(); c.moveTo(m, n); c.lineTo(m + 30, n - 100); c.stroke(); for (let i = 0; i < 6; i++) { const u = (t * 1.4 + i / 6) % 1, a = i * 1.05; e.pieza(c, (g) => p.estrella(g, m + 30 + 130 * u * Math.cos(a), n - 100 + 130 * u * Math.sin(a), 5, 24 * (1 - u) + 4, 11 * (1 - u) + 2, t * 4), "#ffd23c", { grosor: 5 }); } };
+export function pinta(c, t) {
+  const [A, B] = CROMOS, a = p.rebota(p.rango(t, A, A + 0.22)), b = p.rebota(p.rango(t, B, B + 0.22)), w = Math.sin(t * 6), g = p.suaviza(p.rango(t, B - 0.25, B + 0.05));
+  p.pantalla(c, { x: 540, y: 1120, zoom: p.recorrido([[f.desde, 1.02], [VIRUS, 1.12], [B, 1], [MAGIA, 1.03], [f.hasta + 0.4, 1.08]])(t) }, () => {
+    album(c, t); cromo(c, p.mezcla(540, 290, g), p.mezcla(1150, 1020, g), a * p.mezcla(1.2, 1, g), -0.05 + 0.025 * w, "#c9f07a", "VIRUS", (c) => virus(c, t)); cromo(c, 780, 1290, b * 1.02, 0.06 - 0.025 * w, "#ff9ad0", "MAGIC", (c) => magia(c, t)); estallido(c, 540, 1150, 620, p.rango(t, A, A + 0.18), "#ffffff"); estallido(c, 780, 1290, 520, p.rango(t, B, B + 0.18), "#ffffff");
+  });
+}

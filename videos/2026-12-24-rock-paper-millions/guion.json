@@ -4,7 +4,8 @@
   "estilo": "viva",
   "subtitulos": "arriba",
   "portada": {
-    "titular": "The $20M trick"
+    "titular": "The $20M trick",
+    "segundo": 2.6
   },
   "voz": {
     "idioma": "en"

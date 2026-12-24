@@ -1,0 +1,152 @@
+[
+  {
+    "archivo": "01-oso.js",
+    "empieza": 0,
+    "frases": [
+      1
+    ],
+    "que": "Un pino diminuto con dos orejas detrás; sale un oso enorme. Nora escupe el agua; la cámara tiembla con cada paso.",
+    "desde": 0,
+    "hasta": 3.006666666666667
+  },
+  {
+    "archivo": "02-piernas.js",
+    "empieza": "I@2",
+    "frases": [
+      2
+    ],
+    "que": "De cintura para arriba, Nora disimula; la cámara baja y sus piernas ya corren solas, en rueda de dibujos animados, levantando polvo.",
+    "desde": 3.006666666666667,
+    "hasta": 4.906666666666667
+  },
+  {
+    "archivo": "03-pista.js",
+    "empieza": "but@3",
+    "frases": [
+      3
+    ],
+    "que": "Pista de atletismo: Nora esprinta, el oso con cinta la pasa a su lado sin despeinarse; luego pasa a Samir, a Teo y a una moto.",
+    "desde": 4.906666666666667,
+    "hasta": 8.826666666666666
+  },
+  {
+    "archivo": "04-cartel.js",
+    "empieza": "and@4",
+    "frases": [
+      4
+    ],
+    "que": "Nora corre con un letrero luminoso a la espalda: CHASE ME, con flechas; al oso se le encienden los ojos.",
+    "desde": 8.826666666666666,
+    "hasta": 12.706666666666667
+  },
+  {
+    "archivo": "05-habla.js",
+    "empieza": "so@5",
+    "frases": [
+      5
+    ],
+    "que": "Nora frena, se peina, levanta un dedo como en una reunión; el oso ladea la cabeza con un signo de interrogación.",
+    "desde": 12.706666666666667,
+    "hasta": 16.766666666666666
+  },
+  {
+    "archivo": "06-hola.js",
+    "empieza": "low@6",
+    "frases": [
+      6
+    ],
+    "que": "Un mando de volumen baja; luego la conversación más educada del bosque: bocadillo a bocadillo, manos abiertas y el oso que parpadea.",
+    "desde": 16.766666666666666,
+    "hasta": 21.826666666666664
+  },
+  {
+    "archivo": "07-menu.js",
+    "empieza": "now@7",
+    "frases": [
+      7
+    ],
+    "que": "Dentro de la cabeza del oso: un camarero-oso con el menú; el bocadillo, que habla sin parar, sale tachado.",
+    "desde": 21.826666666666664,
+    "hasta": 25.866666666666664
+  },
+  {
+    "archivo": "08-grande.js",
+    "empieza": "look@8",
+    "frases": [
+      8
+    ],
+    "que": "Nora abre la chaqueta como un murciélago; el peque sube a hombros y ruge; la mochila se abrocha con un clic y levanta el pulgar.",
+    "desde": 25.866666666666664,
+    "hasta": 29.366666666666664
+  },
+  {
+    "archivo": "09-lado.js",
+    "empieza": "then@9",
+    "frases": [
+      9
+    ],
+    "que": "Se van de lado como cangrejos, sin dejar de mirar al oso; un cangrejo de verdad desfila detrás, orgulloso, y pasan una piedra por encima.",
+    "desde": 29.366666666666664,
+    "hasta": 34.32666666666667
+  },
+  {
+    "archivo": "10-piedra.js",
+    "empieza": "if@10",
+    "frases": [
+      10
+    ],
+    "que": "El oso da un paso... y otro; en «stop» se vuelven estatuas de piedra con una paloma en la cabeza.",
+    "desde": 34.32666666666667,
+    "hasta": 37.66666666666667
+  },
+  {
+    "archivo": "11-farol.js",
+    "empieza": "it@11",
+    "frases": [
+      11
+    ],
+    "que": "El oso embiste levantando tierra, cada vez más grande... frena a un palmo, sopla, y la gorra... ¡«BLUFF»! Se da la vuelta silbando.",
+    "desde": 37.66666666666667,
+    "hasta": 41.96666666666667
+  },
+  {
+    "archivo": "12-quieta.js",
+    "empieza": "you@12",
+    "frases": [
+      12
+    ],
+    "que": "Primerísimo plano: el pelo hacia atrás, un ojo que tiembla, una gota de sudor... y la rodilla que quiere irse.",
+    "desde": 41.96666666666667,
+    "hasta": 43.64666666666667
+  },
+  {
+    "archivo": "13-casa.js",
+    "empieza": "and@13",
+    "frases": [
+      13
+    ],
+    "que": "Nora hace de guardia de tráfico y le abre paso; el oso se va... y la cámara llega a su cueva: zapatillas, sofá, tele con salmones.",
+    "desde": 43.64666666666667,
+    "hasta": 47.22666666666667
+  },
+  {
+    "archivo": "14-fichas.js",
+    "empieza": "talk@14",
+    "frases": [
+      14
+    ],
+    "que": "Las tres tarjetas, con su dibujo en marcha.",
+    "desde": 47.22666666666667,
+    "hasta": 51.086666666666666
+  },
+  {
+    "archivo": "15-selfie.js",
+    "empieza": "send@15",
+    "frases": [
+      15
+    ],
+    "que": "Samir, con el palo y morritos; el oso se asoma por detrás, se peina, hace la V... flash.",
+    "desde": 51.086666666666666,
+    "hasta": 53.86
+  }
+]

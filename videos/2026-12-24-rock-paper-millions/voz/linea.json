@@ -112,14 +112,14 @@
       "resalta": "cheating",
       "gancho": false,
       "desde": 50.74,
-      "hasta": 55.8
+      "hasta": 55.9
     },
     {
       "n": 15,
       "dice": "Send this to whoever always picks rock. After you've played them.",
       "resalta": "after",
       "gancho": false,
-      "desde": 55.8,
+      "desde": 56.36,
       "hasta": 59.64
     }
   ],
@@ -1107,13 +1107,13 @@
     {
       "dice": "cheating.",
       "desde": 55.64,
-      "hasta": 55.8,
+      "hasta": 55.9,
       "frase": 14,
       "resaltada": true
     },
     {
       "dice": "Send",
-      "desde": 55.8,
+      "desde": 56.36,
       "hasta": 56.54,
       "frase": 15,
       "resaltada": false
