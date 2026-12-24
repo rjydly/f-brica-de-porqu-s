@@ -1,6 +1,6 @@
 // Los textos (tema, guion, plan y sonidos) con un modelo gratuito de OpenRouter, para que la cuota de los Gemini 4 sea solo
 // para dibujar. Es opcional: sin OPENROUTER_API_KEY, o si no contesta, los hace Gemini 3.8 Flash, que tiene cuota aparte.
-// El nivel gratuito da 50 peticiones al día (20 por minuto) entre todos los modelos «:free», y las fallidas también pueden contar.
+// El nivel gratuito da 50 peticiones al día (20 por minuto) entre todos los modelos «:free», y las que rebota por saturación no cuentan.
 import { EnvHttpProxyAgent, fetch } from "undici";
 
 const API = () => process.env.OPENROUTER_API_BASE || "https://openrouter.ai/api/v1";
@@ -9,7 +9,7 @@ const API = () => process.env.OPENROUTER_API_BASE || "https://openrouter.ai/api/
 export const MODELOS_TEXTO = "z-ai/glm-5.3:free";
 const NOTA = 1200, DIAS_AVISO = 14;
 const red = new EnvHttpProxyAgent({ headersTimeout: 0, bodyTimeout: 0 });
-const TOPE = 15 * 60e3, SALIDA = 65536, ESPERAS = [30, 120, 300]; // segundos entre intentos con el mismo modelo: los gratuitos se saturan a ratos
+const TOPE = 15 * 60e3, SALIDA = 65536, ESPERAS = [30, 60, 120, 120, 300, 300]; // segundos entre intentos: los gratuitos se saturan a ratos
 const espera = (s) => new Promise((r) => setTimeout(r, s * 1000 * Number(process.env.GEMINI_ESPERA ?? 1)));
 
 // Qué le falta a un valor para tener la forma del esquema: "" si está bien.
@@ -51,6 +51,7 @@ export class OpenRouter {
   constructor(clave, { modelos } = {}) {
     this.clave = clave;
     this.modelos = modelos || String(process.env.OPENROUTER_MODELOS || MODELOS_TEXTO).split(",").map((x) => x.trim()).filter(Boolean);
+    this.descansa = 0; // hasta cuándo no se le vuelve a preguntar, si estaba saturado
     this.busca = !modelos; // con una lista dada, solo esos
     this.agotado = ""; // por qué ya no se usa hoy
     this.avisos = []; // lo que el creador tiene que saber: un modelo que ya no está o que se va
@@ -92,7 +93,7 @@ export class OpenRouter {
 
   // Lo mismo que Gemini.genera, o null si no puede: entonces sigue Gemini con la misma conversación.
   async genera(etapa, { sistema, contents, esquema }, uso) {
-    if (this.agotado) return null;
+    if (this.agotado || Date.now() < this.descansa) return null;
     const avisa = (x) => console.log(`[openrouter] ${etapa}: ${x}`);
     const mensajes = [{ role: "system", content: sistema }, ...contents.map((c) => ({ role: c.role === "model" ? "assistant" : "user", content: c.parts.filter((p) => !p.thought).map((p) => (p.inlineData ? "(una imagen que no puedes ver)" : p.text || "")).join("\n\n") }))];
     if (esquema) mensajes.at(-1).content += `\n\nContesta solo con un JSON válido, sin nada antes ni después, con todos los campos de este esquema:\n${JSON.stringify(esquema)}`;
@@ -123,6 +124,7 @@ export class OpenRouter {
       }
       if (repite && esquema) mensajes.splice(1 + contents.length); // el siguiente modelo empieza limpio
     }
+    this.descansa = Date.now() + 60 * 60e3;
     avisa("no contesta; sigue Gemini 3.8 Flash");
     return null;
   }
