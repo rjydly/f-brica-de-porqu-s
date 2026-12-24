@@ -198,7 +198,7 @@ function todos() {
   if (!existsSync(VIDEOS)) return [];
   return readdirSync(VIDEOS).sort().map((x) => join(VIDEOS, x)).filter((d) => existsSync(join(d, "auto.json"))).map((dir) => ({ dir, estado: json.lee(join(dir, "auto.json")) }));
 }
-const aMedias = (red, vistos = new Set()) => todos().filter(({ dir, estado }) => !vistos.has(dir) && (!red || (estado.red || "youtube") === red) && !estado.descartado && !estado.hechos.includes("render") && estado.intentos < INTENTOS).sort(orden)[0];
+const aMedias = (red, vistos = new Set()) => todos().filter(({ dir, estado }) => !vistos.has(dir) && (!red || (estado.red || "youtube") === red) && !estado.descartado && !estado.aMano && !estado.hechos.includes("render") && estado.intentos < INTENTOS).sort(orden)[0];
 const hechosAntes = () => {
   const limite = Date.now() - DIAS_SIN_REPETIR * 864e5;
   return ["Oil fire? Never use water (el ejemplo)", ...todos().filter(({ estado }) => Date.parse(estado.creado) > limite && estado.pregunta).map(({ estado }) => [estado.titulo, estado.pregunta].filter(Boolean).join(" · "))];

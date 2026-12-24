@@ -44,6 +44,7 @@ function copia() {
   const casa = join(mkdtempSync(join(tmpdir(), "fabrica-")), "casa"), fuera = new Set(["node_modules", ".git", "videos", "salida"]);
   cpSync(CASA, casa, { recursive: true, filter: (x) => !(fuera.has(basename(x)) && join(CASA, basename(x)) === x) });
   symlinkSync(join(CASA, "node_modules"), join(casa, "node_modules"));
+  json.escribe(join(casa, "produccio.json"), { activa: true, alDia: 2 }); // en la carpeta de verdad puede estar parada
   copias.push(join(casa, ".."));
   return casa;
 }

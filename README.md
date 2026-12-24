@@ -26,7 +26,9 @@ També es pot continuar fent servir a l'ordinador amb Claude Code, com abans: ai
 
 A partir d'aquí, es fan vídeos sense parar: primer s'acaba el que hagi quedat a mitges i la cua, i després se'n fa un de nou
 rere l'altre, sempre per a la xarxa que en té menys de guardats. Quan s'acaba la quota del dia, continua l'endemà (es renova a les
-9 del matí, hora de Barcelona). **Per aturar-ho**, posa `"activa": false` a `produccio.json`. Perquè GitHub mostri el botó i faci servir l'horari, el
+9 del matí, hora de Barcelona). **S'engega i s'atura** amb `"activa"` a
+`produccio.json`. Ara és a `false`: els vídeos els fa Claude Code a mà (`"aMano"` a l'`auto.json`), i Gemini només hi posa la veu,
+amb *Actions → Fer les veus*. Perquè GitHub mostri el botó i faci servir l'horari, el
 workflow ha d'estar a la branca principal.
 
 **El calendari** és a `videos/CALENDARI.md`: quin dia sortiria cada vídeo acabat, a 2 al dia per xarxa (`alDia`, a

@@ -1,0 +1,47 @@
+name: Fer les veus
+
+# La veu dels vídeos que es fan a mà amb Claude Code («aMano» a l'auto.json): sempre Gemini 3.8 Flash TTS, com la resta. Es fa aquí
+# perquè la clau és en aquest repositori. No escriu cap guió ni dibuixa res.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: veus
+
+jobs:
+  veus:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          persist-credentials: false
+      - uses: ./.github/actions/prepara
+      - name: Fer les veus
+        id: fes
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_VOZ: ${{ vars.GEMINI_VOZ }}
+          GEMINI_TONO: ${{ vars.GEMINI_TONO }}
+          WHISPER_MODELO: ${{ vars.WHISPER_MODELO }}
+        run: node automatico/veus.mjs
+      - name: Desar-les
+        if: always() && steps.fes.outcome != 'skipped'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add videos/*/voz videos/*/guion.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Veus $(date -u +%F) [skip ci]"
+          remot="https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
+          for i in 1 2 3; do
+            git pull --rebase "$remot" "${{ github.ref_name }}" && git push "$remot" "HEAD:${{ github.ref_name }}" && exit 0
+            sleep 5
+          done
+          exit 1

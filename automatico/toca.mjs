@@ -19,7 +19,7 @@ export function toca(videos, d = new Date()) {
   if (!produccion(videos).activa) return nada("la producción está parada (produccio.json)");
   if (lee(join(videos, "estat.json"), {}).sinCuota === diaCuota(d)) return nada("hoy ya no queda cuota de Gemini");
   const cola = lee(join(videos, "cola.json"), []), v = todos(videos).filter(({ estado }) => !estado.descartado);
-  const pendiente = cola.length > 0 || v.some(({ estado: e }) => !e.hechos.includes("render") && e.intentos < INTENTOS);
+  const pendiente = cola.length > 0 || v.some(({ estado: e }) => !e.aMano && !e.hechos.includes("render") && e.intentos < INTENTOS);
   const tiene = (red) => cola.filter((x) => x.red === red).length + v.filter(({ nombre, estado: e }) => (e.red || "youtube") === red && !existsSync(join(videos, nombre, "publicado.json")) && (e.hechos.includes("render") || e.intentos < INTENTOS)).length;
   const red = Object.keys(REDES).sort((a, b) => tiene(a) - tiene(b))[0];
   return { pendiente, red, porque: `${pendiente ? "hay vídeos pendientes; después, " : ""}uno nuevo de ${REDES[red]} (guardados: ${Object.keys(REDES).map((r) => `${tiene(r)} de ${REDES[r]}`).join(", ")})` };
