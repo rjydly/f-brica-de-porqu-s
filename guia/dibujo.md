@@ -182,6 +182,8 @@ del centro, hacia su lado:
 
 - Una mano quieta se queda quieta. Que tiemble o golpee, con menos de 0,05 · alto de recorrido y no más de tres veces por segundo.
 - Lo que lleva en la mano se dibuja en `delante`, en `r.manoD`, y nunca en unas coordenadas aparte: así va siempre con ella.
+- Una tarjeta, un cartel o una libreta con letras se dibuja después de la persona, no en `delante`,
+  y se coge por los lados: en `delante`, los brazos quedan encima y tapan la palabra.
 - Cada mano, en su lado: `manoI` a la izquierda de la pantalla y `manoD` a la derecha. Cruzadas, solo en `boca`, `cuello`, `piensa` o `tiembla`.
 
 Cuando el tema es una persona famosa, una marca o un sitio real, una foto real (con su licencia, apuntada en `notas.md`)

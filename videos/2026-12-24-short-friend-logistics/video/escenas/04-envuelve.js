@@ -121,9 +121,9 @@ export function pinta(c, t) {
     sombra(c, teoX, SUELO_SALON + 34, 155);
     const agita = caos * (1 - p.rango(t, 17.3, 17.55));
     const manoDT = peloU > 0.35
-      ? [365, 1045]
-      : [teoX + 145 + 62 * Math.sin(t * 15) * agita, 1295 - 55 * Math.cos(t * 13) * agita];
-    const manoIT = [teoX - 105 - 30 * Math.sin(t * 13) * agita, 1320 - 45 * Math.sin(t * 11) * agita];
+      ? [452, 1080]
+      : [teoX + 150 + 40 * Math.sin(t * 15) * agita, 1430 - 45 * Math.cos(t * 13) * agita];
+    const manoIT = [teoX - 120 - 25 * Math.sin(t * 13) * agita, 1445 - 40 * Math.sin(t * 11) * agita];
 
     let rTeo = null;
     e.objeto(c, (g) => {
