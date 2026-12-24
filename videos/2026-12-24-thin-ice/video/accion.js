@@ -9,7 +9,7 @@ export function texto(c, x, y, s, tam, { color = "#1f1b3d", contorno, letra = "f
   c.fillStyle = color; c.fillText(s, 0, 0); c.restore();
 }
 export function tiembla(t, t0, dura = 0.35, fuerza = 16) { const k = p.latido(t, t0 + dura * 0.3, dura); return [fuerza * k * Math.sin(t * 90), fuerza * k * Math.cos(t * 77)]; }
-export function estallido(c, x, y, r, u, color = "#ffc93c") { if (u > 0 && u < 1) e.pieza(c, (g) => p.estrella(g, x, y, 10, r * p.llega(u), r * 0.45 * p.llega(u), u), color); }
+export function estallido(c, x, y, r, u, color = "#ffc93c") { if (!(u > 0 && u < 1)) return; const a = r * (0.3 + 0.62 * p.llega(u)), b = a + r * 0.42 * (1 - u * 0.6), w = r * 0.13 * (1 - u); for (let i = 0; i < 12; i++) { const g = i * 0.5236 + 0.2, C = Math.cos(g), N = Math.sin(g), l = i % 2 ? 0.75 : 1; e.pieza(c, (k) => p.poligono(k, [[x + C * a - N * w, y + N * a + C * w], [x + C * b * l, y + N * b * l], [x + C * a + N * w, y + N * a - C * w]]), color, { grosor: 7 }); } }
 // Alguien que baila: bota, se balancea y levanta los brazos. fase: para que no vayan todos a la vez.
 export function baila(c, t, { x, suelo, alto, fase = 0, fuerza = 1, ...resto }) {
   const w = t * 9 + fase, bota = Math.abs(Math.sin(w)) * alto * 0.055 * fuerza;

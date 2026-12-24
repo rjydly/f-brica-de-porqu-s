@@ -1,0 +1,14 @@
+// «Phase one. Deter. You try to scare the zombies.» Teo, con una sábana de fantasma, salta delante de tres zombis haciendo ¡BU!
+import * as p from "#pincel";
+import { estilo as e } from "#estilo";
+import { voz } from "#voz";
+import { TEO, calle, estallido, fase, sombra, texto, zombi } from "../comun.js";
+const f = voz.frase(4);
+export const empieza = "phase@4", DETER = f.en("deter"), ASUSTA = f.en("scare");
+export function fantasma(c, x, y, s, t, { sube = 0, triste = 0 } = {}) { const w = Math.sin(t * 9); e.objeto(c, (c) => { c.save(); c.translate(x, y); c.scale(s, s); c.fillStyle = "#ffd23c"; for (const q of [-1, 1]) e.caja(c, q * 70 - 46, -30, 92, 40, 18, "#ffd23c"); e.pieza(c, (g) => { g.beginPath(); g.moveTo(-190, -40); g.quadraticCurveTo(-210, -380, -170, -520); g.lineTo(-330 + 40 * sube, -420 - 330 * sube + 14 * w); g.quadraticCurveTo(-330, -560 - 330 * sube, -190, -640); g.quadraticCurveTo(-170, -840, 0, -840); g.quadraticCurveTo(170, -840, 190, -640); g.quadraticCurveTo(330, -560 - 330 * sube, 330 - 40 * sube, -420 - 330 * sube - 14 * w); g.lineTo(170, -520); g.quadraticCurveTo(210, -380, 190, -40); for (let i = 0; i < 4; i++) g.quadraticCurveTo(190 - i * 95 - 47, -90 + 10 * w, 190 - (i + 1) * 95, -40); g.closePath(); }, "#ffffff"); for (const q of [-1, 1]) { c.fillStyle = "#1f1b3d"; p.ovalo(c, q * 62, -660, 40, 50); c.fill(); c.fillStyle = "#fff"; p.circulo(c, q * 62 + 12, -672, 14); c.fill(); } if (triste) { c.strokeStyle = "#1f1b3d"; c.lineWidth = 14; c.lineCap = "round"; c.beginPath(); c.arc(0, -500, 42, Math.PI + 0.4, -0.4); c.stroke(); } else { c.fillStyle = "#7a1f3a"; p.ovalo(c, 0, -550, 48, 60); c.fill(); } c.restore(); }); }
+export function pinta(c, t) {
+  const k = p.rebota(p.rango(t, f.desde - 0.05, f.desde + 0.18)), s = p.rango(t, ASUSTA - 0.35, ASUSTA), v = p.suaviza(p.rango(t, f.en("you") - 0.3, f.en("you") + 0.2)), w = Math.sin(t * 9), sal = 300 * Math.sin(Math.PI * s);
+  p.pantalla(c, { x: 540 + 6 * Math.sin(t * 50) * p.rango(t, ASUSTA - 0.05, ASUSTA + 0.1), y: 1060, zoom: p.recorrido([[f.desde, 1.12], [DETER, 1.04], [ASUSTA, 1.02], [f.hasta + 0.5, 1.12]])(t) }, () => {
+    calle(c, t, { noche: 1 }); fase(c, 1, "DETER", k, t, 700); [0, 1, 2].forEach((i) => { const x = p.mezcla(1000 + i * 190, 690 + i * 170, p.rango(t, f.desde, ASUSTA)); sombra(c, x, 1766 + i * 20, 130); zombi(c, i, { x, suelo: 1760 + i * 20, alto: 700, t, dir: -1, cara: "duda" }); }); const x = p.mezcla(-260, 270, v); sombra(c, x, 1866, 200 * (1 - sal / 700)); fantasma(c, x, 1860 - sal - 18 * Math.abs(w), 0.86, t, { sube: p.rebota(p.rango(t, ASUSTA - 0.25, ASUSTA)) }); estallido(c, 330, 1300, 480, p.rango(t, ASUSTA - 0.05, ASUSTA + 0.16), "#ffffff"); if (t > ASUSTA - 0.05) texto(c, 400, 960, "BOO!", 210, { color: "#7dffb0", contorno: "#1f1b3d", k: p.rebota(p.rango(t, ASUSTA - 0.05, ASUSTA + 0.12)), ang: -0.1 + 0.03 * Math.sin(t * 24) });
+  });
+}
