@@ -1,0 +1,84 @@
+{
+  "titulo": "Why does the other line always move faster?",
+  "idioma": "en",
+  "estilo": "viva",
+  "subtitulos": "arriba",
+  "portada": {
+    "titular": "The other line"
+  },
+  "voz": {
+    "idioma": "en"
+  },
+  "frases": [
+    {
+      "dice": "Why does the other line always move faster?",
+      "resalta": "faster",
+      "gancho": true
+    },
+    {
+      "dice": "It's not bad luck. And the store knows it.",
+      "resalta": "knows",
+      "gancho": true
+    },
+    {
+      "dice": "There are three lines. You pick one.",
+      "resalta": "three"
+    },
+    {
+      "dice": "The chance that it's the fastest is one in three.",
+      "resalta": "one"
+    },
+    {
+      "dice": "So most days, somebody beats you. And you get to watch.",
+      "resalta": "beats"
+    },
+    {
+      "dice": "But on the day your line wins, you don't even notice.",
+      "resalta": "notice"
+    },
+    {
+      "dice": "Nobody goes home and says, guess what, I queued really well today.",
+      "resalta": "nobody"
+    },
+    {
+      "dice": "And then your brain makes it longer.",
+      "resalta": "longer"
+    },
+    {
+      "dice": "People tend to think they waited 36 percent more than they did.",
+      "resalta": "36"
+    },
+    {
+      "dice": "Because waiting with nothing to do feels like forever.",
+      "resalta": "nothing"
+    },
+    {
+      "dice": "That's why there are mirrors in elevators. You're not waiting. You're fixing your hair.",
+      "resalta": "mirrors"
+    },
+    {
+      "dice": "In Houston, people hated waiting for their bags. So the airport moved the gates further away.",
+      "resalta": "Houston"
+    },
+    {
+      "dice": "Now you walk instead of wait. Fewer complaints.",
+      "resalta": "walk"
+    },
+    {
+      "dice": "And the chocolate next to the register? Same trick.",
+      "resalta": "chocolate"
+    },
+    {
+      "dice": "So pick a line, and don't look sideways.",
+      "resalta": "sideways"
+    },
+    {
+      "dice": "Because right now, somebody over there is looking at yours.",
+      "resalta": "yours"
+    },
+    {
+      "dice": "Send this to someone who always switches lines and regrets it.",
+      "resalta": "switches"
+    }
+  ]
+}

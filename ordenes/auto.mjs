@@ -12,6 +12,7 @@ import * as telegram from "../automatico/telegram.mjs";
 import { referente } from "../automatico/referente.mjs";
 import { hayWeb, paginas, viral } from "../automatico/tavily.mjs";
 import { actualidad, fuentes, oficiales, recorta } from "../automatico/wikipedia.mjs";
+import { calendario, enLetra, escribeCalendario } from "../automatico/calendario.mjs";
 import { INTENTOS, diaCuota, orden, toca } from "../automatico/toca.mjs";
 import { corre as guion } from "./guion.mjs";
 import { creaVideo } from "./nuevo.mjs";
@@ -28,7 +29,7 @@ elige un tema que no se haya hecho. --red: para qué red es (sus temas, en temas
 La idea puede empezar por la letra de un formato de temas/: «A: por qué...»; con la letra sola, el tema lo elige él.
 Varias ideas, separadas por |: se apuntan en videos/cola.json y se hacen una detrás de otra. Si se acaba la cuota, las que
 queden esperan ahí a la siguiente vez. --pendientes: termina lo que haya a medias y la cola, y nada más.
---diario: lo que toque a esta hora (lo pendiente y el vídeo de hoy de cada red); es lo que se lanza cada hora.
+--diario: vídeos sin parar (lo pendiente y después nuevos, para la red que tenga menos) hasta que se acabe la cuota; es lo que lanza el horario.
 --hasta: se para después de ese paso; la siguiente vez sigue desde ahí.
 --publicable <video>: vuelve a hacer el render de un vídeo terminado y lo deja en salida/, listo para «publica».
 --muestra: no gasta cuota de dibujo; mira las claves, hace el render del vídeo de ejemplo y manda el resultado por Telegram.
@@ -39,6 +40,7 @@ GEMINI_LLAMADAS, OPENROUTER_MODELOS (README.md).
 `;
 
 const PASOS = ["tema", "guion", "voz", "plan", "escenas", "repaso", "efectos", "render"];
+const HORAS_SEGUIDAS = 4; // después no se empieza otro: la máquina de GitHub se apaga a las 6
 const DIAS_SIN_REPETIR = 120, POR_TANDA = 8; // escenas en una respuesta: con 8 caben de sobra en los 65.536 tokens de salida
 const VIDEOS = join(CASA, "videos"), COLA = join(VIDEOS, "cola.json"), ESTADO = join(VIDEOS, "estat.json");
 const CIERRE = "«Envíaselo a quien...» (en inglés, «Send this to someone who...»), adaptado al tema, en una frase corta con algo de humor.";
@@ -92,19 +94,32 @@ async function pendientes(g, marcas = {}) {
   if (!vistos.size) console.log("No hay nada pendiente.");
 }
 
-// Lo que toca a esta hora: lo pendiente y el vídeo de hoy de cada red. Se llama cada hora; si Gemini no da para más, a la siguiente.
+// Vídeos sin parar: lo pendiente y después uno nuevo tras otro, para la red que tenga menos guardados, hasta que se acabe la
+// cuota de Gemini o el rato de la máquina. Con todo saturado, espera y sigue.
 async function diario(g) {
-  const estado = () => (existsSync(ESTADO) ? json.lee(ESTADO) : {}), hoyEs = diaCuota();
-  const marcas = { avisado: () => estado().avisado === hoyEs }; // que queda a medias se dice una vez al día, no cada hora
+  const estado = () => (existsSync(ESTADO) ? json.lee(ESTADO) : {}), apunta = (x) => json.escribe(ESTADO, { ...estado(), ...x });
+  const marcas = { avisado: () => estado().avisado === diaCuota() }; // que queda a medias se dice una vez al día, no cada vez
+  const fin = Date.now() + HORAS_SEGUIDAS * 36e5, vistos = new Set();
+  let malos = 0, saturado = 0;
   try {
-    const x = toca(VIDEOS);
-    console.log(x.porque);
-    if (x.pendiente) await pendientes(g, marcas);
-    for (const red of x.nuevas) await hace(g.otro(), nuevo(red, ""), marcas);
-  } catch (err) {
-    if (!err.ajeno) throw err;
-    json.escribe(ESTADO, { ...estado(), avisado: hoyEs, ...(err.cuota ? { sinCuota: hoyEs } : {}) });
-  }
+    while (Date.now() < fin) {
+      const x = toca(VIDEOS);
+      console.log(`\n${x.porque}`);
+      if (!x.red) break;
+      const v = aMedias(null, vistos) || deCola(null, vistos) || nuevo(x.red, "");
+      try { await hace(g.otro(), v, marcas); malos = saturado = 0; } catch (err) {
+        if (err.ajeno) {
+          apunta({ avisado: diaCuota(), ...(err.cuota ? { sinCuota: diaCuota() } : {}) });
+          if (err.cuota || ++saturado > 6) break;
+          console.log("  Gemini está saturado: descanso 20 minutos y sigo");
+          await new Promise((ok) => setTimeout(ok, 12e5 * Number(process.env.GEMINI_ESPERA ?? 1)));
+        } else {
+          vistos.add(v.dir || v.cola?.idea);
+          if (++malos >= 3) throw err; // tres seguidos: algo va mal de verdad, y cada intento gasta cuota
+        }
+      }
+    }
+  } finally { escribeCalendario(VIDEOS); }
 }
 
 // Un vídeo por empezar. La idea puede traer delante la letra de su formato.
@@ -162,8 +177,10 @@ async function hace(g, v, marcas) {
   if (hasta !== "render") return;
   t.informe("✓ Vídeo fet.");
   const dudas = e.dudas ? "⚠️ Hi ha dades que no he pogut comprovar amb la font: mira el missatge següent abans de publicar-lo.\n\n" : "";
-  const pie = `${dudas}Per a ${P.REDES[t.red]}${e.titulo ? `\n${e.titulo}` : ""}\n\n${readFileSync(join(t.dir, "pie.txt"), "utf8").trim()}`;
+  const suDia = calendario(VIDEOS).listos.find((x) => x.nombre === basename(t.dir))?.dia;
+  const pie = `${dudas}Per a ${P.REDES[t.red]}${suDia ? ` · previst per ${enLetra(suDia)}` : ""}${e.titulo ? `\n${e.titulo}` : ""}\n\n${readFileSync(join(t.dir, "pie.txt"), "utf8").trim()}`;
   apuntaPublicar(t.dir, e);
+  escribeCalendario(VIDEOS);
   await telegram.foto(join(CASA, "salida", basename(t.dir), "portada.jpg"));
   await telegram.video(join(CASA, "salida", basename(t.dir), `${basename(t.dir)}.mp4`), pie);
   await telegram.mensaje(t.resumen);
@@ -181,7 +198,7 @@ function todos() {
   if (!existsSync(VIDEOS)) return [];
   return readdirSync(VIDEOS).sort().map((x) => join(VIDEOS, x)).filter((d) => existsSync(join(d, "auto.json"))).map((dir) => ({ dir, estado: json.lee(join(dir, "auto.json")) }));
 }
-const aMedias = (red, vistos = new Set()) => todos().filter(({ dir, estado }) => !vistos.has(dir) && (!red || (estado.red || "youtube") === red) && !estado.hechos.includes("render") && estado.intentos < INTENTOS).sort(orden)[0];
+const aMedias = (red, vistos = new Set()) => todos().filter(({ dir, estado }) => !vistos.has(dir) && (!red || (estado.red || "youtube") === red) && !estado.descartado && !estado.aMano && !estado.hechos.includes("render") && estado.intentos < INTENTOS).sort(orden)[0];
 const hechosAntes = () => {
   const limite = Date.now() - DIAS_SIN_REPETIR * 864e5;
   return ["Oil fire? Never use water (el ejemplo)", ...todos().filter(({ estado }) => Date.parse(estado.creado) > limite && estado.pregunta).map(({ estado }) => [estado.titulo, estado.pregunta].filter(Boolean).join(" · "))];
@@ -213,14 +230,16 @@ export class Trabajo {
     this.chatGuion = this.g.chat(P.sistemaGuion(this));
     const refs = this.red === "youtube" && !this.e.idea ? await referente(process.env.REFERENT || undefined) : [];
     // El formato que toca, si esta red los alterna; con una idea dada, el que mejor le vaya.
-    const { torn } = P.formatos(this.red), van = todos().filter(({ estado }) => estado.red === this.red && estado.formato).length;
+    // Lo de actualidad no se elige solo: cuando le tocara salir ya sería viejo. Pidiéndolo («E» o «E: ...»), sí.
+    const torn = P.formatos(this.red).torn.filter((x) => !/actualitat/i.test(P.formatoDe(this.red, x).nombre)), van = todos().filter(({ estado }) => estado.red === this.red && estado.formato).length;
     if (torn.length && !this.e.idea && !this.e.formato) this.e.formato = torn[van % torn.length];
     const formato = P.formatoDe(this.red, this.e.formato);
     if (formato.letra) console.log(`  formato: ${formato.letra} · ${formato.nombre}`);
     const esDeHoy = /actualitat/i.test(formato.nombre), deHoy = esDeHoy ? await actualidad() : [], enLaWeb = esDeHoy && !this.e.idea ? await viral() : [];
+    if (esDeHoy) this.e.caduca ??= new Date(Date.now() + 10 * 864e5).toISOString().slice(0, 10);
     if (esDeHoy && !this.e.idea && !deHoy.length && !enLaWeb.length) para("No se ha podido leer lo que es actualidad. Se intenta otra vez en la próxima ejecución.");
     const r = this.lee(await this.chatGuion.di("tema", P.pideTema({
-      idea: this.e.idea, nicho: process.env.NICHO, hechos: hechosAntes(), idioma: this.idioma, refs, formato, actualidad: deHoy, viral: enLaWeb, buscador: hayWeb(),
+      idea: this.e.idea, nicho: process.env.NICHO, hechos: hechosAntes(), idioma: this.idioma, refs, formato, actualidad: deHoy, viral: enLaWeb, buscador: hayWeb(), sale: calendario(VIDEOS).libre[this.red],
     }), { esquema: P.ESQUEMA_TEMA }));
     Object.assign(this.e, { pregunta: r.elegido, titulo: r.titulo, busquedas: r.busquedas, paginas: r.paginas, web: r.web });
     console.log(`  ${r.elegido}`);

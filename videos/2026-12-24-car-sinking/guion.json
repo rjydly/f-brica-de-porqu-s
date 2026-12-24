@@ -1,0 +1,84 @@
+{
+  "titulo": "CAR SINKING? NEVER GRAB YOUR PHONE",
+  "idioma": "en",
+  "estilo": "viva",
+  "subtitulos": "arriba",
+  "portada": {
+    "titular": "Never grab your phone"
+  },
+  "voz": {
+    "idioma": "en"
+  },
+  "frases": [
+    {
+      "dice": "Your car is sinking. Never grab your phone.",
+      "resalta": "phone",
+      "gancho": true
+    },
+    {
+      "dice": "I know. It feels like the smart thing to do.",
+      "resalta": "smart",
+      "gancho": true
+    },
+    {
+      "dice": "But while it rings, the water is at your knees. Then your seat. Then your chest.",
+      "resalta": "rings"
+    },
+    {
+      "dice": "So you try the door. It won't move.",
+      "resalta": "door"
+    },
+    {
+      "dice": "The lake is leaning on it, like four people pushing from outside.",
+      "resalta": "four"
+    },
+    {
+      "dice": "But every car floats before it sinks. That's your moment.",
+      "resalta": "floats"
+    },
+    {
+      "dice": "So forget the phone, and remember four words.",
+      "resalta": "four"
+    },
+    {
+      "dice": "Seatbelts. Off.",
+      "resalta": "seatbelts"
+    },
+    {
+      "dice": "Windows. Open. Not the door.",
+      "resalta": "windows"
+    },
+    {
+      "dice": "Children. Free.",
+      "resalta": "children"
+    },
+    {
+      "dice": "And out.",
+      "resalta": "out"
+    },
+    {
+      "dice": "A scientist worked that out by sinking real cars, with people inside.",
+      "resalta": "scientist"
+    },
+    {
+      "dice": "And his rule for the phone is four words too.",
+      "resalta": "rule"
+    },
+    {
+      "dice": "Don't touch your phone.",
+      "resalta": "touch"
+    },
+    {
+      "dice": "You can call from the grass.",
+      "resalta": "grass"
+    },
+    {
+      "dice": "Seatbelts. Windows. Children. Out.",
+      "resalta": "out"
+    },
+    {
+      "dice": "Send this to whoever always drives you home.",
+      "resalta": "drives"
+    }
+  ]
+}
