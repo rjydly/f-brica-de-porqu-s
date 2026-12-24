@@ -1,0 +1,76 @@
+{
+  "titulo": "One word gets you to the front of the line",
+  "idioma": "en",
+  "estilo": "viva",
+  "subtitulos": "arriba",
+  "portada": {
+    "titular": "Say this one word"
+  },
+  "voz": {
+    "idioma": "en"
+  },
+  "frases": [
+    {
+      "dice": "One word can get you to the front of the line. And you already use it every day.",
+      "resalta": "word",
+      "gancho": true
+    },
+    {
+      "dice": "Not please. Not sorry. Not free pizza.",
+      "resalta": "pizza",
+      "gancho": true
+    },
+    {
+      "dice": "In the seventies, a scientist sent people to cut the line at a copy machine.",
+      "resalta": "seventies"
+    },
+    {
+      "dice": "First, they just asked. I have five pages. Can I go first?",
+      "resalta": "five"
+    },
+    {
+      "dice": "Six out of ten said yes.",
+      "resalta": "six"
+    },
+    {
+      "dice": "Then they gave a reason. Because I'm in a rush. More than nine out of ten said yes.",
+      "resalta": "nine"
+    },
+    {
+      "dice": "Okay. Makes sense. But then it got weird.",
+      "resalta": "weird"
+    },
+    {
+      "dice": "Can I go first, because I have to make copies?",
+      "resalta": "copies"
+    },
+    {
+      "dice": "That's not a reason. Everybody there has to make copies. That's the whole line!",
+      "resalta": "reason"
+    },
+    {
+      "dice": "And it still worked. More than nine out of ten.",
+      "resalta": "worked"
+    },
+    {
+      "dice": "The word is because. Your brain hears it and thinks, great, there's a reason. And stops checking.",
+      "resalta": "because"
+    },
+    {
+      "dice": "But careful. With twenty pages, the silly reason stopped working.",
+      "resalta": "twenty"
+    },
+    {
+      "dice": "So, small favor, any because will do. Big favor, bring a good one.",
+      "resalta": "favor"
+    },
+    {
+      "dice": "Try it tonight. Can I have a fry, because I want a fry?",
+      "resalta": "fry"
+    },
+    {
+      "dice": "Send this to the friend who never asks for anything. Because they should.",
+      "resalta": "friend"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+// «Send this to the friend who’s still thinking about what they said at that party.» Iris, en la cama a las 3:07, mira al techo; la mancha le trae un vaso de leche.
+import * as p from "#pincel";
+import { estilo as e } from "#estilo";
+import { voz } from "#voz";
+import { IRIS, bocadillo, corazones, estallido, gente, mancha, texto, tira } from "../comun.js";
+const f = voz.frase(15);
+export const empieza = "send@15", PIENSA = f.en("thinking"), FIESTA = f.en("party");
+export function pinta(c, t) {
+  const w = Math.sin(t * 4), m = p.suaviza(p.rango(t, PIENSA, FIESTA)), y = 1500;
+  p.pantalla(c, { x: 540, y: 1150, zoom: p.recorrido([[f.desde, 1.14], [PIENSA, 1.02], [f.hasta + 0.6, 1.16]])(t) }, () => {
+    c.fillStyle = "#2c2f66"; c.fillRect(-900, -900, 2900, 3700); c.fillStyle = "#33377a"; for (let i = 0; i < 16; i++) c.fillRect(-900 + i * 190, -900, 95, 3700); c.fillStyle = "#23254f"; c.fillRect(-900, 1960, 2900, 1200); e.objeto(c, (c) => { e.caja(c, 640, 660, 330, 330, 20, "#8a93d9"); }); c.fillStyle = "#1b1d4a"; c.fillRect(666, 686, 278, 278); c.fillStyle = "#fff3b0"; p.circulo(c, 830, 800, 56); c.fill(); for (let i = 0; i < 7; i++) { c.fillStyle = "#fff"; p.circulo(c, 690 + ((i * 67) % 230), 710 + ((i * 91) % 230), 5 + 2 * Math.sin(t * 5 + i)); c.fill(); } e.objeto(c, (c) => { e.caja(c, -60, 1260, 120, 760, 30, "#a8703c"); e.caja(c, 0, 1640, 1240, 260, 40, "#c98a52"); e.caja(c, 40, 1570, 1200, 150, 60, "#f4f6ff"); e.caja(c, 60, 1450, 330, 150, 70, "#fff"); }); c.save(); c.translate(240, 1470); c.rotate(-Math.PI / 2 + 0.1); gente(c, IRIS, { x: 0, suelo: 640, alto: 880, pose: "quieto", cara: t > FIESTA ? "contento" : "susto", mira: 0, miraY: 0.4 * w, t }); c.restore(); e.objeto(c, (c) => e.pieza(c, (g) => { g.beginPath(); g.moveTo(420, 1420); g.quadraticCurveTo(760, 1330 + 14 * w, 1300, 1430); g.lineTo(1300, 1720); g.lineTo(420, 1720); g.closePath(); }, "#ff7a9c")); e.objeto(c, (c) => { e.caja(c, 90, 1030, 300, 150, 26, "#1f1b3d"); }); texto(c, 240, 1108, Math.sin(t * 6) > -0.5 ? "3:07" : "3 07", 104, { color: "#ff5c6c" }); const x = p.mezcla(1300, 640, m), Y = 1300 - 60 * Math.abs(Math.sin(t * 7)) * (1 - m); mancha(c, x, Y, 0.95, t, { boca: "feliz", mira: -0.9, saluda: 0 }); e.objeto(c, (c) => { tira(c, [x - 100, Y + 10, x - 160, Y + 10, x - 190, Y - 30], 26, "#e0342f"); c.save(); c.globalAlpha = 1; e.caja(c, x - 250, Y - 170, 110, 160, 18, "#dff4ff"); c.restore(); c.fillStyle = "#fff"; c.fillRect(x - 240, Y - 120 + 5 * w, 90, 100); }); if (m < 0.95) bocadillo(c, 420, 780, "why did I say that", 62, p.rebota(p.rango(t, f.desde + 0.15, f.desde + 0.35)) * (1 + 0.03 * w)); else corazones(c, 480, 1130, t, { n: 3, ancho: 220, alto: 240 });
+  });
+}

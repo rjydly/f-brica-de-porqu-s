@@ -1,0 +1,13 @@
+// «Now the scary part. A bolt can heat the air to fifty thousand degrees. Five times hotter than the surface of the sun.» El termómetro sube y revienta; el Sol, con gafas, se achica, suda y se aparta.
+import * as p from "#pincel";
+import { estilo as e } from "#estilo";
+import { voz } from "#voz";
+import { estallido, ojos, rayo, texto, tiembla } from "../comun.js";
+const f = voz.frase(11);
+export const empieza = "now@11", CALOR = f.en("heat"), CIN = f.en("fifty"), CINCO = f.en("five"), SOL = f.en("sun");
+export function pinta(c, t) {
+  const n = Math.round(50 * p.rango(t, CALOR, CIN + 0.35)), v = p.suaviza(p.rango(t, CINCO - 0.35, CINCO + 0.05)), [a, b] = tiembla(t, CIN + 0.35, 0.5, 28), w = Math.sin(t * 8), s = t > SOL - 0.3 ? 1 - 0.3 * p.suaviza(p.rango(t, SOL - 0.3, SOL + 0.1)) : 1;
+  p.pantalla(c, { x: 540 + a, y: 1130 + b, zoom: p.recorrido([[f.desde, 1.12], [CALOR, 1.04], [CIN, 1.1], [CINCO, 1], [f.hasta + 0.5, 1.12]])(t) }, () => {
+    c.fillStyle = p.mezclaColor("#2a2f6b", "#7a1f3a", p.rango(t, CALOR, CIN + 0.3) * (1 - 0.6 * v)); c.fillRect(-900, -900, 2900, 3700); c.fillStyle = "#fff"; for (let i = 0; i < 30; i++) { p.circulo(c, ((i * 317) % 1300) - 100, 300 + ((i * 193) % 1700), 4 + 2 * Math.sin(t * 4 + i)); c.fill(); } const x = p.mezcla(620, 330, v); rayo(c, x, 1800, p.mezcla(1.25, 1.5, v), t, { boca: t > CALOR ? "risa" : "feliz", cejas: t > CALOR ? 1 : 0.3, mira: v > 0.5 ? 0.8 : -0.5, ang: 0.04 * w, col: p.mezclaColor("#ffe04a", "#ffffff", 0.5 * p.rango(t, CALOR, CIN)) }); if (v < 1) e.objeto(c, (c) => { c.save(); c.globalAlpha = 1 - v; c.translate(220, 0); e.caja(c, -60, 820, 120, 900, 60, "#fff"); e.bola(c, 0, 1760, 100, "#ff3b4e"); c.fillStyle = "#ff3b4e"; const h = 820 * n / 50; c.fillRect(-26, 1700 - h, 52, h + 20); c.restore(); }); estallido(c, 220, 830, 380, p.rango(t, CIN + 0.3, CIN + 0.55), "#ffe04a"); if (n > 0 && v < 0.5) texto(c, 620, 720, `${n},000°F`, 170, { color: "#ffe04a", contorno: "#1f1b3d", k: 1 + 0.15 * p.latido(t, CIN + 0.38, 0.25) }); if (v > 0) { const X = p.mezcla(1500, 800, v), Y = 1260; c.save(); c.translate(X, Y); c.scale(s, s); e.objeto(c, (c) => { for (let i = 0; i < 12; i++) { c.save(); c.rotate(i * 0.5236 + t * 0.5); e.pieza(c, (g) => p.poligonoRedondo(g, [[230, -40], [230, 40], [330 + 14 * w, 0]], 8), "#ffb52e"); c.restore(); } e.bola(c, 0, 0, 220, "#ffc93c"); ojos(c, 0, -10, 1.6, t, { boca: t > SOL - 0.3 ? "o" : "raya", cejas: -0.8, mira: -1 }); }); c.restore(); for (let i = 0; i < 4; i++) { const q = (t * 1.1 + i / 4) % 1; e.bola(c, X - 130 + i * 90, Y - 190 * s + 280 * q * q, 17 * (1 - 0.4 * q), "#4cc9f0", { grosor: 6 }); } texto(c, 560, 760, "x5", 260, { color: "#fff", contorno: "#ff3b4e", k: v * (1 + 0.04 * w), ang: -0.08 }); }
+  });
+}

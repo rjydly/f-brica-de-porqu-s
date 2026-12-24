@@ -1,0 +1,15 @@
+// «Nothing nearby? Get off the hill. Away from water. Away from metal fences.» Tres planos: Lola baja la colina rodando, sale del lago pitando y suelta la valla.
+import * as p from "#pincel";
+import { estilo as e } from "#estilo";
+import { voz } from "#voz";
+import { LOLA, chispa, estallido, gente, lluvia, polvo, prohibido, sombra, tira, tormenta } from "../comun.js";
+const f = voz.frase(9);
+export const empieza = "nothing@9", COLINA = f.en("hill"), AGUA = f.en("water"), VALLA = f.en("fences");
+export function pinta(c, t) {
+  const T1 = AGUA - 0.5, T2 = VALLA - 0.75, n = t < T1 ? 0 : t < T2 ? 1 : 2, T = [f.desde, T1, T2][n], u = t - T, w = Math.sin(t * 9);
+  p.pantalla(c, { x: 540, y: 1130, zoom: 1.02 + 0.07 * u }, () => {
+    tormenta(c, t, { y: n === 0 ? 1950 : 1560 }); if (n === 0) { c.fillStyle = "#3f8f55"; c.beginPath(); c.moveTo(-900, 2300); c.quadraticCurveTo(-100, 1950, 300, 1330); c.quadraticCurveTo(400, 1190, 500, 1330); c.quadraticCurveTo(800, 1850, 2000, 2300); c.closePath(); c.fill(); c.strokeStyle = "#1f1b3d"; c.lineWidth = 11; c.stroke(); const k = p.rango(t, COLINA - 0.35, T1), x = p.mezcla(400, 860, k), y = p.mezcla(1262, 1880, k * (0.55 + 0.45 * k)); if (k > 0) polvo(c, x - 90, y, 190, (t * 3) % 1, { dir: -1 }); c.save(); c.translate(x, y - 260); c.rotate(k > 0 ? k * 12.5 : 0); gente(c, LOLA, { x: 0, suelo: 260, alto: 560, pose: k > 0 ? "cae" : "tiembla", cara: k > 0 ? "grito" : "susto", mira: 1, miraY: k > 0 ? 0 : -1, t }); c.restore(); }
+    if (n === 1) { const k = p.rango(t, AGUA - 0.1, T2); c.fillStyle = "#2f7fc0"; c.beginPath(); c.ellipse(420, 1950, 760, 300, 0, 0, 7); c.fill(); c.strokeStyle = "#cfeaff"; c.lineWidth = 9; for (let i = 0; i < 4; i++) { c.beginPath(); c.ellipse(360, 1900, 140 + 90 * ((t * 1.2 + i / 4) % 1) * 3, 40 + 26 * ((t * 1.2 + i / 4) % 1) * 3, 0, 0, 7); c.globalAlpha = 1 - ((t * 1.2 + i / 4) % 1); c.stroke(); c.globalAlpha = 1; } c.save(); if (k < 0.45) { c.beginPath(); c.rect(-900, -900, 2900, 2780); c.clip(); } gente(c, LOLA, { x: p.mezcla(360, 900, k), suelo: p.mezcla(2060, 1720, p.rango(k, 0, 0.6)), alto: 820, pose: "corre", ritmo: 1.7, cara: "grito", mira: 1, t }); c.restore(); for (let i = 0; i < 8; i++) { const q = (t * 2.2 + i / 8) % 1; e.bola(c, p.mezcla(360, 700, k) + (i - 4) * 60 * (0.4 + q), 1850 - 260 * Math.sin(Math.PI * q), 17, "#9fe4ff", { grosor: 6 }); } }
+    if (n === 2) { const k = p.rango(t, VALLA, VALLA + 0.3), x = p.mezcla(400, 250, k); e.objeto(c, (c) => { for (let i = 0; i < 4; i++) e.caja(c, 470 + i * 210, 1350, 34, 480, 8, "#8a93ad"); for (const y of [1410, 1530, 1650]) e.caja(c, 440, y, 1000, 20, 8, "#c5cbdd"); }); sombra(c, x, 1906, 160); gente(c, LOLA, { x, suelo: 1900 - 120 * Math.sin(Math.PI * k), alto: 860, pose: "quieto", cara: k > 0 ? "susto" : "listo", mira: 1, giro: -0.1 * k + 0.03 * w, t, ...(k > 0 ? { manoI: [x - 170, 1330], manoD: [x + 170, 1330] } : { manoD: [500, 1480] }) }); for (let i = 0; i < 3; i++) if ((t * 8 + i) % 2 < 1.2) chispa(c, 470 + i * 210, 1420 + i * 120, 660 + i * 210, 1420 + i * 120, 1, { semilla: "f" + i + Math.floor(t * 8), w: 11 }); prohibido(c, 800, 1530, 180, k > 0 ? p.rebota(k) : 0); }
+  });
+}

@@ -1,0 +1,81 @@
+{
+  "titulo": "CAUGHT IN LIGHTNING? NEVER LIE FLAT",
+  "idioma": "en",
+  "estilo": "viva",
+  "subtitulos": "arriba",
+  "portada": {
+    "titular": "Never lie down flat"
+  },
+  "voz": {
+    "idioma": "en"
+  },
+  "frases": [
+    {
+      "dice": "You're outside, and the sky goes boom. Never lie down flat.",
+      "resalta": "never",
+      "gancho": true
+    },
+    {
+      "dice": "Lightning doesn't stop at the ground. It spreads out, like spilled soup.",
+      "resalta": "spreads",
+      "gancho": true
+    },
+    {
+      "dice": "Lie down, and you're the bread.",
+      "resalta": "bread",
+      "gancho": true
+    },
+    {
+      "dice": "And never hide under that lonely tree. It's the tallest thing around. So it's first in line.",
+      "resalta": "tree"
+    },
+    {
+      "dice": "Crouching doesn't save you either. It just looks silly.",
+      "resalta": "crouching"
+    },
+    {
+      "dice": "So what does? Walls. Or a car with a metal roof.",
+      "resalta": "walls"
+    },
+    {
+      "dice": "Not a tent. Not a shed. Not a picnic shelter.",
+      "resalta": "tent"
+    },
+    {
+      "dice": "In the car, close the windows. The lightning runs around the outside, and leaves.",
+      "resalta": "outside"
+    },
+    {
+      "dice": "Nothing nearby? Get off the hill. Away from water. Away from metal fences.",
+      "resalta": "hill"
+    },
+    {
+      "dice": "With friends? Spread out. Yes, even from your best friend.",
+      "resalta": "spread"
+    },
+    {
+      "dice": "Now the scary part. A bolt can heat the air to fifty thousand degrees. Five times hotter than the surface of the sun.",
+      "resalta": "fifty"
+    },
+    {
+      "dice": "That air explodes. And that explosion is what you call thunder.",
+      "resalta": "thunder"
+    },
+    {
+      "dice": "So if you can hear it, it can hit you.",
+      "resalta": "hear"
+    },
+    {
+      "dice": "And when it goes quiet, wait. Thirty more minutes.",
+      "resalta": "thirty"
+    },
+    {
+      "dice": "Hear it. Run. Inside. Thirty minutes.",
+      "resalta": "run"
+    },
+    {
+      "dice": "Send this to whoever says, it's just a little rain.",
+      "resalta": "rain"
+    }
+  ]
+}

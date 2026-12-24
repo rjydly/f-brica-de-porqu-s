@@ -1,0 +1,13 @@
+// «And when it goes quiet, wait. Thirty more minutes.» Lola, en el sofá, con una taza; el reloj da media vuelta; fuera, en la ventana, el rayo silba y disimula.
+import * as p from "#pincel";
+import { estilo as e } from "#estilo";
+import { voz } from "#voz";
+import { LOLA, estallido, fondo, gente, ojos, rayo, texto } from "../comun.js";
+const f = voz.frase(14);
+export const empieza = "and@14", CALLA = f.en("quiet"), ESPERA = f.en("wait"), TREINTA = f.en("thirty");
+export function pinta(c, t) {
+  const u = p.suaviza(p.rango(t, ESPERA, f.hasta)), w = Math.sin(t * 4), lev = p.rango(t, CALLA, ESPERA - 0.05), sube = Math.sin(Math.PI * lev), n = Math.round(30 * u);
+  p.pantalla(c, { x: 540, y: 1120, zoom: p.recorrido([[f.desde, 1.1], [ESPERA, 1], [TREINTA, 1.04], [f.hasta + 0.5, 1.14]])(t) }, () => {
+    fondo(c, "#ffcf9a", "#ffc68a", 1760, "#b5764a"); e.objeto(c, (c) => e.caja(c, 90, 680, 420, 520, 20, "#fff")); c.fillStyle = "#6f83b8"; c.fillRect(120, 710, 360, 460); c.save(); c.beginPath(); c.rect(120, 710, 360, 460); c.clip(); rayo(c, 290 + 26 * w, 1290 + 20 * Math.sin(t * 6), 0.72, t, { boca: "o", cejas: 0, mira: Math.sin(t * 2) > 0 ? 1 : -0.8, miraY: -0.4 }); c.restore(); texto(c, 440 + 30 * w, 800 - 60 * ((t * 0.8) % 1), "♪", 90, { color: "#fff", contorno: "#1f1b3d", k: Math.sin(Math.PI * ((t * 0.8) % 1)) }); e.objeto(c, (c) => { e.bola(c, 780, 900, 200, "#fff"); c.save(); c.beginPath(); c.moveTo(780, 900); c.arc(780, 900, 180, -Math.PI / 2, -Math.PI / 2 + Math.PI * u); c.closePath(); c.fillStyle = "#ffd23c"; c.fill(); c.restore(); c.strokeStyle = "#1f1b3d"; c.lineCap = "round"; for (let i = 0; i < 12; i++) { const g = i * 0.5236; c.lineWidth = i % 3 ? 7 : 14; c.beginPath(); c.moveTo(780 + 155 * Math.cos(g), 900 + 155 * Math.sin(g)); c.lineTo(780 + 178 * Math.cos(g), 900 + 178 * Math.sin(g)); c.stroke(); } c.lineWidth = 17; c.beginPath(); c.moveTo(780, 900); c.lineTo(780 + 140 * Math.sin(Math.PI * u), 900 - 140 * Math.cos(Math.PI * u)); c.stroke(); e.bola(c, 780, 900, 17, "#ff5c6c", { grosor: 5 }); }); e.objeto(c, (c) => { e.caja(c, 60, 1380, 960, 420, 90, "#5fb0a0"); e.caja(c, 0, 1500, 180, 380, 70, "#4c9a8b"); e.caja(c, 900, 1500, 180, 380, 70, "#4c9a8b"); }); const r = gente(c, LOLA, { x: 520, suelo: 1960 - 90 * sube, alto: 840, pose: sube > 0.1 ? "quieto" : "sentado", cara: sube > 0.1 ? "contento" : t > ESPERA && t < ESPERA + 0.5 ? "susto" : "listo", mira: sube > 0.1 ? -1 : 0.8, miraY: t > TREINTA ? -0.6 : 0, giro: 0.04 * w, t }); if (t > TREINTA - 0.1) texto(c, 780, 1210, `${n} min`, 130, { color: "#fff", contorno: "#1f1b3d", k: p.rebota(p.rango(t, TREINTA - 0.1, TREINTA + 0.1)) });
+  });
+}
