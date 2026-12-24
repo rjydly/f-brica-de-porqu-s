@@ -1,0 +1,72 @@
+{
+  "titulo": "ELEVATOR STUCK? NEVER FORCE THE DOORS",
+  "idioma": "en",
+  "estilo": "viva",
+  "subtitulos": "arriba",
+  "portada": {
+    "titular": "Never force the doors"
+  },
+  "voz": {
+    "idioma": "en"
+  },
+  "frases": [
+    {
+      "dice": "The elevator just stopped. Never force the doors open.",
+      "resalta": "force",
+      "gancho": true
+    },
+    {
+      "dice": "I know. There's a gap, and you can see the floor.",
+      "resalta": "gap",
+      "gancho": true
+    },
+    {
+      "dice": "But the elevator doesn't know you're climbing out. It could start moving at any second.",
+      "resalta": "moving"
+    },
+    {
+      "dice": "So stay inside. Inside is the safe part.",
+      "resalta": "inside"
+    },
+    {
+      "dice": "And it's not going to fall. A man proved that in 1854.",
+      "resalta": "fall"
+    },
+    {
+      "dice": "He stood on a platform, high above a crowd, and had the rope cut.",
+      "resalta": "rope"
+    },
+    {
+      "dice": "And the platform stayed right there.",
+      "resalta": "stayed"
+    },
+    {
+      "dice": "The air won't run out either. So, breathe.",
+      "resalta": "air"
+    },
+    {
+      "dice": "Check the stop button. Sometimes a backpack leans on it.",
+      "resalta": "button"
+    },
+    {
+      "dice": "No luck? Press the alarm. And if nobody answers, bang and shout.",
+      "resalta": "alarm"
+    },
+    {
+      "dice": "And then comes the hardest part. Nothing.",
+      "resalta": "nothing"
+    },
+    {
+      "dice": "You sit down, and you wait for the person with the key.",
+      "resalta": "key"
+    },
+    {
+      "dice": "Button. Alarm. Sit. Wait.",
+      "resalta": "wait"
+    },
+    {
+      "dice": "Send this to the friend who'd jump at the last second.",
+      "resalta": "jump"
+    }
+  ]
+}

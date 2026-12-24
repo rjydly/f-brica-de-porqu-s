@@ -1,0 +1,76 @@
+{
+  "titulo": "SMELL GAS? NEVER TOUCH THE LIGHT SWITCH",
+  "idioma": "en",
+  "estilo": "viva",
+  "subtitulos": "arriba",
+  "portada": {
+    "titular": "Never touch the switch"
+  },
+  "voz": {
+    "idioma": "en"
+  },
+  "frases": [
+    {
+      "dice": "Your kitchen smells like rotten eggs. Never touch the light switch.",
+      "resalta": "switch",
+      "gancho": true
+    },
+    {
+      "dice": "Not on. And not off either.",
+      "resalta": "off",
+      "gancho": true
+    },
+    {
+      "dice": "Because inside a switch, there can be a tiny spark.",
+      "resalta": "spark"
+    },
+    {
+      "dice": "Any other night, it doesn't matter. Tonight, it does.",
+      "resalta": "tonight"
+    },
+    {
+      "dice": "Gas doesn't even smell. Somebody adds the stink on purpose, so you'd notice.",
+      "resalta": "stink"
+    },
+    {
+      "dice": "So it worked. Now leave everything exactly as it is.",
+      "resalta": "leave"
+    },
+    {
+      "dice": "Don't light the stove to check. Don't unplug the fridge.",
+      "resalta": "stove"
+    },
+    {
+      "dice": "And don't call from the kitchen. Your phone can spark too.",
+      "resalta": "phone"
+    },
+    {
+      "dice": "Open a window, and get everyone out. Yes, the cat too.",
+      "resalta": "window"
+    },
+    {
+      "dice": "Then call the gas company from a neighbor's house.",
+      "resalta": "neighbor"
+    },
+    {
+      "dice": "And here's the strange part. After a while, you might stop smelling it.",
+      "resalta": "stop"
+    },
+    {
+      "dice": "That doesn't mean it's gone. It means your nose got bored.",
+      "resalta": "nose"
+    },
+    {
+      "dice": "So you don't go back to check. Not even for the pizza.",
+      "resalta": "pizza"
+    },
+    {
+      "dice": "Smell it. Window. Out. Call.",
+      "resalta": "out"
+    },
+    {
+      "dice": "Send this to whoever always says, do you smell that?",
+      "resalta": "smell"
+    }
+  ]
+}

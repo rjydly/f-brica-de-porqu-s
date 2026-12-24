@@ -1,0 +1,76 @@
+{
+  "titulo": "FELL THROUGH THE ICE? NEVER CLIMB FORWARD",
+  "idioma": "en",
+  "estilo": "viva",
+  "subtitulos": "arriba",
+  "portada": {
+    "titular": "Never climb forward"
+  },
+  "voz": {
+    "idioma": "en"
+  },
+  "frases": [
+    {
+      "dice": "The ice just broke under you. Never climb out the way you were going.",
+      "resalta": "never",
+      "gancho": true
+    },
+    {
+      "dice": "I know. The shore is right there, in front of you.",
+      "resalta": "shore",
+      "gancho": true
+    },
+    {
+      "dice": "But that ice has never held you. The ice behind you just did.",
+      "resalta": "behind"
+    },
+    {
+      "dice": "And here's the good news. You have more time than you think.",
+      "resalta": "time"
+    },
+    {
+      "dice": "One minute. Your lungs go crazy. Don't swim. Just breathe.",
+      "resalta": "breathe"
+    },
+    {
+      "dice": "Then you have ten minutes of arms and legs that still work.",
+      "resalta": "ten"
+    },
+    {
+      "dice": "So turn around. Back to where you came from.",
+      "resalta": "turn"
+    },
+    {
+      "dice": "Keep your coat on. The air inside helps you float.",
+      "resalta": "coat"
+    },
+    {
+      "dice": "Arms flat on the ice. Now kick, like you're swimming onto it.",
+      "resalta": "kick"
+    },
+    {
+      "dice": "And you're out. Now don't stand up.",
+      "resalta": "stand"
+    },
+    {
+      "dice": "Standing puts all of you on two small feet. Crack.",
+      "resalta": "feet"
+    },
+    {
+      "dice": "So you roll. Like a sausage. Away from the hole.",
+      "resalta": "roll"
+    },
+    {
+      "dice": "Then call for help, and get warm and dry.",
+      "resalta": "warm"
+    },
+    {
+      "dice": "Breathe. Turn. Kick. Roll.",
+      "resalta": "breathe"
+    },
+    {
+      "dice": "Send this to the friend who says, it's fine, it'll hold.",
+      "resalta": "hold"
+    }
+  ]
+}

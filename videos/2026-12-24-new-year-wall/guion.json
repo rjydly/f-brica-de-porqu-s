@@ -1,0 +1,80 @@
+{
+  "titulo": "New Year is on January 1 because of a wall in Spain",
+  "idioma": "en",
+  "estilo": "viva",
+  "subtitulos": "arriba",
+  "portada": {
+    "titular": "Why January 1?"
+  },
+  "voz": {
+    "idioma": "en"
+  },
+  "frases": [
+    {
+      "dice": "New Year is on January first because of a wall in Spain.",
+      "resalta": "wall",
+      "gancho": true
+    },
+    {
+      "dice": "There were also elephants. And it went very badly.",
+      "resalta": "elephants",
+      "gancho": true
+    },
+    {
+      "dice": "Two thousand years ago, a small town called Segeda started building a wall.",
+      "resalta": "Segeda"
+    },
+    {
+      "dice": "Rome said, stop. Segeda said, no.",
+      "resalta": "no"
+    },
+    {
+      "dice": "So Rome wanted a war. But there was a problem with the calendar.",
+      "resalta": "calendar"
+    },
+    {
+      "dice": "Every year, the new bosses started in March. Too late to march all the way to Spain.",
+      "resalta": "March"
+    },
+    {
+      "dice": "So the Senate moved the first day of work. To January first.",
+      "resalta": "January"
+    },
+    {
+      "dice": "And the general did arrive early. With almost thirty thousand men.",
+      "resalta": "thirty"
+    },
+    {
+      "dice": "He walked straight into an ambush.",
+      "resalta": "ambush"
+    },
+    {
+      "dice": "So he tried again. With ten elephants.",
+      "resalta": "ten"
+    },
+    {
+      "dice": "It was working. Until a stone fell on one elephant's head.",
+      "resalta": "stone"
+    },
+    {
+      "dice": "The elephant screamed, the other elephants panicked, and they ran over the Romans.",
+      "resalta": "panicked"
+    },
+    {
+      "dice": "The war ended. The wall is a ruin. The date is still here.",
+      "resalta": "date"
+    },
+    {
+      "dice": "So on January first, when you make a big plan, remember the general.",
+      "resalta": "plan"
+    },
+    {
+      "dice": "He started January with a big plan too.",
+      "resalta": "big"
+    },
+    {
+      "dice": "Send this to someone who won't make it to February.",
+      "resalta": "February"
+    }
+  ]
+}
