@@ -1,0 +1,85 @@
+{
+  "titulo": "The Pentagon has a real plan for zombies",
+  "idioma": "en",
+  "estilo": "viva",
+  "subtitulos": "arriba",
+  "portada": {
+    "titular": "The real zombie plan"
+  },
+  "voz": {
+    "idioma": "en"
+  },
+  "frases": [
+    {
+      "dice": "The Pentagon has a real plan for a zombie apocalypse.",
+      "resalta": "real",
+      "gancho": true
+    },
+    {
+      "dice": "It has six phases, and a page that says it's not a joke.",
+      "resalta": "joke",
+      "gancho": true
+    },
+    {
+      "dice": "And somewhere in there is the only zombie that really exists.",
+      "resalta": "exists",
+      "gancho": true
+    },
+    {
+      "dice": "Phase one. Deter. You try to scare the zombies.",
+      "resalta": "scare"
+    },
+    {
+      "dice": "They are not scared.",
+      "resalta": "not"
+    },
+    {
+      "dice": "Phase three. Dominate. That's the movie part.",
+      "resalta": "dominate"
+    },
+    {
+      "dice": "Phase five. You put the mayor back in charge. Somebody has to do the paperwork.",
+      "resalta": "mayor"
+    },
+    {
+      "dice": "There are zombies made by a virus. Zombies made by evil magic.",
+      "resalta": "magic"
+    },
+    {
+      "dice": "And then, chickens.",
+      "resalta": "chickens"
+    },
+    {
+      "dice": "Old hens that everybody thought were dead, and then walked out of the pile.",
+      "resalta": "walked"
+    },
+    {
+      "dice": "That's the one that exists.",
+      "resalta": "exists"
+    },
+    {
+      "dice": "So why write all this? Practice.",
+      "resalta": "practice"
+    },
+    {
+      "dice": "If you practice a war on a real country, that country gets nervous.",
+      "resalta": "nervous"
+    },
+    {
+      "dice": "Nobody gets nervous for the zombies.",
+      "resalta": "nobody"
+    },
+    {
+      "dice": "And your part is real too. Water, one gallon per person, per day. Food. A flashlight. A radio.",
+      "resalta": "gallon"
+    },
+    {
+      "dice": "It works for storms and blackouts. It just sounds better with zombies.",
+      "resalta": "blackouts"
+    },
+    {
+      "dice": "Send this to the friend you'd want next to you. Or the one you can outrun.",
+      "resalta": "outrun"
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "titulo": "The rock paper scissors trick that won $20 million",
+  "idioma": "en",
+  "estilo": "viva",
+  "subtitulos": "arriba",
+  "portada": {
+    "titular": "The $20M trick"
+  },
+  "voz": {
+    "idioma": "en"
+  },
+  "frases": [
+    {
+      "dice": "Two kids won a twenty million dollar deal with rock, paper, scissors.",
+      "resalta": "million",
+      "gancho": true
+    },
+    {
+      "dice": "And their trick works on your brother tonight.",
+      "resalta": "brother",
+      "gancho": true
+    },
+    {
+      "dice": "2005. A boss in Japan wants to sell his paintings. Van Gogh. Picasso.",
+      "resalta": "paintings"
+    },
+    {
+      "dice": "Two auction houses want them. And he can't choose.",
+      "resalta": "choose"
+    },
+    {
+      "dice": "So he tells them, play for it. Rock, paper, scissors.",
+      "resalta": "play"
+    },
+    {
+      "dice": "The first house says, it's just luck. And picks paper.",
+      "resalta": "luck"
+    },
+    {
+      "dice": "The second house asks two experts. Twins. Eleven years old.",
+      "resalta": "twins"
+    },
+    {
+      "dice": "And they say, scissors. Everybody expects you to choose rock.",
+      "resalta": "scissors"
+    },
+    {
+      "dice": "Look. If they expect your rock, they play paper.",
+      "resalta": "expect"
+    },
+    {
+      "dice": "And scissors eat paper.",
+      "resalta": "eat"
+    },
+    {
+      "dice": "Monday. Paper. Scissors. And the twins' house gets everything.",
+      "resalta": "Monday"
+    },
+    {
+      "dice": "So tonight, when it's you against your brother, play scissors.",
+      "resalta": "tonight"
+    },
+    {
+      "dice": "Just never play the robot in Tokyo. It wins every single time.",
+      "resalta": "robot"
+    },
+    {
+      "dice": "It sees your hand move, and answers in a millisecond. That's not luck. That's cheating.",
+      "resalta": "cheating"
+    },
+    {
+      "dice": "Send this to whoever always picks rock. After you've played them.",
+      "resalta": "after"
+    }
+  ]
+}

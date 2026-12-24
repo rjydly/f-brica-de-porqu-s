@@ -13,4 +13,10 @@ Vídeos a punt: 4 de YouTube i 5 d'Instagram.
 
 ## S'estan fent
 
-- Instagram: [What the Pentagon Tells You to Do in a Zombie Outbreak](2026-12-24-pentagon-zombie-plan/)
+- YouTube: [BEAR ON THE TRAIL? NEVER RUN](2026-12-24-bear-trail/)
+- YouTube: [ELEVATOR STUCK? NEVER FORCE THE DOORS](2026-12-24-elevator-stuck/)
+- Instagram: [New Year is on January 1 because of a wall in Spain](2026-12-24-new-year-wall/)
+- Instagram: [The rock paper scissors trick that won $20 million](2026-12-24-rock-paper-millions/)
+- YouTube: [SMELL GAS? NEVER TOUCH THE LIGHT SWITCH](2026-12-24-smell-gas/)
+- YouTube: [FELL THROUGH THE ICE? NEVER CLIMB FORWARD](2026-12-24-thin-ice/)
+- Instagram: [The Pentagon has a real plan for zombies](2026-12-24-zombie-plan-chickens/)

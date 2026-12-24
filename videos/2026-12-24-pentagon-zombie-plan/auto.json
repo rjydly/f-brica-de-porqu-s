@@ -95,5 +95,6 @@
     "Pentagon CONPLAN 8888 rules of engagement civilians"
   ],
   "dudas": false,
-  "error": "piezas: ningún modelo ha respondido.\ngemini-4-hydrogen: HTTP 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+  "error": "piezas: ningún modelo ha respondido.\ngemini-4-hydrogen: HTTP 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+  "descartado": true
 }

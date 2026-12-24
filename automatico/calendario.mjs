@@ -1,6 +1,6 @@
 // Qué día saldrá cada vídeo terminado: los que diga produccio.json («alDia») por red y día, desde mañana. No publica nada.
 // Se calcula cada vez con lo que hay en videos/: si pasa un día sin publicar, todo se corre un día y nunca queda un hueco atrás.
-// En el auto.json de un vídeo: caduca (último día en que tiene sentido: va delante, y si no llega se aparta) y descartado.
+// En el auto.json de un vídeo: caduca (último día en que tiene sentido: va delante, y si no llega se aparta), desde (el primero en que puede salir) y descartado.
 // Sin dependencias, como toca.mjs.
 import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -21,13 +21,17 @@ export function calendario(videos, d = new Date()) {
   for (const red of Object.keys(REDES)) {
     const suyos = todos(videos).filter(({ nombre, estado: e }) => (e.red || "youtube") === red && e.hechos.includes("render") && !e.descartado && !existsSync(join(videos, nombre, "publicado.json")))
       .sort((a, b) => (a.estado.caduca || "9").localeCompare(b.estado.caduca || "9") || (a.estado.creado || "").localeCompare(b.estado.creado || "") || (a.nombre < b.nombre ? -1 : 1));
-    let n = 0;
-    for (const x of suyos) {
-      const dia = suma(primero, Math.floor(n / alDia));
-      if (x.estado.caduca && x.estado.caduca < dia) tarde.push({ ...x, red });
-      else listos.push({ ...x, red, dia, turno: (n++ % alDia) + 1 });
+    for (let dia = primero; suyos.length || !libre[red]; dia = suma(dia, 1)) {
+      let turno = 0;
+      while (turno < alDia) {
+        const i = suyos.findIndex(({ estado: e }) => !(e.desde > dia));
+        if (i < 0) break;
+        const [x] = suyos.splice(i, 1);
+        if (x.estado.caduca && x.estado.caduca < dia) tarde.push({ ...x, red });
+        else listos.push({ ...x, red, dia, turno: ++turno });
+      }
+      if (turno < alDia) libre[red] ??= dia;
     }
-    libre[red] = suma(primero, Math.floor(n / alDia));
   }
   return { listos, tarde, libre };
 }

@@ -35,6 +35,10 @@ try {
   const k = calendario(v, hoy);
   assert.deepEqual(k.listos.map((x) => `${x.nombre} ${x.dia} ${x.turno}`), ["e 2026-12-24 1", "a 2026-12-24 2", "c 2026-12-25 1", "d 2026-12-25 2"]);
   assert.deepEqual([k.tarde.map((x) => x.nombre), k.libre], [["f"], { youtube: "2026-12-26", instagram: "2026-12-24" }]);
+  pon("i", { creado: "2026-12-20", desde: "2026-12-26" }); // no sale antes de su día, y los demás le pasan
+  const l = calendario(v, hoy);
+  assert.deepEqual([l.listos.map((x) => `${x.nombre} ${x.dia} ${x.turno}`).slice(2), l.libre.youtube], [["c 2026-12-25 1", "d 2026-12-25 2", "i 2026-12-26 1"], "2026-12-26"]);
+  rmSync(join(v, "i"), { recursive: true });
   escribeCalendario(v, hoy);
   assert.match(readFileSync(join(v, "CALENDARI.md"), "utf8"), /\| dijous, 24 de desembre \| \[e\]\(e\/\) \| \[a\]\(a\/\) \| — \| — \|[\s\S]*Ja no hi arriben a temps[\s\S]*\[f\]/);
 } finally { rmSync(tmp, { recursive: true, force: true }); }
