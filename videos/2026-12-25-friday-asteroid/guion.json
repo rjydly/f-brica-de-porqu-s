@@ -1,0 +1,72 @@
+{
+  "titulo": "On a Friday the 13th, an asteroid will pass closer than your TV satellite",
+  "idioma": "en",
+  "estilo": "viva",
+  "subtitulos": "arriba",
+  "portada": {
+    "titular": "Friday the 13th. Really."
+  },
+  "voz": {
+    "idioma": "en"
+  },
+  "frases": [
+    {
+      "dice": "On a Friday the thirteenth, a giant asteroid will pass closer to Earth than your TV satellite. This is real.",
+      "resalta": "closer",
+      "gancho": true
+    },
+    {
+      "dice": "April thirteenth, twenty twenty-nine. Yes, a Friday. The universe has a sense of humor.",
+      "resalta": "friday",
+      "gancho": true
+    },
+    {
+      "dice": "It's called Apophis. Like the Egyptian god of chaos. A giant snake. Great start.",
+      "resalta": "chaos"
+    },
+    {
+      "dice": "It's as long as the Empire State Building. And nobody is driving.",
+      "resalta": "driving"
+    },
+    {
+      "dice": "In two thousand four, scientists did the math. One chance in thirty-seven of hitting us.",
+      "resalta": "thirty-seven"
+    },
+    {
+      "dice": "It was two days after Christmas. Imagine sending that email.",
+      "resalta": "email"
+    },
+    {
+      "dice": "A few hours later, someone found an old photo of it. New math. It misses. Imagine the second email.",
+      "resalta": "photo"
+    },
+    {
+      "dice": "They kept checking for seventeen years. And now we know. It misses us for at least a hundred.",
+      "resalta": "misses"
+    },
+    {
+      "dice": "By about nineteen thousand miles. Which sounds like a lot.",
+      "resalta": "miles"
+    },
+    {
+      "dice": "In space, that's a stranger breathing on your neck in an empty elevator.",
+      "resalta": "neck"
+    },
+    {
+      "dice": "You won't even need a telescope. In Europe and Africa, you just look up.",
+      "resalta": "up"
+    },
+    {
+      "dice": "In America, you'll watch it on your phone. Like everything else.",
+      "resalta": "phone"
+    },
+    {
+      "dice": "And here's my favorite part. Earth is going to bend its path. It comes to scare us, and it leaves with a limp.",
+      "resalta": "limp"
+    },
+    {
+      "dice": "Send this to the person you still owe an apology. You have two years.",
+      "resalta": "apology"
+    }
+  ]
+}

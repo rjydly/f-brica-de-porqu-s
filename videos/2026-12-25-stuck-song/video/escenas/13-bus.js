@@ -1,0 +1,13 @@
+// «And whatever you do, don’t sing it to anyone. That’s how it travels.» En el autobús, Teo canta bajito; la nota salta de cabeza en cabeza y todos empiezan a mover la cabeza.
+import * as p from "#pincel";
+import { estilo as e } from "#estilo";
+import { voz } from "#voz";
+import { ABUELO, IRIS, LOLA, TEO, gente, letrero, nota, tira } from "../comun.js";
+const f = voz.frase(13);
+export const empieza = "and@13", CANTES = f.en("sing"), VIAJA = f.en("travels");
+export function pinta(c, t) {
+  const Q = [TEO, IRIS, ABUELO, LOLA], X = [160, 410, 660, 905], T0 = CANTES, D = (VIAJA + 0.2 - T0) / 3, s = p.rango(t, T0, T0 + 3 * D) * 3, i = Math.min(2, Math.floor(s)), q = s - i, w = Math.sin(t * 6), b = 10 * Math.sin(t * 9);
+  p.pantalla(c, { x: 540, y: 1200 + b * 0.6, zoom: p.recorrido([[f.desde, 1.05], [CANTES, 1], [VIAJA, 1.02], [f.hasta + 0.4, 1.06]])(t) }, () => {
+    c.fillStyle = "#ffcf5c"; c.fillRect(-900, -900, 2900, 3700); for (const x of [40, 400, 760]) { c.save(); c.beginPath(); c.roundRect(x, 1060, 300, 420, 40); c.clip(); c.fillStyle = "#9fdcff"; c.fillRect(x, 1060, 300, 420); c.fillStyle = "#7f9fd0"; for (let j = 0; j < 4; j++) { const z = ((j * 260 - t * 420) % 1040 + 1040) % 1040 - 200; c.fillRect(x + z, 1220 + (j % 2) * 60, 170, 300); } c.restore(); c.strokeStyle = "#1f1b3d"; c.lineWidth = 13; c.beginPath(); c.roundRect(x, 1060, 300, 420, 40); c.stroke(); } c.fillStyle = "#c98a3d"; c.fillRect(-900, 1960, 2900, 1500); e.objeto(c, (c) => { tira(c, [-60, 960, 1140, 960], 22, "#aeb9cc"); for (const x of [270, 540, 810]) tira(c, [x, 960, x + 14 * w, 1040], 12, "#fff"); }); const cab = Q.map((P, j) => { const ya = s >= j; return gente(c, P, { x: X[j], suelo: 1990 + b * (j % 2 ? 1 : -1) * 0.5, alto: 700, pose: "quieto", cara: ya ? (j ? (s > j + 0.6 ? "contento" : "susto") : "contento") : "normal", mira: ya ? 0.4 * w : -0.5, miraY: ya ? -0.4 : 0, giro: ya ? 0.09 * Math.sin(t * 8 + j) : 0, t }).cabeza; }); const Y = (j) => cab[j][1] - 190; const x = p.mezcla(cab[i][0], cab[i + 1][0], p.suaviza(q)), y = p.mezcla(Y(i), Y(i + 1), q) - 150 * Math.sin(Math.PI * q); if (t < T0) { const k = p.rebota(p.rango(t, f.desde + 0.1, f.desde + 0.4)); if (k > 0) nota(c, cab[0][0], Y(0) - 14 * Math.abs(w), 0.6 * k, t, { mira: 0.8 }); } else { nota(c, x, y, 0.6, t, { ang: 0.4 * Math.sin(Math.PI * q), mira: 0.9, cejas: 0.8 }); for (let j = 0; j < i + (q >= 1 ? 1 : 0); j++) nota(c, cab[j][0], Y(j) + 30 - 20 * Math.abs(Math.sin(t * 7 + j)), 0.42, t, { mira: 0.5 }); } if (t > VIAJA - 0.2) letrero(c, 540, 850, "free ticket", 110, { fondo: "#ff4f9a", color: "#fff", k: p.rebota(p.rango(t, VIAJA - 0.2, VIAJA)), ang: -0.03 });
+  });
+}

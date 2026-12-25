@@ -1,0 +1,34 @@
+// Los efectos de sonido: cada uno en lo que se mueve, en su fotograma (guia/sonido.md).
+import { voz } from "#voz";
+import { CHICLE } from "./video/escenas/01-xiclet.js";
+import { TRES, REUNION, ANUNCIO } from "./video/escenas/02-anunci.js";
+import { UNA, SOBRA } from "./video/escenas/03-ratllat.js";
+import { GUSANO, OREJA, CANSA } from "./video/escenas/04-cuc.js";
+import { CANTAS, CALLADO } from "./video/escenas/05-karaoke.js";
+import { EQUIPO, ESCENA } from "./video/escenas/06-banda.js";
+import { TRABAJO, MASCA } from "./video/escenas/07-mastega.js";
+import { GENTE, PEGADIZA, CHICLE as MASCAN } from "./video/escenas/08-lab.js";
+import { TERCIO } from "./video/escenas/09-terc.js";
+import { PERDON, BATERIAS } from "./video/escenas/10-bateria.js";
+import { FINAL, ODIA } from "./video/escenas/11-final.js";
+import { OTRA, CUIDADO, AQUI } from "./video/escenas/12-altra.js";
+import { CANTES, VIAJA } from "./video/escenas/13-bus.js";
+import { AMIGO, TARAREA } from "./video/escenas/14-tararea.js";
+const lista = [], suena = (sonido, t, op = {}) => lista.push({ sonido, t, ...op }), f = (n) => voz.frase(n);
+// La cancioncilla del vídeo: siempre las mismas cuatro notas.
+const tonada = (t, { nivel = -8, paso = 0.17, k = 1, sonido = "campana", que } = {}) => [1, 1.26, 1.5, 1.26].forEach((n, i) => suena(sonido, t + i * paso, { nivel, tono: n * k, que: i ? undefined : que }));
+tonada(0.05, { nivel: -5, que: "la canción" }); tonada(0.05 + 4 * 0.52, { nivel: -8 }); suena("zas", CHICLE - 0.35, { nivel: -4 }); suena("golpe-grave", CHICLE, { nivel: 0, que: "¡chicle!" });
+suena("pitido", TRES - 0.1, { nivel: -8, tono: 0.8, que: "despertador" }); suena("pitido", TRES + 0.12, { nivel: -8, tono: 0.8 }); suena("error", REUNION - 0.17, { nivel: -6 }); suena("roce", f(2).en("and") - 0.1, { nivel: -5, tono: 1.4, que: "scratch" }); suena("pop", ANUNCIO - 0.27, { nivel: -4, que: "cereales" }); tonada(ANUNCIO, { nivel: -7, k: 1.2 });
+suena("roce", f(3).desde + 0.1, { nivel: -8, que: "el disco" }); for (let t = UNA, i = 0; t < f(3).en("your"); t += 0.667, i++) { tonada(t, { nivel: -8, paso: 0.13, que: i ? undefined : "la misma línea" }); suena("clic", t + 0.58, { nivel: -6 }); } suena("bien", SOBRA - 0.12, { nivel: -7 });
+suena("desliza", GUSANO - 0.35, { nivel: -4, que: "el gusano" }); suena("pop", GUSANO - 0.05, { nivel: -5 }); suena("baja", OREJA, { nivel: -9 }); suena("pop", f(4).en("sadly") - 0.05, { nivel: -7 }); suena("baja", CANSA - 0.1, { nivel: -6, tono: 0.8, que: "bostezo" });
+suena("tic", f(5).en("secret"), { nivel: -6 }); suena("madera", f(5).en("when"), { nivel: -5, que: "se abre la cabeza" }); tonada(f(5).en("song"), { nivel: -7 }); tonada(CANTAS, { nivel: -6, k: 1.12, que: "karaoke" }); suena("pop", CALLADO - 0.17, { nivel: -9 });
+suena("tic", f(6).en("moving") - 0.17, { nivel: -8 }); suena("oleada", f(6).en("but"), { nivel: -4, que: "telón" }); for (let i = 0; i < 4; i++) suena("golpe", EQUIPO + i * 0.22, { nivel: -7, tono: i % 2 ? 1.4 : 0.9, que: i ? undefined : "la banda" }); suena("metal", ESCENA - 0.15, { nivel: -6, tono: 1.3 });
+suena("baja", TRABAJO - 0.42, { nivel: -6 }); suena("aplasta", TRABAJO, { nivel: 0, que: "splat" }); for (let i = 0; i < 4; i++) suena("aplasta", MASCA + 0.05 + i * 0.28, { nivel: -6, tono: 1.2 + 0.08 * (i % 2), que: i ? undefined : "masca" });
+for (let i = 0; i < 6; i++) suena("tic", f(8).en("ninety-eight") - 0.15 + i * 0.09, { nivel: -7, tono: 1 + i * 0.08, que: i ? undefined : "cuenta" }); suena("bien", GENTE, { nivel: -9 }); tonada(PEGADIZA - 0.3, { nivel: -7 }); for (let i = 0; i < 3; i++) suena("pop", MASCAN - 0.15 + i * 0.06, { nivel: -6, tono: 1 + i * 0.15, que: i ? undefined : "globos" });
+tonada(f(9).desde + 0.1, { nivel: -9 }); suena("zas", TERCIO - 0.2, { nivel: -6 }); suena("crac", TERCIO, { nivel: -1, que: "mordisco" }); suena("baja", TERCIO + 0.08, { nivel: -5, que: "baja" });
+for (let t = f(10).desde + 0.02, i = 0; t < PERDON - 0.25; t += 0.121, i++) suena(i % 8 === 6 ? "metal" : "golpe", t, { nivel: i % 4 ? -10 : -7, tono: [0.8, 1.4, 1.2, 1.4][i % 4], que: i ? undefined : "batería" }); suena("madera", PERDON + 0.3, { nivel: -4, que: "baquetas" }); suena("madera", PERDON + 0.42, { nivel: -7, tono: 1.3 }); suena("pop", BATERIAS - 0.27, { nivel: -8 });
+for (let i = 0; i < 11; i++) suena("tecla", f(11).desde + 0.05 + (FINAL - f(11).desde) * i / 12, { nivel: -7, tono: 1 + 0.05 * i, que: i ? undefined : "piezas" }); suena("bien", FINAL - 0.17, { nivel: -7 }); suena("error", ODIA, { nivel: -7 }); suena("clic", f(11).en("business"), { nivel: 0, que: "encaja" }); suena("confeti", f(11).en("business") + 0.05, { nivel: -5 });
+suena("baja", OTRA - 0.3, { nivel: -6 }); suena("aplasta", OTRA + 0.03, { nivel: 0, que: "la aplasta" }); suena("aviso", CUIDADO, { nivel: -6 }); suena("golpe", f(12).en("that's"), { nivel: -5, que: "la maleta" }); tonada(AQUI - 0.1, { nivel: -7, k: 0.84 });
+tonada(CANTES - 0.05, { nivel: -7, que: "se le escapa" }); for (let i = 0; i < 3; i++) suena("muelle", CANTES + i * (VIAJA + 0.2 - CANTES) / 3, { nivel: -6, tono: 1 + i * 0.12, que: i ? undefined : "salta" }); suena("campana", VIAJA - 0.12, { nivel: -7, tono: 1.8, que: "billete" });
+tonada(AMIGO - 0.1, { nivel: -8, que: "tararea" }); for (let i = 0; i < 9; i++) suena(i % 3 ? "pop" : "madera", TARAREA + 0.13 + i * 0.12, { nivel: -6, tono: 0.9 + 0.09 * (i % 4), que: i ? undefined : "lluvia de chicles" });
+export default lista;
