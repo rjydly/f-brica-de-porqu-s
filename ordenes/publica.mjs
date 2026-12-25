@@ -16,7 +16,7 @@ Lo que ya está publicado (videos/<video>/publicado.json) no se repite.
 export async function corre({ libres, marcas }) {
   const lineas = [], servicios = await conecta((x) => { lineas.push(x); console.log(x); });
   if (marcas.comprueba) {
-    if (!lineas.length) lineas.push("Encara no hi ha cap clau per publicar (ZERNIO_API_KEY, BUNDLE_SOCIAL_API_KEY, BUFFER_API_KEY).");
+    if (!lineas.length) lineas.push("Encara no hi ha cap clau per publicar (ZERNIO_API_KEY, BUNDLE_SOCIAL_API_KEY, BUFFER_ACCESS_TOKEN).");
     return dice(`Comptes per publicar:\n${lineas.join("\n")}`);
   }
   const salida = join(CASA, "salida");
