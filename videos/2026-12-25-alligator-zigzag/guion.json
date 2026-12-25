@@ -1,0 +1,72 @@
+{
+  "titulo": "ALLIGATOR? NEVER RUN ZIGZAG",
+  "idioma": "en",
+  "estilo": "viva",
+  "subtitulos": "arriba",
+  "portada": {
+    "titular": "Not zigzag"
+  },
+  "voz": {
+    "idioma": "en"
+  },
+  "frases": [
+    {
+      "dice": "An alligator is chasing you. Never run zigzag.",
+      "resalta": "zigzag",
+      "gancho": true
+    },
+    {
+      "dice": "Everybody knows that trick. Zigzag, because alligators can't turn. I think an alligator wrote that.",
+      "resalta": "wrote",
+      "gancho": true
+    },
+    {
+      "dice": "A zigzag only makes the trip longer. You're giving it more time with you.",
+      "resalta": "longer"
+    },
+    {
+      "dice": "So run straight. Away from the water. On land, it does about nine miles an hour, and only for a moment. Then it needs a nap.",
+      "resalta": "nap"
+    },
+    {
+      "dice": "You can beat that. Maybe even in flip-flops.",
+      "resalta": "flip-flops"
+    },
+    {
+      "dice": "But honestly? It almost never runs after people. Its plan is better. It waits in the water, pretending to be a log.",
+      "resalta": "log"
+    },
+    {
+      "dice": "So that log with eyes? Not a log.",
+      "resalta": "eyes"
+    },
+    {
+      "dice": "And if it bites, don't play dead. Fight. Loudly. Go for the eyes and the nose.",
+      "resalta": "fight"
+    },
+    {
+      "dice": "Alligators like easy food. So be the most annoying lunch of its life.",
+      "resalta": "annoying"
+    },
+    {
+      "dice": "Here's the weird part. It bites with the weight of a small car. But the muscles that open its mouth are so weak, you could hold it shut with tape.",
+      "resalta": "tape"
+    },
+    {
+      "dice": "Don't. You're not an expert. You're a person with tape.",
+      "resalta": "person"
+    },
+    {
+      "dice": "Stay back from the edge of the water. And never feed one. It learns that people bring food.",
+      "resalta": "feed"
+    },
+    {
+      "dice": "And then it starts to wonder about the people.",
+      "resalta": "wonder"
+    },
+    {
+      "dice": "Send this to the friend who would try to pet it.",
+      "resalta": "pet"
+    }
+  ]
+}

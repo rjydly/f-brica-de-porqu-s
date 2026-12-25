@@ -1,0 +1,13 @@
+// «Week two. You’ve finished the good snacks. You’re eating the beans from the back of the cupboard.» Armario casi vacío: una lata con telarañas, al fondo, ve la luz y se emociona.
+import * as p from "#pincel";
+import { estilo as e } from "#estilo";
+import { voz } from "#voz";
+import { TEOT, fondo, gente, lata, letrero, rayos, tira } from "../comun.js";
+const f = voz.frase(10);
+export const empieza = "week@10", BUENAS = f.en("snacks"), ALUBIAS = f.en("beans"), FONDO = f.en("back");
+export function pinta(c, t) {
+  const n = t > f.en("you're") - 0.12, k = p.llega(p.rango(t, f.en("you're") - 0.1, ALUBIAS)), w = Math.sin(t * 5), q = p.rango(t, f.desde + 0.2, BUENAS);
+  p.pantalla(c, { x: 540, y: 1200, zoom: p.recorrido([[f.desde, 1.1], [BUENAS, 1], [f.en("you're") - 0.12, 1.03], [f.en("you're"), 1], [FONDO, 1.06], [f.hasta + 0.4, 1.14]])(t) }, () => {
+    if (!n) { fondo(c, "#ffe9a8", "#ffe29a", 1930, "#d9a24c"); gente(c, TEOT, { x: 540, suelo: 2380, alto: 1180, pose: "quieto", cara: q < 1 ? "contento" : "triste", mira: 0, miraY: q < 1 ? 0 : 0.7, giro: 0.03 * w, t, manoD: [650, 1650 + (q < 1 ? 40 * Math.sin(t * 14) : 60)] }); const N = Math.round(5 * (1 - q)); e.objeto(c, (c) => { e.caja(c, 660, 1500, 260, 400, 20, "#ff7a2c"); e.caja(c, 660, 1600, 260, 120, 0, "#ffd23f"); }); c.fillStyle = "#1f1b3d"; c.font = e.letra("fuerte", 72); c.textAlign = "center"; c.textBaseline = "middle"; c.fillText("CHIPS", 790, 1664); for (let i = 0; i < N; i++) e.objeto(c, (c) => e.pieza(c, (g) => p.ovalo(g, 700 + i * 44, 1490 - (i % 2) * 24, 42, 30, 0.4 * i), "#ffd98a")); letrero(c, 540, 870, q >= 1 ? "all gone" : "week 2", 124, { fondo: q >= 1 ? "#fff" : "#2b2a45", color: q >= 1 ? "#1f1b3d" : "#ffd23f", ang: -0.03 }); return; } c.fillStyle = "#5a3a22"; c.fillRect(-900, -900, 2900, 3700); e.objeto(c, (c) => { e.caja(c, 60, 1000, 960, 1100, 14, "#3a2416"); e.caja(c, 60, 1980, 960, 60, 6, "#a8703c"); }); c.fillStyle = "rgba(255,240,180,0.28)"; c.beginPath(); c.moveTo(-200, 700); c.lineTo(200, 700); c.lineTo(840, 1990); c.lineTo(260, 1990); c.closePath(); c.fill(); c.strokeStyle = "rgba(255,255,255,0.5)"; c.lineWidth = 6; for (let i = 0; i < 4; i++) { c.beginPath(); c.moveTo(1010, 1010 + i * 90); c.quadraticCurveTo(930 - i * 10, 1040 + i * 30, 1010 - 60 - i * 70, 1010); c.stroke(); } const S = p.mezcla(0.75, 1.5, k); lata(c, 540, 1985 - 30 * Math.abs(w) * k, S, t, { tela: 1, cejas: k > 0.8 ? -0.5 : 0, mira: k < 0.8 ? 0.7 * w : -0.3, ang: 0.03 * w * k }); if (t > FONDO - 0.15) letrero(c, 540, 870, "me? finally!", 112, { fondo: "#fff", k: p.rebota(p.rango(t, FONDO - 0.15, FONDO + 0.05)), ang: 0.03 }); void rayos; void tira;
+  });
+}

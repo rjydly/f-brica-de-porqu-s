@@ -1,0 +1,72 @@
+{
+  "titulo": "Why does your brain save your worst moments for bedtime?",
+  "idioma": "en",
+  "estilo": "viva",
+  "subtitulos": "arriba",
+  "portada": {
+    "titular": "Not tonight"
+  },
+  "voz": {
+    "idioma": "en"
+  },
+  "frases": [
+    {
+      "dice": "Why does your brain save your worst moments for bedtime?",
+      "resalta": "bedtime",
+      "gancho": true
+    },
+    {
+      "dice": "Lights off. You're almost asleep. And your brain goes, hey. Remember when you called your teacher mom?",
+      "resalta": "mom",
+      "gancho": true
+    },
+    {
+      "dice": "All day it was busy. Emails. Traffic. Lunch. Now it's quiet, and it finally has time for its favorite movie.",
+      "resalta": "movie"
+    },
+    {
+      "dice": "You. Being weird. In high school.",
+      "resalta": "weird"
+    },
+    {
+      "dice": "So scientists ran the cruelest experiment ever. They made people sing karaoke. Then they played it back. Without the music.",
+      "resalta": "karaoke"
+    },
+    {
+      "dice": "Inside a brain scanner. And the alarm in their heads went crazy.",
+      "resalta": "alarm"
+    },
+    {
+      "dice": "Then they let them sleep. And played it again.",
+      "resalta": "sleep"
+    },
+    {
+      "dice": "The better they slept in the dreaming part, the quieter the alarm the next day.",
+      "resalta": "quieter"
+    },
+    {
+      "dice": "That's the night shift. Your brain takes the memory, keeps the story, and throws away the ouch.",
+      "resalta": "ouch"
+    },
+    {
+      "dice": "Bad night? The ouch stays.",
+      "resalta": "stays"
+    },
+    {
+      "dice": "So don't argue with it at midnight. You're keeping the cleaning crew outside.",
+      "resalta": "cleaning"
+    },
+    {
+      "dice": "And your teacher? She doesn't even remember. She's in bed too. Thinking about the day she called the principal honey.",
+      "resalta": "honey"
+    },
+    {
+      "dice": "Everybody's watching their own movie. Nobody bought a ticket to yours.",
+      "resalta": "ticket"
+    },
+    {
+      "dice": "Send this to the friend who was there. And still remembers.",
+      "resalta": "remembers"
+    }
+  ]
+}

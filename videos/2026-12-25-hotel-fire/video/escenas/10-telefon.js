@@ -1,0 +1,13 @@
+// «Turn off the air conditioning. Call for help, and say your room number.» El aire, con cara, se apaga; Samir al teléfono: 904.
+import * as p from "#pincel";
+import { estilo as e } from "#estilo";
+import { voz } from "#voz";
+import { PIEL, bocadillo, fondo, albornoz, letrero, ojos, sombra, tira } from "../comun.js";
+const f = voz.frase(10);
+export const empieza = "turn@10", APAGA = f.en("off"), LLAMA = f.en("call"), NUMERO = f.en("number");
+export function pinta(c, t) {
+  const n = t > LLAMA - 0.12, off = t > f.en("air") + 0.1, w = Math.sin(t * 5);
+  p.pantalla(c, { x: 540, y: 1200, zoom: p.recorrido([[f.desde, 1.08], [APAGA, 1.02], [LLAMA - 0.12, 1.05], [LLAMA, 1], [NUMERO, 1.05], [f.hasta + 0.4, 1.12]])(t) }, () => {
+    if (!n) { fondo(c, "#cfe0ff", "#c4d7fa", 2000, "#7a90d0"); e.objeto(c, (c) => { e.caja(c, 120, 1140, 840, 330, 50, "#ffffff"); e.caja(c, 170, 1380, 740, 54, 20, off ? "#8a92ab" : "#8fdcff"); }); ojos(c, 540, 1250, 1.8, t, { boca: null, cejas: off ? -0.6 : 0, cierra: off ? 1 : 0 }); if (!off) { c.strokeStyle = "#ffffff"; c.lineWidth = 17; c.lineCap = "round"; for (let i = 0; i < 5; i++) { const q = (t * 1.3 + i * 0.2) % 1; c.globalAlpha = 1 - q; c.beginPath(); c.moveTo(230 + i * 150, 1490 + 260 * q); c.quadraticCurveTo(270 + i * 150, 1540 + 260 * q, 230 + i * 150, 1590 + 260 * q); c.stroke(); } c.globalAlpha = 1; } const x = 760, b = p.latido(t, f.en("air"), 0.15); e.objeto(c, (c) => { tira(c, [1200, 2300, 960, 2050, x + 60, 1790], 130, "#fff"); e.bola(c, x + 30, 1770, 80, PIEL); e.caja(c, x - 70, 1590, 120, 230, 30, "#2b2a45"); e.bola(c, x - 10, 1650, 28 - 6 * b, "#ff5c5c"); }); letrero(c, 540, 880, off ? "OFF" : "AC", 140, { fondo: off ? "#ff5c5c" : "#8fdcff", color: off ? "#fff" : "#1f1b3d", ang: -0.03 }); return; } fondo(c, "#ffe0b8", "#ffd9aa", 1920, "#c98a5c"); e.objeto(c, (c) => { e.caja(c, 640, 1700, 400, 300, 18, "#a8613a"); e.caja(c, 700, 1640, 240, 70, 20, "#e8334f"); }); sombra(c, 400, 1996, 180); const r = albornoz(c, { x: 400, suelo: 1990, alto: 920, pose: "quieto", cara: t > NUMERO - 0.6 ? "enfado" : "preocupado", mira: 0.6, giro: 0.03 * w, t, manoD: [560, 1370] }); e.objeto(c, (c) => { const [x, y] = r.manoD; c.save(); c.translate(x - 4, y - 14); c.rotate(0.14); e.caja(c, -26, -130, 52, 230, 24, "#e8334f"); e.caja(c, -46, -150, 72, 66, 24, "#e8334f"); e.caja(c, -46, 60, 72, 66, 24, "#e8334f"); c.restore(); }); if (t > NUMERO - 0.7) bocadillo(c, 590, 880, "904! nine-oh-four!", 80, p.rebota(p.rango(t, NUMERO - 0.7, NUMERO - 0.5)), { ang: -0.02, lado: -1 }); else letrero(c, 540, 870, "help!", 130, { fondo: "#ffd23f", k: p.rebota(p.rango(t, LLAMA, LLAMA + 0.2)), ang: 0.03 });
+  });
+}
