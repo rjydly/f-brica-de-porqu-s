@@ -1,0 +1,72 @@
+{
+  "titulo": "Why does everyone laugh at the boss's bad jokes?",
+  "idioma": "en",
+  "estilo": "viva",
+  "subtitulos": "arriba",
+  "portada": {
+    "titular": "His jokes?"
+  },
+  "voz": {
+    "idioma": "en"
+  },
+  "frases": [
+    {
+      "dice": "Why does everyone laugh at your boss's terrible jokes?",
+      "resalta": "laugh",
+      "gancho": true
+    },
+    {
+      "dice": "Why did the coffee call the police? It got mugged. And the whole room is in tears.",
+      "resalta": "mugged",
+      "gancho": true
+    },
+    {
+      "dice": "You tell the same joke on Friday. Silence. Somebody coughs.",
+      "resalta": "silence"
+    },
+    {
+      "dice": "You think they're faking it. Some are. Hi, Kevin.",
+      "resalta": "kevin"
+    },
+    {
+      "dice": "But scientists tested it. The same bad jokes, to two groups. In one, the guy with the jokes also gave out the money.",
+      "resalta": "money"
+    },
+    {
+      "dice": "Guess who was hilarious.",
+      "resalta": "hilarious"
+    },
+    {
+      "dice": "And here's the strange part. The people with less power laughed more even when nobody was watching.",
+      "resalta": "nobody"
+    },
+    {
+      "dice": "So it's not only acting. When you have less power, your brain wants friends. Fast.",
+      "resalta": "friends"
+    },
+    {
+      "dice": "That's what a laugh is. Not, that was funny. More like, please like me.",
+      "resalta": "please"
+    },
+    {
+      "dice": "We laugh about thirty times more with other people than alone. And mostly, not even at jokes.",
+      "resalta": "thirty"
+    },
+    {
+      "dice": "So if you want to know who's in charge in a room, wait for a bad joke.",
+      "resalta": "charge"
+    },
+    {
+      "dice": "And if everybody laughs at yours, check. You may be the boss.",
+      "resalta": "boss"
+    },
+    {
+      "dice": "But the person who laughs at your jokes when you have nothing to give them? Keep that one.",
+      "resalta": "keep"
+    },
+    {
+      "dice": "Send this to the friend who laughs at your terrible jokes for free.",
+      "resalta": "free"
+    }
+  ]
+}

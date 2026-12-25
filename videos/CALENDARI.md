@@ -24,6 +24,7 @@ Vídeos a punt: 6 de YouTube i 5 d'Instagram.
 - YouTube: [ANGRY DOG? NEVER RUN](2026-12-25-angry-dog/)
 - YouTube: [BEES CHASING YOU? NEVER JUMP IN THE WATER](2026-12-25-bees-chase/)
 - YouTube: [CAR STUCK IN A BLIZZARD? NEVER WALK FOR HELP](2026-12-25-blizzard-car/)
+- Instagram: [Why does everyone laugh at the boss's bad jokes?](2026-12-25-boss-jokes/)
 - YouTube: [CHOKING? NEVER GO TO THE BATHROOM](2026-12-25-choking-bathroom/)
 - Instagram: [On January 2 you're closest to the Sun. And freezing.](2026-12-25-closest-sun/)
 - YouTube: [EARTHQUAKE? NEVER STAND IN THE DOORWAY](2026-12-25-earthquake-doorway/)
@@ -32,8 +33,10 @@ Vídeos a punt: 6 de YouTube i 5 d'Instagram.
 - YouTube: [JELLYFISH STING? NEVER PEE ON IT](2026-12-25-jellyfish-pee/)
 - Instagram: [How to beat the guy who knows everything](2026-12-25-know-it-all/)
 - YouTube: [CAUGHT IN LIGHTNING? NEVER LIE FLAT](2026-12-25-lightning-flat/)
+- YouTube: [LOST IN THE WOODS? NEVER KEEP WALKING](2026-12-25-lost-woods/)
 - Instagram: [Why do you look great in the mirror and terrible in photos?](2026-12-25-mirror-photo/)
 - YouTube: [MOOSE CHARGING? NEVER STAND STILL](2026-12-25-moose-charge/)
+- YouTube: [MOUNTAIN LION? NEVER BEND DOWN](2026-12-25-mountain-lion/)
 - Instagram: [One word gets you to the front of the line](2026-12-25-one-word-line/)
 - Instagram: [You will quit on January 12](2026-12-25-quitters-day/)
 - YouTube: [THE SEA DISAPPEARED? NEVER GO LOOK](2026-12-25-sea-disappears/)
@@ -44,6 +47,7 @@ Vídeos a punt: 6 de YouTube i 5 d'Instagram.
 - Instagram: [How to get a song out of your head](2026-12-25-stuck-song/)
 - Instagram: [Why does everybody want you the second you're taken?](2026-12-25-suddenly-taken/)
 - Instagram: [The sun sneezes and you have eighteen hours](2026-12-25-sun-sneeze/)
+- Instagram: [How to wake someone up nicely](2026-12-25-wake-up-nicely/)
 - Instagram: [How to find out who's secretly watching you](2026-12-25-yawn-spy/)
 
 ## Ja no hi arriben a temps

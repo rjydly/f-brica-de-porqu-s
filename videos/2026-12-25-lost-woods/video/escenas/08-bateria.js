@@ -1,0 +1,13 @@
+// «Then put it away. You need the battery more than you need the memes.» La batería, en camilla y con el termómetro en rojo; un gato de meme asoma por la pantalla y Bruno guarda el móvil.
+import * as p from "#pincel";
+import { estilo as e } from "#estilo";
+import { voz } from "#voz";
+import { letrero, movil, ojos, rayos, sombra, tira } from "../comun.js";
+const f = voz.frase(8);
+export const empieza = "then@8", GUARDA = f.en("away"), BATERIA = f.en("battery"), MEMES = f.en("memes");
+export function pinta(c, t) {
+  const m = t > MEMES - 0.4 ? p.rebota(p.rango(t, MEMES - 0.4, MEMES)) : 0, w = Math.sin(t * 5), g = p.suaviza(p.rango(t, f.desde, GUARDA + 0.1)), n = 9 - Math.floor(4 * p.rango(t, BATERIA, f.hasta)), tos = p.latido((t * 0.9) % 1, 0.4, 0.2);
+  p.pantalla(c, { x: 540, y: 1200, zoom: p.recorrido([[f.desde, 1.08], [GUARDA, 1.03], [BATERIA, 1], [MEMES, 1.05], [f.hasta + 0.4, 1.1]])(t) }, () => {
+    rayos(c, t, "#4a5aa8", "#5363b2", 1500); sombra(c, 400, 1960, 270); e.objeto(c, (c) => { for (const q of [-1, 1]) { tira(c, [400 + q * 90, 1760, 400 + q * 100, 1920], 40, "#39405a"); e.caja(c, 400 + q * 100 - 56, 1896, 112, 54, 22, "#ff9a3d"); } tira(c, [590, 1480, 700, 1520, 680, 1400 - 20 * w], 36, "#39405a"); tira(c, [210, 1480, 120, 1560, 210, 1620], 36, "#39405a"); e.caja(c, 330, 1090, 140, 70, 16, "#aeb9cc"); e.caja(c, 210, 1140 + 6 * tos, 380, 640 - 6 * tos, 60, "#39405a"); e.caja(c, 244, 1174, 312, 572, 36, "#e4e9f4"); }); c.fillStyle = Math.sin(t * 8) > -0.4 ? "#ff3b4e" : "#c02a3a"; c.beginPath(); c.roundRect(262, 1660, 276, 68, 20); c.fill(); ojos(c, 400, 1400 + 4 * tos, 1.6, t, { boca: "mal", cejas: -0.9, mira: 0.5 + 0.3 * w }); c.fillStyle = "#6ec6ff"; for (let i = 0; i < 2; i++) { const q = (t * 0.9 + i / 2) % 1; p.ovalo(c, 290 + i * 230, 1300 + 200 * q, 12, 20); c.fill(); } letrero(c, 400, 1690, `${n}%`, 84, { fondo: "#ff3b4e", color: "#fff", k: p.rebota(p.rango(t, f.desde, f.desde + 0.2)) }); const X = p.mezcla(790, 830, g), Y = 1560; movil(c, X, Y, 0.95, t, { ang: 0.08 + 0.02 * w, dentro: (c) => { c.fillStyle = m > 0 ? "#ffe04a" : "#1f1b3d"; c.fillRect(-130, -240, 260, 480); if (m > 0.02) { c.save(); c.translate(0, 60 + 260 * (1 - m)); e.objeto(c, (c) => { for (const q of [-1, 1]) e.pieza(c, (h) => p.poligono(h, [[q * 80 - 36, -70], [q * 80 + 36, -70], [q * 96, -160]]), "#ff9a3d"); e.bola(c, 0, 0, 116, "#ff9a3d"); for (const q of [-1, 1]) e.caja(c, q * 52 - 44, -46, 88, 52, 14, "#1f1b3d"); }); c.strokeStyle = "#1f1b3d"; c.lineWidth = 9; c.beginPath(); c.arc(0, 40, 26, 0.2, 2.94); c.stroke(); c.restore(); } } }); if (t > MEMES - 0.3) letrero(c, 640, 870, "one more...", 112, { k: p.rebota(p.rango(t, MEMES - 0.3, MEMES - 0.1)), ang: 0.03 });
+  });
+}

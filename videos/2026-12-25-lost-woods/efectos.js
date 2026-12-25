@@ -1,0 +1,33 @@
+// Los efectos de sonido: cada uno en lo que se mueve, en su fotograma (guia/sonido.md).
+import { voz } from "#voz";
+import { NUNCA, ANDAR } from "./video/escenas/01-perdut.js";
+import { COLINA, SEIS } from "./video/escenas/02-turons.js";
+import { SOL, CIRCULO } from "./video/escenas/03-cercle.js";
+import { GPS, CRUZA, IDEA } from "./video/escenas/04-gps.js";
+import { SUENA, CONOCE } from "./video/escenas/05-conegut.js";
+import { PARA, SIENTA, BEBE, PANICO } from "./video/escenas/06-panic.js";
+import { SENAL, MENSAJE, LLAMADA } from "./video/escenas/07-sms.js";
+import { BATERIA, MEMES } from "./video/escenas/08-bateria.js";
+import { TRES, AYUDA, DOS, PAJARO } from "./video/escenas/09-xiulet.js";
+import { BRILLA, HELI, MIGA } from "./video/escenas/10-molla.js";
+import { HOJAS, ROBA, NUNCA as DEVUELVE } from "./video/escenas/11-terra.js";
+import { ABRAZA, VERDAD, QUEDATE } from "./video/escenas/12-abraca.js";
+import { BUSCAN, PASO, GRANDE } from "./video/escenas/13-mapa.js";
+import { CONFIA, ATAJO } from "./video/escenas/14-drecera.js";
+const lista = [], suena = (sonido, t, op = {}) => lista.push({ sonido, t, ...op }), f = (n) => voz.frase(n), pasos = (a, b, d, nivel, que) => { for (let t = a, i = 0; t < b; t += d, i++) suena("golpe", t, { nivel, tono: i % 2 ? 1.5 : 1.3, que: i ? undefined : que }); };
+suena("papel", 0.02, { nivel: -3, que: "el mapa" }); pasos(0.25, ANDAR - 0.1, 0.39, -9, "pasos"); suena("aviso", NUNCA, { nivel: -8 }); suena("error", ANDAR - 0.1, { nivel: -2, que: "no" }); suena("golpe-grave", ANDAR - 0.05, { nivel: -5 });
+suena("pop", f(2).desde + 0.1, { nivel: -7, que: "el coche" }); pasos(f(2).desde + 0.4, f(2).en("been") - 0.2, 0.4, -10, "sube"); suena("campana", COLINA, { nivel: -9 }); for (let i = 0; i < 6; i++) suena("tic", p6(i), { nivel: -4, tono: 1 + i * 0.09, que: i ? undefined : "colinas" }); suena("baja", SEIS + 0.25, { nivel: -6 });
+function p6(i) { return f(2).en("been") - 0.2 + (SEIS + 0.4 - f(2).en("been")) * i / 6; }
+suena("campana", f(3).desde + 0.05, { nivel: -8, tono: 1.4, que: "el sol" }); suena("oleada", SOL - 0.4, { nivel: -4, que: "la nube" }); pasos(f(3).en("you"), f(3).hasta, 0.24, -12, "huellas"); suena("muelle", CIRCULO - 0.17, { nivel: -5 });
+suena("clic", f(4).desde, { nivel: -6 }); for (let i = 0; i < 9; i++) suena("pitido", f(4).desde + 0.3 + i * 0.5, { nivel: -13, tono: 1.4, que: i ? undefined : "gps" }); suena("campana", GPS, { nivel: -10 }); suena("aviso", CRUZA, { nivel: -6, que: "se cruza" }); suena("pop", IDEA - 0.32, { nivel: -6 });
+pasos(f(5).desde, SUENA - 0.1, 0.34, -9, "llega"); suena("madera", SUENA, { nivel: -6 }); suena("muelle", CONOCE - 0.15, { nivel: -4, que: "saluda" }); suena("campana", CONOCE, { nivel: -7 });
+suena("golpe-grave", PARA - 0.05, { nivel: -1, que: "alto" }); suena("roce", PARA, { nivel: -6 }); suena("aplasta", SIENTA, { nivel: -7, que: "se sienta" }); for (let i = 0; i < 3; i++) suena("gota", BEBE + 0.2 + i * 0.22, { nivel: -6, tono: 0.9 + i * 0.1, que: i ? undefined : "glup" }); suena("muelle", PANICO - 0.22, { nivel: -2, que: "el pánico" }); for (let i = 0; i < 6; i++) suena("aplasta", PANICO + 0.2 + i * 0.24, { nivel: -7, tono: 1.4 + (i % 2) * 0.2, que: i ? undefined : "ñam" });
+suena("clic", f(7).desde + 0.05, { nivel: -6 }); suena("error", SENAL - 0.12, { nivel: -4, que: "sin señal" }); suena("enter", MENSAJE - 0.08, { nivel: -5 }); for (let i = 0; i < 6; i++) suena("roce", MENSAJE + 0.3 + i * 0.35, { nivel: -11, tono: 1.8, que: i ? undefined : "alitas" }); suena("sube", f(7).en("a"), { nivel: -8 }); suena("golpe", LLAMADA - 0.32, { nivel: -3, que: "atascada" }); suena("pitido", LLAMADA, { nivel: -8, tono: 0.7 });
+suena("aviso", f(8).desde + 0.1, { nivel: -7, que: "batería" }); suena("baja", BATERIA, { nivel: -7 }); for (let i = 1; i < 4; i++) suena("tic", BATERIA + (f(8).hasta - BATERIA) * i / 4, { nivel: -6, tono: 1.2 - i * 0.1 }); suena("pop", MEMES - 0.38, { nivel: -4, que: "el gato" }); suena("campana", MEMES - 0.25, { nivel: -8 });
+[TRES - 0.1, TRES + 0.35, TRES + 0.8, DOS - 0.05, DOS + 0.35].forEach((t, i) => suena("pitido", t, { nivel: -5, tono: i > 2 ? 1.9 : 1.6, que: i ? undefined : "silbato" })); suena("bien", AYUDA - 0.17, { nivel: -7 }); suena("oleada", DOS + 0.2, { nivel: -7, tono: 1.4, que: "vuela" }); suena("muelle", PAJARO, { nivel: -6 }); suena("campana", PAJARO + 0.1, { nivel: -7, tono: 1.6 });
+suena("oleada", f(10).desde + 0.05, { nivel: -4, que: "la manta" }); suena("chispa", BRILLA - 0.12, { nivel: -7 }); for (let i = 0; i < 16; i++) suena("golpe-grave", f(10).en("from") + i * 0.13, { nivel: -11 + (i > 5 && i < 11 ? 4 : 0), tono: 1.3, que: i ? undefined : "helicóptero" }); suena("oleada", HELI, { nivel: -8, tono: 0.7 }); suena("pop", MIGA - 0.17, { nivel: -6, tono: 1.5 });
+suena("roce", f(11).desde + 0.1, { nivel: -7, que: "el ladrón" }); for (let i = 0; i < 5; i++) suena("papel", f(11).en("pile") + i * 0.14, { nivel: -7, tono: 1.1 + i * 0.06, que: i ? undefined : "hojas" }); suena("pop", HOJAS + 0.1, { nivel: -8 }); suena("desliza", ROBA - 0.12, { nivel: -3, que: "roba" }); suena("baja", ROBA + 0.4, { nivel: -7 }); suena("error", DEVUELVE - 0.08, { nivel: -5 });
+suena("aplasta", ABRAZA + 0.1, { nivel: -4, que: "abrazo" }); suena("campana", VERDAD, { nivel: -7 }); suena("madera", VERDAD + 0.35, { nivel: -5, tono: 0.8, que: "la rama" }); for (let i = 0; i < 4; i++) suena("latido", VERDAD + 0.8 + i * 0.6, { nivel: -9 }); suena("pop", QUEDATE - 0.17, { nivel: -6 });
+suena("papel", f(13).desde + 0.1, { nivel: -6, que: "mapa" }); suena("pitido", BUSCAN, { nivel: -10 }); [f(13).en("every"), PASO, f(13).en("take"), f(13).en("makes"), f(13).en("map"), GRANDE].forEach((t, i) => suena("papel", t - 0.03, { nivel: -5 + i * 0.6, tono: 1.3 - i * 0.1, que: i ? undefined : "se despliega" })); suena("golpe-grave", GRANDE + 0.05, { nivel: -2 }); suena("error", GRANDE - 0.15, { nivel: -6 });
+suena("campana", f(14).desde + 0.1, { nivel: -8 }); suena("pop", CONFIA - 0.17, { nivel: -5 }); suena("error", ATAJO - 0.17, { nivel: -6, tono: 0.8, que: "6 h" }); suena("baja", ATAJO + 0.15, { nivel: -7 });
+export default lista;

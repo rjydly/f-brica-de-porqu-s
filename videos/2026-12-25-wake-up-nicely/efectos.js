@@ -1,0 +1,24 @@
+// Los efectos de sonido: cada uno en lo que se mueve, en su fotograma (guia/sonido.md).
+import { voz } from "#voz";
+import { CORTINA, NOMBRE, BAJITO } from "./video/escenas/01-cortina.js";
+import { KRAK } from "./video/escenas/02-krak.js";
+import { INDO, FUERTE } from "./video/escenas/03-crit.js";
+import { TIMPANO, CUARENTA } from "./video/escenas/04-timpans.js";
+import { ISLA, CANON } from "./video/escenas/05-illa.js";
+import { CUATRO, TARDE } from "./video/escenas/06-tard.js";
+import { PLANETA, TRES } from "./video/escenas/07-voltes.js";
+import { CORTINA as C8, NOMBRE as N8, CAFE } from "./video/escenas/08-cafe.js";
+import { CINCO, NUNCA } from "./video/escenas/09-cinc.js";
+import { DESPIERTA, ASPIRA } from "./video/escenas/10-aspira.js";
+const lista = [], suena = (sonido, t, op = {}) => lista.push({ sonido, t, ...op }), f = (n) => voz.frase(n);
+suena("campana", 0.05, { nivel: -9, que: "mañana" }); suena("roce", 0.6, { nivel: -10, tono: 0.6, que: "ronquido" }); suena("roce", 1.5, { nivel: -10, tono: 0.7 }); suena("desliza", f(1).en("open"), { nivel: -4, tono: 0.9, que: "la cortina" }); suena("chispa", CORTINA + 0.1, { nivel: -7, que: "el sol" }); suena("pop", NOMBRE - 0.17, { nivel: -7 }); suena("campana", BAJITO, { nivel: -10, tono: 1.5 });
+suena("madera", f(2).desde, { nivel: -3, que: "la puerta" }); for (let i = 0; i < 3; i++) suena("golpe-grave", f(2).desde + 0.25 + i * 0.3, { nivel: -4, que: i ? undefined : "pasos" }); suena("boom", KRAK, { nivel: -4 }); for (let i = 0; i < 4; i++) suena("tic", KRAK - 0.5 + i * 0.12, { nivel: -8, tono: 1.6, que: i ? undefined : "despertador" }); suena("error", KRAK + 0.12, { nivel: -3, que: "no" });
+suena("oleada", f(3).desde + 0.05, { nivel: -6, que: "el mar" }); suena("pop", INDO - 0.17, { nivel: -7 }); suena("golpe", f(3).en("in", 2) - 0.07, { nivel: -5 }); suena("sube", f(3).en("in", 2) + 0.3, { nivel: -4, tono: 0.7, que: "coge aire" }); suena("sube", FUERTE - 0.8, { nivel: -4 }); suena("boom", FUERTE - 0.1, { nivel: 2, que: "el grito" }); suena("golpe-grave", FUERTE - 0.08, { nivel: 0 }); for (let i = 1; i < 5; i++) suena("boom", FUERTE + i * 0.32, { nivel: -4 - i, tono: 1 - i * 0.05 });
+suena("oleada", f(4).desde, { nivel: -4, que: "llega" }); suena("cristal", TIMPANO - 0.05, { nivel: -3, que: "tímpanos" }); suena("pitido", TIMPANO + 0.1, { nivel: -9, tono: 1.9, que: "piii" }); suena("pitido", TIMPANO + 0.4, { nivel: -11, tono: 1.9 }); suena("golpe", CUARENTA - 0.17, { nivel: -6 });
+suena("oleada", f(5).desde + 0.05, { nivel: -7 }); suena("pop", f(5).desde + 0.23, { nivel: -8 }); suena("desliza", ISLA - 0.1, { nivel: -7, que: "catalejo" }); for (let i = 0; i < 4; i++) suena("golpe-grave", CANON - 1.4 + i * 0.4, { nivel: -7, tono: 0.7, que: i ? undefined : "¿cañones?" }); suena("pop", CANON - 0.27, { nivel: -6 });
+for (let t = f(6).desde + 0.1, i = 0; t < f(6).en("so"); t += 0.35, i++) suena("gota", t, { nivel: -8, tono: i % 2 ? 1.1 : 0.9, que: i ? undefined : "camina por el agua" }); for (let i = 1; i < 5; i++) suena("tic", f(6).desde + 0.1 + (CUATRO + 0.4 - f(6).desde) * i / 4, { nivel: -4, tono: 0.9 + i * 0.1 }); suena("muelle", f(6).en("so"), { nivel: -6, que: "¡hola!" }); suena("golpe-grave", TARDE - 0.2, { nivel: -1, que: "tarde" }); suena("error", TARDE - 0.1, { nivel: -7 });
+for (let i = 0; i < 4; i++) suena("zas-largo", f(7).desde + 0.1 + i * (f(7).hasta - f(7).desde) / 3.35, { nivel: -5, tono: 1 + i * 0.1, que: i ? undefined : "vuelta" }); suena("campana", PLANETA, { nivel: -8 }); suena("baja", TRES + 0.2, { nivel: -6, que: "mareada" }); suena("error", f(7).en("in") - 0.05, { nivel: -7, tono: 0.7 });
+[C8, N8, CAFE].forEach((t, i) => suena("pop", t - 0.12, { nivel: -4, tono: 1 + i * 0.2 })); suena("metal", CAFE - 0.25, { nivel: -9, tono: 1.6, que: "la taza" }); suena("bien", CAFE + 0.15, { nivel: -6, que: "despierta" });
+suena("roce", f(9).desde + 0.4, { nivel: -10, tono: 0.7 }); suena("muelle", CINCO - 0.22, { nivel: -4, que: "la mano" }); suena("madera", f(9).en("krakatoa") - 0.1, { nivel: -4, que: "la puerta" }); suena("baja", NUNCA, { nivel: -5, que: "perdón" }); suena("pop", NUNCA - 0.12, { nivel: -7 });
+suena("roce", f(10).desde + 0.2, { nivel: -10, tono: 0.7 }); suena("oleada", f(10).en("person"), { nivel: -4, que: "entra" }); suena("boom", DESPIERTA, { nivel: -1, que: "la aspiradora" }); for (let t = DESPIERTA + 0.2, i = 0; t < f(10).hasta + 0.2; t += 0.22, i++) suena("golpe-grave", t, { nivel: -6, tono: 1.3 + (i % 2) * 0.1, que: i ? undefined : "brrr" }); suena("aviso", ASPIRA - 0.15, { nivel: -5 });
+export default lista;

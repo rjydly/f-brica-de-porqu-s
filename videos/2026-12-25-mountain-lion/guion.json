@@ -1,0 +1,72 @@
+{
+  "titulo": "MOUNTAIN LION? NEVER BEND DOWN",
+  "idioma": "en",
+  "estilo": "viva",
+  "subtitulos": "arriba",
+  "portada": {
+    "titular": "Look bigger"
+  },
+  "voz": {
+    "idioma": "en"
+  },
+  "frases": [
+    {
+      "dice": "A mountain lion is staring at you. Never bend down.",
+      "resalta": "never",
+      "gancho": true
+    },
+    {
+      "dice": "Not for a rock. Not for your shoe. Bent over, you're the size of a deer. And deer are the menu.",
+      "resalta": "deer",
+      "gancho": true
+    },
+    {
+      "dice": "Don't run, either. You've seen what a cat does with a piece of string.",
+      "resalta": "string"
+    },
+    {
+      "dice": "You'd be the string.",
+      "resalta": "you'd"
+    },
+    {
+      "dice": "So do the opposite. Be a problem.",
+      "resalta": "problem"
+    },
+    {
+      "dice": "Stand tall. Open your jacket. Arms up. You just gained a hundred pounds.",
+      "resalta": "jacket"
+    },
+    {
+      "dice": "Kids? Pick them up. Without bending over. Every parent in a supermarket knows how.",
+      "resalta": "kids"
+    },
+    {
+      "dice": "Now talk to him. Loud. Low. Like a dad who just saw all the lights on.",
+      "resalta": "loud"
+    },
+    {
+      "dice": "Look him in the eyes. With a grizzly, that's rude. Here, that's the point.",
+      "resalta": "eyes"
+    },
+    {
+      "dice": "Then back away. Slowly. And leave him a way out. Nobody likes a crowded elevator.",
+      "resalta": "away"
+    },
+    {
+      "dice": "Still coming? Throw things. A stick. Your bottle. Your sister's ukulele.",
+      "resalta": "throw"
+    },
+    {
+      "dice": "And if he attacks, fight. In California, a woman of sixty-five beat one off her husband. With a log.",
+      "resalta": "fight"
+    },
+    {
+      "dice": "But relax. In a hundred years, they've killed about thirty people in all of North America.",
+      "resalta": "thirty"
+    },
+    {
+      "dice": "Send this to the friend who stops to tie their shoes every five minutes.",
+      "resalta": "shoes"
+    }
+  ]
+}
