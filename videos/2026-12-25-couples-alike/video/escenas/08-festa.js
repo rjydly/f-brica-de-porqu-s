@@ -1,0 +1,13 @@
+// «So nobody turned into anybody. You walked into a party, saw a face a bit like yours, and thought, wow. Finally. Somebody gorgeous.» Teo entra; entre la gente, ella, con su misma cara; foco y corazones.
+import * as p from "#pincel";
+import { estilo as e } from "#estilo";
+import { voz } from "#voz";
+import { BRUNO, EL, ELLA, NORA, SAMIR, bocadillo, corazones, gente, lazo, letrero, sombra } from "../comun.js";
+const f = voz.frase(8);
+export const empieza = "so@8", FIESTA = f.en("party"), VE = f.en("saw"), GUAPA = f.en("gorgeous");
+export function pinta(c, t) {
+  const w = Math.sin(t * 6), u = p.suaviza(p.rango(t, VE - 0.2, VE + 0.3)), a = p.suaviza(p.rango(t, f.en("walked") - 0.5, FIESTA));
+  p.pantalla(c, { x: 540, y: 1200, zoom: p.recorrido([[f.desde, 1.04], [FIESTA, 1], [VE, 1.05], [f.en("wow"), 1.1], [GUAPA, 1.03], [f.hasta + 0.4, 1.14]])(t) }, () => {
+    c.fillStyle = "#4a2f78"; c.fillRect(-900, -900, 2900, 3700); for (let i = 0; i < 9; i++) { c.fillStyle = ["#ff5c8a", "#ffd23f", "#4cc3ff"][i % 3]; const x = -40 + i * 145; p.poligono(c, [[x - 44, 1010], [x + 44, 1010], [x, 1090 + 8 * Math.sin(t * 4 + i)]]); c.fill(); } c.fillStyle = "#2f1d52"; c.fillRect(-900, 1900, 2900, 1000); [[NORA, 480, 640], [SAMIR, 620, 660], [BRUNO, 960, 640]].forEach(([Q, x, h], i) => gente(c, Q, { x, suelo: 1900 - 24 * Math.abs(Math.sin(t * 6 + i)), alto: h, pose: "arriba", cara: "contento", mira: i % 2 ? 0.6 : -0.6, giro: 0.1 * Math.sin(t * 6 + i), t })); if (u > 0) { c.fillStyle = `rgba(28,16,58,${0.62 * u})`; c.fillRect(-900, -900, 2900, 3700); c.fillStyle = `rgba(255,236,150,${0.55 * u})`; p.poligono(c, [[740, 560], [820, 560], [1010, 1990], [550, 1990]]); c.fill(); p.ovalo(c, 780, 1990, 230, 44); c.fill(); } sombra(c, 780, 1996, 170); const r = gente(c, ELLA, { x: 780, suelo: 1990, alto: 880, pose: t > f.en("wow") ? "saluda" : "quieto", cara: "contento", mira: -0.7, giro: 0.05 * w, t }); lazo(c, r); const X = p.mezcla(-200, 270, a); sombra(c, X, 1996, 170); gente(c, EL, { x: X, suelo: 1990, alto: 880, pose: a < 1 ? "camina" : t > f.en("wow") - 0.1 ? "cabeza" : "quieto", cara: t > VE + 0.1 ? (t > GUAPA - 0.2 ? "contento" : "susto") : "listo", mira: 0.8, giro: 0.03 * w, t }); if (t > f.en("wow") - 0.1) corazones(c, 520, 1180, t, { n: 7, ancho: 560, alto: 240, tam: 56 }); if (t > GUAPA - 0.25) letrero(c, 540, 870, "what a face", 116, { fondo: "#ff5c8a", color: "#fff", k: p.rebota(p.rango(t, GUAPA - 0.25, GUAPA)), ang: -0.03 }); else if (t > f.en("wow") - 0.1) bocadillo(c, 330, 880, "wow", 130, p.rebota(p.rango(t, f.en("wow") - 0.1, f.en("wow") + 0.1)), { ang: -0.03, lado: -1 });
+  });
+}

@@ -1,0 +1,72 @@
+{
+  "titulo": "AVALANCHE? NEVER TRY TO OUTRUN IT",
+  "idioma": "en",
+  "estilo": "viva",
+  "subtitulos": "arriba",
+  "portada": {
+    "titular": "Don't race it"
+  },
+  "voz": {
+    "idioma": "en"
+  },
+  "frases": [
+    {
+      "dice": "There's an avalanche behind you. Never try to outrun it.",
+      "resalta": "outrun",
+      "gancho": true
+    },
+    {
+      "dice": "You're fast. I believe you. The snow does eighty miles an hour, five seconds after it starts.",
+      "resalta": "eighty",
+      "gancho": true
+    },
+    {
+      "dice": "That's zero to highway in one sneeze. And it brought the whole mountain.",
+      "resalta": "highway"
+    },
+    {
+      "dice": "So don't go down. Go sideways. An avalanche is long, but it has edges.",
+      "resalta": "sideways"
+    },
+    {
+      "dice": "Can't get out? Close your mouth. Everybody wants to scream. Snow loves a scream. It goes right in.",
+      "resalta": "mouth"
+    },
+    {
+      "dice": "Fight to stay near the top. Big things rise. It's why the big chips are always on top of the bag.",
+      "resalta": "chips"
+    },
+    {
+      "dice": "And the moment it slows down, hands in front of your face. Make a little cave.",
+      "resalta": "cave"
+    },
+    {
+      "dice": "Because when it stops, it sets like concrete. You won't move a finger.",
+      "resalta": "concrete"
+    },
+    {
+      "dice": "That little cave is your air. So breathe slowly. Think of something boring. Taxes. Your cousin's wedding video.",
+      "resalta": "air"
+    },
+    {
+      "dice": "Now, the good news. Found in fifteen minutes, about nine out of ten people make it.",
+      "resalta": "nine"
+    },
+    {
+      "dice": "And who finds you in fifteen minutes? Not the helicopter. The friend who was skiing with you. With a beacon and a shovel.",
+      "resalta": "friend"
+    },
+    {
+      "dice": "The strange part? About nine times out of ten, the person in the avalanche started it. Or their friends did.",
+      "resalta": "started"
+    },
+    {
+      "dice": "So before you go, check the avalanche forecast. Yes, that exists. It takes one minute.",
+      "resalta": "forecast"
+    },
+    {
+      "dice": "Send this to the friend who'd bring a shovel for you.",
+      "resalta": "shovel"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+// «And don’t shift into park. Park is for parked cars. It’s in the name.» La P, vestida de guardia, con el brazo en alto; detrás, coches aparcados durmiendo.
+import * as p from "#pincel";
+import { estilo as e } from "#estilo";
+import { voz } from "#voz";
+import { coche, letrero, ojos, sombra, texto, tira } from "../comun.js";
+const f = voz.frase(10);
+export const empieza = "and@10", PARK = f.en("park"), COCHES = f.en("cars"), NOMBRE = f.en("name");
+export function pinta(c, t) {
+  const w = Math.sin(t * 5), k = p.rebota(p.rango(t, f.desde - 0.1, f.desde + 0.25)), d = p.suaviza(p.rango(t, NOMBRE - 0.4, NOMBRE));
+  p.pantalla(c, { x: 540, y: 1200, zoom: p.recorrido([[f.desde, 1.08], [PARK, 1.02], [COCHES, 1], [f.hasta + 0.4, 1.12]])(t) }, () => {
+    c.fillStyle = "#ffd9a8"; c.fillRect(-900, -900, 2900, 3700); c.fillStyle = "#ffcf94"; for (let i = 0; i < 7; i++) c.fillRect(-60 + i * 180, 900 - (i % 3) * 110, 150, 900); c.fillStyle = "#6a7190"; c.fillRect(-900, 1640, 2900, 1500); c.fillStyle = "#fff"; for (let i = 0; i < 5; i++) c.fillRect(-60 + i * 300, 1650, 14, 200); coche(c, 130, 1790, 0.62, t, { col: "#8fb4ff", cierra: 1, boca: "raya", bota: 0 }); coche(c, 950, 1790, 0.62, t, { col: "#8fe0a8", cierra: 1, boca: "raya" }); for (const x of [190, 1000]) for (let i = 0; i < 2; i++) { const q = (t * 0.5 + i / 2) % 1; c.globalAlpha = 1 - q; texto(c, x + 40 * q, 1480 - 170 * q, "Z", 50 + 40 * q, { color: "#fff", contorno: "#1f1b3d" }); } c.globalAlpha = 1; sombra(c, 540, 2010, 240); c.save(); c.translate(540, 2000); c.scale(0.8 + 0.2 * k, 0.8 + 0.2 * k); c.rotate(0.02 * w); e.objeto(c, (c) => { for (const q of [-1, 1]) { tira(c, [q * 80, -110, q * 86, -20], 46, "#24386e"); e.caja(c, q * 86 - 54, -36, 108, 48, 22, "#1f1b3d"); } tira(c, [230, -430, 340, -500, 330, -700 + 20 * w], 50, "#2f4a9c"); e.caja(c, 278, -850 + 20 * w, 104, 140, 40, "#fff"); tira(c, [-230, -420, -330, -330, -230, -250], 50, "#2f4a9c"); e.caja(c, -240, -680, 480, 580, 80, "#3f6fe0"); e.pieza(c, (g) => { g.beginPath(); g.moveTo(-190, -690); g.quadraticCurveTo(-230, -850, 0, -850); g.quadraticCurveTo(230, -850, 190, -690); g.closePath(); }, "#24386e"); e.caja(c, -220, -720, 440, 50, 20, "#1f1b3d"); }); texto(c, 0, -240, "P", 300 + 30 * d, { color: "#fff" }); ojos(c, 0, -540, 1.25, t, { boca: null, cejas: 0.8, mira: 0.5 * w }); c.restore(); if (t > PARK - 0.2) letrero(c, 540, 870, t > COCHES - 0.3 ? "PARKed cars" : "not now", 120, { fondo: t > COCHES - 0.3 ? "#ffd23f" : "#ff5c5c", color: t > COCHES - 0.3 ? "#1f1b3d" : "#fff", k: p.rebota(p.rango(t, t > COCHES - 0.3 ? COCHES - 0.3 : PARK - 0.2, t > COCHES - 0.3 ? COCHES - 0.1 : PARK)), ang: -0.03 });
+  });
+}

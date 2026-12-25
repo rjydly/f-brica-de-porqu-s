@@ -1,0 +1,40 @@
+// La montaña nevada, el alud con cara, Iris con esquís, los copos y los amigos.
+import * as p from "#pincel";
+import { estilo as e } from "#estilo";
+export * from "./accion.js";
+const TINTA = "#1f1b3d";
+export const { nora: NORA, teo: TEO, iris: IRIS, bruno: BRUNO, lola: LOLA, samir: SAMIR, abuelo: ABUELO } = p.GENTE;
+// Ojos y boca para cualquier objeto. boca: feliz, risa, o, raya, mal o null.
+export function ojos(c, x, y, s, t, { mira = 0, miraY = 0, boca = "feliz", cejas = 0, cierra = 0 } = {}) {
+  c.save(); c.lineCap = "round"; c.strokeStyle = TINTA;
+  for (const q of [-1, 1]) {
+    const X = x + q * 50 * s;
+    if (cierra) { c.lineWidth = 10 * s; c.beginPath(); c.arc(X, y - 6 * s, 24 * s, 0.3, 2.84); c.stroke(); } else { e.bola(c, X, y, 34 * s, "#fff", { grosor: 7 * s }); c.fillStyle = TINTA; p.circulo(c, X + 13 * s * mira, y + 13 * s * miraY, 15 * s); c.fill(); }
+    if (cejas) { c.strokeStyle = TINTA; c.lineWidth = 12 * s; c.beginPath(); c.moveTo(X + q * 34 * s, y - 52 * s - 12 * s * cejas); c.lineTo(X - q * 24 * s, y - 52 * s + 12 * s * cejas); c.stroke(); }
+  }
+  const Y = y + 52 * s; c.strokeStyle = TINTA; c.lineWidth = 10 * s; c.beginPath();
+  if (boca === "o") { p.ovalo(c, x, Y + 10 * s, 20 * s, 26 * s); c.fillStyle = "#7a1f3a"; c.fill(); c.stroke(); }
+  else if (boca === "risa") { c.moveTo(x - 50 * s, Y - 6 * s); c.quadraticCurveTo(x, Y + 80 * s, x + 50 * s, Y - 6 * s); c.closePath(); c.fillStyle = "#7a1f3a"; c.fill(); c.stroke(); }
+  else if (boca === "raya") { c.moveTo(x - 26 * s, Y); c.lineTo(x + 26 * s, Y); c.stroke(); }
+  else if (boca === "mal") { c.arc(x, Y + 26 * s, 26 * s, Math.PI + 0.3, -0.3); c.stroke(); }
+  else if (boca) { c.arc(x, Y - 6 * s, 28 * s, 0.2, 2.94); c.stroke(); }
+  c.restore();
+}
+export const gente = (c, quien, op) => { const r = {}; e.objeto(c, (c) => { Object.assign(r, p.persona(c, e, { quien, ...op })); }); return r; };
+// Una línea gorda con contorno: brazos, patas, cuerdas.
+export function tira(c, pts, w, col) { for (const [q, W] of [[TINTA, w + 20], [col, w]]) { c.strokeStyle = q; c.lineWidth = W; c.lineCap = c.lineJoin = "round"; c.beginPath(); c.moveTo(pts[0], pts[1]); if (pts.length > 4) c.quadraticCurveTo(pts[2], pts[3], pts[4], pts[5]); else c.lineTo(pts[2], pts[3]); c.stroke(); } }
+export const fondo = (c, a, b, y = 1700, s = "#0000") => { c.fillStyle = a; c.fillRect(-1600, -1200, 4800, 4400); c.fillStyle = b; for (let i = 0; i < 26; i++) c.fillRect(-1600 + i * 190, -1200, 95, 4400); if (s !== "#0000") { c.fillStyle = s; c.fillRect(-1600, y, 4800, 1800); } };
+export const rayos = (c, t, a, b, y = 1100) => { c.fillStyle = a; c.fillRect(-900, -900, 2900, 3700); c.save(); c.translate(540, y); c.rotate(t * 0.12); c.fillStyle = b; for (let i = 0; i < 12; i++) { c.beginPath(); c.moveTo(0, 0); c.arc(0, 0, 2300, i * 0.5236, i * 0.5236 + 0.26); c.closePath(); c.fill(); } c.restore(); };
+export function bocadillo(c, x, y, s, tam, k, { col = "#ffffff", ang = 0, lado = -1 } = {}) { if (k <= 0) return; c.save(); c.translate(x, y); c.rotate(ang); c.scale(k, k); c.font = e.letra("fuerte", tam); const w = c.measureText(s).width + tam * 1.1, h = tam * 1.7; e.objeto(c, (c) => { e.pieza(c, (g) => { g.beginPath(); g.roundRect(-w / 2, -h / 2, w, h, h * 0.42); }, col); }); c.fillStyle = col; c.strokeStyle = TINTA; c.lineWidth = 9; c.beginPath(); c.moveTo(lado * (w / 2 - 80), h / 2 - 6); c.lineTo(lado * (w / 2 - 10), h / 2 + 46); c.lineTo(lado * (w / 2 - 34), h / 2 - 30); c.stroke(); c.fill(); c.font = e.letra("fuerte", tam); c.textAlign = "center"; c.textBaseline = "middle"; c.fillStyle = TINTA; c.fillText(s, 0, tam * 0.05); c.restore(); }
+export const entra = (t, T, d = 0.18) => (t > T ? p.rebota(p.rango(t, T, T + d)) : 0);
+export const IRI = { ...IRIS, ropa: "#ff5c8a", franja: "#ffd23f", pantalon: "#3f4c9c" };
+export const NOR = { ...NORA, ropa: "#4cc3ff", franja: "#ffffff", pantalon: "#5a4ad0" };
+export function nevada(c, t, { a = "#a9d8ff", b = "#c4e4ff", y = 1820, vx = 0, sol = 1 } = {}) { c.fillStyle = a; c.fillRect(-1600, -1200, 4800, 4800); if (sol) { c.fillStyle = "#fff3b8"; p.circulo(c, 930, 1010, 80); c.fill(); } for (const [k, col, h, w] of [[0.1, b, 620, 640], [0.25, "#dcefff", 430, 520]]) { for (let i = 0; i < 7; i++) { const x = ((i * w - vx * k) % (7 * w) + 7 * w) % (7 * w) - 900; c.fillStyle = col; p.poligono(c, [[x - w * 0.62, y + 20], [x, y - h - (i % 3) * 80], [x + w * 0.62, y + 20]]); c.fill(); } } c.fillStyle = "#f2f8ff"; c.fillRect(-1600, y, 4800, 2400); }
+export function copos(c, t, n = 26, vx = 0) { c.fillStyle = "#fff"; for (let i = 0; i < n; i++) { const x = ((i * 197 - vx * t + 40 * Math.sin(t + i)) % 1300 + 1300) % 1300 - 110, y = (i * 263 + t * (190 + (i % 4) * 60)) % 1500 + 600; p.circulo(c, x, y, 6 + (i % 3) * 4); c.fill(); } }
+// El alud: ola de nieve con cara. (x,y): base, centro.
+export function alud(c, x, y, s, t, { boca = "risa", cejas = 0.8, mira = 0, miraY = 0.3, cierra = 0, brazos = 1, corbata = 0 } = {}) { const w = Math.sin(t * 6); c.save(); c.translate(x, y); c.scale(s, s); e.objeto(c, (c) => { for (let i = 0; i < 13; i++) { const a = Math.PI + (i / 12) * Math.PI; e.bola(c, Math.cos(a) * 440, -190 + Math.sin(a) * 400 + 16 * Math.sin(t * 9 + i * 2), 120 + 24 * (i % 3), i % 2 ? "#ffffff" : "#e6f1ff"); } for (let i = 0; i < 7; i++) e.bola(c, -480 + i * 160, -60 + 22 * Math.sin(t * 11 + i * 1.7), 130, i % 2 ? "#e6f1ff" : "#ffffff"); if (brazos) for (const q of [-1, 1]) { tira(c, [q * 380, -300, q * 560, -400, q * 520, -590 + 40 * w * q], 90, "#e6f1ff"); e.bola(c, q * 520, -610 + 40 * w * q, 74, "#fff"); } }); c.fillStyle = "#fff"; p.ovalo(c, 0, -250, 400, 325); c.fill(); if (corbata) e.objeto(c, (c) => { e.pieza(c, (g) => p.poligono(g, [[-40, -60], [40, -60], [22, -14], [-22, -14]]), "#ff5c5c"); e.pieza(c, (g) => p.poligono(g, [[-22, -14], [22, -14], [54, 130], [0, 180], [-54, 130]]), "#ff5c5c"); }); ojos(c, 0, -320, 2.6, t, { boca, cejas, mira, miraY, cierra }); c.restore(); }
+// Esquís bajo los pies de una persona ya dibujada (llamar antes que a la persona).
+export function esquis(c, x, y, s, ang = 0) { e.objeto(c, (c) => { c.save(); c.translate(x, y); c.rotate(ang); c.scale(s, s); for (const q of [0, 1]) e.pieza(c, (g) => { g.beginPath(); g.moveTo(-190 + q * 50, -8 + q * 20); g.lineTo(170 + q * 50, -8 + q * 20); g.quadraticCurveTo(225 + q * 50, -16 + q * 20, 235 + q * 50, -58 + q * 20); g.lineTo(258 + q * 50, -52 + q * 20); g.quadraticCurveTo(245 + q * 50, 16 + q * 20, 170 + q * 50, 16 + q * 20); g.lineTo(-190 + q * 50, 16 + q * 20); g.closePath(); }, "#ffd23f"); c.restore(); }); }
+export function gorro(c, r, col = "#8a5ae0") { const [x, y] = r.cabeza, R = r.radio; e.objeto(c, (c) => { e.pieza(c, (g) => { g.beginPath(); g.moveTo(x - R * 1.02, y - R * 0.42); g.quadraticCurveTo(x - R * 0.96, y - R * 1.36, x, y - R * 1.36); g.quadraticCurveTo(x + R * 0.96, y - R * 1.36, x + R * 1.02, y - R * 0.42); g.closePath(); }, col); e.caja(c, x - R * 1.1, y - R * 0.66, R * 2.2, R * 0.32, R * 0.15, "#fff"); e.bola(c, x, y - R * 1.46, R * 0.24, "#fff"); }); }
+export function pala(c, x, y, s, ang) { e.objeto(c, (c) => { c.save(); c.translate(x, y); c.rotate(ang); c.scale(s, s); e.caja(c, -14, -300, 28, 310, 10, "#8a5a34"); e.caja(c, -60, -330, 120, 40, 18, "#2b2a45"); e.pieza(c, (g) => { g.beginPath(); g.moveTo(-80, 0); g.lineTo(80, 0); g.lineTo(76, 130); g.quadraticCurveTo(0, 190, -76, 130); g.closePath(); }, "#ff5c5c"); c.restore(); }); }
+export function muneco(c, x, y, s, t, { boca = "feliz", cejas = 0, cierra = 0, col = "#ff5c5c", arriba = 0 } = {}) { const w = Math.sin(t * 8 + x); c.save(); c.translate(x, y); c.scale(s, s); e.objeto(c, (c) => { for (const q of [-1, 1]) tira(c, [q * 70, -110, q * 150, arriba ? -220 + 20 * w : -70], 14, "#8a5a34"); e.bola(c, 0, -80, 96, "#fff"); e.bola(c, 0, -220, 74, "#fff"); e.caja(c, -70, -176, 140, 32, 14, col); e.pieza(c, (g) => p.poligono(g, [[-8, -216], [10, -200], [70, -200]]), "#ff9a3d"); }); ojos(c, 0, -240, 0.5, t, { boca, cejas, cierra }); c.restore(); }

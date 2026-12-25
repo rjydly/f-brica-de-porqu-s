@@ -1,0 +1,13 @@
+// «They were already alike on day one.» La boda: novio y novia con la misma cara; el cura mira a uno, mira al otro, y se seca el sudor.
+import * as p from "#pincel";
+import { estilo as e } from "#estilo";
+import { voz } from "#voz";
+import { ABUELO, EL, ELLA, confeti, gente, lazo, letrero, sombra, tira } from "../comun.js";
+const f = voz.frase(7);
+export const empieza = "they@7", YA = f.en("already"), DIA = f.en("day");
+export function pinta(c, t) {
+  const m = Math.sin(t * 5) > 0 ? 1 : -1, w = Math.sin(t * 4);
+  p.pantalla(c, { x: 540, y: 1200, zoom: p.recorrido([[f.desde, 1], [YA, 1.06], [DIA, 1.02], [f.hasta + 0.4, 1.14]])(t) }, () => {
+    c.fillStyle = "#cfe8ff"; c.fillRect(-900, -900, 2900, 3700); c.fillStyle = "#9fdc8a"; c.fillRect(-900, 1820, 2900, 1500); c.strokeStyle = "#1f1b3d"; for (const [col, W] of [["#1f1b3d", 100], ["#fff", 76]]) { c.strokeStyle = col; c.lineWidth = W; c.beginPath(); c.moveTo(90, 1960); c.lineTo(90, 1400); c.quadraticCurveTo(90, 990, 540, 990); c.quadraticCurveTo(990, 990, 990, 1400); c.lineTo(990, 1960); c.stroke(); } e.objeto(c, (c) => { for (let i = 0; i < 17; i++) { const a = Math.PI * (1 + i / 16), x = 540 + Math.cos(a) * 450, y = 1400 + Math.sin(a) * 410; e.bola(c, x, y, 46 + 6 * Math.sin(t * 3 + i), ["#ff9ac6", "#ffd23f", "#fff", "#ff5c8a"][i % 4]); } }); gente(c, { ...ABUELO, ropa: "#2b2a45", franja: "#2b2a45" }, { x: 540, suelo: 1850, alto: 690, pose: "quieto", cara: t > YA ? "susto" : "duda", mira: 0.9 * m, giro: 0.03 * m, t }); e.objeto(c, (c) => e.caja(c, 450, 1610 + 5 * w, 180, 130, 14, "#8a4a20")); for (const [Q, x, q] of [[{ ...EL, ropa: "#2b2a45", franja: "#2b2a45", pantalon: "#2b2a45" }, 265, 1], [{ ...ELLA, ropa: "#fff", franja: "#fff", pantalon: "#fff" }, 815, -1]]) { sombra(c, x, 2010, 160); const r = gente(c, Q, { x, suelo: 2004, alto: 860, pose: "quieto", cara: "feliz", mira: 0.8 * q, giro: 0.03 * w, t }); if (q < 0) { lazo(c, r, "#fff"); e.objeto(c, (c) => { const [a, b] = r.pecho; e.pieza(c, (g) => { g.beginPath(); g.moveTo(a - 80, b + 60); g.lineTo(a + 80, b + 60); g.quadraticCurveTo(a + 170, b + 260, a + 180, 2010); g.lineTo(a - 180, 2010); g.quadraticCurveTo(a - 170, b + 260, a - 80, b + 60); g.closePath(); }, "#fff"); }); } else e.objeto(c, (c) => { const [a, b] = r.pecho; for (const z of [-1, 1]) e.pieza(c, (g) => p.poligonoRedondo(g, [[a, b - 60], [a + z * 44, b - 88], [a + z * 44, b - 32]], 8), "#ff5c8a"); }); } if (t > DIA - 0.2) letrero(c, 540, 870, "DAY ONE", 130, { fondo: "#ff9ac6", k: p.rebota(p.rango(t, DIA - 0.2, DIA)), ang: -0.03 }); confeti(c, 540, 1100, t, DIA, { n: 26, fuerza: 700 }); void tira;
+  });
+}

@@ -1,0 +1,13 @@
+// «With other students, they asked for something bigger first. Two hours a week. For two years. Everybody ran.» Cae un calendario gigante, dos años, pum; la clase entera sale corriendo.
+import * as p from "#pincel";
+import { estilo as e } from "#estilo";
+import { voz } from "#voz";
+import { clase, estallido, fondo, letrero, ojos, polvo, texto, tiembla } from "../comun.js";
+const f = voz.frase(8);
+export const empieza = "with@8", GRANDE = f.en("bigger"), ANOS = f.en("years"), CORREN = f.en("everybody");
+export function pinta(c, t) {
+  const n = t > f.en("two") - 0.2 && t < CORREN - 0.1, r = t > CORREN - 0.1, y = p.recorrido([[f.en("two") - 0.2, -400], [f.en("two") + 0.12, 0]])(t), [dx, dy] = tiembla(t, f.en("two") + 0.1, 0.4, 26), w = Math.sin(t * 6), N = Math.round(1 + 103 * p.rango(t, f.en("week"), ANOS + 0.2));
+  p.pantalla(c, { x: 540 + dx, y: 1200 + dy, zoom: p.recorrido([[f.desde, 1.08], [GRANDE, 1.02], [f.en("two"), 1], [ANOS, 1.06], [CORREN - 0.12, 1.08], [CORREN, 1], [f.hasta + 0.4, 1.04]])(t) }, () => {
+    if (n) { fondo(c, "#ff9a8a", "#ff8f7e", 1960, "#c95a48"); polvo(c, 540, 1990, 420, p.rango(t, f.en("two") + 0.1, f.en("two") + 0.7), { dir: 1 }); c.save(); c.translate(540, 1990 + y * 3); e.objeto(c, (c) => { e.caja(c, -400, -930, 800, 920, 40, "#fff"); e.caja(c, -400, -930, 800, 220, 40, "#ff3b4e"); for (let i = 0; i < 6; i++) e.caja(c, -330 + i * 125, -980, 34, 100, 14, "#6f7896"); }); texto(c, 0, -808, "2 YEARS", 130, { color: "#fff" }); const q = N; c.fillStyle = "#ff9ac6"; for (let i = 0; i < 104; i++) { const on = i < q; c.fillStyle = on ? "#ff5c5c" : "#e6e8f2"; c.beginPath(); c.roundRect(-352 + (i % 13) * 54.5, -670 + Math.floor(i / 13) * 48, 44, 38, 9); c.fill(); } ojos(c, 0, -170, 2, t, { boca: "risa", cejas: 0.8, mira: 0.6 * w }); c.restore(); letrero(c, 540, 860, "2h a week", 116, { fondo: "#ffd23f", k: p.rebota(p.rango(t, f.en("hours") - 0.1, f.en("hours") + 0.1)), ang: -0.03 }); return; } fondo(c, "#ffe0b8", "#ffd9aa", 1420, "#d9a066"); const v = r ? 700 * Math.max(0, t - CORREN + 0.05) : 0; if (r) for (let i = 0; i < 4; i++) polvo(c, 160 + i * 260, 1680 + (i % 2) * 370, 210, (t * 2 + i / 4) % 1, { dir: -1 }); clase(c, t, () => false, (i) => r ? { dx: v * (0.7 + 0.1 * i) * (i % 2 ? 1 : 1.15), pose: "corre", cara: "grito", mira: 0.8 } : { cara: t > GRANDE - 0.1 ? "susto" : "duda", mira: 0 }); if (r) letrero(c, 540, 870, "bye!", 150, { k: p.rebota(p.rango(t, CORREN, CORREN + 0.2)), ang: 0.04 }); else if (t > GRANDE - 0.15) letrero(c, 540, 870, "bigger...", 124, { fondo: "#ffb52e", k: p.rebota(p.rango(t, GRANDE - 0.15, GRANDE + 0.05)), ang: -0.03 }); void estallido;
+  });
+}

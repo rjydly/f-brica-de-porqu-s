@@ -1,0 +1,13 @@
+// «One rule. Don’t go too crazy. Ask for a kidney, and they just leave.» Nora pide un riñón; el riñón, con maletita, y Bruno se van juntos.
+import * as p from "#pincel";
+import { estilo as e } from "#estilo";
+import { voz } from "#voz";
+import { BRUNO, NORA, bocadillo, fondo, gente, letrero, ojos, sombra, tira } from "../comun.js";
+const f = voz.frase(11);
+export const empieza = "one@11", LOCO = f.en("crazy"), RINON = f.en("kidney"), VAN = f.en("leave");
+export function pinta(c, t) {
+  const n = t > f.en("ask") - 0.12, w = Math.sin(t * 5), v = p.rango(t, f.en("and") - 0.1, f.hasta + 0.5);
+  p.pantalla(c, { x: 540, y: 1200, zoom: p.recorrido([[f.desde, 1.08], [LOCO, 1.02], [f.en("ask") - 0.12, 1.06], [f.en("ask"), 1], [f.hasta + 0.4, 1.08]])(t) }, () => {
+    fondo(c, "#b8c8ff", "#acbefc", 1900, "#7a8ad0"); if (!n) { sombra(c, 540, 1996, 190); gente(c, NORA, { x: 540, suelo: 1990, alto: 940, pose: t > LOCO - 0.2 ? "piensa" : "saluda", cara: t > LOCO - 0.2 ? "duda" : "listo", mira: 0.6 * w, giro: 0.03 * w, t }); letrero(c, 540, 870, t > LOCO - 0.2 ? "easy..." : "1 rule", 140, { fondo: "#ffd23f", k: p.rebota(p.rango(t, t > LOCO - 0.2 ? LOCO - 0.2 : f.desde, (t > LOCO - 0.2 ? LOCO - 0.2 : f.desde) + 0.2)), ang: -0.03 }); return; } sombra(c, 250, 1996, 180); gente(c, NORA, { x: 250, suelo: 1990, alto: 900, pose: v > 0 ? "jarras" : "quieto", cara: v > 0 ? "duda" : "contento", mira: 0.8, giro: 0.03 * w, t }); const X = 780 + 620 * v; sombra(c, X, 1996, 180); gente(c, BRUNO, { x: X, suelo: 1990, alto: 940, pose: v > 0 ? "camina" : "quieto", cara: v > 0 ? "enfado" : "susto", mira: v > 0 ? 0.9 : -0.8, giro: v > 0 ? 0.06 : 0.01 * w, t }); if (v > 0) { const x = 560 + 560 * v, y = 1990 - 22 * Math.abs(Math.sin(t * 11)); sombra(c, x, 1998, 100); e.objeto(c, (c) => { for (const q of [-1, 1]) tira(c, [x + q * 34, y - 60, x + q * 34 + 24 * Math.sin(t * 11) * q, y], 22, "#a82f48"); tira(c, [x + 60, y - 150, x + 120, y - 120, x + 116, y - 84], 20, "#a82f48"); e.caja(c, x + 74, y - 90, 100, 72, 12, "#c9743a"); e.pieza(c, (g) => { g.beginPath(); g.moveTo(x - 10, y - 270); g.bezierCurveTo(x - 150, y - 270, x - 150, y - 30, x - 10, y - 40); g.bezierCurveTo(x + 60, y - 46, x + 56, y - 110, x + 24, y - 150); g.bezierCurveTo(x + 60, y - 190, x + 70, y - 268, x - 10, y - 270); g.closePath(); }, "#d94a64"); }); ojos(c, x - 34, y - 170, 0.72, t, { boca: "mal", cejas: 0.7, mira: 0.9 }); } if (v <= 0 || t < VAN - 0.3) bocadillo(c, 460, 880, "one kidney?", 112, p.rebota(p.rango(t, RINON - 0.3, RINON - 0.1)), { ang: -0.03, lado: -1 }); else letrero(c, 540, 870, "we're leaving", 112, { k: p.rebota(p.rango(t, VAN - 0.3, VAN - 0.1)), ang: 0.03 });
+  });
+}

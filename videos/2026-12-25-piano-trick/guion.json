@@ -1,0 +1,72 @@
+{
+  "titulo": "How to make anyone say yes (first, make them say no)",
+  "idioma": "en",
+  "estilo": "viva",
+  "subtitulos": "arriba",
+  "portada": {
+    "titular": "Say no first"
+  },
+  "voz": {
+    "idioma": "en"
+  },
+  "frases": [
+    {
+      "dice": "There's a trick to make people say yes. First, you make them say no.",
+      "resalta": "no",
+      "gancho": true
+    },
+    {
+      "dice": "You need a ride to the airport. At four in the morning. Nobody loves you that much.",
+      "resalta": "airport",
+      "gancho": true
+    },
+    {
+      "dice": "So don't ask for the ride. Ask for something insane. Hey, can you help me move on Saturday? Fourth floor. There's a piano.",
+      "resalta": "piano"
+    },
+    {
+      "dice": "They say no. They feel a little bad. Perfect. Don't smile.",
+      "resalta": "perfect"
+    },
+    {
+      "dice": "Oh. Okay. Then could you just take me to the airport?",
+      "resalta": "just"
+    },
+    {
+      "dice": "And suddenly, four in the morning sounds like a deal.",
+      "resalta": "deal"
+    },
+    {
+      "dice": "This is real. In nineteen seventy-five, researchers asked students to help out for one day at the zoo. Seventeen percent said yes.",
+      "resalta": "seventeen"
+    },
+    {
+      "dice": "With other students, they asked for something bigger first. Two hours a week. For two years. Everybody ran.",
+      "resalta": "years"
+    },
+    {
+      "dice": "And then, the zoo. Fifty percent.",
+      "resalta": "fifty"
+    },
+    {
+      "dice": "Why? Because you backed down. So now it feels like it's their turn.",
+      "resalta": "turn"
+    },
+    {
+      "dice": "One rule. Don't go too crazy. Ask for a kidney, and they just leave.",
+      "resalta": "kidney"
+    },
+    {
+      "dice": "And kids are born knowing this. Can we get a pony? No. Okay. Then can we get a cookie?",
+      "resalta": "pony"
+    },
+    {
+      "dice": "You've been paying in cookies for years.",
+      "resalta": "cookies"
+    },
+    {
+      "dice": "Send this to the friend who's about to ask you for a ride. And say no to the piano.",
+      "resalta": "ride"
+    }
+  ]
+}
