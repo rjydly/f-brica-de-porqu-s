@@ -1,5 +1,11 @@
 {
   "fallos": {
     "youtube": 1
+  },
+  "youtube": {
+    "servicio": "zernio",
+    "id": "6b2ef63fc1877c1143832c86",
+    "url": "https://www.youtube.com/watch?v=BZxTsjs6LwM",
+    "cuando": "2026-12-25T23:03:36.461Z"
   }
 }
