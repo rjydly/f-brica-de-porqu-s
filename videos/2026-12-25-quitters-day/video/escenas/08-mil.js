@@ -1,0 +1,14 @@
+// «But here’s the part nobody tells you. About a thousand people were followed for a year.» Nora cuenta un secreto; mil caritas corren y un detective con lupa las sigue.
+import * as p from "#pincel";
+import { estilo as e } from "#estilo";
+import { voz } from "#voz";
+import { BRUNO, IRIS, LOLA, NORA, TEO, fondo, gente, letrero, ojos, polvo, rayos, sombra, texto, tira } from "../comun.js";
+const f = voz.frase(8);
+export const empieza = "but@8", PARTE = f.en("part"), MIL = f.en("thousand"), SEGUIDOS = f.en("followed"), AÑO = f.en("year");
+export function pinta(c, t) {
+  const n = t > f.en("about") - 0.25, w = Math.sin(t * 6);
+  p.pantalla(c, { x: 540, y: 1150, zoom: p.recorrido([[f.desde, 1.06], [PARTE, 1.14], [f.en("about") - 0.25, 1.1], [MIL, 1], [f.hasta + 0.4, 1.05]])(t) }, () => {
+    if (!n) { rayos(c, t, "#3a3f8f", "#444a9c", 1300); const r = gente(c, NORA, { x: 540, suelo: 2260, alto: 1200, pose: "quieto", cara: "listo", mira: 0.7 * Math.sin(t * 3), giro: 0.05 * w, t }); void r; return; }
+    c.fillStyle = "#ffd98a"; c.fillRect(-900, -900, 2900, 3700); c.fillStyle = "#f0b45c"; c.fillRect(-900, 1880, 2900, 1500); const cols = ["#ffd2b0", "#eeb083", "#b97a50", "#7d4b32"], k = p.mezcla(0.4, 1, p.rango(t, f.en("about") - 0.25, MIL + 0.1)); e.objeto(c, (c) => { for (let i = 0; i < 90; i++) { const a = i % 15, b = Math.floor(i / 15); if (i / 90 > k * 1.05) continue; const x = -40 + a * 82 + (b % 2) * 40, y = 980 + b * 92 + 14 * Math.sin(t * 9 + i * 1.3); c.fillStyle = "#1f1b3d"; p.circulo(c, x, y, 47); c.fill(); c.fillStyle = cols[(i * 7) % 4]; p.circulo(c, x, y, 40); c.fill(); c.fillStyle = "#1f1b3d"; for (const q of [-13, 13]) { p.circulo(c, x + q + 4, y - 4, 6); c.fill(); } } }); if (t > MIL - 0.1) letrero(c, 540, 800, "1,066 people", 124, { k: p.rebota(p.rango(t, MIL - 0.1, MIL + 0.1)), ang: -0.02 }); const s = p.llega(p.rango(t, SEGUIDOS - 0.4, SEGUIDOS + 0.1)); if (s > 0) { const x = p.mezcla(-300, 360, s) + 20 * w; sombra(c, x, 2066, 180); const r = gente(c, { ...TEO, ropa: "#b98a5a", franja: "#8a6238", pantalon: "#6b4528" }, { x, suelo: 2060, alto: 800, pose: s < 1 ? "camina" : "quieto", cara: "listo", mira: 0.8, giro: 0.05 * w, t, manoD: [x + 190, 1600] }), [hx, hy] = r.cabeza, R = r.radio; e.objeto(c, (c) => { e.pieza(c, (g) => p.ovalo(g, hx, hy - R * 0.72, R * 1.4, 30), "#b98a5a"); e.caja(c, hx - R * 0.8, hy - R * 1.4, R * 1.6, R * 0.7, 40, "#b98a5a"); }); tira(c, [x + 190, 1600, x + 230, 1540], 24, "#8a5a34"); c.fillStyle = "rgba(200,240,255,0.6)"; p.circulo(c, x + 300, 1460, 100); c.fill(); c.strokeStyle = "#1f1b3d"; c.lineWidth = 34; c.stroke(); c.strokeStyle = "#ffd23f"; c.lineWidth = 18; c.stroke(); } if (t > AÑO - 0.15) letrero(c, 790, 1850, "365 days", 104, { fondo: "#ff3b4e", color: "#fff", k: p.rebota(p.rango(t, AÑO - 0.15, AÑO + 0.05)), ang: 0.04 });
+  });
+}

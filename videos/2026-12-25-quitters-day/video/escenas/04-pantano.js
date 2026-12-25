@@ -1,0 +1,13 @@
+// «Day one. You buy shoes, a bottle, and a smoothie the color of a swamp.» Las compras caen una a una en los brazos de Lola; el batido abre los ojos y suelta una rana.
+import * as p from "#pincel";
+import { estilo as e } from "#estilo";
+import { voz } from "#voz";
+import { DEP, batido, cinta, gente, letrero, ojos, rayos, sombra, tira } from "../comun.js";
+const f = voz.frase(4);
+export const empieza = "day@4", ZAP = f.en("shoes"), BOT = f.en("bottle"), BAT = f.en("smoothie"), PANTANO = f.en("swamp");
+export function pinta(c, t) {
+  const w = Math.sin(t * 6), cae = (T, y) => p.mezcla(500, y, p.rango(t, T - 0.25, T) ** 2) - 40 * Math.sin(Math.PI * p.rango(t, T, T + 0.2)), z = p.suaviza(p.rango(t, BAT + 0.1, PANTANO - 0.1));
+  p.pantalla(c, { x: p.mezcla(540, 740, z), y: p.mezcla(1150, 1290, z), zoom: p.recorrido([[f.desde, 1], [BAT, 1.02], [PANTANO, 1.42], [f.hasta + 0.4, 1.5]])(t) }, () => {
+    rayos(c, t, "#4cc3a0", "#58ceac", 1300); sombra(c, 540, 2036, 260); const r = gente(c, DEP, { x: 540, suelo: 2030, alto: 1000, pose: "quieto", cara: t > BAT ? "preocupado" : "feliz", mira: t > BAT ? 0.9 : 0.4 * w, giro: 0.04 * w, t, manoI: [330, 1600], manoD: [750, 1600] }); cinta(c, r); if (t > ZAP - 0.25) { const y = cae(ZAP, 1540); e.objeto(c, (c) => { for (const q of [0, 1]) { c.save(); c.translate(230 + q * 40, y - q * 110); e.pieza(c, (g) => { g.beginPath(); g.moveTo(-120, 40); g.lineTo(-120, -70); g.lineTo(-40, -70); g.quadraticCurveTo(10, -10, 110, 0); g.quadraticCurveTo(140, 20, 130, 40); g.closePath(); }, q ? "#ffd23f" : "#8fe05c"); e.caja(c, -126, 34, 262, 28, 12, "#fff"); c.restore(); } }); } if (t > BOT - 0.25) { const y = cae(BOT, 1590); e.objeto(c, (c) => { e.caja(c, 470, y - 10, 140, 290, 40, "#4c8dff"); e.caja(c, 500, y - 60, 80, 60, 14, "#1f1b3d"); e.caja(c, 470, y + 80, 140, 70, 6, "#fff"); }); } if (t > BAT - 0.25) { const y = cae(BAT, 1430); batido(c, 800, y, 1.1, t, { ang: 0.05 * w }); for (let i = 0; i < 3; i++) { const q = (t * 0.7 + i / 3) % 1; c.strokeStyle = `rgba(120,140,50,${0.9 * (1 - q)})`; c.lineWidth = 13; c.lineCap = "round"; c.beginPath(); for (let j = 0; j < 8; j++) c.lineTo(700 + i * 90 + 18 * Math.sin(j * 1.1 + t * 5), y - 260 - 100 * q - j * 16); c.stroke(); } const s = p.rebota(p.rango(t, PANTANO - 0.15, PANTANO + 0.1)); if (s > 0.02) e.objeto(c, (c) => { c.save(); c.translate(760, y - 235); c.scale(s, s); e.pieza(c, (g) => p.ovalo(g, 0, 0, 88, 58), "#63c132"); for (const q of [-1, 1]) e.bola(c, q * 42, -46, 32, "#63c132"); ojos(c, 0, -46, 0.72, t, { boca: "feliz" }); c.restore(); }); } if (z < 0.4) letrero(c, 540, 850, "DAY 1", 150, { k: p.rebota(p.rango(t, f.desde - 0.1, f.desde + 0.2)) * (1 - z * 2.5), ang: -0.03 });
+  });
+}

@@ -1,0 +1,72 @@
+{
+  "titulo": "ANGRY DOG? NEVER RUN",
+  "idioma": "en",
+  "estilo": "viva",
+  "subtitulos": "arriba",
+  "portada": {
+    "titular": "Never run"
+  },
+  "voz": {
+    "idioma": "en"
+  },
+  "frases": [
+    {
+      "dice": "An angry dog is coming at you. Never run.",
+      "resalta": "never",
+      "gancho": true
+    },
+    {
+      "dice": "Because if you run, you're not a person anymore. You're a tennis ball.",
+      "resalta": "tennis",
+      "gancho": true
+    },
+    {
+      "dice": "And you won't win. He has four legs. And no job.",
+      "resalta": "four"
+    },
+    {
+      "dice": "So stop. Stand still. Like a tree. Boring.",
+      "resalta": "tree"
+    },
+    {
+      "dice": "Don't scream. And don't stare into his eyes. To him, that's a duel.",
+      "resalta": "duel"
+    },
+    {
+      "dice": "Look at the floor. Like when the teacher asks for a volunteer.",
+      "resalta": "teacher"
+    },
+    {
+      "dice": "Most of the time, he sniffs you, he gets bored, and he leaves.",
+      "resalta": "bored"
+    },
+    {
+      "dice": "But what if he bites? Give him something else. Your jacket. Your backpack.",
+      "resalta": "backpack"
+    },
+    {
+      "dice": "Homework works too. Finally, it's true.",
+      "resalta": "homework"
+    },
+    {
+      "dice": "And if you fall, become a ball. Hands on your neck. Cover your ears. Don't move.",
+      "resalta": "ball"
+    },
+    {
+      "dice": "Stop. Look down. Bag in front. Ball.",
+      "resalta": "stop"
+    },
+    {
+      "dice": "Then you stand up. You turn around. And you see the dog's owner.",
+      "resalta": "owner"
+    },
+    {
+      "dice": "He says: don't worry, he doesn't do anything.",
+      "resalta": "anything"
+    },
+    {
+      "dice": "Send this to the friend who runs from pigeons.",
+      "resalta": "pigeons"
+    }
+  ]
+}
