@@ -1,0 +1,72 @@
+{
+  "titulo": "What if the supervolcano erupted while you're in the shower?",
+  "idioma": "en",
+  "estilo": "viva",
+  "subtitulos": "arriba",
+  "portada": {
+    "titular": "Bad timing"
+  },
+  "voz": {
+    "idioma": "en"
+  },
+  "frases": [
+    {
+      "dice": "What if the Yellowstone supervolcano erupted, while you're in the shower?",
+      "resalta": "shower",
+      "gancho": true
+    },
+    {
+      "dice": "Minute one. You hear nothing. You're a thousand miles away, and you have shampoo in your eyes.",
+      "resalta": "shampoo",
+      "gancho": true
+    },
+    {
+      "dice": "Hour one. You have forty-one messages. One is from your dentist.",
+      "resalta": "dentist"
+    },
+    {
+      "dice": "Is this the end of the world? Hold that question.",
+      "resalta": "question"
+    },
+    {
+      "dice": "Day one. Near the volcano, the ash is taller than you.",
+      "resalta": "taller"
+    },
+    {
+      "dice": "Day three. Some of it gets to your street. It looks like snow. The kids run outside. Stop the kids.",
+      "resalta": "stop"
+    },
+    {
+      "dice": "It isn't soft. It's tiny pieces of rock and glass. And unlike snow, it never melts.",
+      "resalta": "glass"
+    },
+    {
+      "dice": "Cars choke on it. Planes don't fly. And when it gets wet, it can break a roof.",
+      "resalta": "roof"
+    },
+    {
+      "dice": "So you stay home. You close the windows. And if you go out, a mask. You still have masks. Everybody still has masks.",
+      "resalta": "masks"
+    },
+    {
+      "dice": "Week two. You've finished the good snacks. You're eating the beans from the back of the cupboard.",
+      "resalta": "beans"
+    },
+    {
+      "dice": "So. Is it the end of the world? No. It's a very, very long bad year. For everybody. Together.",
+      "resalta": "together"
+    },
+    {
+      "dice": "And the chance that it happens this year is less than one in seven hundred thousand. With big earthquakes first, to warn us.",
+      "resalta": "warn"
+    },
+    {
+      "dice": "Right now, that volcano isn't awake. It's snoring.",
+      "resalta": "snoring"
+    },
+    {
+      "dice": "Send this to the person you'd share your last beans with.",
+      "resalta": "share"
+    }
+  ]
+}

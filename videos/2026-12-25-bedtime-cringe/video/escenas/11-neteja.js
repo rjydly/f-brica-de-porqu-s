@@ -1,0 +1,14 @@
+// «So don’t argue with it at midnight. You’re keeping the cleaning crew outside.» Iris discute con el cerebro a gritos; tras la puerta, la cuadrilla de limpieza, con fregona, mira el reloj.
+import * as p from "#pincel";
+import { estilo as e } from "#estilo";
+import { voz } from "#voz";
+import { IRP, bocadillo, cama, cerebro, fondo, letrero, nit, sombra, tira } from "../comun.js";
+import { gorra } from "./09-escombriaire.js";
+const f = voz.frase(11);
+export const empieza = "so@11", DISCUTE = f.en("argue"), LIMPIA = f.en("cleaning"), FUERA = f.en("outside");
+export function pinta(c, t) {
+  const n = t > f.en("you're") - 0.12, w = Math.sin(t * 9), k = Math.floor(t * 2.4) % 2;
+  p.pantalla(c, { x: 540, y: 1200, zoom: p.recorrido([[f.desde, 1.08], [DISCUTE, 1.02], [f.en("you're") - 0.12, 1.06], [f.en("you're"), 1], [f.hasta + 0.4, 1.12]])(t) }, () => {
+    if (!n) { nit(c, t); cama(c, IRP, t, { x: 350, s: 0.95, y: 60, cara: k ? "enfado" : "grito", mira: 0.8, giro: 0.04 * w }); cerebro(c, 840, 1590 + 6 * w, 160, t, { boca: k ? "o" : "raya", cejas: 0.8, mira: -0.8, brazos: [[-1.1, -0.3 + 0.3 * w], [1.1, -0.3 - 0.3 * w]] }); bocadillo(c, k ? 660 : 420, 900, k ? "it WAS weird" : "it was fine!", 92, 1, { ang: k ? 0.03 : -0.03, lado: k ? 1 : -1, col: k ? "#ffd0d6" : "#fff" }); return; } fondo(c, "#f0c89a", "#ebbf8c", 1960, "#b8745a"); e.objeto(c, (c) => { e.caja(c, 90, 1040, 400, 930, 14, "#8a5a34"); e.caja(c, 124, 1076, 332, 894, 8, "#a8703c"); e.bola(c, 418, 1540, 22, "#ffd23f"); e.caja(c, 170, 1230, 240, 130, 10, "#fff"); }); c.fillStyle = "#1f1b3d"; c.font = e.letra("fuerte", 50); c.textAlign = "center"; c.textBaseline = "middle"; c.fillText("arguing", 290, 1296); [[640, 1700, 118, 0], [880, 1640, 138, 1]].forEach(([x, y, r, i]) => { const q = 7 * Math.sin(t * 5 + i * 2); sombra(c, x, 1996, r); for (const s of [-1, 1]) e.objeto(c, (c) => { const tap = s > 0 ? 18 * Math.max(0, Math.sin(t * 12)) : 0; tira(c, [x + s * r * 0.35, y + r * 0.8, x + s * r * 0.4, 1960 - tap], 26, "#e0708f"); e.caja(c, x + s * r * 0.4 - 38, 1944 - tap, 82, 46, 16, "#ff8a1e"); }); cerebro(c, x, y + q, r, t, { boca: "raya", cejas: i ? 0.3 : -0.3, mira: -0.7, brazos: i ? [[-1.15, 0.1], [1.05, 0.7]] : [[-1.2, 0.1], [1.0, 0.8]] }); gorra(c, x, y + q, r); }); e.objeto(c, (c) => { tira(c, [498, 1420, 498, 1900], 20, "#c98a4c"); for (let i = 0; i < 5; i++) tira(c, [470 + i * 14, 1900, 446 + i * 26 + 5 * w, 1985], 22, "#fff"); }); e.objeto(c, (c) => { e.bola(c, 724, 1654, 38, "#ffd23f"); e.bola(c, 724, 1654, 26, "#fff"); }); if (t > LIMPIA - 0.2) letrero(c, 540, 870, t > FUERA - 0.15 ? "any minute now?" : "cleaning crew", 100, { fondo: "#ffd23f", k: p.rebota(p.rango(t, t > FUERA - 0.15 ? FUERA - 0.15 : LIMPIA - 0.2, (t > FUERA - 0.15 ? FUERA - 0.15 : LIMPIA - 0.2) + 0.2)), ang: -0.03 });
+  });
+}

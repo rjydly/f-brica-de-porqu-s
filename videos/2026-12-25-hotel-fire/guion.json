@@ -1,0 +1,72 @@
+{
+  "titulo": "HOTEL FIRE? NEVER TAKE THE ELEVATOR",
+  "idioma": "en",
+  "estilo": "viva",
+  "subtitulos": "arriba",
+  "portada": {
+    "titular": "Not the lift"
+  },
+  "voz": {
+    "idioma": "en"
+  },
+  "frases": [
+    {
+      "dice": "The hotel is on fire. Never take the elevator.",
+      "resalta": "elevator",
+      "gancho": true
+    },
+    {
+      "dice": "I know. You're on the ninth floor. You have a suitcase. And you're wearing a robe.",
+      "resalta": "robe",
+      "gancho": true
+    },
+    {
+      "dice": "But the elevator can stop at the floor with the fire. And open the doors. Ding.",
+      "resalta": "ding"
+    },
+    {
+      "dice": "So, stairs. But first, touch your door. With the back of your hand.",
+      "resalta": "back"
+    },
+    {
+      "dice": "It's cool? Open it slowly. And take your key. If the hallway is full of smoke, you'll want your room back.",
+      "resalta": "key"
+    },
+    {
+      "dice": "Smoke goes up. So you go down. Crawl. Yes, in the robe.",
+      "resalta": "crawl"
+    },
+    {
+      "dice": "Nobody's looking. And if they are, they're crawling too.",
+      "resalta": "crawling"
+    },
+    {
+      "dice": "The door is hot? Then leave it closed. Today, that door is your best friend.",
+      "resalta": "friend"
+    },
+    {
+      "dice": "Now wet the towels. All of them. This is why hotels give you eleven towels. Push them along the bottom of the door.",
+      "resalta": "towels"
+    },
+    {
+      "dice": "Turn off the air conditioning. Call for help, and say your room number.",
+      "resalta": "number"
+    },
+    {
+      "dice": "Then go to the window, and wave something white. A towel. Not the robe. A towel.",
+      "resalta": "white"
+    },
+    {
+      "dice": "And in your next hotel, before you check the minibar, count the doors to the exit. In the dark, your hand can count them again.",
+      "resalta": "count"
+    },
+    {
+      "dice": "It takes ten seconds. The minibar can wait. That water is nine dollars anyway.",
+      "resalta": "minibar"
+    },
+    {
+      "dice": "Send this to the friend who packs three suitcases for two days.",
+      "resalta": "suitcases"
+    }
+  ]
+}

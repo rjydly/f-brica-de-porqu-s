@@ -1,0 +1,14 @@
+// «It’s cool? Open it slowly. And take your key. If the hallway is full of smoke, you’ll want your room back.» La puerta, fresquita, con bufanda; la tarjeta-llave, con cara, salta a la mano.
+import * as p from "#pincel";
+import { estilo as e } from "#estilo";
+import { voz } from "#voz";
+import { albornoz, fondo, humo, letrero, ojos, puerta, sombra, texto, tira } from "../comun.js";
+const f = voz.frase(5);
+export const empieza = "it's@5", FRIA = f.en("cool"), LLAVE = f.en("key"), HUMO = f.en("smoke");
+function tarjeta(c, x, y, s, ang, t, boca) { c.save(); c.translate(x, y); c.rotate(ang); c.scale(s, s); e.objeto(c, (c) => { e.caja(c, -150, -210, 300, 420, 34, "#ffd23f"); e.caja(c, -150, -150, 300, 60, 0, "#1f1b3d"); for (const q of [-1, 1]) tira(c, [q * 150, 20, q * 230, -10, q * 220, -90 + 20 * Math.sin(t * 9)], 26, "#ffd23f"); }); ojos(c, 0, 10, 1.4, t, { boca }); texto(c, 0, -120, "904", 56, { color: "#fff" }); c.restore(); }
+export function pinta(c, t) {
+  const n = t > f.en("and") - 0.12, h = t > f.en("if") - 0.12, w = Math.sin(t * 6), k = p.rebota(p.rango(t, LLAVE - 0.3, LLAVE));
+  p.pantalla(c, { x: 540, y: 1200, zoom: p.recorrido([[f.desde, 1.08], [FRIA, 1.02], [f.en("and"), 1], [LLAVE, 1.06], [f.en("if") - 0.12, 1.06], [f.en("if"), 1], [f.hasta + 0.4, 1.1]])(t) }, () => {
+    if (h) { fondo(c, "#f2c98f", "#ecbd7c", 1900, "#b8344a"); const y = p.mezcla(700, 1240, p.suaviza(p.rango(t, f.en("if"), HUMO + 0.2))); e.objeto(c, (c) => { e.caja(c, 640, 1230, 330, 680, 14, "#8a4a2a"); e.caja(c, 664, 1254, 282, 656, 8, "#ffe9b8"); }); sombra(c, 330, 1996, 170); albornoz(c, { x: 330, suelo: 1990, alto: 740, pose: "senala", cara: "ahogo", mira: 0.8, miraY: 0, giro: 0.03 * w, t, manoD: [545, 1640 + 10 * w] }); tarjeta(c, 585, 1600 + 10 * w, 0.42, 0.2, t, "feliz"); humo(c, y, t, { cara: t > HUMO - 0.1 ? 1 : 0, mira: -0.5 }); if (t > f.en("want") - 0.1) letrero(c, 800, 1400, "my room!", 66, { fondo: "#8fe05c", k: p.rebota(p.rango(t, f.en("want") - 0.1, f.en("want") + 0.1)), ang: 0.03 }); return; } fondo(c, "#b8c8f0", "#aebfe8", 1960, "#6a7ab8"); if (!n) { puerta(c, 540, 1990, 0.96, t, { boca: "risa", cejas: 0, mira: 0.5 * w, ang: 0.01 * w }); c.fillStyle = "#fff"; for (let i = 0; i < 10; i++) { const a = i * 1.9 + t, z = 15 + 13 * Math.sin(t * 5 + i); p.estrella(c, 540 + Math.cos(i * 2.1) * 440, 1500 + Math.sin(i * 1.7) * 420, 6, z + 14, (z + 14) * 0.4, a * 0.3); c.fill(); } if (t > FRIA - 0.15) letrero(c, 540, 870, t > f.en("slowly") - 0.15 ? "sloooowly" : "cool", 130, { fondo: "#8fdcff", k: p.rebota(p.rango(t, t > f.en("slowly") - 0.15 ? f.en("slowly") - 0.15 : FRIA - 0.15, (t > f.en("slowly") - 0.15 ? f.en("slowly") - 0.15 : FRIA - 0.15) + 0.2)), ang: -0.03 }); return; } tarjeta(c, 540, 1530 - 50 * Math.abs(w), 1.35 * Math.max(0.2, k), 0.06 * w, t, "risa"); letrero(c, 540, 870, "take me!", 130, { k: p.rebota(p.rango(t, LLAVE - 0.15, LLAVE + 0.05)), ang: 0.03 });
+  });
+}
