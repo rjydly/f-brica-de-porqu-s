@@ -1,0 +1,72 @@
+{
+  "titulo": "EARTHQUAKE? NEVER STAND IN THE DOORWAY",
+  "idioma": "en",
+  "estilo": "viva",
+  "subtitulos": "arriba",
+  "portada": {
+    "titular": "Never the doorway"
+  },
+  "voz": {
+    "idioma": "en"
+  },
+  "frases": [
+    {
+      "dice": "The ground is shaking. Never stand in the doorway.",
+      "resalta": "never",
+      "gancho": true
+    },
+    {
+      "dice": "I know. Your grandma told you. Your teacher told you. It's an old story.",
+      "resalta": "old",
+      "gancho": true
+    },
+    {
+      "dice": "It comes from a photo. A house made of mud, in California. Everything fell. Except the door frame.",
+      "resalta": "photo"
+    },
+    {
+      "dice": "But you don't live in a mud house. In your house, a doorway is just a hole in the wall.",
+      "resalta": "hole"
+    },
+    {
+      "dice": "With a door in it. That swings. At your face.",
+      "resalta": "swings"
+    },
+    {
+      "dice": "And don't run outside. That's where the bricks land.",
+      "resalta": "outside"
+    },
+    {
+      "dice": "So do three things. Drop. Cover. Hold on.",
+      "resalta": "three"
+    },
+    {
+      "dice": "Drop to your knees, before the floor does it for you.",
+      "resalta": "drop"
+    },
+    {
+      "dice": "Get under a table. Yes, like when you were four, and it was your castle.",
+      "resalta": "table"
+    },
+    {
+      "dice": "And hold on to the leg. Because the table is also trying to leave.",
+      "resalta": "leg"
+    },
+    {
+      "dice": "In bed? Stay there. Face down, pillow on your head. Finally, a reason not to get up.",
+      "resalta": "bed"
+    },
+    {
+      "dice": "In the car? Pull over. And no, it's not the engine.",
+      "resalta": "car"
+    },
+    {
+      "dice": "When it stops, don't relax. Earthquakes have friends. They're called aftershocks.",
+      "resalta": "aftershocks"
+    },
+    {
+      "dice": "Send this to the friend who still trusts the doorway.",
+      "resalta": "trusts"
+    }
+  ]
+}

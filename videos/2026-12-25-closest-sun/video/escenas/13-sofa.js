@@ -1,0 +1,13 @@
+// «It happens Saturday night. You won’t feel a thing. You’ll be on the couch.» Noche; por la ventana el Sol pasa haciendo señas con un cartel; Lola y el gato, en el sofá, con la manta, ni se enteran.
+import * as p from "#pincel";
+import { estilo as e } from "#estilo";
+import { voz } from "#voz";
+import { LOLA, fondo, gente, letrero, ojos, sol, sombra, tira } from "../comun.js";
+const f = voz.frase(13);
+export const empieza = "it@13", SABADO = f.en("saturday"), NADA = f.en("thing"), SOFA = f.en("couch");
+export function pinta(c, t) {
+  const w = Math.sin(t * 5), v = p.rango(t, f.desde, f.hasta + 0.4), s = p.rango(t, SOFA - 0.1, f.hasta + 0.5);
+  p.pantalla(c, { x: 540, y: 1150, zoom: p.recorrido([[f.desde, 1.04], [NADA, 1], [SOFA, 1.08], [f.hasta + 0.4, 1.12]])(t) }, () => {
+    fondo(c, "#4a5296", "#444c8e", 1880, "#30386e"); e.objeto(c, (c) => { e.caja(c, 210, 740, 660, 520, 20, "#8a5a34"); e.caja(c, 240, 770, 600, 460, 8, "#1c1850"); }); c.save(); c.beginPath(); c.rect(240, 770, 600, 460); c.clip(); c.fillStyle = "#fff"; for (let i = 0; i < 12; i++) { p.circulo(c, 260 + (i * 137) % 560, 790 + (i * 89) % 420, 4 + (i % 2) * 3); c.fill(); } sol(c, p.mezcla(330, 720, v), 1070 - 24 * Math.abs(Math.sin(t * 7)), 128, t, { boca: "risa", miraY: 0.6, brazoI: [-1.3, -0.7 + 0.4 * Math.sin(t * 11)], brazoD: [1.3, -0.7 - 0.4 * Math.sin(t * 11)] }); c.restore(); e.objeto(c, (c) => e.caja(c, 530, 770, 22, 460, 4, "#8a5a34")); sombra(c, 540, 2010, 500); e.objeto(c, (c) => e.caja(c, 70, 1400, 940, 420, 80, "#3fae9a")); gente(c, LOLA, { x: 400, suelo: 1870, alto: 700, pose: "agachado", cara: s > 0 ? "dormido" : "normal", mira: 0.6, giro: s > 0 ? -0.1 : 0.02 * w, t }); e.objeto(c, (c) => { e.caja(c, 40, 1720, 1000, 200, 50, "#4cc2ac"); for (const x of [0, 940]) e.caja(c, x, 1580, 140, 360, 56, "#3fae9a"); e.pieza(c, (g) => { g.beginPath(); g.moveTo(180, 1700); g.quadraticCurveTo(400, 1600 + 6 * w, 640, 1690); g.lineTo(660, 1940); for (let i = 0; i < 5; i++) g.quadraticCurveTo(610 - i * 100, 1970, 560 - i * 100, 1940); g.closePath(); }, "#ff8fa6"); c.save(); c.translate(800, 1720); e.pieza(c, (g) => p.ovalo(g, 0, -30, 130, 66 + 4 * w), "#ff9a3d"); for (const q of [-40, 40]) e.pieza(c, (g) => p.poligono(g, [[-90 + q - 24, -120], [-90 + q + 24, -120], [-90 + q, -176]]), "#ff9a3d"); e.bola(c, -90, -80, 64, "#ff9a3d"); tira(c, [110, -20, 180, 0, 150, 40], 26, "#ff9a3d"); ojos(c, -90, -84, 0.5, t, { boca: "feliz", cierra: 1 }); c.restore(); }); if (t > SABADO - 0.15) letrero(c, 745, 1345, "Sat 9:33 PM ET", 70, { fondo: "#ffd23f", k: p.rebota(p.rango(t, SABADO - 0.15, SABADO + 0.05)), ang: -0.02 });
+  });
+}

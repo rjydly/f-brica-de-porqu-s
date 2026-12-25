@@ -1,0 +1,13 @@
+// «But here’s the good news. He doesn’t want to eat you. He only eats plants. He just wants you gone.» El alce, con servilleta, en una mesa; le traen a Iris; niega; le traen ensalada; señala la salida.
+import * as p from "#pincel";
+import { estilo as e } from "#estilo";
+import { voz } from "#voz";
+import { IRIS, alce, gente, letrero, ojos, rayos, sombra, tira } from "../comun.js";
+const f = voz.frase(5);
+export const empieza = "but@5", COMER = f.en("eat"), PLANTAS = f.en("plants"), FUERA = f.en("gone");
+export function pinta(c, t) {
+  const i = t < f.en("only") - 0.2 ? 0 : t < f.en("just") - 0.2 ? 1 : 2, w = Math.sin(t * 6), m = Math.abs(Math.sin(t * 9)), s = p.suaviza(p.rango(t, FUERA - 0.3, FUERA + 0.4));
+  p.pantalla(c, { x: 540, y: 1180, zoom: p.recorrido([[f.desde, 1.06], [COMER, 1], [PLANTAS, 1.05], [FUERA, 1], [f.hasta + 0.4, 1.04]])(t) }, () => {
+    rayos(c, t, "#6fcf8a", "#7dd997", 1300); alce(c, 330, 2090, 0.98, t, { cara: i === 2 ? "enfado" : "feliz", abre: i === 1 ? 0.6 * m : 0, giraY: 0.3 }); e.objeto(c, (c) => { c.save(); c.translate(560, 1500); c.rotate(0.05 * w); e.pieza(c, (g) => p.poligono(g, [[-110, -30], [120, -50], [30, 170]]), "#fff"); c.restore(); e.caja(c, 380, 1790, 760, 60, 16, "#e0a55c"); e.caja(c, 800, 1840, 70, 500, 10, "#c98a52"); }); if (i === 0) { e.objeto(c, (c) => e.pieza(c, (g) => p.ovalo(g, 930, 1786, 170, 34), "#fff")); gente(c, IRIS, { x: 940, suelo: 1786, alto: 480, pose: t > COMER ? "cuello" : "tiembla", cara: t > COMER + 0.1 ? "contento" : "susto", mira: -0.8, giro: 0.04 * w, t }); if (t > COMER - 0.2) letrero(c, 720, 860, "no, thanks", 110, { k: p.rebota(p.rango(t, COMER - 0.2, COMER)), ang: 0.03 }); } if (i >= 1) { e.objeto(c, (c) => { for (let j = 0; j < 9; j++) e.pieza(c, (g) => p.ovalo(g, 730 + j * 30, 1690 - (j % 3) * 26 + 5 * Math.sin(t * 8 + j), 62, 34, j), j % 3 ? "#63c132" : "#3f9a4f"); for (const x of [780, 900]) e.bola(c, x, 1676, 30, "#ff5c5c"); e.pieza(c, (g) => { g.beginPath(); g.moveTo(670, 1700); g.lineTo(1030, 1700); g.quadraticCurveTo(1010, 1800, 900, 1800); g.lineTo(800, 1800); g.quadraticCurveTo(690, 1800, 670, 1700); g.closePath(); }, "#4c8dff"); ojos(c, 850, 1746, 0.75, t, { boca: "feliz" }); }); if (i === 1) for (let j = 0; j < 7; j++) { const q = (t * 1.6 + j / 7) % 1; c.fillStyle = "#63c132"; p.ovalo(c, 850 + 150 * Math.cos(j * 2) * q, 1600 - 180 * q + 300 * q * q, 20, 10, j + t * 5); c.fill(); } } if (i === 2) { letrero(c, 720, 860, "EXIT", 150, { fondo: "#3fbf7f", color: "#fff", k: p.rebota(p.rango(t, f.en("just") - 0.2, f.en("just"))), ang: 0.03 * w }); if (s < 1) gente(c, IRIS, { x: p.mezcla(880, 1500, s), suelo: 1790, alto: 440, pose: s > 0 ? "corre" : "quieto", ritmo: 1.6, cara: "susto", mira: 1, t }); }
+  });
+}

@@ -1,0 +1,72 @@
+{
+  "titulo": "Why does the boring guy get the second date?",
+  "idioma": "en",
+  "estilo": "viva",
+  "subtitulos": "arriba",
+  "portada": {
+    "titular": "The boring guy won"
+  },
+  "voz": {
+    "idioma": "en"
+  },
+  "frases": [
+    {
+      "dice": "Why does the boring guy get the second date, and you get a thumbs up?",
+      "resalta": "boring",
+      "gancho": true
+    },
+    {
+      "dice": "You were funny. You were handsome. You told the story about the shark.",
+      "resalta": "shark",
+      "gancho": true
+    },
+    {
+      "dice": "He talked about nothing. And she's still texting him.",
+      "resalta": "nothing"
+    },
+    {
+      "dice": "So what did he do? One thing. And you did it zero times.",
+      "resalta": "zero"
+    },
+    {
+      "dice": "In two thousand seventeen, researchers studied real speed dates.",
+      "resalta": "speed"
+    },
+    {
+      "dice": "They weren't counting jokes. They were counting questions.",
+      "resalta": "questions"
+    },
+    {
+      "dice": "But not any question. What do you do? Where do you live? That's not a date. That's the bank.",
+      "resalta": "bank"
+    },
+    {
+      "dice": "The good one is tiny. She says, I have a dog. And he says, what's his name?",
+      "resalta": "name"
+    },
+    {
+      "dice": "That's it. A question about what she just said.",
+      "resalta": "just"
+    },
+    {
+      "dice": "It means, I was listening. And nobody listens.",
+      "resalta": "listening"
+    },
+    {
+      "dice": "The people who asked more of those got more second dates. And most of us would never guess it.",
+      "resalta": "more"
+    },
+    {
+      "dice": "Because you were listening too. You were listening for a gap. For the shark.",
+      "resalta": "gap"
+    },
+    {
+      "dice": "So next time, leave the shark at home. Ask about the dog. And then, ask one more.",
+      "resalta": "home"
+    },
+    {
+      "dice": "Send this to the friend who has a shark story.",
+      "resalta": "shark"
+    }
+  ]
+}

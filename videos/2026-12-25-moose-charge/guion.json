@@ -1,0 +1,72 @@
+{
+  "titulo": "MOOSE CHARGING? NEVER STAND STILL",
+  "idioma": "en",
+  "estilo": "viva",
+  "subtitulos": "arriba",
+  "portada": {
+    "titular": "This time, run"
+  },
+  "voz": {
+    "idioma": "en"
+  },
+  "frases": [
+    {
+      "dice": "An angry moose is charging at you. Never stand still.",
+      "resalta": "never",
+      "gancho": true
+    },
+    {
+      "dice": "With a bear, you don't run. With a dog, you don't run. With a moose? Run.",
+      "resalta": "run",
+      "gancho": true
+    },
+    {
+      "dice": "He's as heavy as a piano, on four stilts. And he's in a bad mood.",
+      "resalta": "piano"
+    },
+    {
+      "dice": "In Alaska, moose hurt more people than bears. And nobody makes a movie about it.",
+      "resalta": "bears"
+    },
+    {
+      "dice": "But here's the good news. He doesn't want to eat you. He only eats plants. He just wants you gone.",
+      "resalta": "plants"
+    },
+    {
+      "dice": "And he warns you first. Ears back. Hair up. Exactly like your mother.",
+      "resalta": "ears"
+    },
+    {
+      "dice": "If you see that, walk away. If he charges, run, and get behind a tree.",
+      "resalta": "tree"
+    },
+    {
+      "dice": "A big one. Not a Christmas tree.",
+      "resalta": "big"
+    },
+    {
+      "dice": "No tree? A car. A rock. Anything he can't walk through.",
+      "resalta": "car"
+    },
+    {
+      "dice": "Most of the time, it's a bluff. He runs, he stops, he looks at you. And you're ten years older.",
+      "resalta": "bluff"
+    },
+    {
+      "dice": "If he knocks you down, curl into a ball, cover your head, and don't fight back. He kicks in every direction.",
+      "resalta": "ball"
+    },
+    {
+      "dice": "And don't get up too early. He's still there. He's checking.",
+      "resalta": "checking"
+    },
+    {
+      "dice": "Walk away. Run. Tree. Ball.",
+      "resalta": "tree"
+    },
+    {
+      "dice": "Send this to the friend who wanted a selfie with the moose.",
+      "resalta": "selfie"
+    }
+  ]
+}
