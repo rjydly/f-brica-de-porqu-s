@@ -42,7 +42,7 @@ const servidor = createServer((req, res) => {
     if (u === "POST /subidas/uploads") return req.headers["upload-length"] === String(b.length) ? manda({ id: "asset1", status: "ready" }, 201) : manda({ message: "length" }, 400);
     if (u === "POST /buf") {
       if (j.query.includes("organizations")) return manda({ data: { account: { organizations: [{ id: "o1" }] } } });
-      if (j.query.includes("channels(")) return manda({ data: { channels: ["tiktok", "facebook", "threads"].map((service) => ({ id: `c-${service}`, service, isDisconnected: false, isLocked: false })) } });
+      if (j.query.includes("channels(")) return manda({ data: { channels: [...["tiktok", "facebook", "threads"].map((x) => [x, x]), ["youtube", "Otro canal"], ...(modo.canal ? [["youtube", modo.canal]] : [])].map(([service, name]) => ({ id: service === "youtube" ? `c-${name}` : `c-${service}`, service, name, displayName: name, isDisconnected: false, isLocked: false })) } });
       if (j.query.includes("createPost")) return manda({ data: { createPost: j.variables.i.channelId === "c-threads" && modo.buffer === "no" ? { message: "no" } : { post: { id: j.variables.i.channelId } } } });
       return manda({ data: { post: { status: "sent", externalLink: `https://buffer.example/${j.variables.i}` } } });
     }
@@ -51,8 +51,9 @@ const servidor = createServer((req, res) => {
 });
 await new Promise((ok) => servidor.listen(0, "127.0.0.1", ok));
 base = `http://127.0.0.1:${servidor.address().port}`;
-Object.assign(process.env, { NO_PROXY: "127.0.0.1", no_proxy: "127.0.0.1", GEMINI_ESPERA: "0", ZERNIO_API_BASE: `${base}/z`, BUNDLE_API_BASE: base, BUFFER_API_BASE: `${base}/buf`, BUFFER_UPLOADS_BASE: `${base}/subidas`, ZERNIO_API_KEY: "z", BUNDLE_SOCIAL_API_KEY: "b", BUFFER_API_KEY: "f" });
-for (const k of ["XARXES_YOUTUBE", "XARXES_INSTAGRAM", "PINTEREST_TAULER"]) delete process.env[k];
+Object.assign(process.env, { NO_PROXY: "127.0.0.1", no_proxy: "127.0.0.1", GEMINI_ESPERA: "0", ZERNIO_API_BASE: `${base}/z`, BUNDLE_API_BASE: base, BUFFER_API_BASE: `${base}/buf`, BUFFER_UPLOADS_BASE: `${base}/subidas`, ZERNIO_API_KEY: "z", BUNDLE_SOCIAL_API_KEY: "b", BUFFER_ACCESS_TOKEN: "f" });
+process.env.BUFFER_XARXES = "tiktok, facebook, threads";
+for (const k of ["BUFFER_CANAL_YOUTUBE", "XARXES_YOUTUBE", "XARXES_INSTAGRAM", "PINTEREST_TAULER"]) delete process.env[k];
 
 const casa = mkdtempSync(join(tmpdir(), "publica-"));
 const video = (nombre, red) => {
@@ -112,5 +113,16 @@ try {
   const [d4, registro4] = video("cuatro", "instagram"); pedidos.length = 0;
   assert.match((await publica(d4, registro4, { servicios: cortado, ...callado }))[0], /^⚠️ TikTok: no se sap/);
   assert.equal(pedidos.length, 0);
+
+  // si no se dice otra cosa, Buffer solo publica en YouTube, y nunca en el canal de otro proyecto
+  delete process.env.BUFFER_XARXES; for (const k of ["ZERNIO_API_KEY", "BUNDLE_SOCIAL_API_KEY", "XARXES_YOUTUBE", "XARXES_INSTAGRAM"]) delete process.env[k];
+  const dice5 = [], [d5, registro5] = video("cinco", "youtube");
+  assert.deepEqual((await conecta((x) => dice5.push(x)))[0].redes, []);
+  assert.match(dice5[0], /cap canal de YouTube que es digui «Panic for a Minute» \(hi ha: Otro canal\)/);
+  modo.canal = "Panic For A Minute"; pedidos.length = 0;
+  assert.deepEqual(await publica(d5, registro5, { servicios: await conecta(callado.log), ...callado }), ["✓ YouTube: https://buffer.example/c-Panic For A Minute"]);
+  const y5 = pedidos.filter((x) => x.j?.query?.includes("createPost"));
+  assert.equal(y5.length, 1);
+  assert.deepEqual([y5[0].j.variables.i.channelId, y5[0].j.variables.i.metadata.youtube.title, y5[0].j.variables.i.metadata.youtube.type], ["c-Panic For A Minute", "El título", "short"]);
   console.log("✓ la publicación va bien");
 } finally { servidor.close(); rmSync(casa, { recursive: true, force: true }); }

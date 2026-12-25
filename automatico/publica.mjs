@@ -133,6 +133,9 @@ class Bundle {
   }
 }
 
+// Con Buffer se publica solo en YouTube, si no se dice otra cosa: lo demás que haya en esa cuenta puede ser de otros proyectos.
+const REDES_BUFFER = () => (process.env.BUFFER_XARXES || "youtube").toLowerCase().split(/[\s,]+/).filter((x) => x && x !== "pinterest");
+
 class Buffer3 {
   constructor(clave) { this.base = process.env.BUFFER_API_BASE || "https://api.buffer.com"; this.subidas = process.env.BUFFER_UPLOADS_BASE || "https://uploads.buffer.com"; this.cabeceras = { Authorization: `Bearer ${clave}` }; }
   async consulta(query, variables, publica = false) {
@@ -143,15 +146,26 @@ class Buffer3 {
   async redes() {
     const o = (await this.consulta("query { account { organizations { id } } }")).account.organizations;
     this.org = o[0]?.id;
-    const c = (await this.consulta("query ($o: OrganizationId!) { channels(input: { organizationId: $o }) { id service isDisconnected isLocked } }", { o: this.org })).channels;
-    this.canales = new Map(c.filter((x) => !x.isDisconnected && !x.isLocked).map((x) => [x.service, x.id]));
-    return [...this.canales.keys()].filter((x) => x !== "youtube" && x !== "pinterest"); // YouTube, sin miniatura, no
+    const c = (await this.consulta("query ($o: OrganizationId!) { channels(input: { organizationId: $o }) { id service name displayName isDisconnected isLocked } }", { o: this.org })).channels;
+    const van = c.filter((x) => !x.isDisconnected && !x.isLocked && REDES_BUFFER().includes(x.service)), limpio = (x) => String(x || "").toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
+    // En la misma cuenta de Buffer puede haber canales de otros proyectos: en YouTube, solo el que se llama como este (o el de ese id).
+    const busca = process.env.BUFFER_CANAL_YOUTUBE || "Panic for a Minute", yt = c.filter((x) => x.service === "youtube");
+    const mio = van.find((x) => x.service === "youtube" && (x.id === busca || [x.name, x.displayName].some((n) => limpio(n) === limpio(busca))));
+    if (REDES_BUFFER().includes("youtube") && !mio) this.aviso = `cap canal de YouTube que es digui «${busca}» (hi ha: ${yt.map((x) => `${x.displayName || x.name}${x.isDisconnected ? ", desconnectat" : x.isLocked ? ", bloquejat" : ""}`).join("; ") || "cap"})`;
+    this.canales = new Map(van.filter((x) => x.service !== "youtube" || x === mio).map((x) => [x.service, x.id]));
+    return [...this.canales.keys()];
+  }
+  async sube(ruta) {
+    const b64 = (s) => Buffer.from(s).toString("base64");
+    return pide(`${this.subidas}/uploads`, { metodo: "POST", minutos: 15, cuerpo: readFileSync(ruta), cabeceras: { ...this.cabeceras, "Tus-Resumable": "1.0.0", "Content-Type": "application/offset+octet-stream", "Upload-Length": String(statSync(ruta).size), "Upload-Metadata": `filename ${b64(basename(ruta))},organizationId ${b64(this.org)}` } });
   }
   async publica(v, redes) {
-    const ruta = v.conPortada(), b64 = (s) => Buffer.from(s).toString("base64"), sale = {};
-    const a = await pide(`${this.subidas}/uploads`, { metodo: "POST", minutos: 15, cuerpo: readFileSync(ruta), cabeceras: { ...this.cabeceras, "Tus-Resumable": "1.0.0", "Content-Type": "application/offset+octet-stream", "Upload-Length": String(statSync(ruta).size), "Upload-Metadata": `filename ${b64(basename(ruta))},organizationId ${b64(this.org)}` } });
+    const subidos = {}, sale = {};
     for (const red of redes) {
-      const metadata = { facebook: { facebook: { type: "reel" } }, instagram: { instagram: { type: "reel", shouldShareToFeed: true } } }[red];
+      const metadata = { facebook: { facebook: { type: "reel" } }, instagram: { instagram: { type: "reel", shouldShareToFeed: true } }, youtube: { youtube: { type: "short", title: recorta(v.titulo, 100), categoryId: "27", privacy: "public", madeForKids: false } } }[red];
+      const ruta = red === "youtube" ? v.mp4 : v.conPortada(); // en YouTube no deja elegir la miniatura: el vídeo va tal cual
+      let a;
+      try { a = subidos[ruta] ||= await this.sube(ruta); } catch (err) { sale[red] = { error: err.message }; continue; } // solo es el archivo: aún no hay nada publicado
       const input = { channelId: this.canales.get(red), text: red === "bluesky" ? recorta(v.texto, 300) : v.texto, schedulingType: "automatic", mode: "shareNow", assets: [{ video: { id: a.id, ...(["instagram", "tiktok"].includes(red) ? { metadata: { thumbnailOffset: 0 } } : {}) } }], ...(metadata ? { metadata } : {}) };
       try {
         const r = (await this.consulta("mutation ($i: CreatePostInput!) { createPost(input: $i) { ... on PostActionSuccess { post { id } } ... on MutationError { message } } }", { i: input }, true)).createPost;
@@ -165,7 +179,7 @@ class Buffer3 {
   }
 }
 
-const SERVICIOS = { zernio: ["Zernio", "ZERNIO_API_KEY", Zernio], bundle: ["bundle.social", "BUNDLE_SOCIAL_API_KEY", Bundle], buffer: ["Buffer", "BUFFER_API_KEY", Buffer3] };
+const SERVICIOS = { zernio: ["Zernio", "ZERNIO_API_KEY", Zernio], bundle: ["bundle.social", "BUNDLE_SOCIAL_API_KEY", Bundle], buffer: ["Buffer", "BUFFER_ACCESS_TOKEN", Buffer3] };
 
 // Los servicios que tienen clave, con las redes que hay conectadas en cada uno.
 export async function conecta(log = console.log) {
@@ -176,7 +190,7 @@ export async function conecta(log = console.log) {
     try {
       const s = new Clase(process.env[clave]);
       hay.push({ k, nombre, s, redes: await s.redes() });
-      log(`${nombre}: ${hay.at(-1).redes.map((x) => NOMBRES[x] || x).join(", ") || "cap compte connectat"}`);
+      log(`${nombre}: ${hay.at(-1).redes.map((x) => NOMBRES[x] || x).join(", ") || "cap compte connectat"}${s.aviso ? ` · ${s.aviso}` : ""}`);
     } catch (err) { log(`${nombre}: no va (${err.message})`); }
   }
   return hay;

@@ -43,14 +43,14 @@ Cada servei té un límit diferent en el pla gratuït, i per això es reparteixe
 |---|---|---|---|
 | [Zernio](https://zernio.com) | 2 comptes, publicacions sense límit | YouTube i Instagram | `ZERNIO_API_KEY` |
 | [bundle.social](https://bundle.social) | 20 publicacions al mes (una a diverses xarxes compta com una). YouTube, no | TikTok, Facebook, Threads | `BUNDLE_SOCIAL_API_KEY` |
-| [Buffer](https://buffer.com) | 3 canals, 10 publicacions en cua per canal | Els mateixos: TikTok, Facebook, Threads | `BUFFER_API_KEY` (amb els permisos de publicar i de fitxers) |
+| [Buffer](https://buffer.com) | 3 canals, 10 publicacions en cua per canal | YouTube, el canal que es digui «Panic for a Minute» (sense miniatura pròpia) | `BUFFER_ACCESS_TOKEN` (amb els permisos de publicar i de fitxers) |
 
 Primer es prova el servei de dalt; si diu que no (per exemple, quan s'acaben les 20 del mes), el següent. Si la connexió
 es talla i no se sap si ha sortit, no es repeteix: t'avisa perquè ho miris. El que ja s'ha publicat queda a
 `videos/<vídeo>/publicado.json` i no surt dues vegades.
 
 **La miniatura** és un fotograma del vídeo desenfocat, amb un titular curt i la marca al mig (`nucleo/marca.mjs`: una exclamació amb un ull; la foto de
-perfil i el bàner del compte, **Panic for a Minute** (@panicforaminute), són `marca/perfil.png` i `marca/banner-youtube.png`). Es posa a YouTube, Instagram, TikTok i Facebook. Buffer no accepta imatges: s'hi puja el vídeo amb la
+perfil i el bàner del compte, **Panic for a Minute** (@panicforaminute), són `marca/perfil.png` i `marca/banner-youtube.png`). Es posa a YouTube (només si hi va per Zernio), Instagram, TikTok i Facebook. Buffer no accepta imatges: s'hi puja el vídeo amb la
 miniatura com a primer fotograma, i a Instagram i TikTok es tria aquell. Threads no té miniatures.
 
 **Abans:** l'Instagram ha de ser un compte professional (creador o empresa), el Facebook ha de ser una pàgina, i el canal de
@@ -136,6 +136,8 @@ projecte diferent a AI Studio, cadascun té la seva. La teva es veu a <https://a
 | `GEMINI_VOZ` | `Puck` | La mateixa que a Oops History. N'hi ha més: `Charon`, `Kore`, `Fenrir`, `Aoede`, `Leda`, `Orus`, `Zephyr`... |
 | `GEMINI_TONO` | el de `nucleo/voz-gemini.mjs` | El prompt de la veu: ràpida i regular, sense pauses llargues, amb humor sec. Aquí en pots posar un altre |
 | `PUBLICA` | no | `si`: cada vídeo es publica sol en acabar. Si no, t'arriben per Telegram i els publiques amb el mode `publica` |
+| `BUFFER_XARXES` | `youtube` | A quines xarxes es pot publicar amb Buffer (`youtube, tiktok, facebook, threads`). La resta de canals d'aquell compte no es toquen mai |
+| `BUFFER_CANAL_YOUTUBE` | `Panic for a Minute` | El nom, o l'id a Buffer, del canal de YouTube on es publica |
 | `XARXES_YOUTUBE` | `youtube` | On es publiquen els vídeos fets per a YouTube |
 | `XARXES_INSTAGRAM` | `instagram,tiktok,facebook,threads` | On es publiquen els fets per a Instagram. També hi ha `pinterest` (amb `PINTEREST_TAULER`, el nom del tauler), `linkedin` i `bluesky`, per bundle.social |
 | `EFECTOS` | sí | `no` per treure els sons |
