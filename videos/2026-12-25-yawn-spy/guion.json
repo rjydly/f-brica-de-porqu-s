@@ -1,0 +1,76 @@
+{
+  "titulo": "How to find out who's secretly watching you",
+  "idioma": "en",
+  "estilo": "viva",
+  "subtitulos": "arriba",
+  "portada": {
+    "titular": "Who's secretly watching you?"
+  },
+  "voz": {
+    "idioma": "en"
+  },
+  "frases": [
+    {
+      "dice": "Here's how to find out who's secretly watching you. You only need your mouth.",
+      "resalta": "secretly",
+      "gancho": true
+    },
+    {
+      "dice": "You're on the bus. You feel it. Somebody is looking at you.",
+      "resalta": "feel",
+      "gancho": true
+    },
+    {
+      "dice": "Don't turn around. Turning around is for amateurs.",
+      "resalta": "amateurs"
+    },
+    {
+      "dice": "Look at nobody. And yawn. A big one. Like a hippo.",
+      "resalta": "hippo"
+    },
+    {
+      "dice": "Now wait. And see who yawns back.",
+      "resalta": "wait"
+    },
+    {
+      "dice": "There. The guy with the newspaper. Got him.",
+      "resalta": "newspaper"
+    },
+    {
+      "dice": "Because yawns are contagious. See one, and about half of us catch it.",
+      "resalta": "contagious"
+    },
+    {
+      "dice": "You don't decide it. Your face just copies the other face.",
+      "resalta": "copies"
+    },
+    {
+      "dice": "It even works on dogs. In one study, twenty one out of twenty nine caught it from a stranger.",
+      "resalta": "dogs"
+    },
+    {
+      "dice": "So yes. The dog was watching you too.",
+      "resalta": "dog"
+    },
+    {
+      "dice": "And it gets better. Scientists spent a year writing down who yawns after who.",
+      "resalta": "year"
+    },
+    {
+      "dice": "Strangers catch it the least. Friends, more. Family, the most.",
+      "resalta": "family"
+    },
+    {
+      "dice": "So try it on your crush. Nothing? It's okay. Maybe they slept really well.",
+      "resalta": "crush"
+    },
+    {
+      "dice": "And you. You've been hearing about yawns for a minute now. Don't do it. Don't.",
+      "resalta": "you"
+    },
+    {
+      "dice": "Too late. Send this to someone, and tell them you're watching.",
+      "resalta": "late"
+    }
+  ]
+}

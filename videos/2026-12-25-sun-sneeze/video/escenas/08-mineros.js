@@ -1,0 +1,13 @@
+// «Gold miners woke up in the middle of the night and made breakfast. They thought it was morning.» Dos mineros salen de la tienda, estiran, fríen huevos bajo la aurora; el gallo duda.
+import * as p from "#pincel";
+import { estilo as e } from "#estilo";
+import { voz } from "#voz";
+import { BRUNO, SAMIR, gente, noche, ojos, sombra, texto, tira } from "../comun.js";
+const f = voz.frase(8);
+export const empieza = "gold@8", MINERO = f.en("miners"), NOCHE = f.en("night"), DESAYUNO = f.en("breakfast"), MAÑANA = f.en("morning");
+export function pinta(c, t) {
+  const d = t > NOCHE - 0.05, w = Math.sin(t * 6), s = p.rango((t * 0.9) % 1, 0, 0.75), g = t > MAÑANA - 0.4 ? p.rebota(p.rango(t, MAÑANA - 0.4, MAÑANA - 0.15)) : 0, A = { ...SAMIR, gorro: "casco", ropa: "#c98a52", franja: "#8a5a34" }, Q = { ...BRUNO, gorro: "casco", ropa: "#7a8bd0", franja: "#5a6bb0" };
+  p.pantalla(c, { x: 540, y: 1160, zoom: p.recorrido([[f.desde, 1.12], [NOCHE, 1], [DESAYUNO, 1.03], [f.hasta + 0.4, 1.1]])(t) }, () => {
+    noche(c, t, { a: 1, y: 1660, suelo: "#6b5a4a" }); e.objeto(c, (c) => { e.pieza(c, (h) => p.poligonoRedondo(h, [[540, 1080], [130, 1760], [950, 1760]], 16), "#e8dcc0"); e.pieza(c, (h) => p.poligonoRedondo(h, [[540, 1180], [400, 1760], [680, 1760]], 8), "#5a4a3a"); }); for (const [q, x, i] of [[A, 270, 0], [Q, 820, 1]]) { sombra(c, x, 2006, 160); gente(c, q, { x, suelo: 2000, alto: 860, pose: d ? "quieto" : "arriba", cara: d ? "contento" : "dormido", mira: i ? -0.8 : 0.8, miraY: d ? 0.3 : 0, giro: 0.05 * Math.sin(t * 5 + i), t: t + i, ...(d && !i ? { manoD: [450, 1640] } : {}) }); } if (d) { e.objeto(c, (c) => { e.pieza(c, (h) => { h.beginPath(); h.moveTo(470, 1960); for (let i = 0; i < 5; i++) h.quadraticCurveTo(480 + i * 36, 1800 - 40 * Math.abs(Math.sin(t * 11 + i)), 506 + i * 36, 1900); h.lineTo(660, 1960); h.closePath(); }, "#ff8f3c"); tira(c, [440, 1950, 690, 1990], 34, "#8a5a34"); tira(c, [690, 1950, 440, 1990], 34, "#8a5a34"); e.caja(c, 440, 1716, 60, 24, 8, "#5a3a22"); e.pieza(c, (h) => p.ovalo(h, 600, 1740, 140, 34), "#2b2a45"); const Y = 1720 - 330 * Math.sin(Math.PI * s); c.save(); c.translate(600, Y); c.rotate(s * 6.28); e.pieza(c, (h) => p.ovalo(h, 0, 0, 96, 40), "#fff"); e.bola(c, 0, -10, 32, "#ffb52e"); c.restore(); }); } if (g > 0) e.objeto(c, (c) => { c.save(); c.translate(900, 1110); c.scale(g, g); e.pieza(c, (h) => p.ovalo(h, 0, 60, 90, 110), "#fff"); for (let i = 0; i < 3; i++) e.bola(c, -36 + i * 36, -112, 26, "#ff3b4e"); e.pieza(c, (h) => p.poligonoRedondo(h, [[-70, -20], [-126, 4], [-70, 22]], 4), "#ffb52e"); ojos(c, 0, -30, 0.75, t, { boca: null, mira: -0.8 * w }); c.restore(); }); if (g > 0) texto(c, 700, 960, "...?", 130, { color: "#fff", contorno: "#1f1b3d", k: g });
+  });
+}
