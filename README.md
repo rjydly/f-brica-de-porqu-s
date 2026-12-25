@@ -134,7 +134,7 @@ projecte diferent a AI Studio, cadascun té la seva. La teva es veu a <https://a
 | `NICHO` | cap | Un nínxol que s'afegeix als temes de cada xarxa |
 | `CIERRE` | «Send this to someone who...» | L'última frase |
 | `GEMINI_VOZ` | `Puck` | La mateixa que a Oops History. N'hi ha més: `Charon`, `Kore`, `Fenrir`, `Aoede`, `Leda`, `Orus`, `Zephyr`... |
-| `GEMINI_TONO` | cap | Com a Oops History, només s'envia el text, sense instruccions d'estil. Aquí en podries afegir |
+| `GEMINI_TONO` | el de `nucleo/voz-gemini.mjs` | El prompt de la veu: ràpida i regular, sense pauses llargues, amb humor sec. Aquí en pots posar un altre |
 | `PUBLICA` | no | `si`: cada vídeo es publica sol en acabar. Si no, t'arriben per Telegram i els publiques amb el mode `publica` |
 | `XARXES_YOUTUBE` | `youtube` | On es publiquen els vídeos fets per a YouTube |
 | `XARXES_INSTAGRAM` | `instagram,tiktok,facebook,threads` | On es publiquen els fets per a Instagram. També hi ha `pinterest` (amb `PINTEREST_TAULER`, el nom del tauler), `linkedin` i `bluesky`, per bundle.social |
