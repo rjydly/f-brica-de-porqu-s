@@ -75,7 +75,7 @@ class Zernio {
     const video = await this.sube(v.mp4, "video/mp4"), portada = await this.sube(v.portada, "image/jpeg"), sale = {};
     for (const red of redes) {
       const datos = { youtube: { title: recorta(v.titulo, 100), visibility: "public", madeForKids: false, categoryId: "27" }, instagram: { instagramThumbnail: portada, shareToFeed: true } }[red] || {};
-      const cuerpo = { content: red === "instagram" ? `${v.titulo}\n\n${v.texto}` : v.texto, mediaItems: [{ type: "video", url: video, thumbnail: portada }], platforms: [{ platform: red, accountId: this.cuentas.get(red), platformSpecificData: datos }], publishNow: true, ...(red === "youtube" ? { tags: etiquetasDe(v.titulo) } : {}) };
+      const cuerpo = { content: red === "instagram" ? `${v.titulo}\n\n${v.texto}` : v.texto, mediaItems: [{ type: "video", url: video, thumbnail: portada }], platforms: [{ platform: red, accountId: this.cuentas.get(red), platformSpecificData: datos }], ...(v.cuando ? { scheduledFor: v.cuando } : { publishNow: true }), ...(red === "youtube" ? { tags: etiquetasDe(v.titulo) } : {}) };
       // con la misma llave no puede salir dos veces: aquí sí se puede repetir
       const llave = createHash("sha256").update(`${v.nombre} ${red} ${this.cuentas.get(red)} ${v.vez([red])}`).digest("hex").slice(0, 32);
       try {
@@ -85,6 +85,7 @@ class Zernio {
           catch (err) { if (!(err.dudoso || err.estado === 409) || i >= 4) throw Object.assign(err, { dudoso: err.dudoso || err.estado === 409 }); await espera(60); }
         }
         const id = r.post?._id || r.post?.id;
+        if (v.cuando && id && r.post.status === "scheduled") { sale[red] = { id, programado: v.cuando }; continue; }
         let p = r.post?.platforms?.find((x) => x.platform === red) || {};
         for (let i = 0; i < 20 && id && !["published", "failed"].includes(p.status); i++) { // sigue procesándose
           await espera(30);
@@ -95,6 +96,11 @@ class Zernio {
       } catch (err) { sale[red] = { error: err.message, dudoso: !!err.dudoso }; }
     }
     return sale;
+  }
+  // Cómo ha acabado una programada: { url }, { error } o, si aún no ha salido, nada.
+  async mira(id, red) {
+    const { post } = await pide(`${this.base}/posts/${id}`, { cabeceras: this.cabeceras }), p = post?.platforms?.find((x) => x.platform === red) || {};
+    return p.status === "published" ? { url: p.platformPostUrl || "" } : p.status === "failed" ? { error: String(p.errorMessage || "ha fallat") } : null;
   }
 }
 
@@ -203,13 +209,15 @@ export async function conecta(log = console.log) {
 }
 
 // carpeta: salida/<vídeo>, con el .mp4, portada.jpg y publicar.json. registro: videos/<vídeo>/publicado.json.
+// cuando: fecha ISO para dejarlo programado. Solo Zernio lo programa; los demás publicarían ya, así que no se usan.
 // Devuelve una línea por red, para el mensaje.
-export async function publica(carpeta, registro, { servicios, log = console.log } = {}) {
+export async function publica(carpeta, registro, { servicios, cuando, log = console.log } = {}) {
+  if (cuando) servicios = servicios.filter((x) => x.k === "zernio");
   const d = json.lee(join(carpeta, "publicar.json")), nombre = basename(carpeta), mp4 = join(carpeta, `${nombre}.mp4`);
   const hecho = existsSync(registro) ? json.lee(registro) : {}, faltan = destinosDe(d.red).filter((x) => !hecho[x]?.url && !hecho[x]?.id && !hecho[x]?.dudoso), fallos = {};
   const v = {
     vez: (redes) => redes.reduce((n, x) => n + (hecho.fallos?.[x] || 0), 0), // después de un fallo seguro, el siguiente intento es otra publicación
-    nombre, mp4, portada: join(carpeta, "portada.jpg"), titulo: d.titulo, texto: d.texto,
+    cuando, nombre, mp4, portada: join(carpeta, "portada.jpg"), titulo: d.titulo, texto: d.texto,
     ligero(tope) {
       if (statSync(mp4).size <= tope) return mp4;
       const r = join(carpeta, "ligero.mp4");
@@ -232,7 +240,7 @@ export async function publica(carpeta, registro, { servicios, log = console.log 
       const x = r[red];
       if (x.error) { log(`  ${red}: ${x.error}`); (fallos[red] ||= []).push(`${servicio}: ${x.error}`); }
       if (x.error && !x.dudoso) { hecho.fallos = { ...hecho.fallos, [red]: (hecho.fallos?.[red] || 0) + 1 }; json.escribe(registro, hecho); continue; }
-      hecho[red] = { servicio: k, ...(x.id ? { id: x.id } : {}), ...(x.error ? { dudoso: x.error } : { url: x.url }), cuando: new Date().toISOString() };
+      hecho[red] = { servicio: k, ...(x.id ? { id: x.id } : {}), ...(x.error ? { dudoso: x.error } : x.programado ? { programado: x.programado } : { url: x.url }), cuando: new Date().toISOString() };
       json.escribe(registro, hecho); // enseguida: si algo se corta después, no se publica otra vez
       faltan.splice(faltan.indexOf(red), 1);
     }
@@ -240,7 +248,24 @@ export async function publica(carpeta, registro, { servicios, log = console.log 
   return destinosDe(d.red).map((red) => {
     const x = hecho[red], n = NOMBRES[red] || red;
     if (x?.dudoso) return `⚠️ ${n}: no se sap si ha sortit, mira-ho a l'app (${x.dudoso})`;
+    if (x?.programado && !x.url) return `✓ ${n}: programat per al ${hora(x.programado)}`;
     if (x) return `✓ ${n}${x.url ? `: ${x.url}` : ""}`;
     return `✗ ${n}: ${fallos[red]?.join(" · ") || "no està connectat a cap servei"}`;
   });
+}
+
+export const hora = (iso) => new Date(iso).toLocaleString("ca-ES", { timeZone: "Europe/Madrid", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
+
+// Las programadas que ya tenían que haber salido: apunta su enlace, o quita la que ha fallado para poder repetirla.
+export async function revisaProgramadas(registro, zernio) {
+  const hecho = json.lee(registro), lineas = [];
+  for (const [red, x] of Object.entries(hecho)) {
+    if (!x?.programado || x.url || new Date(x.programado) > new Date()) continue;
+    const r = await zernio.mira(x.id, red), n = NOMBRES[red] || red;
+    if (!r) { lineas.push(`… ${n}: encara no ha sortit (tocava el ${hora(x.programado)})`); continue; }
+    if (r.error) { delete hecho[red]; hecho.fallos = { ...hecho.fallos, [red]: (hecho.fallos?.[red] || 0) + 1 }; lineas.push(`✗ ${n}: ${r.error}`); }
+    else { x.url = r.url; lineas.push(`✓ ${n}: ${r.url}`); }
+    json.escribe(registro, hecho);
+  }
+  return lineas;
 }
