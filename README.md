@@ -136,6 +136,7 @@ projecte diferent a AI Studio, cadascun té la seva. La teva es veu a <https://a
 | `GEMINI_VOZ` | `Puck` | La mateixa que a Oops History. N'hi ha més: `Charon`, `Kore`, `Fenrir`, `Aoede`, `Leda`, `Orus`, `Zephyr`... |
 | `GEMINI_TONO` | el de `nucleo/voz-gemini.mjs` | El prompt de la veu: ràpida i regular, sense pauses llargues, amb humor sec. Aquí en pots posar un altre |
 | `PUBLICA` | no | `si`: cada vídeo es publica sol en acabar. Si no, t'arriben per Telegram i els publiques amb el mode `publica` |
+| `COMPTE` | `Panic for a Minute` | Només es publica als comptes que porten aquest nom; els altres que hi hagi amb la mateixa clau no es toquen |
 | `BUFFER_XARXES` | `youtube` | A quines xarxes es pot publicar amb Buffer (`youtube, tiktok, facebook, threads`). La resta de canals d'aquell compte no es toquen mai |
 | `BUFFER_CANAL_YOUTUBE` | `Panic for a Minute` | El nom, o l'id a Buffer, del canal de YouTube on es publica |
 | `XARXES_YOUTUBE` | `youtube` | On es publiquen els vídeos fets per a YouTube |
