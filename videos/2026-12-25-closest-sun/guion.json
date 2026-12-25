@@ -4,7 +4,8 @@
   "estilo": "viva",
   "subtitulos": "arriba",
   "portada": {
-    "titular": "Closest to the Sun. Freezing."
+    "titular": "Closest to the Sun. Freezing.",
+    "segundo": 3.4
   },
   "voz": {
     "idioma": "en"

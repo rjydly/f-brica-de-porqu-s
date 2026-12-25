@@ -4,7 +4,8 @@
   "estilo": "viva",
   "subtitulos": "arriba",
   "portada": {
-    "titular": "You quit on January 12"
+    "titular": "You quit on January 12",
+    "segundo": 4.4
   },
   "voz": {
     "idioma": "en"

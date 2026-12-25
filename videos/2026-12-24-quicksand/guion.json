@@ -4,7 +4,8 @@
   "estilo": "viva",
   "subtitulos": "arriba",
   "portada": {
-    "titular": "Never pull your leg"
+    "titular": "Never pull your leg",
+    "segundo": 3.2
   },
   "voz": {
     "idioma": "en"

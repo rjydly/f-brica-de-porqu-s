@@ -1,0 +1,142 @@
+[
+  {
+    "archivo": "01-dotze.js",
+    "empieza": 0,
+    "frases": [
+      1
+    ],
+    "que": "Lola levanta la mancuerna, orgullosa; las hojas del calendario vuelan hasta el 12; se le cae todo.",
+    "desde": 0,
+    "hasta": 5.206666666666667
+  },
+  {
+    "archivo": "02-sofa.js",
+    "empieza": "I'm@2",
+    "frases": [
+      2
+    ],
+    "que": "El calendario se defiende; el móvil, con gabardina de espía y lupa, asoma por detrás del sofá.",
+    "desde": 5.206666666666667,
+    "hasta": 9.506666666666666
+  },
+  {
+    "archivo": "03-festa.js",
+    "empieza": "they@3",
+    "frases": [
+      3
+    ],
+    "que": "Fiesta triste: globos medio deshinchados, pancarta, el calendario con gorro y una medalla de «casi».",
+    "desde": 9.506666666666666,
+    "hasta": 14.066666666666666
+  },
+  {
+    "archivo": "04-pantano.js",
+    "empieza": "day@4",
+    "frases": [
+      4
+    ],
+    "que": "Las compras caen una a una en los brazos de Lola; el batido abre los ojos y suelta una rana.",
+    "desde": 14.066666666666666,
+    "hasta": 18.306666666666665
+  },
+  {
+    "archivo": "05-escala.js",
+    "empieza": "day@5",
+    "frases": [
+      5
+    ],
+    "que": "Lola baja una escalera tiesa como un robot, un escalón por segundo; zoom al pelo, que tiene cara de dolor y una tirita.",
+    "desde": 18.306666666666665,
+    "hasta": 21.686666666666664
+  },
+  {
+    "archivo": "06-nuvol.js",
+    "empieza": "day@6",
+    "frases": [
+      6
+    ],
+    "que": "Lola, en la ventana, señala fuera; la «lluvia» es una nubecita con cara que suelta una gota; vuelve al sofá aliviada.",
+    "desde": 21.686666666666664,
+    "hasta": 25.866666666666664
+  },
+  {
+    "archivo": "07-buit.js",
+    "empieza": "day@7",
+    "frases": [
+      7
+    ],
+    "que": "Gimnasio vacío con una telaraña; al fondo, el abuelo levanta un autobús con un brazo sin despeinarse.",
+    "desde": 25.866666666666664,
+    "hasta": 31.246666666666666
+  },
+  {
+    "archivo": "08-mil.js",
+    "empieza": "but@8",
+    "frases": [
+      8
+    ],
+    "que": "Nora cuenta un secreto; mil caritas corren y un detective con lupa las sigue.",
+    "desde": 31.246666666666666,
+    "hasta": 35.74666666666667
+  },
+  {
+    "archivo": "09-galeta.js",
+    "empieza": "the@9",
+    "frases": [
+      9
+    ],
+    "que": "Teo dice «no more cookies»; la galleta, seductora, le guiña; él ya tiene la boca llena: 47 %.",
+    "desde": 35.74666666666667,
+    "hasta": 39.28666666666667
+  },
+  {
+    "archivo": "10-meta.js",
+    "empieza": "the@10",
+    "frases": [
+      10
+    ],
+    "que": "Carrera: Iris, con zapatillas, dice «I’ll walk»; cruza la meta y rompe la cinta: 59 %.",
+    "desde": 39.28666666666667,
+    "hasta": 44.00666666666667
+  },
+  {
+    "archivo": "11-ring.js",
+    "empieza": "so@11",
+    "frases": [
+      11
+    ],
+    "que": "Ring de boxeo: la manzana le da un gancho a la galleta, que sale volando y deja migas.",
+    "desde": 44.00666666666667,
+    "hasta": 47.78666666666667
+  },
+  {
+    "archivo": "12-cervell.js",
+    "empieza": "because@12",
+    "frases": [
+      12
+    ],
+    "que": "Un cerebro aprieta los ojos para no pensar en galletas; le brota una, tres, mil: queda enterrado.",
+    "desde": 47.78666666666667,
+    "hasta": 51.28666666666667
+  },
+  {
+    "archivo": "13-flexio.js",
+    "empieza": "and@13",
+    "frases": [
+      13
+    ],
+    "que": "El calendario chulea con guantes; Lola hace una flexión temblando; el calendario cae noqueado.",
+    "desde": 51.28666666666667,
+    "hasta": 57.02666666666667
+  },
+  {
+    "archivo": "14-firma.js",
+    "empieza": "send@14",
+    "frases": [
+      14
+    ],
+    "que": "Bruno, dónut en mano, junto a un contrato larguísimo que se desenrolla: 12 MONTHS; la tarjeta de crédito llora.",
+    "desde": 57.02666666666667,
+    "hasta": 60.36
+  }
+]

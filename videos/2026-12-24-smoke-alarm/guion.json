@@ -4,7 +4,8 @@
   "estilo": "viva",
   "subtitulos": "arriba",
   "portada": {
-    "titular": "Never just open the door"
+    "titular": "Never just open the door",
+    "segundo": 2.6
   },
   "voz": {
     "idioma": "en"

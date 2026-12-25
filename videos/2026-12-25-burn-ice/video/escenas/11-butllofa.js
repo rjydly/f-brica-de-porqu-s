@@ -1,0 +1,13 @@
+// «You got a bubble? Don’t pop it. It’s not bubble wrap. It’s a free bandage.» La ampolla, redonda, con casco y cara; un dedo enorme se acerca; ella saca el escudo.
+import * as p from "#pincel";
+import { estilo as e } from "#estilo";
+import { voz } from "#voz";
+import { PIEL, letrero, mano, ojos, prohibido, rayos, tira } from "../comun.js";
+const f = voz.frase(11);
+export const empieza = "you@11", BURBUJA = f.en("bubble"), PINCHA = f.en("pop"), VENDA = f.en("bandage");
+export function pinta(c, t) {
+  const u = p.llega(p.rango(t, f.en("don't") - 0.3, PINCHA)), v = p.rango(t, f.en("it's", 2) - 0.1, VENDA), w = Math.sin(t * 5), g = t > f.en("it's", 2) - 0.1;
+  p.pantalla(c, { x: 540, y: 1200, zoom: p.recorrido([[f.desde, 1.12], [BURBUJA, 1], [PINCHA, 1.05], [f.hasta + 0.4, 1.1]])(t) }, () => {
+    rayos(c, t, "#ffe0a0", "#ffd78a", 1600); e.objeto(c, (c) => { e.pieza(c, (h) => { h.beginPath(); h.moveTo(-300, 2700); h.lineTo(-300, 1900); h.quadraticCurveTo(540, 1720, 1380, 1900); h.lineTo(1380, 2700); h.closePath(); }, PIEL); }); const b = 1 + 0.03 * w; e.objeto(c, (c) => { e.pieza(c, (h) => { h.beginPath(); h.arc(500, 1810, 250 * b, Math.PI, 0); h.quadraticCurveTo(500, 1870, 500 - 250 * b, 1810); h.closePath(); }, "#ffe6da"); if (g) { e.pieza(c, (h) => { h.beginPath(); h.arc(500, 1660, 190, Math.PI, 0); h.closePath(); }, "#4c8dff"); e.caja(c, 290, 1650, 420, 36, 16, "#4c8dff"); } }); c.fillStyle = "rgba(255,255,255,0.85)"; p.ovalo(c, 390, 1720, 24, 44, 0.5); c.fill(); ojos(c, 500, 1740, 1.5, t, { boca: g ? "risa" : u > 0.5 ? "o" : "feliz", cejas: g ? 0.6 : u > 0.5 ? -0.9 : 0, mira: u > 0.3 ? 0.8 : 0, miraY: u > 0.3 ? -0.3 : 0 }); const X = p.mezcla(1500, 800, u) + 260 * v; if (u > 0) e.objeto(c, (c) => { tira(c, [X + 520, 1080, X, 1500], 130, "#e8a878"); e.caja(c, X - 44, 1450, 78, 70, 30, "#ffe9dc"); }); if (g) { const k = p.rebota(p.rango(t, f.en("it's", 2) - 0.1, f.en("it's", 2) + 0.15)); c.save(); c.translate(800, 1760); c.scale(k, k); e.objeto(c, (c) => { e.caja(c, -70, -150, 140, 300, 66, "#f0b890"); e.caja(c, -46, -56, 92, 112, 10, "#ffe6da"); }); c.restore(); } if (!g) prohibido(c, 830, 1440, 150, t > PINCHA - 0.1 ? p.rebota(p.rango(t, PINCHA - 0.1, PINCHA + 0.1)) : 0); letrero(c, 540, 870, g ? "free bandage" : t > PINCHA - 0.1 ? "NO POP" : "hi!", 114, { fondo: g ? "#8fe05c" : t > PINCHA - 0.1 ? "#ff5c5c" : "#fff", color: !g && t > PINCHA - 0.1 ? "#fff" : "#1f1b3d", k: p.rebota(p.rango(t, g ? VENDA - 0.4 : t > PINCHA - 0.1 ? PINCHA - 0.1 : BURBUJA - 0.2, (g ? VENDA - 0.4 : t > PINCHA - 0.1 ? PINCHA - 0.1 : BURBUJA - 0.2) + 0.2)), ang: -0.03 }); void mano;
+  });
+}

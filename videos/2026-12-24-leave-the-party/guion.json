@@ -4,7 +4,8 @@
   "estilo": "viva",
   "subtitulos": "arriba",
   "portada": {
-    "titular": "Leave without goodbye"
+    "titular": "Leave without goodbye",
+    "segundo": 2.4
   },
   "voz": {
     "idioma": "en"

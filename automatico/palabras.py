@@ -182,6 +182,13 @@ def main():
     k = donde_empieza(guion, oidas)
     dura = len(audio) / SR
     tiempos, coinciden = alinea(guion, oidas[k:], dura)
+    if coinciden < 0.75:  # con el guion entero de pista, a veces Whisper se salta medio minuto: se vuelve a oír sin pista
+        otras = oye(audio, idioma)
+        k2 = donde_empieza(guion, otras)
+        tiempos2, coinciden2 = alinea(guion, otras[k2:], dura) if otras else (None, 0)
+        print(f"sin pista: {coinciden2:.0%} (con pista, {coinciden:.0%}). Se oye: {' '.join(o['dice'] for o in otras)[:1500]}", file=sys.stderr)
+        if coinciden2 > coinciden:
+            oidas, k, tiempos, coinciden = otras, k2, tiempos2, coinciden2
     if apiladas(tiempos):
         tiempos = repara(guion, tiempos, audio, idioma, dura)
     with open(salida, "w", encoding="utf-8") as f:

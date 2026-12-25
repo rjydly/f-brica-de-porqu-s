@@ -1,0 +1,52 @@
+{
+  "titulo": "If you miss someone, just say hey",
+  "idioma": "en",
+  "estilo": "viva",
+  "subtitulos": "arriba",
+  "portada": {
+    "titular": "hey"
+  },
+  "voz": {
+    "idioma": "en"
+  },
+  "frases": [
+    {
+      "dice": "If you miss someone, just text them hey.",
+      "resalta": "hey",
+      "gancho": true
+    },
+    {
+      "dice": "Don't make a gold record, with greetings in fifty-five languages.",
+      "resalta": "gold",
+      "gancho": true
+    },
+    {
+      "dice": "Don't add whale songs, a thunderstorm, and the sound of a kiss.",
+      "resalta": "whale"
+    },
+    {
+      "dice": "Don't tie it to a robot, and throw it out of the solar system, at thirty-eight thousand miles an hour.",
+      "resalta": "robot"
+    },
+    {
+      "dice": "NASA did that. In 1977. In forty thousand years, it will pass near another star.",
+      "resalta": "nasa"
+    },
+    {
+      "dice": "Nobody has answered yet.",
+      "resalta": "nobody"
+    },
+    {
+      "dice": "And even if it said hey back right now, the hey would take a whole day to get here.",
+      "resalta": "day"
+    },
+    {
+      "dice": "Yours takes one second. And they're probably on the couch.",
+      "resalta": "second"
+    },
+    {
+      "dice": "Send this to the person you owe a hey.",
+      "resalta": "owe"
+    }
+  ]
+}

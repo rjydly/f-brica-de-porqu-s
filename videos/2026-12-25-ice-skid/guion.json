@@ -1,0 +1,72 @@
+{
+  "titulo": "CAR SLIDING ON ICE? NEVER SLAM THE BRAKES",
+  "idioma": "en",
+  "estilo": "viva",
+  "subtitulos": "arriba",
+  "portada": {
+    "titular": "Don't slam"
+  },
+  "voz": {
+    "idioma": "en"
+  },
+  "frases": [
+    {
+      "dice": "Your car is sliding on ice. Never slam the brakes.",
+      "resalta": "slam",
+      "gancho": true
+    },
+    {
+      "dice": "I know. It's the pedal for stopping. It's literally its job.",
+      "resalta": "job",
+      "gancho": true
+    },
+    {
+      "dice": "But a wheel only grips while it's rolling. Lock it, and it's not a wheel anymore. It's a skate.",
+      "resalta": "skate"
+    },
+    {
+      "dice": "And now you're figure skating. In a two ton dress.",
+      "resalta": "skating"
+    },
+    {
+      "dice": "So. First, take your foot off the gas. Slowly. Like leaving a room with a sleeping baby.",
+      "resalta": "gas"
+    },
+    {
+      "dice": "Then look where you want to go. Not at the tree.",
+      "resalta": "tree"
+    },
+    {
+      "dice": "Because your hands follow your eyes. Look at the tree, and you'll meet the tree.",
+      "resalta": "eyes"
+    },
+    {
+      "dice": "Now steer that way. Gently. The road is that way. The tree is not.",
+      "resalta": "steer"
+    },
+    {
+      "dice": "No big moves. The ice is grumpy, and you just woke it up.",
+      "resalta": "grumpy"
+    },
+    {
+      "dice": "About to hit something, and your car has anti-lock brakes? Then press hard, and keep steering.",
+      "resalta": "press"
+    },
+    {
+      "dice": "The pedal will shake. It's not broken. It's working.",
+      "resalta": "shake"
+    },
+    {
+      "dice": "But the best trick is boring. Go slow. And leave a lot of space.",
+      "resalta": "slow"
+    },
+    {
+      "dice": "The tree isn't going anywhere. You can be late. It can't.",
+      "resalta": "late"
+    },
+    {
+      "dice": "Send this to the friend who drives in the snow like it's a video game.",
+      "resalta": "game"
+    }
+  ]
+}

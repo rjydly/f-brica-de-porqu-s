@@ -1,0 +1,172 @@
+[
+  {
+    "archivo": "01-hunde.js",
+    "empieza": 0,
+    "frases": [
+      1
+    ],
+    "que": "Teo se hunde de golpe hasta la cintura con un chof; se agarra la pierna y tira con toda el alma: aspa roja.",
+    "desde": 0,
+    "hasta": 3.9466666666666668
+  },
+  {
+    "archivo": "02-cine.js",
+    "empieza": "i@2",
+    "frases": [
+      2
+    ],
+    "que": "En el cine: en la pantalla solo queda un sombrero sobre la arena, con música triste; el público llora a chorros y se suena.",
+    "desde": 3.9466666666666668,
+    "hasta": 7.1866666666666665
+  },
+  {
+    "archivo": "03-flota.js",
+    "empieza": "you're@3",
+    "frases": [
+      3
+    ],
+    "que": "Teo sale disparado hacia arriba como un corcho y se queda botando, con un flotador de pato puesto.",
+    "desde": 7.1866666666666665,
+    "hasta": 8.846666666666668
+  },
+  {
+    "archivo": "04-balanza.js",
+    "empieza": "quicksand@4",
+    "frases": [
+      4
+    ],
+    "que": "Una balanza: a un lado, Teo; al otro, una bola igual de arena que gana de sobra: x2. Luego Teo en la arena y una regla que se para en la cintura.",
+    "desde": 8.846666666666668,
+    "hasta": 13.186666666666667
+  },
+  {
+    "archivo": "05-pie.js",
+    "empieza": "the@5",
+    "frases": [
+      5
+    ],
+    "que": "La cámara baja por la arena, siguiendo la pierna, hasta la bota con cara de susto, rodeada de granos que se giran a mirarla.",
+    "desde": 13.186666666666667,
+    "hasta": 15.066666666666666
+  },
+  {
+    "archivo": "06-aprieta.js",
+    "empieza": "when@6",
+    "frases": [
+      6
+    ],
+    "que": "La bota tira hacia arriba; los granos se dan la mano y se cierran en corro, cada vez más apretados.",
+    "desde": 15.066666666666666,
+    "hasta": 18.186666666666664
+  },
+  {
+    "archivo": "07-coche.js",
+    "empieza": "pulling@7",
+    "frases": [
+      7
+    ],
+    "que": "La bota, atada con una cadena a un coche: Teo tira de una polea y el coche sube; el conductor saluda desde dentro.",
+    "desde": 18.186666666666664,
+    "hasta": 21.026666666666664
+  },
+  {
+    "archivo": "08-hunde.js",
+    "empieza": "and@8",
+    "frases": [
+      8
+    ],
+    "que": "Teo patalea como un loco y baja a golpes; al lado, un medidor marca KNEE, THIGH, WAIST.",
+    "desde": 21.026666666666664,
+    "hasta": 23.926666666666666
+  },
+  {
+    "archivo": "09-cama.js",
+    "empieza": "so@9",
+    "frases": [
+      9
+    ],
+    "que": "Teo se queda quieto, respira hondo, y se deja caer hacia atrás despacio; aparecen una almohada y un antifaz.",
+    "desde": 23.926666666666666,
+    "hasta": 29.966666666666665
+  },
+  {
+    "archivo": "10-cangrejo.js",
+    "empieza": "now@10",
+    "frases": [
+      10
+    ],
+    "que": "Teo flota boca arriba con los brazos detrás de la cabeza; a su lado flota un cangrejo con gafas de sol en una colchoneta.",
+    "desde": 29.966666666666665,
+    "hasta": 31.946666666666665
+  },
+  {
+    "archivo": "11-menea.js",
+    "empieza": "then@11",
+    "frases": [
+      11
+    ],
+    "que": "Bajo la arena, las dos botas se menean despacito y los granos se ríen de las cosquillas.",
+    "desde": 31.946666666666665,
+    "hasta": 34.78666666666667
+  },
+  {
+    "archivo": "12-agua.js",
+    "empieza": "the@12",
+    "frases": [
+      12
+    ],
+    "que": "El agua baja entre los granos como un tobogán; se sueltan de las manos, se ponen flotador y bailan; la bota queda libre.",
+    "desde": 34.78666666666667,
+    "hasta": 37.84666666666667
+  },
+  {
+    "archivo": "13-salen.js",
+    "empieza": "one@13",
+    "frases": [
+      13
+    ],
+    "que": "¡Pop!, sale una pierna sin zapato, con los dedos al aire; ¡pop!, sale la otra. La bota se queda dentro y saluda.",
+    "desde": 37.84666666666667,
+    "hasta": 40.10666666666667
+  },
+  {
+    "archivo": "14-marea.js",
+    "empieza": "but@14",
+    "frases": [
+      14
+    ],
+    "que": "Teo, tan a gusto tumbado; por detrás se levanta una ola con cara que mira el reloj y tamborilea con los dedos.",
+    "desde": 40.10666666666667,
+    "hasta": 42.96666666666667
+  },
+  {
+    "archivo": "15-ayuda.js",
+    "empieza": "so@15",
+    "frases": [
+      15
+    ],
+    "que": "Teo, medio hundido, llama por teléfono muerto de vergüenza; tres gaviotas y el cangrejo se parten de risa.",
+    "desde": 42.96666666666667,
+    "hasta": 46.18666666666667
+  },
+  {
+    "archivo": "16-fichas.js",
+    "empieza": "stop@16",
+    "frases": [
+      16
+    ],
+    "que": "Las cuatro tarjetas.",
+    "desde": 46.18666666666667,
+    "hasta": 50.60666666666667
+  },
+  {
+    "archivo": "17-atajo.js",
+    "empieza": "send@17",
+    "frases": [
+      17
+    ],
+    "que": "Bruno, mapa en mano, señala orgulloso un cartel de SHORTCUT, da un paso... y se hunde hasta la cintura sin dejar de señalar.",
+    "desde": 50.60666666666667,
+    "hasta": 53.84
+  }
+]

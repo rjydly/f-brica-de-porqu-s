@@ -1,0 +1,72 @@
+{
+  "titulo": "BURNED YOUR HAND? NEVER USE ICE",
+  "idioma": "en",
+  "estilo": "viva",
+  "subtitulos": "arriba",
+  "portada": {
+    "titular": "Not ice"
+  },
+  "voz": {
+    "idioma": "en"
+  },
+  "frases": [
+    {
+      "dice": "You burned your hand. Never put ice on it.",
+      "resalta": "ice",
+      "gancho": true
+    },
+    {
+      "dice": "I know, it makes sense. Hot thing, cold thing. Math.",
+      "resalta": "math",
+      "gancho": true
+    },
+    {
+      "dice": "But your skin is already having a bad day. And ice can damage it even more.",
+      "resalta": "damage"
+    },
+    {
+      "dice": "Butter? Butter is for toast. On a burn, it keeps the heat in.",
+      "resalta": "butter"
+    },
+    {
+      "dice": "Toothpaste? Your hand doesn't have teeth.",
+      "resalta": "teeth"
+    },
+    {
+      "dice": "What it wants is boring. Cool water. From the tap. Right now.",
+      "resalta": "water"
+    },
+    {
+      "dice": "And not for five seconds. For twenty minutes.",
+      "resalta": "twenty"
+    },
+    {
+      "dice": "Yes, twenty. That's a whole episode of something, standing at the sink.",
+      "resalta": "episode"
+    },
+    {
+      "dice": "While you wait, take off your rings. That finger is going to swell. The ring isn't.",
+      "resalta": "rings"
+    },
+    {
+      "dice": "Then cover it with plastic wrap. Yes, the one for the sandwiches.",
+      "resalta": "wrap"
+    },
+    {
+      "dice": "You got a bubble? Don't pop it. It's not bubble wrap. It's a free bandage.",
+      "resalta": "bubble"
+    },
+    {
+      "dice": "And if the burn is bigger than your hand, or it looks white, go get help. Now.",
+      "resalta": "help"
+    },
+    {
+      "dice": "So, no ice. No butter. No toothpaste. That's breakfast, not first aid.",
+      "resalta": "breakfast"
+    },
+    {
+      "dice": "Send this to the friend who checks if the pan is hot. With a finger.",
+      "resalta": "finger"
+    }
+  ]
+}

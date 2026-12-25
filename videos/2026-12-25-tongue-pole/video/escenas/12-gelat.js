@@ -1,0 +1,13 @@
+// «Why doesn’t this happen with ice cream? Because ice cream is a slow thief. And a nice one.» Un cucurucho con antifaz roba una llamita minúscula, de puntillas, y a cambio regala una flor.
+import * as p from "#pincel";
+import { estilo as e } from "#estilo";
+import { voz } from "#voz";
+import { calor, corazones, lenguaP, letrero, ojos, rayos, sombra, tira } from "../comun.js";
+const f = voz.frase(12);
+export const empieza = "why@12", HELADO = f.en("cream"), LENTO = f.en("slow"), MAJO = f.en("nice");
+export function pinta(c, t) {
+  const g = t > f.en("because") - 0.1, m = t > MAJO - 0.25, w = Math.sin(t * 5), u = p.rango(t, f.en("because"), MAJO), k = p.rebota(p.rango(t, f.desde, HELADO));
+  p.pantalla(c, { x: 540, y: 1200, zoom: p.recorrido([[f.desde, 1.08], [HELADO, 1], [LENTO, 1.04], [f.hasta + 0.4, 1.12]])(t) }, () => {
+    rayos(c, t, "#ffd6e6", "#ffcbdf", 1550); c.fillStyle = "#f09ab8"; c.fillRect(-900, 1960, 2900, 900); sombra(c, 290, 2006, 190); lenguaP(c, 290, 2000, 1.2, t, { boca: m ? "risa" : "feliz", cejas: 0, mira: 0.8, brazos: m ? [[-190, -90], [200, -260]] : null }); sombra(c, 780, 2006, 130); c.save(); c.translate(780, 1990 - 10 * Math.abs(w)); c.rotate(0.04 * w); c.scale(k, k); e.objeto(c, (c) => { e.pieza(c, (h) => { h.beginPath(); h.moveTo(-130, -380); h.lineTo(130, -380); h.lineTo(0, 0); h.closePath(); }, "#e8a85c"); for (const [a, b, r, col] of [[-80, -440, 110, "#ff9ac2"], [80, -440, 110, "#fff4d6"], [0, -560, 120, "#a8653c"]]) e.bola(c, a, b, r, col); e.bola(c, 0, -690, 34, "#e8334f"); }); c.strokeStyle = "#c98440"; c.lineWidth = 8; for (let i = 0; i < 3; i++) { c.beginPath(); c.moveTo(-90 + i * 60, -370); c.lineTo(-20 + i * 26, -120); c.stroke(); } if (g) { c.fillStyle = "#1f1b3d"; c.beginPath(); c.roundRect(-104, -516, 208, 92, 40); c.fill(); } ojos(c, 0, -466, 1.2, t, { boca: m ? "risa" : "feliz", cejas: g && !m ? 0.6 : 0, mira: -0.7 }); c.restore(); if (g && !m) calor(c, p.mezcla(330, 660, u), 1700 - 30 * Math.sin(t * 8), 0.8, t, { boca: "feliz", mira: 0.6 }); if (m) { const q = p.rebota(p.rango(t, MAJO - 0.25, MAJO)); c.save(); c.translate(545, 1650); c.scale(q, q); e.objeto(c, (c) => { tira(c, [0, 0, 10, 150], 16, "#4fae5c"); for (let i = 0; i < 6; i++) e.bola(c, Math.cos(i * 1.047 + 0.1 * w) * 48, Math.sin(i * 1.047 + 0.1 * w) * 48, 32, "#ff5c8a"); e.bola(c, 0, 0, 30, "#ffd23f"); }); c.restore(); corazones(c, 540, 1500, t, { n: 6, ancho: 600, alto: 260, tam: 54 }); } if (g) letrero(c, 540, 870, m ? "nice thief" : "slow thief", 122, { fondo: m ? "#ff9ac6" : "#2b2a45", color: m ? "#1f1b3d" : "#fff", k: p.rebota(p.rango(t, m ? MAJO - 0.25 : LENTO - 0.2, (m ? MAJO - 0.25 : LENTO - 0.2) + 0.2)), ang: -0.03 }); else letrero(c, 540, 870, "mmm", 134, { k, ang: 0.03 });
+  });
+}
