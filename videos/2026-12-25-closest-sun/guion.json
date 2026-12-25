@@ -1,0 +1,72 @@
+{
+  "titulo": "On January 2 you're closest to the Sun. And freezing.",
+  "idioma": "en",
+  "estilo": "viva",
+  "subtitulos": "arriba",
+  "portada": {
+    "titular": "Closest to the Sun. Freezing."
+  },
+  "voz": {
+    "idioma": "en"
+  },
+  "frases": [
+    {
+      "dice": "On January second, you'll be closer to the Sun than any other day of the year. Bring a coat.",
+      "resalta": "closer",
+      "gancho": true
+    },
+    {
+      "dice": "Three million miles closer than in July. That's six round trips to the Moon.",
+      "resalta": "three",
+      "gancho": true
+    },
+    {
+      "dice": "So somebody has some explaining to do.",
+      "resalta": "explaining"
+    },
+    {
+      "dice": "You think it's hot in summer because we get close. Everybody does. It makes sense. And it's wrong.",
+      "resalta": "wrong"
+    },
+    {
+      "dice": "The truth is, the Earth is crooked. It leans. Like you, on New Year's Eve.",
+      "resalta": "crooked"
+    },
+    {
+      "dice": "In January, your half leans away. So the light comes in sideways. Thin. Like one pizza for twenty people.",
+      "resalta": "sideways"
+    },
+    {
+      "dice": "And the Sun leaves at five. Without saying goodbye.",
+      "resalta": "five"
+    },
+    {
+      "dice": "Meanwhile, in Australia, they lean in. Santa is wearing shorts.",
+      "resalta": "shorts"
+    },
+    {
+      "dice": "Now the strange part. The whole planet is warmer in July. When the Sun is farther away.",
+      "resalta": "july"
+    },
+    {
+      "dice": "Because the north is full of land. And land heats up fast. Like a car seat.",
+      "resalta": "land"
+    },
+    {
+      "dice": "So it was never about the distance. It's about how you face each other.",
+      "resalta": "distance"
+    },
+    {
+      "dice": "That's the Sun. But call your mother anyway.",
+      "resalta": "mother"
+    },
+    {
+      "dice": "It happens Saturday night. You won't feel a thing. You'll be on the couch.",
+      "resalta": "saturday"
+    },
+    {
+      "dice": "Send this to the friend who's cold in August.",
+      "resalta": "august"
+    }
+  ]
+}
