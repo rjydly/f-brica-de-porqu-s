@@ -1,0 +1,72 @@
+{
+  "titulo": "BRAKES GONE? NEVER TURN OFF THE ENGINE",
+  "idioma": "en",
+  "estilo": "viva",
+  "subtitulos": "arriba",
+  "portada": {
+    "titular": "No brakes?"
+  },
+  "voz": {
+    "idioma": "en"
+  },
+  "frases": [
+    {
+      "dice": "Your brakes just died. Never turn off the engine.",
+      "resalta": "engine",
+      "gancho": true
+    },
+    {
+      "dice": "It feels smart. No engine, no speed. Except the car is already rolling, and nobody told the car.",
+      "resalta": "rolling",
+      "gancho": true
+    },
+    {
+      "dice": "Turn it off, and the steering gets heavy. Like trying to turn a fridge.",
+      "resalta": "fridge"
+    },
+    {
+      "dice": "So now you can't stop, and you can't turn. Congratulations. You're a bowling ball.",
+      "resalta": "bowling"
+    },
+    {
+      "dice": "So leave it on. And take your foot off the gas.",
+      "resalta": "gas"
+    },
+    {
+      "dice": "Pump the brake. Fast and hard. Three or four times. Sometimes the pressure comes back.",
+      "resalta": "pump"
+    },
+    {
+      "dice": "Antilock brakes? Then don't pump. Press hard, and keep pressing. Like an elevator button, but this one does something.",
+      "resalta": "press"
+    },
+    {
+      "dice": "Nothing? Shift down. One gear at a time. The engine will scream. Let it. It's doing somebody else's job.",
+      "resalta": "scream"
+    },
+    {
+      "dice": "Then the parking brake. Slowly. Slowly! Yank it, and the car starts dancing.",
+      "resalta": "slowly"
+    },
+    {
+      "dice": "And don't shift into park. Park is for parked cars. It's in the name.",
+      "resalta": "park"
+    },
+    {
+      "dice": "Hazards on. Honk. Aim for somewhere empty. And on a mountain, look for the truck ramp. It's a giant sandbox, for exactly this.",
+      "resalta": "sandbox"
+    },
+    {
+      "dice": "Stopped? Now you can turn off the engine. Now you can also scream.",
+      "resalta": "scream"
+    },
+    {
+      "dice": "And if the brakes start working again, don't trust them. That's an ex texting you at two in the morning.",
+      "resalta": "trust"
+    },
+    {
+      "dice": "Send this to the friend who says, that noise is normal.",
+      "resalta": "noise"
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "titulo": "Why do couples start to look alike?",
+  "idioma": "en",
+  "estilo": "viva",
+  "subtitulos": "arriba",
+  "portada": {
+    "titular": "Same face?"
+  },
+  "voz": {
+    "idioma": "en"
+  },
+  "frases": [
+    {
+      "dice": "Why do couples start to look alike? You know one. Same jacket. Same face. Same everything.",
+      "resalta": "alike",
+      "gancho": true
+    },
+    {
+      "dice": "For years, science had a beautiful answer. You laugh at the same jokes, so you get the same wrinkles.",
+      "resalta": "wrinkles",
+      "gancho": true
+    },
+    {
+      "dice": "Twenty-five years together, and your faces meet in the middle.",
+      "resalta": "middle"
+    },
+    {
+      "dice": "It was in all the books. And it came from twelve couples.",
+      "resalta": "twelve"
+    },
+    {
+      "dice": "So in twenty twenty, two researchers checked five hundred and seventeen. Wedding photos. Then, photos decades later.",
+      "resalta": "seventeen"
+    },
+    {
+      "dice": "And the faces didn't get closer. Not even a little.",
+      "resalta": "closer"
+    },
+    {
+      "dice": "They were already alike on day one.",
+      "resalta": "already"
+    },
+    {
+      "dice": "So nobody turned into anybody. You walked into a party, saw a face a bit like yours, and thought, wow. Finally. Somebody gorgeous.",
+      "resalta": "gorgeous"
+    },
+    {
+      "dice": "Because people tend to like what's familiar. And nothing is more familiar than the face in your mirror.",
+      "resalta": "mirror"
+    },
+    {
+      "dice": "The jacket, though? That one's on you. You copied the jacket.",
+      "resalta": "jacket"
+    },
+    {
+      "dice": "And it gets worse. In one study, strangers could match purebred dogs to their owners. Just from photos.",
+      "resalta": "dogs"
+    },
+    {
+      "dice": "So open the last photo of you two. Go on. I'll wait.",
+      "resalta": "photo"
+    },
+    {
+      "dice": "You see it now, don't you?",
+      "resalta": "see"
+    },
+    {
+      "dice": "Send this to the couple that gets asked if they're brother and sister.",
+      "resalta": "sister"
+    }
+  ]
+}
