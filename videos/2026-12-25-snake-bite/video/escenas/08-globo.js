@@ -1,0 +1,14 @@
+// «Take off your rings. Your watch. Anything tight. Because that leg is about to become a balloon.» El anillo y el reloj saltan en paracaídas; la pierna se hincha como un globo y levanta a Teo del suelo.
+import * as p from "#pincel";
+import { estilo as e } from "#estilo";
+import { voz } from "#voz";
+import { TEO, campo, estallido, gente, ojos, pierna, rayos, sombra, tira } from "../comun.js";
+const f = voz.frase(8);
+export const empieza = "take@8", ANILLOS = f.en("rings"), RELOJ = f.en("watch"), PIERNA = f.en("leg"), GLOBO = f.en("balloon");
+export function pinta(c, t) {
+  const n = t > PIERNA - 0.4, w = Math.sin(t * 6), a = p.rango(t, ANILLOS - 0.1, ANILLOS + 0.8), b = p.rango(t, RELOJ - 0.1, RELOJ + 0.8), g = p.rango(t, PIERNA, GLOBO + 0.1);
+  p.pantalla(c, { x: 540, y: 1150, zoom: n ? p.recorrido([[PIERNA - 0.4, 1.12], [GLOBO, 1], [f.hasta + 0.4, 1.06]])(t) : p.recorrido([[f.desde, 1.1], [RELOJ, 1]])(t) }, () => {
+    if (!n) { rayos(c, t, "#ffb52e", "#ffc65c", 1400); e.objeto(c, (c) => { e.caja(c, 380, 1560, 320, 900, 60, "#2fb8a6"); e.caja(c, 400, 1300, 280, 380, 90, "#b97a50"); for (let i = 0; i < 4; i++) { c.save(); c.translate(424 + i * 78, 1330); c.rotate((i - 1.5) * 0.12 + 0.03 * Math.sin(t * 6 + i)); e.caja(c, -36, -250 + Math.abs(i - 1.4) * 34, 72, 300, 34, "#b97a50"); c.restore(); } c.save(); c.translate(690, 1480); c.rotate(0.9); e.caja(c, -38, -200, 76, 240, 36, "#b97a50"); c.restore(); }); for (const [q, X, Y, k] of [[a, 502, 1190, 0], [b, 540, 1590, 1]]) { const y = Y - 330 * Math.sin(Math.PI * Math.min(1, q * 0.62)) + 900 * Math.max(0, q - 0.55) ** 2 * 4, x = X + (k ? 330 : -330) * q; e.objeto(c, (c) => { c.save(); c.translate(x, y); c.rotate(q * (k ? 5 : -7)); if (k) { e.caja(c, -190, -42, 380, 84, 30, "#5a3a22"); e.bola(c, 0, 0, 88, "#fff"); ojos(c, 0, -10, 0.7, t, { boca: q > 0 ? "o" : "feliz" }); } else { c.strokeStyle = "#1f1b3d"; c.lineWidth = 44; c.beginPath(); c.ellipse(0, 0, 58, 34, 0, 0, 7); c.stroke(); c.strokeStyle = "#ffd23c"; c.lineWidth = 24; c.stroke(); e.pieza(c, (h) => p.poligono(h, [[-34, -50], [34, -50], [0, -8]]), "#8fe6ff"); e.pieza(c, (h) => p.poligono(h, [[-34, -50], [-18, -78], [18, -78], [34, -50]]), "#c4f2ff"); } c.restore(); }); } return; }
+    campo(c, t); const s = p.suaviza(g); pierna(c, 540, 1850 - 70 * s, 1.55, t, { infla: s, ang: 0.05 * w * s }); if (s > 0.6) { c.save(); c.translate(540, 1850 - 70 * s - 330); ojos(c, 0, 0, 1.9, t, { boca: "o", cejas: -0.8 }); c.restore(); for (const q of [-1, 1]) for (let i = 0; i < 3; i++) { c.strokeStyle = "#fff"; c.lineWidth = 16; c.lineCap = "round"; const X = 540 + q * (420 + 14 * w), Y = 1380 + i * 110; c.beginPath(); c.moveTo(X, Y); c.lineTo(X + q * 70, Y + (i - 1) * 30); c.stroke(); } } estallido(c, 540, 1560, 640, p.rango(t, GLOBO - 0.05, GLOBO + 0.18), "#fff");
+  });
+}

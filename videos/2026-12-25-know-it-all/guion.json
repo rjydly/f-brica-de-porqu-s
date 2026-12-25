@@ -1,0 +1,72 @@
+{
+  "titulo": "How to beat the guy who knows everything",
+  "idioma": "en",
+  "estilo": "viva",
+  "subtitulos": "arriba",
+  "portada": {
+    "titular": "Beat the guy who knows everything"
+  },
+  "voz": {
+    "idioma": "en"
+  },
+  "frases": [
+    {
+      "dice": "Here's how to beat the guy who knows everything. With one question.",
+      "resalta": "everything",
+      "gancho": true
+    },
+    {
+      "dice": "Don't argue. He's been training for this since he was four.",
+      "resalta": "argue",
+      "gancho": true
+    },
+    {
+      "dice": "And don't tell him he's wrong. That's his favorite food.",
+      "resalta": "wrong"
+    },
+    {
+      "dice": "Just smile. And ask: oh, interesting. How does that work?",
+      "resalta": "how"
+    },
+    {
+      "dice": "Not why. How. Step by step. And then, you go quiet.",
+      "resalta": "quiet"
+    },
+    {
+      "dice": "Now watch his face. First, confidence. Then, smoke. Then: well, it's complicated.",
+      "resalta": "smoke"
+    },
+    {
+      "dice": "At Yale, they tried this on people. Do you know how a zipper works? Of course. Great. Explain it.",
+      "resalta": "zipper"
+    },
+    {
+      "dice": "And after trying, they admitted they knew a lot less than they thought.",
+      "resalta": "less"
+    },
+    {
+      "dice": "Zippers. Toilets. Locks. We use them every day. And we have no idea.",
+      "resalta": "idea"
+    },
+    {
+      "dice": "Because your brain mixes up two things. I've seen it. And I understand it.",
+      "resalta": "understand"
+    },
+    {
+      "dice": "And it spreads. In another study, people failed at explaining a zipper, and then felt less sure about how snow works.",
+      "resalta": "snow"
+    },
+    {
+      "dice": "One zipper. And the whole genius comes down.",
+      "resalta": "down"
+    },
+    {
+      "dice": "Careful. It works on you too. Go on. How does a toilet work?",
+      "resalta": "you"
+    },
+    {
+      "dice": "Exactly. Send this to your expert. Don't tell them why.",
+      "resalta": "expert"
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "titulo": "CHOKING? NEVER GO TO THE BATHROOM",
+  "idioma": "en",
+  "estilo": "viva",
+  "subtitulos": "arriba",
+  "portada": {
+    "titular": "Never go to the bathroom"
+  },
+  "voz": {
+    "idioma": "en"
+  },
+  "frases": [
+    {
+      "dice": "You're choking on a piece of steak. Never go to the bathroom.",
+      "resalta": "never",
+      "gancho": true
+    },
+    {
+      "dice": "But people do it. Because choking is bad. But everyone looking at you is worse.",
+      "resalta": "looking",
+      "gancho": true
+    },
+    {
+      "dice": "And in the bathroom you have a sink, a mirror, and nobody to save you.",
+      "resalta": "nobody"
+    },
+    {
+      "dice": "So stay at the table. And put both hands on your neck. Everybody knows that sign.",
+      "resalta": "neck"
+    },
+    {
+      "dice": "Can you cough? Then cough. Loud. Ugly. Like an old car.",
+      "resalta": "cough"
+    },
+    {
+      "dice": "No sound at all? Now it's serious. Five hits on the back. Five squeezes, right above the belly button.",
+      "resalta": "five"
+    },
+    {
+      "dice": "But what if you're home alone? Just you, a sandwich, and a cat.",
+      "resalta": "alone"
+    },
+    {
+      "dice": "Call nine one one. Put it on speaker.",
+      "resalta": "speaker"
+    },
+    {
+      "dice": "Then find a chair. Lean over the back of it, and push your belly into it. Hard.",
+      "resalta": "chair"
+    },
+    {
+      "dice": "It looks ridiculous. But in a study, the chair pushed harder than your own hands.",
+      "resalta": "ridiculous"
+    },
+    {
+      "dice": "Stay. Cough. Hands on neck. Chair.",
+      "resalta": "cough"
+    },
+    {
+      "dice": "And the steak? It flies. All the way into grandpa's soup.",
+      "resalta": "flies"
+    },
+    {
+      "dice": "He doesn't notice. He says it finally has some taste.",
+      "resalta": "taste"
+    },
+    {
+      "dice": "Send this to the friend who eats like someone's about to steal it.",
+      "resalta": "steal"
+    }
+  ]
+}
