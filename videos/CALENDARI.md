@@ -3,15 +3,13 @@
 Ho escriu la fàbrica sola (`automatico/calendario.mjs`). És només un pla: **res d'això no està programat ni publicat.** Si passa un
 dia sense publicar, tot es corre un dia. ⚠️ vol dir que hi ha alguna dada per comprovar.
 
-Vídeos a punt: 9 de YouTube i 8 d'Instagram.
+Vídeos a punt: 5 de YouTube i 5 d'Instagram.
 
 | Dia | YouTube 1 | YouTube 2 | Instagram 1 | Instagram 2 |
 |---|---|---|---|---|
-| dissabte, 26 de desembre | [POWER LINE ON CAR? NEVER STEP OUT](2026-12-22-power-line-car/) | [DRIVING IN A TORNADO? NEVER HIDE UNDER A BRIDGE](2026-12-22-tornado-overpass/) | [2 movies and a 1969 book. Or Dune: Part Three in one minute.](2026-12-22-dune-part-three/) | [Why the ugly guy gets more dates than you](2026-12-22-ugly-guy-dates/) |
-| diumenge, 27 de desembre | [BEAR ON THE TRAIL? NEVER RUN](2026-12-24-bear-trail/) | [CAR SINKING? NEVER GRAB YOUR PHONE](2026-12-24-car-sinking/) | [Your friend is not five minutes away](2026-12-24-five-minutes-away/) | [How to leave a party without saying goodbye](2026-12-24-leave-the-party/) |
-| dilluns, 28 de desembre | [ELEVATOR STUCK? NEVER FORCE THE DOORS](2026-12-24-elevator-stuck/) | [STUCK IN QUICKSAND? NEVER PULL YOUR LEG](2026-12-24-quicksand/) | [On January 2 you're closest to the Sun. And freezing.](2026-12-25-closest-sun/) | [Why does the other line always move faster?](2026-12-24-other-line-faster/) |
-| dimarts, 29 de desembre | [CAUGHT IN A RIP CURRENT? NEVER SWIM TO SHORE](2026-12-24-rip-current/) | [SMELL GAS? NEVER TOUCH THE LIGHT SWITCH](2026-12-24-smell-gas/) | [The rock paper scissors trick that won $20 million](2026-12-24-rock-paper-millions/) | — |
-| dimecres, 30 de desembre | [SMOKE ALARM AT NIGHT? NEVER JUST OPEN THE DOOR](2026-12-24-smoke-alarm/) | — | — | — |
+| diumenge, 27 de desembre | [POWER LINE ON CAR? NEVER STEP OUT](2026-12-22-power-line-car/) | [DRIVING IN A TORNADO? NEVER HIDE UNDER A BRIDGE](2026-12-22-tornado-overpass/) | [2 movies and a 1969 book. Or Dune: Part Three in one minute.](2026-12-22-dune-part-three/) | [Why the ugly guy gets more dates than you](2026-12-22-ugly-guy-dates/) |
+| dilluns, 28 de desembre | [CAUGHT IN A RIP CURRENT? NEVER SWIM TO SHORE](2026-12-24-rip-current/) | [SMELL GAS? NEVER TOUCH THE LIGHT SWITCH](2026-12-24-smell-gas/) | [On January 2 you're closest to the Sun. And freezing.](2026-12-25-closest-sun/) | [Your friend is not five minutes away](2026-12-24-five-minutes-away/) |
+| dimarts, 29 de desembre | [SMOKE ALARM AT NIGHT? NEVER JUST OPEN THE DOOR](2026-12-24-smoke-alarm/) | — | — | — |
 | dijous, 31 de desembre | — | — | [You will quit on January 12](2026-12-25-quitters-day/) | — |
 
 ## S'estan fent
