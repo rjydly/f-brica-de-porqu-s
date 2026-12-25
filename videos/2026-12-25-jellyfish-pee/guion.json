@@ -1,0 +1,80 @@
+{
+  "titulo": "JELLYFISH STING? NEVER PEE ON IT",
+  "idioma": "en",
+  "estilo": "viva",
+  "subtitulos": "arriba",
+  "portada": {
+    "titular": "Never pee on it"
+  },
+  "voz": {
+    "idioma": "en"
+  },
+  "frases": [
+    {
+      "dice": "A jellyfish just stung you. Never let your friend pee on it.",
+      "resalta": "never",
+      "gancho": true
+    },
+    {
+      "dice": "And there's always that one friend. He's been waiting for this his whole life.",
+      "resalta": "waiting",
+      "gancho": true
+    },
+    {
+      "dice": "Here's the problem. That tentacle on your leg is still loaded.",
+      "resalta": "loaded"
+    },
+    {
+      "dice": "Thousands of tiny harpoons. And some of them haven't fired yet.",
+      "resalta": "harpoons"
+    },
+    {
+      "dice": "When they do, it takes less than one millionth of a second.",
+      "resalta": "millionth"
+    },
+    {
+      "dice": "Fresh water can set them off. And pee is mostly water.",
+      "resalta": "water"
+    },
+    {
+      "dice": "So your hero just pulled the trigger.",
+      "resalta": "trigger"
+    },
+    {
+      "dice": "Don't rub it either. Not with a towel. Not with sand.",
+      "resalta": "rub"
+    },
+    {
+      "dice": "Do this. Rinse it with sea water. Yes, the same sea that did this to you.",
+      "resalta": "sea"
+    },
+    {
+      "dice": "Pick off the tentacles with tweezers. Not with your fingers.",
+      "resalta": "tweezers"
+    },
+    {
+      "dice": "Then hot water. Hot like a shower, not like soup. Twenty to forty minutes.",
+      "resalta": "hot"
+    },
+    {
+      "dice": "And that one on the sand? The dead one? It can still sting you.",
+      "resalta": "dead"
+    },
+    {
+      "dice": "No brain. No bones. Not even alive. And still winning.",
+      "resalta": "winning"
+    },
+    {
+      "dice": "Trouble breathing? Chest pain? Forget all this. Get emergency help.",
+      "resalta": "emergency"
+    },
+    {
+      "dice": "Sea water. Tweezers. Hot water. No pee.",
+      "resalta": "tweezers"
+    },
+    {
+      "dice": "Send this to the friend who'd offer a little too fast.",
+      "resalta": "fast"
+    }
+  ]
+}

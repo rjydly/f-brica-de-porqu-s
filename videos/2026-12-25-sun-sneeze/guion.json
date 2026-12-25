@@ -1,0 +1,76 @@
+{
+  "titulo": "The sun sneezes and you have eighteen hours",
+  "idioma": "en",
+  "estilo": "viva",
+  "subtitulos": "arriba",
+  "portada": {
+    "titular": "The sun just sneezed"
+  },
+  "voz": {
+    "idioma": "en"
+  },
+  "frases": [
+    {
+      "dice": "The sun just sneezed at us. And you have about eighteen hours.",
+      "resalta": "sneezed",
+      "gancho": true
+    },
+    {
+      "dice": "Not to save the world. To do one tiny thing almost everybody forgets.",
+      "resalta": "tiny",
+      "gancho": true
+    },
+    {
+      "dice": "Minute one. Nothing happens. The sun looks fine. The sun is lying.",
+      "resalta": "lying"
+    },
+    {
+      "dice": "Hour eighteen. It lands. And the sky turns green and pink. Over your supermarket.",
+      "resalta": "sky"
+    },
+    {
+      "dice": "It's beautiful. Everybody films it. And then, the lights go out.",
+      "resalta": "lights"
+    },
+    {
+      "dice": "Could that happen? It did. Nineteen eighty nine. Quebec went dark in ninety seconds.",
+      "resalta": "ninety"
+    },
+    {
+      "dice": "And back in eighteen fifty nine, telegraphs kept working with no battery. Just sky.",
+      "resalta": "telegraphs"
+    },
+    {
+      "dice": "Gold miners woke up in the middle of the night and made breakfast. They thought it was morning.",
+      "resalta": "breakfast"
+    },
+    {
+      "dice": "Back to you. Hour nineteen. No wifi. No maps. Your smart fridge is just a fridge.",
+      "resalta": "fridge"
+    },
+    {
+      "dice": "You're fine, by the way. The air above you takes the hit.",
+      "resalta": "fine"
+    },
+    {
+      "dice": "But your phone is at two percent. You want to call someone. And you don't know a single number.",
+      "resalta": "number"
+    },
+    {
+      "dice": "That's the thing. Three phone numbers. On paper. With a pen. Today.",
+      "resalta": "paper"
+    },
+    {
+      "dice": "Day two. The lines are back. You dial. And grandpa picks up.",
+      "resalta": "grandpa"
+    },
+    {
+      "dice": "He slept through the whole thing. He asks if you've eaten.",
+      "resalta": "slept"
+    },
+    {
+      "dice": "Send this to the only person whose number you know by heart. If there is one.",
+      "resalta": "heart"
+    }
+  ]
+}

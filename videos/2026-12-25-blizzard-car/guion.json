@@ -1,0 +1,81 @@
+{
+  "titulo": "CAR STUCK IN A BLIZZARD? NEVER WALK FOR HELP",
+  "idioma": "en",
+  "estilo": "viva",
+  "subtitulos": "arriba",
+  "portada": {
+    "titular": "Never get out and walk"
+  },
+  "voz": {
+    "idioma": "en"
+  },
+  "frases": [
+    {
+      "dice": "Your car is stuck in a blizzard. Never get out and walk.",
+      "resalta": "never",
+      "gancho": true
+    },
+    {
+      "dice": "It feels like the town is right there. Five minutes. Maybe ten.",
+      "resalta": "five",
+      "gancho": true
+    },
+    {
+      "dice": "But out here, snow erases everything. The road. The sky. Your own footprints.",
+      "resalta": "erases",
+      "gancho": true
+    },
+    {
+      "dice": "You turn around, and your car is gone. It was right behind you.",
+      "resalta": "gone"
+    },
+    {
+      "dice": "So stay in the car. It's a tiny metal house. And it's a lot bigger than you.",
+      "resalta": "stay"
+    },
+    {
+      "dice": "Now, heat. Run the engine ten minutes every hour. Not all night. Ten minutes.",
+      "resalta": "ten"
+    },
+    {
+      "dice": "But first, the thing almost everyone forgets. The exhaust pipe.",
+      "resalta": "exhaust"
+    },
+    {
+      "dice": "If snow blocks it, the gas comes back inside. You can't see it. You can't smell it.",
+      "resalta": "gas"
+    },
+    {
+      "dice": "So dig it out. Then open a window, just a little.",
+      "resalta": "dig"
+    },
+    {
+      "dice": "Yes, a window. In a blizzard. Trust me.",
+      "resalta": "window"
+    },
+    {
+      "dice": "Now, be easy to spot. Tie something red to the antenna. Yes, the underwear counts.",
+      "resalta": "red"
+    },
+    {
+      "dice": "At night, turn on the inside light while the engine runs.",
+      "resalta": "light"
+    },
+    {
+      "dice": "And keep moving. Clap. Wiggle your toes. Dance. Nobody's watching.",
+      "resalta": "moving"
+    },
+    {
+      "dice": "Stay. Dig. Ten minutes. Something red.",
+      "resalta": "stay"
+    },
+    {
+      "dice": "Then, two lights. A snowplow. And one very confused driver.",
+      "resalta": "snowplow"
+    },
+    {
+      "dice": "Send this to the friend who drives in winter wearing shorts.",
+      "resalta": "shorts"
+    }
+  ]
+}

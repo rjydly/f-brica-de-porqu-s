@@ -1,0 +1,34 @@
+// Los efectos de sonido: cada uno en lo que se mueve, en su fotograma (guia/sonido.md).
+import { voz } from "#voz";
+import { ACHIS, HORAS } from "./video/escenas/01-achis.js";
+import { MUNDO, COSITA } from "./video/escenas/02-boli.js";
+import { NADA as NADA3, MIENTE } from "./video/escenas/03-silba.js";
+import { CAE, CIELO, SUPER } from "./video/escenas/04-aurora.js";
+import { GRABAN, LUCES, FUERA } from "./video/escenas/05-apagon.js";
+import { SI as SI6, AÑO as AÑO6, QUEBEC } from "./video/escenas/06-quebec.js";
+import { AÑO, SIGUE, PILA, CIELO as CIELO7 } from "./video/escenas/07-telegrafo.js";
+import { NOCHE, DESAYUNO, MAÑANA } from "./video/escenas/08-mineros.js";
+import { HORA, WIFI, MAPAS, SOLO } from "./video/escenas/09-nevera.js";
+import { AIRE, GOLPE } from "./video/escenas/10-portero.js";
+import { DOS, LLAMAR, NADA } from "./video/escenas/11-numero.js";
+import { TRES, HOY } from "./video/escenas/12-papel.js";
+import { VUELVE, MARCA, COGE } from "./video/escenas/13-contesta.js";
+import { PIDE, COMIDO } from "./video/escenas/14-comido.js";
+import { UNICA, CORAZON, SI } from "./video/escenas/15-memoria.js";
+const lista = [], suena = (sonido, t, op = {}) => lista.push({ sonido, t, ...op }), f = (n) => voz.frase(n);
+suena("sube", 0.02, { nivel: -7, que: "coge aire" }); suena("boom", ACHIS - 0.05, { nivel: -2, tono: 1.3, que: "¡achís!" }); suena("aplasta", ACHIS + 0.05, { nivel: -5, tono: 0.8, que: "el moco" }); suena("pop", HORAS - 0.45, { nivel: -8, que: "el paraguas" }); suena("aviso", HORAS, { nivel: -8, que: "18 h" });
+suena("bien", f(2).desde + 0.05, { nivel: -8, que: "el héroe" }); suena("pop", MUNDO - 0.08, { nivel: -9 }); suena("zas-largo", COSITA - 0.35, { nivel: -6, que: "adiós capa" }); suena("clic", COSITA, { nivel: -5, que: "el boli" });
+for (let i = 0; i < 4; i++) suena("pitido", f(3).desde + 0.15 + i * 0.3, { nivel: -14, tono: 1.5 + 0.2 * (i % 2), que: i ? undefined : "silba" }); suena("pop", NADA3 - 0.08, { nivel: -10 }); suena("papel", MIENTE - 0.35, { nivel: -6, que: "los pañuelos" }); suena("error", MIENTE, { nivel: -6, que: "mentiroso" });
+suena("baja", f(4).desde, { nivel: -7, que: "cae" }); suena("boom", CAE, { nivel: -3, que: "aterriza" }); suena("campana", CIELO, { nivel: -8, tono: 1.4, que: "la aurora" }); suena("campana", CIELO + 0.4, { nivel: -11, tono: 1.8 }); suena("pop", SUPER - 0.2, { nivel: -9, que: "el súper" });
+for (let i = 0; i < 3; i++) suena("clic", GRABAN + i * 0.16, { nivel: -8, tono: 1.2 + 0.1 * i, que: i ? undefined : "graban" }); for (let i = 0; i < 6; i++) suena("golpe", LUCES + i * ((FUERA + 0.05 - LUCES) / 5), { nivel: -6 + i * 0.5, tono: 1.2 - i * 0.09, que: i ? undefined : "se apaga" });
+suena("pop", f(6).desde, { nivel: -9 }); suena("golpe-grave", SI6, { nivel: -5, que: "sí" }); suena("pop", AÑO6 - 0.03, { nivel: -8, que: "1989" }); { const a = QUEBEC, b = f(6).hasta - 0.05; for (let i = 0; i < 16; i += 2) suena("chispazo", a + ((i + 1) * (b - a)) / 16, { nivel: -11, tono: 1.3 - i * 0.03, que: i ? undefined : "las bombillas" }); suena("baja", b - 0.1, { nivel: -7, tono: 0.7 }); }
+suena("pop", AÑO - 0.08, { nivel: -9, que: "1859" }); for (let t = SIGUE - 0.1, i = 0; t < f(7).hasta; t += 0.185, i++) suena("tecla", t, { nivel: -9, tono: i % 3 ? 1.2 : 1, que: i ? undefined : "el telégrafo" }); suena("clic", PILA, { nivel: -6, tono: 0.8, que: "sin pila" }); suena("chispazo", CIELO7, { nivel: -7 });
+suena("sube", NOCHE - 0.2, { nivel: -11, que: "se levantan" }); suena("roce", DESAYUNO, { nivel: -8, que: "la sartén" }); suena("muelle", DESAYUNO + 0.4, { nivel: -11, tono: 1.2 }); suena("pop", MAÑANA - 0.38, { nivel: -7, tono: 0.8, que: "el gallo" });
+suena("pop", HORA, { nivel: -9 }); suena("baja", WIFI + 0.1, { nivel: -7, que: "sin wifi" }); suena("cristal", WIFI + 0.85, { nivel: -11 }); suena("baja", MAPAS + 0.1, { nivel: -8, tono: 0.9, que: "sin mapas" }); suena("baja", SOLO, { nivel: -8, tono: 0.7, que: "el birrete" }); suena("golpe", SOLO + 0.4, { nivel: -9 });
+suena("impulso", AIRE - 0.25, { nivel: -8, que: "viene" }); suena("golpe-grave", GOLPE, { nivel: -2, que: "¡parada!" }); suena("muelle", GOLPE + 0.05, { nivel: -5, tono: 0.8 }); suena("zas-largo", GOLPE + 0.15, { nivel: -8 });
+suena("aviso", DOS, { nivel: -8, que: "2%" }); for (let i = 0; i < 4; i++) suena("tecla", LLAMAR + i * 0.17, { nivel: -11, tono: 1 + 0.05 * i, que: i ? undefined : "el teclado" }); suena("pop", NADA - 0.33, { nivel: -8, que: "el grillo" }); for (let i = 0; i < 3; i++) suena("pitido", NADA + i * 0.22, { nivel: -15, tono: 2.2 });
+suena("campana", f(12).desde + 0.1, { nivel: -7, que: "el tesoro" }); for (let t = TRES, i = 0; t < HOY - 0.25; t += 0.16, i++) suena("roce", t, { nivel: -12, tono: 1.4 + 0.15 * (i % 2), que: i ? undefined : "escribe" }); suena("golpe", HOY, { nivel: -1, que: "hoy" });
+suena("pop", VUELVE - 0.05, { nivel: -8, que: "vuelve" }); suena("clic", MARCA - 0.05, { nivel: -7 }); suena("campana", MARCA + 0.08, { nivel: -7, tono: 1.6, que: "ring" }); suena("campana", MARCA + 0.32, { nivel: -7, tono: 1.6 }); suena("clic", COGE - 0.08, { nivel: -4, que: "descuelga" });
+suena("aplasta", f(14).desde + 0.15, { nivel: -11, tono: 0.5, que: "ronca" }); suena("aplasta", f(14).desde + 0.9, { nivel: -11, tono: 0.55 }); suena("muelle", PIDE - 0.1, { nivel: -8, que: "se levanta" }); suena("campana", COMIDO - 0.3, { nivel: -8, tono: 1.3, que: "la cena" });
+suena("impulso", f(15).desde, { nivel: -11 }); suena("golpe", UNICA, { nivel: -9, que: "la mano" }); suena("pop", CORAZON - 0.05, { nivel: -7, tono: 1.2, que: "el corazón" }); suena("latido", CORAZON + 0.1, { nivel: -8 }); suena("error", SI + 0.1, { nivel: -11, tono: 1.2, que: "¿ninguno?" });
+export default lista;

@@ -1,0 +1,13 @@
+// «But your phone is at two percent. You want to call someone. And you don’t know a single number.» La batería, sudando; el teclado espera; en la cabeza de Teo, un grillo con sillita.
+import * as p from "#pincel";
+import { estilo as e } from "#estilo";
+import { voz } from "#voz";
+import { TEO, bocadillo, fondo, gente, letrero, movil, ojos, texto, tira } from "../comun.js";
+const f = voz.frase(11);
+export const empieza = "but@11", DOS = f.en("two"), LLAMAR = f.en("call"), NADA = f.en("single");
+export function pinta(c, t) {
+  const k = p.rebota(p.rango(t, NADA - 0.35, NADA - 0.1)), w = Math.sin(t * 6), tec = t > LLAMAR - 0.1;
+  p.pantalla(c, { x: 540, y: 1150, zoom: p.recorrido([[f.desde, 1.14], [LLAMAR, 1.02], [NADA, 1], [f.hasta + 0.4, 1.07]])(t) }, () => {
+    fondo(c, "#33346c", "#2e2f64", 1840, "#232250"); gente(c, TEO, { x: 330, suelo: 2120, alto: 1000, pose: k > 0 ? "piensa" : "quieto", cara: k > 0 ? "ahogo" : tec ? "duda" : "preocupado", mira: k > 0 ? 0 : 1, miraY: k > 0 ? -0.8 : 0.3, giro: 0.05 * w, t }); movil(c, 800, 1660 + 6 * w, 1.0, t, { ang: 0.06 * Math.sin(t * (tec ? 3 : 24)), dentro: (c) => { c.fillStyle = tec ? "#e9ecff" : "#ffd9d9"; c.fillRect(-130, -270, 260, 540); if (!tec) { e.caja(c, -84, -60, 160, 92, 18, "#fff"); c.fillStyle = "#ff3b4e"; c.fillRect(-72, -48, 14 + 8 * Math.abs(w), 68); c.textAlign = "center"; c.font = e.letra("fuerte", 100); c.fillText("2%", 0, 160); ojos(c, 0, -160, 0.8, t, { boca: "mal", cejas: -0.9 }); } else { for (let i = 0; i < 12; i++) { c.fillStyle = Math.floor(t * 6) % 12 === i ? "#4c8dff" : "#c5cdf0"; p.circulo(c, -80 + (i % 3) * 80, -60 + Math.floor(i / 3) * 78, 31); c.fill(); c.fillStyle = "#1f1b3d"; c.textAlign = "center"; c.font = e.letra("fuerte", 40); c.fillText("123456789*0#"[i], -80 + (i % 3) * 80, -46 + Math.floor(i / 3) * 78); } if (Math.sin(t * 9) > 0) { c.fillStyle = "#1f1b3d"; c.fillRect(-90, -200, 8, 70); } } } }); if (k > 0.02) { c.save(); c.translate(560, 990); c.scale(k * 0.88, k * 0.88); e.objeto(c, (c) => { e.bola(c, -120, 260, 34, "#fff"); e.bola(c, -170, 330, 20, "#fff"); e.pieza(c, (g) => p.nube(g, 0, 0, 760, 400), "#fff"); }); e.objeto(c, (c) => { c.save(); c.translate(-60, 30); e.pieza(c, (g) => p.ovalo(g, 0, 10, 110, 56), "#6fcf4a"); tira(c, [-60, 40, -110, -30 + 10 * Math.sin(t * 30), -130, 70], 14, "#4aa83a"); tira(c, [60, 50, 50, 90], 14, "#4aa83a"); for (const q of [90, 116]) tira(c, [q, -50, q + 26, -120 + 12 * w, q + 70, -140], 9, "#4aa83a"); ojos(c, 84, -10, 0.55, t, { boca: "feliz" }); c.restore(); }); texto(c, 160, -30, "cri", 80, { color: "#4aa83a", k: Math.sin(t * 8) > 0 ? 1 : 0.8 }); texto(c, 210, 60, "cri", 80, { color: "#4aa83a", k: Math.sin(t * 8) > 0 ? 0.8 : 1 }); c.restore(); }
+  });
+}

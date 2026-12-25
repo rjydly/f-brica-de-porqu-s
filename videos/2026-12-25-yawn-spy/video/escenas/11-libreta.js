@@ -1,0 +1,14 @@
+// «And it gets better. Scientists spent a year writing down who yawns after who.» Un científico con bata detrás de una planta; el calendario vuela hoja a hoja; la libreta se llena de rayitas.
+import * as p from "#pincel";
+import { estilo as e } from "#estilo";
+import { voz } from "#voz";
+import { ABUELO, BRUNO, IRIS, boca, bosteza, fondo, gente, letrero, sombra } from "../comun.js";
+const f = voz.frase(11);
+export const empieza = "and@11", CIENCIA = f.en("scientists"), AÑO = f.en("year"), QUIEN = f.en("who");
+const MES = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
+export function pinta(c, t) {
+  const g = p.rango(t, CIENCIA, f.hasta), m = Math.min(11, Math.floor(12 * g)), u = (12 * g) % 1, w = Math.sin(t * 6), a = boca(t, CIENCIA, 1.2), b = boca(t, AÑO, 1.3), x = p.mezcla(1400, 800, p.suaviza(p.rango(t, f.desde + 0.1, CIENCIA)));
+  p.pantalla(c, { x: 540, y: 1150, zoom: p.recorrido([[f.desde, 1.1], [CIENCIA, 1], [f.hasta + 0.4, 1.07]])(t) }, () => {
+    fondo(c, "#ffe3a8", "#ffdb96", 1800, "#d9a45c"); [[IRIS, 150, a], [BRUNO, 400, b]].forEach(([q, X, U], i) => { sombra(c, X, 1996, 120); const r = gente(c, q, { x: X, suelo: 1990, alto: 760, pose: "quieto", cara: U > 0.1 ? "dormido" : "contento", mira: i ? -0.7 : 0.7, giro: 0.05 * Math.sin(t * 4 + i), t: t + i }); bosteza(c, r, U); }); const r = gente(c, { ...ABUELO, ropa: "#ffffff", franja: "#dfe8ff" }, { x, suelo: 2110, alto: 980, pose: "quieto", cara: "listo", mira: -1, giro: 0.05 * w, t, manoD: [x - 60 + 26 * Math.sin(t * 22), 1660], manoI: [x - 200, 1700] }); e.objeto(c, (c) => { const [X, Y] = r.manoI; c.save(); c.translate(X + 60, Y - 50); c.rotate(-0.08); e.caja(c, -110, -140, 220, 270, 12, "#fff"); e.caja(c, -110, -160, 220, 40, 10, "#ff5c6c"); c.strokeStyle = "#3b57d6"; c.lineWidth = 9; c.lineCap = "round"; for (let i = 0; i < Math.floor(20 * g); i++) { const X = -86 + (i % 5) * 36, Z = -80 + Math.floor(i / 5) * 50; c.beginPath(); if (i % 5 === 4) { c.moveTo(X - 120, Z + 28); c.lineTo(X - 20, Z + 4); } else { c.moveTo(X, Z); c.lineTo(X, Z + 32); } c.stroke(); } c.restore(); }); e.objeto(c, (c) => { for (let i = 0; i < 7; i++) { const k = -1.2 + i * 0.4; e.pieza(c, (h) => p.ovalo(h, x + 130 + 210 * Math.sin(k), 1830 - 180 * Math.cos(k), 46, 170, k + 0.05 * w), i % 2 ? "#3fae62" : "#54c878"); } e.pieza(c, (h) => p.poligonoRedondo(h, [[x - 20, 1900], [x + 280, 1900], [x + 240, 2160], [x + 20, 2160]], 20), "#d9713c"); }); e.objeto(c, (c) => { e.caja(c, 370, 640, 340, 330, 24, "#fff"); e.caja(c, 370, 640, 340, 90, 24, "#ff5c6c"); }); c.textAlign = "center"; c.fillStyle = "#1f1b3d"; c.font = e.letra("fuerte", 130); c.fillText(MES[m], 540, 890); if (g > 0 && g < 1) e.objeto(c, (c) => { c.save(); c.translate(540 - 700 * u, 830 - 160 * Math.sin(Math.PI * u) + 200 * u * u); c.rotate(-1.6 * u); e.caja(c, -150, -90, 300, 220, 10, "#fff"); c.restore(); });
+  });
+}

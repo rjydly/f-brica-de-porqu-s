@@ -1,0 +1,13 @@
+// «Now, heat. Run the engine ten minutes every hour. Not all night. Ten minutes.» La llave gira, el motor ronca; un reloj con un quesito rojo de diez minutos.
+import * as p from "#pincel";
+import { estilo as e } from "#estilo";
+import { voz } from "#voz";
+import { FRIO, coche, dentro, estallido, humo, letrero, nieve, ojos, paramo, texto } from "../comun.js";
+const f = voz.frase(6);
+export const empieza = "now@6", CALOR = f.en("heat"), DIEZ = f.en("ten"), NOCHE = f.en("night");
+export function pinta(c, t) {
+  const k = p.rebota(p.rango(t, DIEZ - 0.15, DIEZ + 0.1)), u = p.suaviza(p.rango(t, DIEZ, DIEZ + 0.8)), v = p.rango(t, NOCHE - 0.6, NOCHE), w = Math.sin(t * 7), on = t > CALOR - 0.1;
+  p.pantalla(c, { x: 540, y: 1140, zoom: p.recorrido([[f.desde, 1.12], [DIEZ, 1], [f.hasta + 0.4, 1.07]])(t) }, () => {
+    paramo(c, t); if (on) humo(c, 60, 1830, t, { dir: -1 }); coche(c, 540, 1950, 0.92, t, { dentro: dentro(on ? "contento" : "ahogo", { mira: 0.5 * w, t, giro: 0.04 * w, tinte: on ? undefined : ["#6fa8ff", 0.45] }), nieva: 0.3, vibra: on ? 1 : 0, luz: on ? 1 : 0 }); if (t > DIEZ - 0.15) { c.save(); c.translate(540, 1010); c.scale(k * 1.12, k * 1.12); e.objeto(c, (c) => { e.bola(c, 0, 0, 280, "#fff"); c.fillStyle = "#ff5c6c"; c.beginPath(); c.moveTo(0, 0); c.arc(0, 0, 256, -Math.PI / 2, -Math.PI / 2 + (Math.PI / 3) * u); c.closePath(); c.fill(); if (v > 0) { c.fillStyle = "rgba(76,100,190,0.35)"; c.beginPath(); c.moveTo(0, 0); c.arc(0, 0, 256, -Math.PI / 6, -Math.PI / 6 + Math.PI * 1.667 * v); c.closePath(); c.fill(); } c.strokeStyle = "#1f1b3d"; c.lineCap = "round"; for (let i = 0; i < 12; i++) { const g = i * 0.5236; c.lineWidth = i % 3 ? 9 : 17; c.beginPath(); c.moveTo(220 * Math.cos(g), 220 * Math.sin(g)); c.lineTo(250 * Math.cos(g), 250 * Math.sin(g)); c.stroke(); } const g = (Math.PI / 3) * u + 2 * Math.PI * 0.833 * v; c.lineWidth = 19; c.beginPath(); c.moveTo(0, 0); c.lineTo(200 * Math.sin(g), -200 * Math.cos(g)); c.stroke(); ojos(c, 0, 60, 0.95, t, { boca: v > 0.3 && t < NOCHE + 0.3 ? "mal" : "feliz" }); }); c.restore(); if (v > 0.5 && t < f.hasta - 0.6) texto(c, 540, 1010, "NO", 330, { color: "#ff3b4e", contorno: "#fff", k: p.rebota(p.rango(v, 0.5, 1)), ang: -0.1 }); if (t < NOCHE - 0.6 || t > f.hasta - 0.6) letrero(c, 830, 760, "10 min", 110, { fondo: "#ff5c6c", color: "#fff", k: p.rebota(p.rango(t, t > NOCHE ? f.hasta - 0.6 : DIEZ + 0.1, (t > NOCHE ? f.hasta - 0.6 : DIEZ + 0.1) + 0.18)), ang: 0.08 + 0.02 * w }); } nieve(c, t, { n: 36, viento: 0.6 }); if (t < DIEZ) estallido(c, 540, 1640, 520, p.rango(t, CALOR - 0.1, CALOR + 0.12), "#ffb52e");
+  });
+}
