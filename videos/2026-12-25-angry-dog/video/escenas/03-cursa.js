@@ -1,0 +1,14 @@
+// «And you won’t win. He has four legs. And no job.» Pista de atletismo: el perro adelanta a Bruno sin sudar, con toalla al cuello; marcador 4 LEGS vs 2; luego, en una hamaca.
+import * as p from "#pincel";
+import { estilo as e } from "#estilo";
+import { voz } from "#voz";
+import { BRUNO, gente, letrero, ojos, perro, polvo, sombra, texto } from "../comun.js";
+const f = voz.frase(3);
+export const empieza = "and@3", GANAR = f.en("win"), CUATRO = f.en("four"), TRABAJO = f.en("job");
+export function pinta(c, t) {
+  const u = p.suaviza(p.rango(t, f.desde, CUATRO)), n = t > TRABAJO - 0.45, w = Math.sin(t * 6), v = t * 800;
+  p.pantalla(c, { x: 540, y: 1150, zoom: p.recorrido([[f.desde, 1.06], [CUATRO, 1], [f.hasta + 0.4, 1.06]])(t) }, () => {
+    if (n) { c.fillStyle = "#8fdcff"; c.fillRect(-900, -900, 2900, 3700); c.fillStyle = "#6fcf6a"; c.fillRect(-900, 1700, 2900, 1600); c.fillStyle = "#ffe04a"; p.circulo(c, 200, 900, 110 + 6 * w); c.fill(); e.objeto(c, (c) => { for (const q of [90, 990]) e.caja(c, q - 26, 1180, 52, 800, 14, "#8a5a34"); e.pieza(c, (g) => { g.beginPath(); g.moveTo(100, 1330); g.quadraticCurveTo(540, 1980 + 16 * w, 980, 1330); g.quadraticCurveTo(540, 1700 + 16 * w, 100, 1330); g.closePath(); }, "#ff8f5c"); }); perro(c, 480, 1800 + 14 * w, 0.8, t, { cara: "feliz", cierra: 1, cola: 1 }); e.objeto(c, (c) => e.pieza(c, (g) => { g.beginPath(); g.moveTo(100, 1330); g.quadraticCurveTo(540, 2060 + 16 * w, 980, 1330); g.quadraticCurveTo(540, 1880 + 16 * w, 100, 1330); g.closePath(); }, "#ffb52e")); if (t > TRABAJO - 0.1) letrero(c, 640, 960, "employed: no", 104, { k: p.rebota(p.rango(t, TRABAJO - 0.1, TRABAJO + 0.08)), ang: 0.03 }); return; }
+    c.fillStyle = "#8fdcff"; c.fillRect(-900, -900, 2900, 3700); for (let i = 0; i < 60; i++) { c.fillStyle = ["#ff8fa6", "#ffd84d", "#8fe05c", "#b48bff"][i % 4]; p.circulo(c, ((i * 97 - v * 0.3) % 1500 + 1500) % 1500 - 200, 1060 + (i % 4) * 92 + 10 * Math.sin(t * 9 + i), 40); c.fill(); } c.fillStyle = "#d9603a"; c.fillRect(-900, 1420, 2900, 1900); c.fillStyle = "#fff"; for (const y of [1430, 1700, 2010]) c.fillRect(-900, y, 2900, 14); for (let i = 0; i < 8; i++) c.fillRect(((i * 260 - v) % 2080 + 2080) % 2080 - 400, 1850, 120, 12); const xb = p.mezcla(640, 230, u), xp = p.mezcla(120, 690, u); sombra(c, xb, 1716, 130); gente(c, BRUNO, { x: xb, suelo: 1710, alto: 760, pose: "corre", ritmo: 1.5, cara: "ahogo", mira: 1, giro: 0.08, t }); for (let i = 0; i < 4; i++) { const q = (t * 1.4 + i / 4) % 1; c.fillStyle = "#7fd6ff"; p.ovalo(c, xb - 90 - 160 * q, 1130 - 60 * q + 200 * q * q, 13, 19); c.fill(); } polvo(c, xp - 250, 2030, 220, (t * 2.4) % 1, { dir: -1 }); perro(c, xp, 2040, 0.82, t, { corre: 1, cara: "feliz", toalla: 1 }); if (t > CUATRO - 0.15) letrero(c, 540, 840, "4 legs vs 2", 140, { fondo: "#1f1b3d", color: "#ffe04a", k: p.rebota(p.rango(t, CUATRO - 0.15, CUATRO + 0.05)), ang: -0.03 });
+  });
+}

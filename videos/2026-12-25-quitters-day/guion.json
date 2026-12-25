@@ -1,0 +1,72 @@
+{
+  "titulo": "You will quit on January 12",
+  "idioma": "en",
+  "estilo": "viva",
+  "subtitulos": "arriba",
+  "portada": {
+    "titular": "You quit on January 12"
+  },
+  "voz": {
+    "idioma": "en"
+  },
+  "frases": [
+    {
+      "dice": "You will quit your New Year's resolution on January twelfth. It's a Tuesday.",
+      "resalta": "twelfth",
+      "gancho": true
+    },
+    {
+      "dice": "I'm not being mean. It's from Strava. The app that knows when you're lying on the couch.",
+      "resalta": "couch",
+      "gancho": true
+    },
+    {
+      "dice": "They even have a name for it. Quitter's Day. The second Tuesday of January.",
+      "resalta": "name"
+    },
+    {
+      "dice": "Day one. You buy shoes, a bottle, and a smoothie the color of a swamp.",
+      "resalta": "swamp"
+    },
+    {
+      "dice": "Day four. Everything hurts. Even your hair.",
+      "resalta": "hurts"
+    },
+    {
+      "dice": "Day nine. It's raining. Well. It looks like it might.",
+      "resalta": "raining"
+    },
+    {
+      "dice": "Day twelve. The gym is empty. It's just you, and the guy who never leaves.",
+      "resalta": "empty"
+    },
+    {
+      "dice": "But here's the part nobody tells you. About a thousand people were followed for a year.",
+      "resalta": "thousand"
+    },
+    {
+      "dice": "The ones who said I'll stop doing something failed more often.",
+      "resalta": "stop"
+    },
+    {
+      "dice": "The ones who said I'll start doing something did better. Fifty nine percent made it.",
+      "resalta": "start"
+    },
+    {
+      "dice": "So don't say no more cookies. Say one apple a day.",
+      "resalta": "apple"
+    },
+    {
+      "dice": "Because no more cookies is still a sentence about cookies.",
+      "resalta": "sentence"
+    },
+    {
+      "dice": "And on January twelfth, do one thing. Anything. One push-up. You've beaten the calendar.",
+      "resalta": "push-up"
+    },
+    {
+      "dice": "Send this to the friend who already paid for the whole year.",
+      "resalta": "paid"
+    }
+  ]
+}

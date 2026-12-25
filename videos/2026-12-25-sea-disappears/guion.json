@@ -1,0 +1,72 @@
+{
+  "titulo": "THE SEA DISAPPEARED? NEVER GO LOOK",
+  "idioma": "en",
+  "estilo": "viva",
+  "subtitulos": "arriba",
+  "portada": {
+    "titular": "Never go look"
+  },
+  "voz": {
+    "idioma": "en"
+  },
+  "frases": [
+    {
+      "dice": "The sea just disappeared. Never go look.",
+      "resalta": "never",
+      "gancho": true
+    },
+    {
+      "dice": "But everyone does. There are fish. There are shells. It's free.",
+      "resalta": "free",
+      "gancho": true
+    },
+    {
+      "dice": "The sea didn't leave. It's taking a step back. Before the jump.",
+      "resalta": "jump"
+    },
+    {
+      "dice": "It's a tsunami. And you may have only minutes.",
+      "resalta": "minutes"
+    },
+    {
+      "dice": "There are three signs. A strong earthquake. A roar like a train. Or the sea acting weird.",
+      "resalta": "three"
+    },
+    {
+      "dice": "Just one is enough. Don't wait for the siren.",
+      "resalta": "one"
+    },
+    {
+      "dice": "Leave the towel. Leave the cooler. Yes, even the inflatable flamingo.",
+      "resalta": "flamingo"
+    },
+    {
+      "dice": "Run uphill. A hundred feet up. Or a mile inland.",
+      "resalta": "hundred"
+    },
+    {
+      "dice": "And stay there. The first wave may not be the biggest. It has sisters.",
+      "resalta": "sisters"
+    },
+    {
+      "dice": "In two thousand four, a ten year old girl saw the sea bubble on a beach in Thailand.",
+      "resalta": "ten"
+    },
+    {
+      "dice": "She'd learned it in geography class. Two weeks before.",
+      "resalta": "geography"
+    },
+    {
+      "dice": "She told her parents. They told everybody. And about a hundred people lived.",
+      "resalta": "hundred"
+    },
+    {
+      "dice": "So yes. You did need geography.",
+      "resalta": "geography"
+    },
+    {
+      "dice": "Send this to the friend who'd go back for the flamingo.",
+      "resalta": "flamingo"
+    }
+  ]
+}

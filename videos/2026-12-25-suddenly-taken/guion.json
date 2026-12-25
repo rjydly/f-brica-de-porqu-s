@@ -1,0 +1,72 @@
+{
+  "titulo": "Why does everybody want you the second you're taken?",
+  "idioma": "en",
+  "estilo": "viva",
+  "subtitulos": "arriba",
+  "portada": {
+    "titular": "Single: 0. Taken: 47."
+  },
+  "voz": {
+    "idioma": "en"
+  },
+  "frases": [
+    {
+      "dice": "Why does nobody want you when you're single, and everybody when you're taken?",
+      "resalta": "taken",
+      "gancho": true
+    },
+    {
+      "dice": "For three years, your phone was a flashlight.",
+      "resalta": "flashlight",
+      "gancho": true
+    },
+    {
+      "dice": "Then you get a girlfriend. And suddenly you're a concert ticket.",
+      "resalta": "ticket"
+    },
+    {
+      "dice": "Did you get hotter? No. Sorry. You have the same face.",
+      "resalta": "same"
+    },
+    {
+      "dice": "Think of two restaurants. One is empty. One has a line.",
+      "resalta": "line"
+    },
+    {
+      "dice": "You've never tried either. But you already know which one is good.",
+      "resalta": "good"
+    },
+    {
+      "dice": "You were the empty one. And now, somebody is eating.",
+      "resalta": "eating"
+    },
+    {
+      "dice": "In two thousand nine, they tested it. They showed single women a photo of a man.",
+      "resalta": "photo"
+    },
+    {
+      "dice": "If he was single, fifty nine percent were interested. If he had a girlfriend, ninety.",
+      "resalta": "ninety"
+    },
+    {
+      "dice": "Same man. Same photo. The only new thing was a girlfriend.",
+      "resalta": "only"
+    },
+    {
+      "dice": "Because someone already checked you. You're not a mystery. You have a review.",
+      "resalta": "review"
+    },
+    {
+      "dice": "And men? They didn't care. A girlfriend or a sandwich, same answer.",
+      "resalta": "sandwich"
+    },
+    {
+      "dice": "And there's something else. When you're taken, you stop trying so hard. Try that when you're single.",
+      "resalta": "trying"
+    },
+    {
+      "dice": "Send this to the friend who's still a flashlight.",
+      "resalta": "flashlight"
+    }
+  ]
+}

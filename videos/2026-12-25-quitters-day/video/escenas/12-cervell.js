@@ -1,0 +1,13 @@
+// «Because no more cookies is still a sentence about cookies.» Un cerebro aprieta los ojos para no pensar en galletas; le brota una, tres, mil: queda enterrado.
+import * as p from "#pincel";
+import { estilo as e } from "#estilo";
+import { voz } from "#voz";
+import { galleta, letrero, ojos, rayos, sombra, texto, tira } from "../comun.js";
+const f = voz.frase(12);
+export const empieza = "because@12", MAS = f.en("more"), FRASE = f.en("sentence"), ULT = f.en("cookies", 2);
+export function pinta(c, t) {
+  const w = Math.sin(t * 6), n = 1 + Math.floor(15.9 * p.rango(t, MAS, ULT + 0.1) ** 1.6), a = 1 + 0.03 * Math.sin(t * 12);
+  p.pantalla(c, { x: 540 + (t < FRASE ? 3 * Math.sin(t * 40) : 0), y: 1150, zoom: p.recorrido([[f.desde, 1.14], [FRASE, 1.04], [f.hasta + 0.4, 1]])(t) }, () => {
+    rayos(c, t, "#6fb8e8", "#7cc3f0", 1300); sombra(c, 540, 1920, 260); e.objeto(c, (c) => { c.save(); c.translate(540, 1530); c.scale(a, 2 - a); for (const q of [-1, 1]) { tira(c, [q * 90, 230, q * 100, 380], 34, "#ff9dc0"); e.caja(c, q * 100 - 56, 366, 112, 44, 20, "#ff5c8a"); tira(c, [q * 270, 40, q * 350, 0, q * 250, -110], 34, "#ff9dc0"); } e.pieza(c, (g) => { g.beginPath(); for (const [x, y, r] of [[-190, -40, 140], [190, -40, 140], [-90, -150, 140], [90, -150, 140], [-120, 90, 150], [120, 90, 150], [0, 0, 190]]) { g.moveTo(x + r, y); g.arc(x, y, r, 0, Math.PI * 2); } }, "#ffb0cc"); c.strokeStyle = "#e87aa4"; c.lineWidth = 15; c.lineCap = "round"; for (const q of [-1, 1]) for (const [x, y] of [[110, -190], [220, -90], [70, -110]]) { c.beginPath(); c.arc(q * x, y, 46, 0.4, 3.4); c.stroke(); } c.beginPath(); c.moveTo(0, -270); c.lineTo(6, -130); c.stroke(); ojos(c, 0, 40, 2.1, t, { boca: t > FRASE ? "o" : "mal", cierra: t < MAS + 0.1, cejas: t > FRASE ? -1 : 1 }); c.restore(); }); const sitios = [[540, 1060], [250, 1190], [830, 1190], [130, 1480], [950, 1480], [390, 1060], [700, 1060], [110, 1760], [970, 1760], [300, 1900], [780, 1900], [540, 1960], [80, 1980], [1000, 1980], [420, 1800], [670, 1800]]; for (let i = 0; i < n; i++) { const [x, y] = sitios[i], T = MAS + (ULT + 0.1 - MAS) * (i / 15.9) ** (1 / 1.6), k = p.rebota(p.rango(t, T, T + 0.18)); if (k > 0.03) galleta(c, x, y + 14 * Math.sin(t * 6 + i), (i % 3 === 0 ? 118 : 96) * k, t, { boca: i % 2 ? "feliz" : "risa", ang: 0.15 * Math.sin(t * 5 + i), mira: x < 540 ? 0.6 : -0.6 }); } if (t < FRASE - 0.1) letrero(c, 540, 830, "don't think: cookie", 92, { k: p.rebota(p.rango(t, f.desde - 0.1, f.desde + 0.15)), ang: -0.02 }); else texto(c, 540, 850, "COOKIE", 190, { color: "#ffe04a", contorno: "#1f1b3d", k: p.rebota(p.rango(t, FRASE - 0.1, FRASE + 0.1)), ang: 0.03 * w });
+  });
+}

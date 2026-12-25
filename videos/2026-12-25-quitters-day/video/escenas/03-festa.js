@@ -1,0 +1,13 @@
+// «They even have a name for it. Quitter’s Day. The second Tuesday of January.» Fiesta triste: globos medio deshinchados, pancarta, el calendario con gorro y una medalla de «casi».
+import * as p from "#pincel";
+import { estilo as e } from "#estilo";
+import { voz } from "#voz";
+import { BRUNO, DEP, calendario, cinta, confeti, fondo, gente, sombra, texto, tira } from "../comun.js";
+const f = voz.frase(3);
+export const empieza = "they@3", NOMBRE = f.en("name"), DIA = f.en("quitter's"), SEGUNDO = f.en("second"), ENERO = f.en("january");
+export function pinta(c, t) {
+  const k = p.rebota(p.rango(t, DIA - 0.2, DIA + 0.05)), w = Math.sin(t * 5);
+  p.pantalla(c, { x: 540, y: 1150, zoom: p.recorrido([[f.desde, 1.12], [NOMBRE, 1.04], [DIA, 1], [f.hasta + 0.4, 1.08]])(t) }, () => {
+    fondo(c, "#c7b3f5", "#bca6f0", 1900, "#8d74cf"); [["#ff5c8a", 110, 1180], ["#ffd23f", 960, 1240], ["#4cc9f0", 230, 1330], ["#8fe05c", 850, 1370]].forEach(([col, x, y], i) => { const h = 20 * Math.sin(t * 2 + i); c.strokeStyle = "#fff"; c.lineWidth = 6; c.beginPath(); c.moveTo(x, y + 80 + h); c.quadraticCurveTo(x + 50, y + 260, x + 10, 1960); c.stroke(); e.objeto(c, (c) => { e.pieza(c, (g) => { g.beginPath(); g.moveTo(x, y + 96 + h); g.bezierCurveTo(x - 90, y + 30 + h, x - 84, y - 70 + h, x - 6, y - 66 + h); g.bezierCurveTo(x + 50, y - 40 + h, x + 92, y + 40 + h, x, y + 96 + h); g.closePath(); }, col); }); }); if (k > 0.02) { e.objeto(c, (c) => { c.save(); c.translate(540, 860); c.scale(k, k); e.pieza(c, (g) => { g.beginPath(); g.moveTo(-480, -110); g.quadraticCurveTo(0, -30 + 10 * w, 480, -110); g.lineTo(470, 80); g.quadraticCurveTo(0, 160 + 10 * w, -470, 80); g.closePath(); }, "#ff5c8a"); c.restore(); }); texto(c, 540, 900, "QUITTER'S DAY", 126, { color: "#fff", contorno: "#1f1b3d", k }); } for (const [q, x, m, i] of [[DEP, 225, 0.7, 0], [BRUNO, 855, -0.7, 1]]) { sombra(c, x, 2026, 170); const r = gente(c, q, { x, suelo: 2020 - 10 * Math.abs(Math.sin(t * 4 + i)), alto: 820, pose: "quieto", cara: t > SEGUNDO ? "contento" : "duda", mira: m, giro: 0.05 * Math.sin(t * 4 + i), t: t + i }), [x0, y0] = r.pecho; tira(c, [x0 - 40, y0 - 60, x0, y0 + 50], 14, "#4c8dff"); tira(c, [x0 + 40, y0 - 60, x0, y0 + 50], 14, "#4c8dff"); e.objeto(c, (c) => e.bola(c, x0, y0 + 74, 50, "#c9cfe0")); texto(c, x0, y0 + 76, "meh", 38, { color: "#1f1b3d", contorno: "#c9cfe0" }); if (!i) cinta(c, r); } calendario(c, 540, 1760 + 8 * w, 0.68, t, { cejas: 0, ang: 0.04 * w, dia: t > SEGUNDO - 0.05 ? "12" : "?", mes: "JAN" }); e.objeto(c, (c) => e.pieza(c, (g) => p.poligono(g, [[480, 1590 + 8 * w], [600, 1590 + 8 * w], [543, 1440 + 8 * w]]), "#ffd23f")); if (t > DIA) confeti(c, 540, 1150, t, DIA, { n: 26, fuerza: 0.7 });
+  });
+}
