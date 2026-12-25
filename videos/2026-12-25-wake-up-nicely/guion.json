@@ -1,0 +1,56 @@
+{
+  "titulo": "How to wake someone up nicely",
+  "idioma": "en",
+  "estilo": "viva",
+  "subtitulos": "arriba",
+  "portada": {
+    "titular": "Wake them"
+  },
+  "voz": {
+    "idioma": "en"
+  },
+  "frases": [
+    {
+      "dice": "How to wake someone up nicely. Open the curtain a little. Say their name. Softly.",
+      "resalta": "softly",
+      "gancho": true
+    },
+    {
+      "dice": "And do not use Krakatoa.",
+      "resalta": "krakatoa",
+      "gancho": true
+    },
+    {
+      "dice": "Krakatoa is a volcano in Indonesia. In eighteen eighty-three, it made the loudest sound in history.",
+      "resalta": "loudest"
+    },
+    {
+      "dice": "It broke eardrums forty miles away.",
+      "resalta": "eardrums"
+    },
+    {
+      "dice": "Three thousand miles away, on a tiny island, the police chief thought somebody was firing cannons.",
+      "resalta": "cannons"
+    },
+    {
+      "dice": "The sound took four hours to get there. So as an alarm clock, it's also late.",
+      "resalta": "late"
+    },
+    {
+      "dice": "Then the wave went around the whole planet. More than three times. In case anyone was still asleep.",
+      "resalta": "planet"
+    },
+    {
+      "dice": "So. The curtain. The name. Maybe coffee.",
+      "resalta": "coffee"
+    },
+    {
+      "dice": "And if they say, five more minutes, give them five. Krakatoa never did.",
+      "resalta": "five"
+    },
+    {
+      "dice": "Send this to the person who wakes you up with the vacuum cleaner.",
+      "resalta": "vacuum"
+    }
+  ]
+}

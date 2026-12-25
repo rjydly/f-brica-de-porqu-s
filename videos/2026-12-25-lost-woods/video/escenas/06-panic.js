@@ -1,0 +1,13 @@
+// «So stop. Sit down. Drink some water. Panic eats all your snacks.» Bruno frena, se sienta y bebe; el pánico, un bicho morado de pelos de punta, se zampa las galletas de la mochila.
+import * as p from "#pincel";
+import { estilo as e } from "#estilo";
+import { voz } from "#voz";
+import { BRU, bosque, estallido, gente, letrero, mochila, ojos, sombra, tira } from "../comun.js";
+const f = voz.frase(6);
+export const empieza = "so@6", PARA = f.en("stop"), SIENTA = f.en("sit"), BEBE = f.en("drink"), PANICO = f.en("panic");
+export function pinta(c, t) {
+  const s = t > SIENTA - 0.1, b = p.suaviza(p.rango(t, BEBE - 0.1, BEBE + 0.25)), k = p.rebota(p.rango(t, PANICO - 0.25, PANICO + 0.05)), w = Math.sin(t * 16);
+  p.pantalla(c, { x: 540, y: 1200, zoom: p.recorrido([[f.desde, 1.03], [PARA, 1.08], [SIENTA, 1], [PANICO, 1.04], [f.hasta + 0.4, 1.12]])(t) }, () => {
+    bosque(c, t, { vx: t < PARA ? 0 : 0 }); sombra(c, 350, 1996, 200); const r = gente(c, BRU, { x: 350, suelo: 1990, alto: 880, pose: s ? "sentado" : "quieto", cara: s ? (k > 0.4 ? "duda" : "feliz") : "preocupado", mira: k > 0.4 ? 0.9 : 0.2, giro: 0.02 * Math.sin(t * 3), t, ...(b > 0 ? { manoD: [465, 1690 - 20 * b] } : {}) }); if (b > 0) { const [x, y] = r.manoD; e.objeto(c, (c) => { c.save(); c.translate(x, y - 30); c.rotate(-0.95 * b); e.caja(c, -34, -80, 68, 140, 22, "#4cc3ff"); e.caja(c, -20, -112, 40, 40, 10, "#fff"); c.restore(); }); } mochila(c, 830, 1880, 1.05); if (k > 0.03) { c.save(); c.translate(800 + 4 * w, 1590); c.scale(k, k); e.objeto(c, (c) => { for (const q of [-1, 1]) { tira(c, [q * 60, 110, q * 70, 190], 26, "#8a4fe0"); tira(c, [q * 110, 0, q * 170, 40 + 50 * w * q, q * 60, 60 + 30 * w * q], 28, "#8a4fe0"); } e.pieza(c, (g) => { g.beginPath(); for (let i = 0; i < 22; i++) { const a = i / 22 * 6.283, R = i % 2 ? 128 : 186 + 14 * Math.sin(t * 22 + i); g.lineTo(Math.cos(a) * R, Math.sin(a) * R); } g.closePath(); }, "#a06bff"); }); ojos(c, 0, -20, 1.25, t, { boca: "risa", cejas: -0.8, mira: 0.6 * w }); c.restore(); for (let i = 0; i < 6; i++) { const q = (t * 2.2 + i / 6) % 1; c.fillStyle = "#d99a4c"; c.strokeStyle = "#1f1b3d"; c.lineWidth = 6; p.circulo(c, 800 + (i % 2 ? 1 : -1) * 190 * q, 1620 - 170 * Math.sin(Math.PI * q) + 130 * q, 17); c.fill(); c.stroke(); } } estallido(c, 350, 1480, 420, p.rango(t, PARA - 0.05, PARA + 0.2), "#ffe04a"); if (t < SIENTA + 0.2) letrero(c, 540, 860, "STOP", 160, { fondo: "#ff3b4e", color: "#fff", k: t > PARA - 0.12 ? p.rebota(p.rango(t, PARA - 0.12, PARA + 0.06)) : 0, ang: -0.03 }); else if (k > 0) letrero(c, 640, 860, "PANIC", 124, { fondo: "#a06bff", color: "#fff", k, ang: 0.04 });
+  });
+}

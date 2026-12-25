@@ -1,0 +1,72 @@
+{
+  "titulo": "LOST IN THE WOODS? NEVER KEEP WALKING",
+  "idioma": "en",
+  "estilo": "viva",
+  "subtitulos": "arriba",
+  "portada": {
+    "titular": "Stay there"
+  },
+  "voz": {
+    "idioma": "en"
+  },
+  "frases": [
+    {
+      "dice": "You're lost in the woods. Never keep walking.",
+      "resalta": "never",
+      "gancho": true
+    },
+    {
+      "dice": "I know. The car is just over that hill. It's been just over the last six hills.",
+      "resalta": "hill",
+      "gancho": true
+    },
+    {
+      "dice": "Here's the problem. When you can't see the sun, you don't walk straight. You walk in circles.",
+      "resalta": "circles"
+    },
+    {
+      "dice": "Scientists tracked people with GPS. They crossed their own path, and had no idea.",
+      "resalta": "path"
+    },
+    {
+      "dice": "So that tree that looks familiar? You've met.",
+      "resalta": "met"
+    },
+    {
+      "dice": "So stop. Sit down. Drink some water. Panic eats all your snacks.",
+      "resalta": "stop"
+    },
+    {
+      "dice": "Check your phone. No signal? Try a text. A text can get out when a call can't.",
+      "resalta": "text"
+    },
+    {
+      "dice": "Then put it away. You need the battery more than you need the memes.",
+      "resalta": "battery"
+    },
+    {
+      "dice": "Now make noise. Three whistles. Three of anything means help. Two just sounds like a bird.",
+      "resalta": "three"
+    },
+    {
+      "dice": "Look big and look bright. From a helicopter, you're a crumb.",
+      "resalta": "helicopter"
+    },
+    {
+      "dice": "Get off the ground. Pile up some leaves. The ground steals your heat, and never gives it back.",
+      "resalta": "ground"
+    },
+    {
+      "dice": "And hug a tree. Really. It's what they teach kids. Pick one. Stay with it.",
+      "resalta": "hug"
+    },
+    {
+      "dice": "Because they'll start looking where you got lost. Every step you take makes the map bigger.",
+      "resalta": "bigger"
+    },
+    {
+      "dice": "Send this to the friend who says, trust me, I know a shortcut.",
+      "resalta": "shortcut"
+    }
+  ]
+}

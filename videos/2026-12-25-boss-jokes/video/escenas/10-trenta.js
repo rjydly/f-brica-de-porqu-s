@@ -1,0 +1,13 @@
+// «We laugh about thirty times more with other people than alone. And mostly, not even at jokes.» Izquierda: Iris sola, un «ha»; derecha: tres amigos y treinta «HA»; luego, un «hola» y se caen de risa.
+import * as p from "#pincel";
+import { estilo as e } from "#estilo";
+import { voz } from "#voz";
+import { BRUNO, IRIS, LOLA, NORA, SAMIR, bocadillo, fondo, gente, letrero, oficina, rie, sombra, texto } from "../comun.js";
+const f = voz.frase(10);
+export const empieza = "we@10", TREINTA = f.en("thirty"), SOLA = f.en("alone"), CHISTES = f.en("jokes");
+export function pinta(c, t) {
+  const m = t > f.en("and") - 0.12, w = Math.sin(t * 5), n = Math.floor(30 * p.rango(t, TREINTA - 0.3, SOLA - 0.2)), C = ["#ffd23f", "#ff8fc0", "#8fdcff", "#a8ec8a"];
+  p.pantalla(c, { x: 540, y: 1200, zoom: p.recorrido([[f.desde, 1.04], [TREINTA, 1], [SOLA, 1.03], [f.en("and") - 0.12, 1.05], [f.en("and"), 1], [f.hasta + 0.4, 1.09]])(t) }, () => {
+    if (m) { oficina(c, t, { a: "#c8f0d0", b: "#bae8c4", s: "#8cc49a" }); const L = t > f.en("mostly") + 0.3; for (const [Q, x, i] of [[BRUNO, 290, 0], [LOLA, 790, 1]]) if (L) rie(c, Q, x, 1990, 880, t, i); else { sombra(c, x, 1996, 170); gente(c, Q, { x, suelo: 1990, alto: 880, pose: i ? "quieto" : "saluda", cara: "feliz", mira: i ? -0.8 : 0.8, giro: 0.02 * w, t }); } bocadillo(c, 420, 870, "hi", 150, p.rebota(p.rango(t, f.en("and") - 0.05, f.en("and") + 0.15)), { ang: -0.03 }); if (L) { for (let i = 0; i < 5; i++) texto(c, 180 + i * 180, 1040 + 24 * Math.sin(t * 8 + i), "HA", 88, { color: C[i % 4], contorno: "#1f1b3d", ang: 0.2 * Math.sin(t * 7 + i * 2), k: p.rebota(p.rango(t, f.en("mostly") + 0.3 + i * 0.06, f.en("mostly") + 0.5 + i * 0.06)) }); } return; } fondo(c, "#ffe9b0", "#ffe3a0", 1880, "#e8b45c"); c.fillStyle = "#b9c4e4"; c.fillRect(-900, -900, 1230, 3700); c.fillStyle = "#95a2c8"; c.fillRect(-900, 1880, 1230, 1500); c.fillStyle = "#1f1b3d"; c.fillRect(326, 700, 16, 1800); sombra(c, 160, 1996, 130); gente(c, IRIS, { x: 160, suelo: 1990, alto: 680, pose: "quieto", cara: "feliz", giro: 0.02 * w, t }); texto(c, 160, 1170 + 8 * w, "ha", 84, { color: "#fff", contorno: "#1f1b3d", k: p.rebota(p.rango(t, f.desde + 0.1, f.desde + 0.3)) }); [[NORA, 480], [SAMIR, 720], [LOLA, 950]].forEach(([Q, x], i) => rie(c, Q, x, 1990, 680, t, i)); for (let i = 0; i < n; i++) { const X = 420 + (i % 6) * 118, Y = 1230 - Math.floor(i / 6) * 74; texto(c, X, Y + 6 * Math.sin(t * 9 + i), "HA", 66, { color: C[(i * 3) % 4], contorno: "#1f1b3d", ang: 0.12 * Math.sin(i * 4 + t * 6) }); } if (t > TREINTA - 0.2) letrero(c, 700, 800, "x30", 124, { fondo: "#ff5c5c", color: "#fff", k: p.rebota(p.rango(t, TREINTA - 0.2, TREINTA)), ang: -0.04 }); void CHISTES;
+  });
+}
