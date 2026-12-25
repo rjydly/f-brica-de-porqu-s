@@ -50,7 +50,7 @@ es talla i no se sap si ha sortit, no es repeteix: t'avisa perquè ho miris. El 
 `videos/<vídeo>/publicado.json` i no surt dues vegades.
 
 **La miniatura** és un fotograma del vídeo desenfocat, amb un titular curt i la marca al mig (`nucleo/marca.mjs`; la foto de
-perfil per als comptes és `marca/perfil.png`). Es posa a YouTube, Instagram, TikTok i Facebook. Buffer no accepta imatges: s'hi puja el vídeo amb la
+perfil i el bàner del compte, **Panic for a Minute** (@panicforaminute), són `marca/perfil-panic.png` i `marca/banner-youtube.png`, i es refan amb `node marca/compte.mjs`). Es posa a YouTube, Instagram, TikTok i Facebook. Buffer no accepta imatges: s'hi puja el vídeo amb la
 miniatura com a primer fotograma, i a Instagram i TikTok es tria aquell. Threads no té miniatures.
 
 **Abans:** l'Instagram ha de ser un compte professional (creador o empresa), el Facebook ha de ser una pàgina, i el canal de
