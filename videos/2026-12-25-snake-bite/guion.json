@@ -1,0 +1,72 @@
+{
+  "titulo": "SNAKE BITE? NEVER SUCK THE VENOM",
+  "idioma": "en",
+  "estilo": "viva",
+  "subtitulos": "arriba",
+  "portada": {
+    "titular": "Never suck the venom"
+  },
+  "voz": {
+    "idioma": "en"
+  },
+  "frases": [
+    {
+      "dice": "A snake just bit you. Never suck out the venom.",
+      "resalta": "never",
+      "gancho": true
+    },
+    {
+      "dice": "It works in every movie. In real life, it's just a friend with his mouth on your ankle.",
+      "resalta": "movie",
+      "gancho": true
+    },
+    {
+      "dice": "Scientists tested it. With a pump, and fake venom. It got out zero point zero four percent.",
+      "resalta": "zero"
+    },
+    {
+      "dice": "So no sucking. No knife. No ice. And no belt around your leg.",
+      "resalta": "knife"
+    },
+    {
+      "dice": "And don't catch the snake. Nobody at the hospital wants to meet it.",
+      "resalta": "catch"
+    },
+    {
+      "dice": "First, walk away from it. It's not following you. It's having a bad day too.",
+      "resalta": "walk"
+    },
+    {
+      "dice": "Then call nine one one. The real cure is called antivenom. And it lives at the hospital.",
+      "resalta": "antivenom"
+    },
+    {
+      "dice": "Take off your rings. Your watch. Anything tight. Because that leg is about to become a balloon.",
+      "resalta": "rings"
+    },
+    {
+      "dice": "Sit down. Stay still. Stay calm. Yes, calm. With two holes in your leg.",
+      "resalta": "calm"
+    },
+    {
+      "dice": "Now, the good news. In the US, venomous snakes bite about seven thousand people a year. Around five die.",
+      "resalta": "five"
+    },
+    {
+      "dice": "So your odds are great. If you go to the hospital. Not to the internet.",
+      "resalta": "great"
+    },
+    {
+      "dice": "Walk away. Call. Rings off. Don't move.",
+      "resalta": "call"
+    },
+    {
+      "dice": "And the snake? It's home. Telling everyone that you stepped on it first.",
+      "resalta": "stepped"
+    },
+    {
+      "dice": "Send this to the friend who'd try to pet it.",
+      "resalta": "pet"
+    }
+  ]
+}

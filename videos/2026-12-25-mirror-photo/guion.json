@@ -1,0 +1,72 @@
+{
+  "titulo": "Why do you look great in the mirror and terrible in photos?",
+  "idioma": "en",
+  "estilo": "viva",
+  "subtitulos": "arriba",
+  "portada": {
+    "titular": "Mirror: 10. Photo: potato."
+  },
+  "voz": {
+    "idioma": "en"
+  },
+  "frases": [
+    {
+      "dice": "Why do you look amazing in the mirror, and like a potato in photos?",
+      "resalta": "potato",
+      "gancho": true
+    },
+    {
+      "dice": "It's not you. Well. It's a little bit you. But mostly, it's the mirror.",
+      "resalta": "mirror",
+      "gancho": true
+    },
+    {
+      "dice": "Your whole life, you've seen your own face backwards. Every morning. Thousands of times.",
+      "resalta": "backwards"
+    },
+    {
+      "dice": "And your brain has one silly rule. If it sees something a lot, it likes it.",
+      "resalta": "rule"
+    },
+    {
+      "dice": "It works with songs. With neighbors. And with your own nose.",
+      "resalta": "songs"
+    },
+    {
+      "dice": "Then a photo shows up. Same face, other way around. And your brain says: who is this?",
+      "resalta": "who"
+    },
+    {
+      "dice": "In nineteen seventy seven, they tested it. People liked their mirror face more.",
+      "resalta": "tested"
+    },
+    {
+      "dice": "And their friends? They liked the other one. The one in the photo.",
+      "resalta": "friends"
+    },
+    {
+      "dice": "So the face you hate is the one your friends like best.",
+      "resalta": "hate"
+    },
+    {
+      "dice": "And selfies are worse. From that close, your nose looks about thirty percent wider.",
+      "resalta": "nose"
+    },
+    {
+      "dice": "It's not your nose. It's geometry. Your nose is just standing in front.",
+      "resalta": "geometry"
+    },
+    {
+      "dice": "So hold the phone far away. Five feet. Or ask a friend. Not your dad.",
+      "resalta": "five"
+    },
+    {
+      "dice": "And that awful photo? Nobody else sees a potato. They just see you.",
+      "resalta": "potato"
+    },
+    {
+      "dice": "Send this to the friend who always says: delete that one.",
+      "resalta": "delete"
+    }
+  ]
+}
