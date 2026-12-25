@@ -1,0 +1,13 @@
+// «So you drink your coffee. You go for your run. You tell everybody good morning.» Café de un trago; corre por la calle al atardecer saludando a farola, gato y vecino.
+import * as p from "#pincel";
+import { estilo as e } from "#estilo";
+import { voz } from "#voz";
+import { ABUELO, COR, bocadillo, cafe, gente, letrero, ojos, sombra, tira } from "../comun.js";
+const f = voz.frase(11);
+export const empieza = "so@11", CAFE = f.en("coffee"), CORRE = f.en("run"), DIAS = f.en("good");
+export function pinta(c, t) {
+  const n = t > f.en("you", 2) - 0.12, w = Math.sin(t * 9), d = (t - f.en("you", 2)) * 460;
+  p.pantalla(c, { x: 540, y: 1200, zoom: p.recorrido([[f.desde, 1.12], [CAFE, 1.02], [f.en("you", 2) - 0.12, 1.06], [f.en("you", 2), 1], [f.hasta + 0.4, 1.08]])(t) }, () => {
+    c.fillStyle = "#e8784c"; c.fillRect(-900, -900, 2900, 3700); c.fillStyle = "#f59a5c"; c.fillRect(-900, 1200, 2900, 400); c.fillStyle = "#ffbf6a"; c.fillRect(-900, 1480, 2900, 500); c.fillStyle = "#ffe08a"; p.circulo(c, 540, 1860, 220); c.fill(); if (!n) { c.fillStyle = "#a8563c"; c.fillRect(-900, 1900, 2900, 900); sombra(c, 540, 1996, 190); const u = p.rango(t, f.en("drink"), CAFE), r = gente(c, COR, { x: 540, suelo: 1990, alto: 1000, pose: "quieto", cara: u > 0.9 ? "susto" : "contento", mira: 0, giro: -0.08 * u, t, manoD: [p.mezcla(720, 640, u), p.mezcla(1600, 1440, u)] }); cafe(c, r.manoD[0] + 30, r.manoD[1] + 40, 1, t); if (t > CAFE - 0.15) letrero(c, 540, 870, "BOING", 140, { fondo: "#8fe05c", k: p.rebota(p.rango(t, CAFE - 0.15, CAFE + 0.05)), ang: 0.04 }); return; } e.objeto(c, (c) => { for (let i = -1; i < 7; i++) { const x = i * 330 - (d * 0.5) % 330; e.caja(c, x, 1420 + ((i + 9 + Math.floor(d * 0.5 / 330)) % 3) * 80, 280, 640, 10, "#b85a48"); } }); c.fillStyle = "#8a4a40"; c.fillRect(-900, 1900, 2900, 900); c.fillStyle = "#c98a6a"; for (let i = -1; i < 8; i++) c.fillRect(i * 240 - ((d % 240) + 240) % 240, 2080, 130, 18); const fx = 1500 - d, gx = 2050 - d; e.objeto(c, (c) => { tira(c, [fx, 1960, fx, 1330], 30, "#4c4a66"); e.bola(c, fx, 1290, 86, "#ffe9a0"); }); ojos(c, fx, 1290, 0.95, t, { boca: "o", mira: -0.6 }); if (gx > -300 && gx < 1500) { sombra(c, gx, 1986, 130); gente(c, ABUELO, { x: gx, suelo: 1980, alto: 760, pose: "quieto", cara: "duda", mira: -0.8, t }); } sombra(c, 360, 2006, 170); gente(c, COR, { x: 360, suelo: 2000 - 18 * Math.abs(w), alto: 860, pose: "corre", cara: "feliz", mira: 0.8, giro: 0.06, t }); if (t > DIAS - 0.15) bocadillo(c, 520, 880, "GOOD MORNING!", 98, p.rebota(p.rango(t, DIAS - 0.15, DIAS + 0.05)), { ang: 0.012 * w, lado: -1 }); void CORRE;
+  });
+}

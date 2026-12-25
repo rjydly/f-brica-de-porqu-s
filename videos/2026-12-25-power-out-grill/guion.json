@@ -1,0 +1,72 @@
+{
+  "titulo": "POWER OUT? NEVER GRILL INDOORS",
+  "idioma": "en",
+  "estilo": "viva",
+  "subtitulos": "arriba",
+  "portada": {
+    "titular": "Not inside"
+  },
+  "voz": {
+    "idioma": "en"
+  },
+  "frases": [
+    {
+      "dice": "The power is out. Never use the grill inside the house.",
+      "resalta": "grill",
+      "gancho": true
+    },
+    {
+      "dice": "I get it. It's freezing, you're hungry, and the grill is looking at you.",
+      "resalta": "looking",
+      "gancho": true
+    },
+    {
+      "dice": "But the smoke isn't the problem. The problem is the thing you can't see.",
+      "resalta": "see"
+    },
+    {
+      "dice": "Burning charcoal makes carbon monoxide. It has no color. It has no smell. It doesn't even say hi.",
+      "resalta": "hi"
+    },
+    {
+      "dice": "Your blood carries oxygen, like a little bus. And this gas steals the seats. It holds on 240 times tighter.",
+      "resalta": "seats"
+    },
+    {
+      "dice": "So you breathe, and you breathe. And the oxygen is still at the bus stop.",
+      "resalta": "stop"
+    },
+    {
+      "dice": "You get a headache. You feel dizzy. You think, it's the flu. I'll take a nap.",
+      "resalta": "nap"
+    },
+    {
+      "dice": "That's the trap. If you're asleep, you don't feel it getting worse.",
+      "resalta": "trap"
+    },
+    {
+      "dice": "You'll just open a window? Not enough.",
+      "resalta": "window"
+    },
+    {
+      "dice": "The grill goes outside. The generator, too. Twenty feet from the house. That's about three sofas.",
+      "resalta": "sofas"
+    },
+    {
+      "dice": "And don't heat the house with the oven. It makes pizza. That's its whole job.",
+      "resalta": "pizza"
+    },
+    {
+      "dice": "Is everybody getting a headache at the same time? Get out, all of you, and call for help.",
+      "resalta": "out"
+    },
+    {
+      "dice": "Get a carbon monoxide alarm. With a battery. Because the power is out, remember?",
+      "resalta": "battery"
+    },
+    {
+      "dice": "Send this to the friend who owns more grills than chairs.",
+      "resalta": "chairs"
+    }
+  ]
+}

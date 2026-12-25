@@ -1,0 +1,72 @@
+{
+  "titulo": "How to become a morning person in five easy steps",
+  "idioma": "en",
+  "estilo": "viva",
+  "subtitulos": "arriba",
+  "portada": {
+    "titular": "5 AM club"
+  },
+  "voz": {
+    "idioma": "en"
+  },
+  "frases": [
+    {
+      "dice": "How to become a morning person, in five easy steps.",
+      "resalta": "five",
+      "gancho": true
+    },
+    {
+      "dice": "Step one. Put your alarm far from the bed. So you have to get up.",
+      "resalta": "far",
+      "gancho": true
+    },
+    {
+      "dice": "I put mine in the kitchen. Now I sleep in the kitchen.",
+      "resalta": "kitchen"
+    },
+    {
+      "dice": "Step two. Drink a big glass of water before bed. Your bladder doesn't have a snooze button.",
+      "resalta": "snooze"
+    },
+    {
+      "dice": "Step three. Go to bed at nine. Look at the ceiling until one.",
+      "resalta": "ceiling"
+    },
+    {
+      "dice": "Step four. Go for a run at five a.m. It's dark. Nobody can see you. So nobody can prove you didn't.",
+      "resalta": "prove"
+    },
+    {
+      "dice": "Step five. Tell everybody. If you wake up at five and tell nobody, it doesn't count.",
+      "resalta": "everybody"
+    },
+    {
+      "dice": "And everything was going perfectly, until two in the afternoon.",
+      "resalta": "two"
+    },
+    {
+      "dice": "In a meeting. With your camera on.",
+      "resalta": "camera"
+    },
+    {
+      "dice": "You wake up at six. It's dark. Is it morning? Is it night? Nobody knows.",
+      "resalta": "knows"
+    },
+    {
+      "dice": "So you drink your coffee. You go for your run. You tell everybody good morning.",
+      "resalta": "morning"
+    },
+    {
+      "dice": "It's dinner time.",
+      "resalta": "dinner"
+    },
+    {
+      "dice": "Congratulations. You're a morning person. Just not in the morning.",
+      "resalta": "congratulations"
+    },
+    {
+      "dice": "Send this to the friend who says good morning at noon.",
+      "resalta": "noon"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "titulo": "Why can't you say no to a party you don't want to go to?",
+  "idioma": "en",
+  "estilo": "viva",
+  "subtitulos": "arriba",
+  "portada": {
+    "titular": "Sounds fun!"
+  },
+  "voz": {
+    "idioma": "en"
+  },
+  "frases": [
+    {
+      "dice": "Why can't you say no to a party you don't want to go to?",
+      "resalta": "no",
+      "gancho": true
+    },
+    {
+      "dice": "Saturday. Karaoke. Forty people. And your thumb types, sounds fun! Your thumb is a liar.",
+      "resalta": "liar",
+      "gancho": true
+    },
+    {
+      "dice": "Because in your head, this is what happens. They read your no. They cry. They delete your number. They tell their mom.",
+      "resalta": "mom"
+    },
+    {
+      "dice": "So scientists tested it, with two thousand people. One invites. The other one says no.",
+      "resalta": "tested"
+    },
+    {
+      "dice": "The one who said no was sure. She hates me now.",
+      "resalta": "hates"
+    },
+    {
+      "dice": "And the other one? A little sad. For a second. Then she ate the chips.",
+      "resalta": "chips"
+    },
+    {
+      "dice": "You think all she hears is the no. But she also thinks about why. You're tired. You're busy. You're you.",
+      "resalta": "why"
+    },
+    {
+      "dice": "And you already know this. Last week your friend said, I can't come. Did you cry? You put on your pajamas.",
+      "resalta": "pajamas"
+    },
+    {
+      "dice": "Then they switched places. First you invite, then you say no. And the fear got smaller.",
+      "resalta": "smaller"
+    },
+    {
+      "dice": "So try this. Thank you. I can't. Have fun. That's it. No fake cough.",
+      "resalta": "cough"
+    },
+    {
+      "dice": "Just don't say no every time. Because then they stop asking.",
+      "resalta": "asking"
+    },
+    {
+      "dice": "Oh, and the party? The host was hoping somebody would cancel.",
+      "resalta": "cancel"
+    },
+    {
+      "dice": "Send this to the friend who already said yes. And is already looking for an excuse.",
+      "resalta": "excuse"
+    }
+  ]
+}
