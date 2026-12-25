@@ -18,6 +18,13 @@ export const NOMBRES = { youtube: "YouTube", instagram: "Instagram", tiktok: "Ti
 export const DESTINOS = { youtube: "youtube", instagram: "instagram,tiktok,facebook,threads" };
 export const destinosDe = (red) => (process.env[`XARXES_${red.toUpperCase()}`] || DESTINOS[red]).toLowerCase().split(/[\s,]+/).filter(Boolean);
 
+// Las etiquetas de YouTube: las de siempre más las del título («STUCK IN QUICKSAND? NEVER PULL YOUR LEG» → dos). Caben 500 caracteres.
+const ETIQUETAS = ["panic for a minute", "what to do", "survival tips", "how to survive", "never do this", "explained", "animation", "animated shorts", "facts", "why"];
+export function etiquetasDe(titulo) {
+  const suyas = titulo.toLowerCase().split(/[?!.,:]+/).map((x) => x.replace(/["“”<>]/g, "").trim()).filter((x) => x && x.length <= 60);
+  return [...new Set([...suyas, ...ETIQUETAS])].filter((x) => x.length > 2);
+}
+
 const espera = (s) => new Promise((ok) => setTimeout(ok, s * 1000 * Number(process.env.GEMINI_ESPERA ?? 1)));
 const recorta = (s, n) => (s.length <= n ? s : `${s.slice(0, n - 1).trimEnd()}…`);
 
@@ -62,7 +69,7 @@ class Zernio {
     const video = await this.sube(v.mp4, "video/mp4"), portada = await this.sube(v.portada, "image/jpeg"), sale = {};
     for (const red of redes) {
       const datos = { youtube: { title: recorta(v.titulo, 100), visibility: "public", madeForKids: false, categoryId: "27" }, instagram: { instagramThumbnail: portada, shareToFeed: true } }[red] || {};
-      const cuerpo = { content: v.texto, mediaItems: [{ type: "video", url: video, thumbnail: portada }], platforms: [{ platform: red, accountId: this.cuentas.get(red), platformSpecificData: datos }], publishNow: true };
+      const cuerpo = { content: v.texto, mediaItems: [{ type: "video", url: video, thumbnail: portada }], platforms: [{ platform: red, accountId: this.cuentas.get(red), platformSpecificData: datos }], publishNow: true, ...(red === "youtube" ? { tags: etiquetasDe(v.titulo) } : {}) };
       // con la misma llave no puede salir dos veces: aquí sí se puede repetir
       const llave = createHash("sha256").update(`${v.nombre} ${red} ${this.cuentas.get(red)} ${v.vez([red])}`).digest("hex").slice(0, 32);
       try {
