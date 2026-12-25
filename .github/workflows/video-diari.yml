@@ -9,9 +9,9 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "video = vídeo nou (o continua el que va quedar a mitges) · prova = comprova la clau i renderitza l'exemple, sense gastar quota · pendents = acaba el que hi ha a mitges i la cua · publica = puja a les xarxes el vídeo que diguis a sota"
+        description: "video = vídeo nou (o continua el que va quedar a mitges) · prova = comprova la clau i renderitza l'exemple, sense gastar quota · pendents = acaba el que hi ha a mitges i la cua · publica = puja a les xarxes els vídeos que diguis a sota · estat = apunta l'enllaç dels programats que ja han sortit"
         type: choice
-        options: [video, prova, pendents, publica]
+        options: [video, prova, pendents, publica, estat]
         default: video
       xarxa:
         description: "Per a quina xarxa és (cada una té els seus temes, a temas/)"
@@ -22,7 +22,7 @@ on:
         description: "Idea o pregunta (opcional). Diverses, separades per | (les que no hi càpiguen avui queden a la cua). A Instagram pots posar davant la lletra del format: E | A: per què el lleig lliga més"
         required: false
       video:
-        description: "Només amb el mode «publica»: el nom de la carpeta de videos/, per exemple 2026-12-22-tornado-overpass"
+        description: "Només amb el mode «publica»: el nom de la carpeta de videos/, per exemple 2026-12-22-tornado-overpass. Diversos, separats per espais. Per programar-lo, amb l'hora UTC: 2026-12-22-tornado-overpass@2026-12-26T09:11Z"
         required: false
       nou:
         description: "Comença un vídeo nou encara que n'hi hagi un a mitges"
@@ -38,6 +38,7 @@ concurrency:
 
 jobs:
   video:
+    if: inputs.mode != 'estat'
     runs-on: ubuntu-latest
     timeout-minutes: 350
     outputs:
@@ -99,7 +100,7 @@ jobs:
           WHISPER_MODELO: ${{ vars.WHISPER_MODELO }}
         run: |
           if [ "$MODE" = "prova" ]; then node fabrica.mjs auto --muestra
-          elif [ "$MODE" = "publica" ]; then node fabrica.mjs auto --publicable "$VIDEO"
+          elif [ "$MODE" = "publica" ]; then mal=0; for x in $VIDEO; do node fabrica.mjs auto --publicable "${x%%@*}" || mal=1; done; exit $mal
           elif [ "$MODE" = "horari" ]; then node fabrica.mjs auto --diario
           elif [ "$MODE" = "pendents" ]; then node fabrica.mjs auto --pendientes
           elif [ "$NOU" = "true" ]; then node fabrica.mjs auto --nuevo
@@ -143,7 +144,7 @@ jobs:
   publica:
     needs: video
     if: >-
-      always() && !cancelled() && (inputs.mode == 'prova' ||
+      always() && !cancelled() && (inputs.mode == 'prova' || inputs.mode == 'estat' ||
       (needs.video.outputs.publicable == 'true' && (inputs.mode == 'publica' || vars.PUBLICA == 'si')))
     runs-on: ubuntu-latest
     timeout-minutes: 90
@@ -160,7 +161,7 @@ jobs:
           veu: "no"
 
       - uses: actions/download-artifact@v4
-        if: env.MODE != 'prova'
+        if: env.MODE != 'prova' && env.MODE != 'estat'
         with:
           name: video-${{ github.run_id }}
           path: ${{ runner.temp }}/fet
@@ -181,9 +182,10 @@ jobs:
           VIDEO: ${{ inputs.video }}
         run: |
           if [ "$MODE" = "prova" ]; then node fabrica.mjs publica --comprueba; exit; fi
+          if [ "$MODE" = "estat" ]; then node fabrica.mjs publica --estado; exit; fi
           fet="$RUNNER_TEMP/fet"; [ -d "$fet/salida" ] && fet="$fet/salida"
           mkdir -p salida && cp -r "$fet/." salida/
-          if [ "$MODE" = "publica" ]; then node fabrica.mjs publica "$VIDEO"; else node fabrica.mjs publica; fi
+          if [ "$MODE" = "publica" ]; then node fabrica.mjs publica $VIDEO; else node fabrica.mjs publica; fi
 
       # encara que alguna xarxa hagi fallat: el que ja ha sortit no s'ha de repetir mai
       - name: Apuntar el que s'ha publicat

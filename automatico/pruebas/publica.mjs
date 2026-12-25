@@ -9,7 +9,7 @@ import { createCanvas } from "@napi-rs/canvas";
 import { writeFileSync } from "node:fs";
 import { ff, json } from "../../nucleo/base.mjs";
 import { rotulo } from "../../nucleo/portada.mjs";
-import { conecta, publica } from "../publica.mjs";
+import { conecta, publica, revisaProgramadas } from "../publica.mjs";
 
 assert.equal(rotulo(" Why the *ugly guy*  wins. "), "WHY THE UGLY GUY WINS");
 
@@ -28,7 +28,9 @@ const servidor = createServer((req, res) => {
       if (u === "GET /z/accounts") return manda({ accounts: [{ _id: "zy", platform: "youtube", displayName: "Panic for a Minute" }, { _id: "zi", platform: "instagram", username: "panicforaminute" }, { _id: "zx", platform: "instagram", username: "otro" }] });
       if (u === "POST /z/media/presign") return manda({ uploadUrl: `${base}/disco/${j.filename}`, publicUrl: `https://media.example/${j.filename}` });
       if (modo.zernio === "corta" && pedidos.filter((x) => x.u === u).length === 1) return manda({ error: "Bad gateway" }, 502);
+      if (u === "GET /z/posts/prog") return manda({ post: { _id: "prog", platforms: [modo.programada] } });
       const red = j.platforms[0].platform;
+      if (j.scheduledFor) return manda({ post: { _id: "prog", status: "scheduled", platforms: [{ platform: red, status: "pending" }] } }, 201);
       return manda({ post: { _id: "p1", platforms: [{ platform: red, status: "published", platformPostUrl: `https://${red}.example/1` }] } }, 201);
     }
     if (req.url.startsWith("/api/v1/")) {
@@ -115,6 +117,23 @@ try {
   const [d4, registro4] = video("cuatro", "instagram"); pedidos.length = 0;
   assert.match((await publica(d4, registro4, { servicios: cortado, ...callado }))[0], /^⚠️ TikTok: no se sap/);
   assert.equal(pedidos.length, 0);
+
+  // programado: solo Zernio, sin publicar ya; cuando toca, se apunta el enlace o se deja repetir
+  process.env.XARXES_YOUTUBE = "youtube, tiktok"; modo.zernio = "bien"; pedidos.length = 0;
+  const [d6, registro6] = video("seis", "youtube"), futuro = "2099-12-26T09:11:00.000Z";
+  assert.deepEqual(await publica(d6, registro6, { servicios, cuando: futuro, ...callado }), ["✓ YouTube: programat per al 26 de desembre, a les 10:11", "✗ TikTok: no està connectat a cap servei"]);
+  const p6 = pedidos.filter((x) => x.u === "POST /z/posts");
+  assert.deepEqual([p6.length, p6[0].j.scheduledFor, p6[0].j.publishNow], [1, futuro, undefined]);
+  await publica(d6, registro6, { servicios: servicios.slice(0, 1), cuando: futuro, ...callado });
+  assert.equal(pedidos.filter((x) => x.u === "POST /z/posts").length, 1, "no se programa dos veces");
+  assert.deepEqual(await revisaProgramadas(registro6, servicios[0].s), []);
+  const pasada = () => json.escribe(registro6, { youtube: { servicio: "zernio", id: "prog", programado: "2020-01-01T09:11:00.000Z" } });
+  pasada(); modo.programada = { platform: "youtube", status: "published", platformPostUrl: "https://youtube.example/6" };
+  assert.deepEqual(await revisaProgramadas(registro6, servicios[0].s), ["✓ YouTube: https://youtube.example/6"]);
+  assert.equal(json.lee(registro6).youtube.url, "https://youtube.example/6");
+  pasada(); modo.programada = { platform: "youtube", status: "failed", errorMessage: "token" };
+  assert.deepEqual(await revisaProgramadas(registro6, servicios[0].s), ["✗ YouTube: token"]);
+  assert.deepEqual(json.lee(registro6), { fallos: { youtube: 1 } });
 
   // si no se dice otra cosa, Buffer solo publica en YouTube, y nunca en el canal de otro proyecto
   delete process.env.BUFFER_XARXES; for (const k of ["ZERNIO_API_KEY", "BUNDLE_SOCIAL_API_KEY", "XARXES_YOUTUBE", "XARXES_INSTAGRAM"]) delete process.env[k];
