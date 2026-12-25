@@ -170,6 +170,7 @@ jobs:
           ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
           BUNDLE_SOCIAL_API_KEY: ${{ secrets.BUNDLE_SOCIAL_API_KEY }}
           BUFFER_ACCESS_TOKEN: ${{ secrets.BUFFER_ACCESS_TOKEN }}
+          COMPTE: ${{ vars.COMPTE }}
           BUFFER_XARXES: ${{ vars.BUFFER_XARXES }}
           BUFFER_CANAL_YOUTUBE: ${{ vars.BUFFER_CANAL_YOUTUBE }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}

@@ -25,7 +25,7 @@ const servidor = createServer((req, res) => {
     if (u.startsWith("PUT /disco/")) return manda({});
     if (req.url.startsWith("/z/")) {
       if (req.headers.authorization !== "Bearer z") return manda({ error: "Unauthorized" }, 401);
-      if (u === "GET /z/accounts") return manda({ accounts: [{ _id: "zy", platform: "youtube" }, { _id: "zi", platform: "instagram" }] });
+      if (u === "GET /z/accounts") return manda({ accounts: [{ _id: "zy", platform: "youtube", displayName: "Panic for a Minute" }, { _id: "zi", platform: "instagram", username: "panicforaminute" }, { _id: "zx", platform: "instagram", username: "otro" }] });
       if (u === "POST /z/media/presign") return manda({ uploadUrl: `${base}/disco/${j.filename}`, publicUrl: `https://media.example/${j.filename}` });
       if (modo.zernio === "corta" && pedidos.filter((x) => x.u === u).length === 1) return manda({ error: "Bad gateway" }, 502);
       const red = j.platforms[0].platform;
@@ -69,13 +69,15 @@ const color = (mp4, n) => [...execFileSync("ffmpeg", ["-v", "error", "-i", mp4, 
 const callado = { log() {} };
 try {
   const dice = [], servicios = await conecta((x) => dice.push(x));
-  assert.deepEqual(dice, ["Zernio: YouTube, Instagram", "bundle.social: TikTok, Facebook, Threads", "Buffer: TikTok, Facebook, Threads"], "YouTube no va por bundle.social: gratis da 0 al día");
+  assert.deepEqual(dice, ["Zernio: YouTube, Instagram · no es toquen, perquè no es diuen «Panic for a Minute»: Instagram (otro)", "bundle.social: TikTok, Facebook, Threads", "Buffer: TikTok, Facebook, Threads"], "YouTube no va por bundle.social: gratis da 0 al día");
 
   // Instagram por Zernio; TikTok y Facebook, juntas, por bundle.social; lo que bundle.social no puede (Threads), por Buffer
   const [d, registro] = video("uno", "instagram");
   assert.deepEqual(await publica(d, registro, { servicios, ...callado }), ["✓ Instagram: https://instagram.example/1", "✓ TikTok: https://tiktok.example/1", "✓ Facebook: https://facebook.example/2", "✓ Threads: https://buffer.example/c-threads"]);
   const z = pedidos.find((x) => x.u === "POST /z/posts").j, bp = pedidos.filter((x) => x.u === "POST /api/v1/post/");
   assert.equal(z.platforms[0].platformSpecificData.instagramThumbnail, "https://media.example/portada.jpg");
+  assert.equal(z.platforms[0].accountId, "zi", "la cuenta de otro proyecto, no");
+  assert.equal(z.content, "El título\n\nDos líneas\nde texto");
   assert.equal(z.publishNow, true);
   assert.equal(bp.length, 1, "varias redes, una sola publicación de las 20");
   assert.deepEqual(bp[0].j.socialAccountTypes, ["TIKTOK", "FACEBOOK", "THREADS"]);

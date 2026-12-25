@@ -53,11 +53,17 @@ async function pide(url, { metodo = "GET", cabeceras = {}, cuerpo, minutos = 2, 
 
 // ---------------------------------------------------------------- los tres servicios: { redes(), publica(v, redes) → { red: { url } | { error, dudoso } } }
 
+// Las claves pueden ser de una cuenta donde también hay redes de otros proyectos: solo se publica en las que se llaman como este.
+const CUENTA = () => process.env.COMPTE || "Panic for a Minute";
+const limpio = (x) => String(x || "").toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
+
 class Zernio {
   constructor(clave) { this.base = process.env.ZERNIO_API_BASE || "https://zernio.com/api/v1"; this.cabeceras = { Authorization: `Bearer ${clave}` }; }
   async redes() {
     const r = await pide(`${this.base}/accounts`, { cabeceras: this.cabeceras });
-    this.cuentas = new Map(r.accounts.map((x) => [x.platform, x._id || x.id]));
+    const mias = r.accounts.filter((x) => [x.username, x.displayName].some((n) => limpio(n).includes(limpio(CUENTA())))), otras = r.accounts.filter((x) => !mias.includes(x));
+    if (otras.length) this.aviso = `no es toquen, perquè no es diuen «${CUENTA()}»: ${otras.map((x) => `${NOMBRES[x.platform] || x.platform} (${x.username || x.displayName || "sense nom"})`).join(", ")}`;
+    this.cuentas = new Map(mias.map((x) => [x.platform, x._id || x.id]));
     return [...this.cuentas.keys()];
   }
   async sube(ruta, contentType) {
@@ -69,7 +75,7 @@ class Zernio {
     const video = await this.sube(v.mp4, "video/mp4"), portada = await this.sube(v.portada, "image/jpeg"), sale = {};
     for (const red of redes) {
       const datos = { youtube: { title: recorta(v.titulo, 100), visibility: "public", madeForKids: false, categoryId: "27" }, instagram: { instagramThumbnail: portada, shareToFeed: true } }[red] || {};
-      const cuerpo = { content: v.texto, mediaItems: [{ type: "video", url: video, thumbnail: portada }], platforms: [{ platform: red, accountId: this.cuentas.get(red), platformSpecificData: datos }], publishNow: true, ...(red === "youtube" ? { tags: etiquetasDe(v.titulo) } : {}) };
+      const cuerpo = { content: red === "instagram" ? `${v.titulo}\n\n${v.texto}` : v.texto, mediaItems: [{ type: "video", url: video, thumbnail: portada }], platforms: [{ platform: red, accountId: this.cuentas.get(red), platformSpecificData: datos }], publishNow: true, ...(red === "youtube" ? { tags: etiquetasDe(v.titulo) } : {}) };
       // con la misma llave no puede salir dos veces: aquí sí se puede repetir
       const llave = createHash("sha256").update(`${v.nombre} ${red} ${this.cuentas.get(red)} ${v.vez([red])}`).digest("hex").slice(0, 32);
       try {
@@ -147,9 +153,9 @@ class Buffer3 {
     const o = (await this.consulta("query { account { organizations { id } } }")).account.organizations;
     this.org = o[0]?.id;
     const c = (await this.consulta("query ($o: OrganizationId!) { channels(input: { organizationId: $o }) { id service name displayName isDisconnected isLocked } }", { o: this.org })).channels;
-    const van = c.filter((x) => !x.isDisconnected && !x.isLocked && REDES_BUFFER().includes(x.service)), limpio = (x) => String(x || "").toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
-    // En la misma cuenta de Buffer puede haber canales de otros proyectos: en YouTube, solo el que se llama como este (o el de ese id).
-    const busca = process.env.BUFFER_CANAL_YOUTUBE || "Panic for a Minute", yt = c.filter((x) => x.service === "youtube");
+    const van = c.filter((x) => !x.isDisconnected && !x.isLocked && REDES_BUFFER().includes(x.service));
+    // En YouTube, solo el que se llama como este (o el de ese id).
+    const busca = process.env.BUFFER_CANAL_YOUTUBE || CUENTA(), yt = c.filter((x) => x.service === "youtube");
     const mio = van.find((x) => x.service === "youtube" && (x.id === busca || [x.name, x.displayName].some((n) => limpio(n) === limpio(busca))));
     if (REDES_BUFFER().includes("youtube") && !mio) this.aviso = `cap canal de YouTube que es digui «${busca}» (hi ha: ${yt.map((x) => `${x.displayName || x.name}${x.isDisconnected ? ", desconnectat" : x.isLocked ? ", bloquejat" : ""}`).join("; ") || "cap"})`;
     this.canales = new Map(van.filter((x) => x.service !== "youtube" || x === mio).map((x) => [x.service, x.id]));
