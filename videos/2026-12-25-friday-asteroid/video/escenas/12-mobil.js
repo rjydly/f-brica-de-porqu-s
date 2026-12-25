@@ -1,0 +1,13 @@
+// «In America, you’ll watch it on your phone. Like everything else.» Bruno, en la cama, con el móvil; Apofis pasa en la pantalla y el dedo ya sube al siguiente vídeo, un gato.
+import * as p from "#pincel";
+import { estilo as e } from "#estilo";
+import { voz } from "#voz";
+import { BRUNO, apofis, fondo, gente, letrero, ojos, sombra } from "../comun.js";
+const f = voz.frase(12);
+export const empieza = "in@12", MOVIL = f.en("phone"), TODO = f.en("everything");
+export function pinta(c, t) {
+  const u = p.suaviza(p.rango(t, TODO - 0.1, TODO + 0.35)), w = Math.sin(t * 5), X = 730, Y = 1400;
+  p.pantalla(c, { x: p.recorrido([[f.desde, 540], [MOVIL, 580]])(t), y: 1200, zoom: p.recorrido([[f.desde, 1], [MOVIL, 1.05], [f.hasta + 0.4, 1.12]])(t) }, () => {
+    fondo(c, "#4a4488", "#524c92", 1880, "#332e66"); e.objeto(c, (c) => { e.caja(c, -80, 1700, 760, 200, 30, "#ff8fc0"); e.caja(c, -140, 1250, 90, 700, 20, "#8a5a34"); e.caja(c, -60, 1500, 330, 200, 60, "#fff"); }); const r = gente(c, BRUNO, { x: 290, suelo: 1990, alto: 860, pose: "senala", cara: u > 0.5 ? "contento" : "ahogo", mira: 0.8, miraY: 0.1, giro: 0.02 * w, t, manoD: [505, 1560 - 100 * p.latido(t, TODO + 0.15, 0.35)] }); void r; c.fillStyle = "rgba(160,200,255,0.16)"; p.circulo(c, X, Y, 560); c.fill(); e.objeto(c, (c) => { e.caja(c, X - 220, Y - 400, 440, 830, 50, "#2b2a45"); }); c.save(); c.beginPath(); c.roundRect(X - 194, Y - 370, 388, 770, 30); c.clip(); c.fillStyle = "#27336f"; c.fillRect(X - 200, Y - 380 - 780 * u, 400, 790); c.fillStyle = "#fff"; for (let i = 0; i < 16; i++) { p.circulo(c, X - 190 + (i * 97) % 380, Y - 360 + (i * 151) % 740 - 780 * u, 5); c.fill(); } apofis(c, X - 120 + 240 * p.rango(t, f.desde, TODO), Y - 60 - 780 * u, 90, t, { mira: 0.6, cola: 0.2, boca: u > 0.05 ? "o" : "risa", cejas: u > 0.05 ? -0.8 : 0.6 }); c.fillStyle = "#ffd98a"; c.fillRect(X - 200, Y + 400 - 780 * u, 400, 800); const gy = Y + 60 + 780 * (1 - u); e.objeto(c, (c) => { for (const q of [-1, 1]) e.pieza(c, (g) => p.poligono(g, [[X + q * 100 - 46, gy - 80], [X + q * 100 + 46, gy - 80], [X + q * 116, gy - 190]]), "#ff9a3d"); e.bola(c, X, gy, 150, "#ff9a3d"); }); ojos(c, X, gy - 10, 1.3, t, { boca: "o", mira: 0.5 * w }); c.restore(); c.fillStyle = "#fff"; for (let i = 0; i < 3; i++) { p.circulo(c, X + 158, Y + 130 + i * 70, 20); c.globalAlpha = 0.8; c.fill(); c.globalAlpha = 1; } if (t > MOVIL - 0.2) letrero(c, 540, 870, u > 0.4 ? "next." : "doomsday LIVE", u > 0.4 ? 140 : 100, { fondo: u > 0.4 ? "#fff" : "#ff3b4e", color: u > 0.4 ? "#1f1b3d" : "#fff", k: u > 0.4 ? p.rebota(p.rango(t, TODO + 0.1, TODO + 0.3)) : p.rebota(p.rango(t, MOVIL - 0.2, MOVIL)), ang: -0.03 });
+  });
+}

@@ -1,0 +1,13 @@
+// «When he lets go, get out of the water. Don’t wait to see how it ends.» Iris sale disparada a la arena, con una sola aleta; el tiburón, con la otra en la boca, y palomitas de unos cangrejos.
+import * as p from "#pincel";
+import { estilo as e } from "#estilo";
+import { voz } from "#voz";
+import { IRIS, gente, letrero, ojos, playa, polvo, sombra, tibu, tira } from "../comun.js";
+const f = voz.frase(10);
+export const empieza = "when@10", SUELTA = f.en("go"), FUERA = f.en("out"), FINAL = f.en("ends");
+export function pinta(c, t) {
+  const u = p.rango(t, SUELTA - 0.1, f.en("wait") + 0.1), x = p.mezcla(330, 1300, u), w = Math.sin(t * 6), n = u >= 1;
+  p.pantalla(c, { x: 540, y: 1180, zoom: p.recorrido([[f.desde, 1.04], [FUERA, 1], [FINAL, 1.08], [f.hasta + 0.4, 1.12]])(t) }, () => {
+    playa(c, t, { y: 1560 }); c.save(); c.beginPath(); c.rect(-900, 0, 2900, 1556); c.clip(); tibu(c, 260, 1470 + 14 * w, 0.72, t, { ang: -0.25, cara: "mal", cejas: n ? -0.8 : 0.4, pupila: 0.9 }); e.objeto(c, (c) => { c.save(); c.translate(545, 1465 + 14 * w); c.rotate(-1.3 + 0.12 * w); e.pieza(c, (g) => { g.beginPath(); g.moveTo(-24, -40); g.lineTo(24, -40); g.lineTo(70, 130); g.quadraticCurveTo(0, 150, -70, 130); g.closePath(); }, "#ffd23f"); c.restore(); }); c.restore(); c.fillStyle = "rgba(255,255,255,0.8)"; for (let i = 0; i < 7; i++) { p.ovalo(c, 40 + i * 90, 1552 + 8 * Math.sin(t * 6 + i), 60, 16); c.fill(); } if (!n) { sombra(c, x, 1986, 160); polvo(c, x - 120, 1980, 230, (t * 2.8) % 1, { dir: -1, color: "#fff0c8" }); gente(c, IRIS, { x, suelo: 1980 - 26 * Math.abs(Math.sin(t * 12)), alto: 800, pose: "corre", ritmo: 1.7, cara: "grito", mira: 1, t }); } for (const [X, i] of [[330, 0], [570, 1], [810, 2]]) { const k = p.rebota(p.rango(t, f.en("don't") - 0.1 + i * 0.1, f.en("don't") + 0.15 + i * 0.1)); if (k > 0.03) { e.objeto(c, (c) => { c.save(); c.translate(X, 1880 + (i % 2) * 70 - 12 * Math.abs(Math.sin(t * 8 + i))); c.scale(k, k); for (const q of [-1, 1]) { tira(c, [q * 70, -20, q * 130, -60, q * 120, -110 + 10 * w], 20, "#ff5c4a"); e.bola(c, q * 120, -124 + 10 * w, 32, "#ff5c4a"); for (const z of [30, 60]) tira(c, [q * z, 20, q * (z + 30), 56], 14, "#ff5c4a"); } e.pieza(c, (g) => p.ovalo(g, 0, -10, 96, 60), "#ff5c4a"); c.restore(); }); ojos(c, X, 1862 + (i % 2) * 70 - 12 * Math.abs(Math.sin(t * 8 + i)), 0.62 * k, t, { boca: "feliz", mira: -0.7, miraY: -0.7 }); } } if (t > FUERA - 0.15 && !n) letrero(c, 640, 860, "OUT!", 150, { fondo: "#3fbf7f", color: "#fff", k: p.rebota(p.rango(t, FUERA - 0.15, FUERA + 0.05)), ang: -0.04 }); else if (t > FINAL - 0.3) letrero(c, 540, 860, "season finale?", 100, { k: p.rebota(p.rango(t, FINAL - 0.3, FINAL - 0.1)), ang: 0.03 });
+  });
+}

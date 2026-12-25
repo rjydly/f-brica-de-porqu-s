@@ -1,0 +1,72 @@
+{
+  "titulo": "How to get a song out of your head",
+  "idioma": "en",
+  "estilo": "viva",
+  "subtitulos": "arriba",
+  "portada": {
+    "titular": "Kill the song"
+  },
+  "voz": {
+    "idioma": "en"
+  },
+  "frases": [
+    {
+      "dice": "There's a song stuck in your head. Here's how to kill it. With gum.",
+      "resalta": "gum",
+      "gancho": true
+    },
+    {
+      "dice": "It's three in the morning. You have a meeting. And your brain has chosen a cereal commercial.",
+      "resalta": "commercial",
+      "gancho": true
+    },
+    {
+      "dice": "You don't even know the song. You know one line. Your brain thinks that's plenty.",
+      "resalta": "line"
+    },
+    {
+      "dice": "It's called an earworm. It's not in your ear. And sadly, it's not a worm. Worms get tired.",
+      "resalta": "worm"
+    },
+    {
+      "dice": "Here's the secret. When a song plays in your head, you're singing it. Silently.",
+      "resalta": "singing"
+    },
+    {
+      "dice": "Your mouth isn't moving. But the crew that moves it is already on stage.",
+      "resalta": "crew"
+    },
+    {
+      "dice": "So give them another job. Chew.",
+      "resalta": "chew"
+    },
+    {
+      "dice": "In England, researchers tested it. Ninety-eight people, one very catchy song, and gum.",
+      "resalta": "catchy"
+    },
+    {
+      "dice": "The ones who chewed heard it about a third less.",
+      "resalta": "third"
+    },
+    {
+      "dice": "Tapping their fingers didn't work as well. Sorry, drummers.",
+      "resalta": "drummers"
+    },
+    {
+      "dice": "No gum? Some people play the song to the end. Your brain hates unfinished business.",
+      "resalta": "end"
+    },
+    {
+      "dice": "Or cover it with another song. Careful. That's how you got here.",
+      "resalta": "careful"
+    },
+    {
+      "dice": "And whatever you do, don't sing it to anyone. That's how it travels.",
+      "resalta": "travels"
+    },
+    {
+      "dice": "Send this to the friend who just started humming.",
+      "resalta": "humming"
+    }
+  ]
+}

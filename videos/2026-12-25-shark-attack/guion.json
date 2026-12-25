@@ -1,0 +1,72 @@
+{
+  "titulo": "SHARK ATTACK? NEVER PLAY DEAD",
+  "idioma": "en",
+  "estilo": "viva",
+  "subtitulos": "arriba",
+  "portada": {
+    "titular": "Fight back"
+  },
+  "voz": {
+    "idioma": "en"
+  },
+  "frases": [
+    {
+      "dice": "A shark grabs your leg. Never play dead.",
+      "resalta": "never",
+      "gancho": true
+    },
+    {
+      "dice": "That can work with a grizzly. A shark just thinks lunch stopped moving.",
+      "resalta": "lunch",
+      "gancho": true
+    },
+    {
+      "dice": "So how do you fight a fish the size of a car? Very rudely.",
+      "resalta": "rudely"
+    },
+    {
+      "dice": "Go for the eyes. And the gills. Those hurt.",
+      "resalta": "gills"
+    },
+    {
+      "dice": "The nose works too. But the nose lives right next to the mouth. Bad neighborhood.",
+      "resalta": "neighborhood"
+    },
+    {
+      "dice": "Use anything you have. A board. A camera. Your brand new snorkel.",
+      "resalta": "anything"
+    },
+    {
+      "dice": "And if he's only circling, don't splash, and don't turn your back. Look at him. The whole time.",
+      "resalta": "circling"
+    },
+    {
+      "dice": "Like a cat that wants your sandwich.",
+      "resalta": "cat"
+    },
+    {
+      "dice": "Then back out, slowly. Or put your back against a rock. So he has only one way in.",
+      "resalta": "rock"
+    },
+    {
+      "dice": "When he lets go, get out of the water. Don't wait to see how it ends.",
+      "resalta": "out"
+    },
+    {
+      "dice": "Bleeding? Press hard. And somebody else makes the call.",
+      "resalta": "press"
+    },
+    {
+      "dice": "Now the good news. Sharks kill about six people a year. In the whole world.",
+      "resalta": "six"
+    },
+    {
+      "dice": "And most of the time it's one bite, and he leaves. He tried you. He didn't like it. Don't take it personally.",
+      "resalta": "bite"
+    },
+    {
+      "dice": "Send this to the friend who hums the shark song in the pool.",
+      "resalta": "pool"
+    }
+  ]
+}

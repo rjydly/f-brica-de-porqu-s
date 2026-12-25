@@ -1,0 +1,14 @@
+// «No lid? A baking sheet. Not flour. Flour burns. Flour is not your friend.» La bandeja saluda; el saco de harina sonríe... y enciende una cerilla.
+import * as p from "#pincel";
+import { estilo as e } from "#estilo";
+import { voz } from "#voz";
+import { letrero, llama, ojos, prohibido, rayos, sombra, tira } from "../comun.js";
+const f = voz.frase(12);
+export const empieza = "no@12", BANDEJA = f.en("baking"), HARINA = f.en("flour"), ARDE = f.en("burns"), AMIGA = f.en("friend");
+export function pinta(c, t) {
+  const n = t > f.en("not") - 0.12, m = t > ARDE - 0.2, w = Math.sin(t * 6), k = p.rebota(p.rango(t, f.desde - 0.05, f.desde + 0.25));
+  p.pantalla(c, { x: n ? 610 : 540, y: 1150, zoom: p.recorrido([[f.desde, 1.04], [BANDEJA, 1.08], [HARINA, 1], [ARDE, 1.1], [f.hasta + 0.4, 1.18]])(t) }, () => {
+    if (!n) { rayos(c, t, "#4cb8e8", "#5cc4f0", 1350); sombra(c, 540, 1960, 260 * k); if (k > 0.02) { c.save(); c.translate(540, 1500); c.rotate(0.06 * w); c.scale(k, k); for (const q of [-1, 1]) { tira(c, [q * 130, 240, q * 140, 420], 40, "#8f9cb8"); e.caja(c, q * 140 - 56, 400, 112, 54, 20, "#ff7a3d"); } tira(c, [330, 0, 440, -60, 430, -220 + 40 * w], 38, "#8f9cb8"); tira(c, [-330, 0, -440, 90, -330, 160], 38, "#8f9cb8"); e.objeto(c, (c) => { e.caja(c, -350, -250, 700, 500, 50, "#aeb9cc"); e.caja(c, -300, -200, 600, 400, 36, "#c9d6ea"); }); ojos(c, 0, -20, 2.2, t, { boca: "feliz" }); c.restore(); } if (t > BANDEJA - 0.1) letrero(c, 540, 860, "baking sheet", 116, { fondo: "#8fe05c", k: p.rebota(p.rango(t, BANDEJA - 0.1, BANDEJA + 0.1)), ang: -0.02 }); return; }
+    rayos(c, t, m ? "#4a2456" : "#ffb0c8", m ? "#542a62" : "#ffbcd1", 1350); const s = 1.1; sombra(c, 540, 1980, 260); e.objeto(c, (c) => { c.save(); c.translate(540, 1960); c.scale(s, s); e.pieza(c, (g) => { g.beginPath(); g.moveTo(-230, 0); g.quadraticCurveTo(-270, -280, -210, -560); g.lineTo(210, -560); g.quadraticCurveTo(270, -280, 230, 0); g.closePath(); }, "#fff3dc"); e.caja(c, -226, -640, 452, 90, 16, "#e8d3ac"); e.caja(c, -170, -210, 340, 120, 18, "#4c8dff"); tira(c, [230, -250, 350, -260, 360, m ? -390 : -160], 44, "#e8d3ac"); tira(c, [-230, -250, -350, -200, -260, -90], 44, "#e8d3ac"); c.restore(); }); e.letra("fuerte", 92); c.textAlign = "center"; c.textBaseline = "middle"; c.fillStyle = "#fff"; c.fillText("FLOUR", 540, 1796); ojos(c, 540, 1530, 1.9, t, { boca: m ? "risa" : "feliz", cejas: m ? 1 : 0, mira: m ? 0.7 : 0 }); if (m) { const x = 540 + 360 * s, y = 1960 - 390 * s; tira(c, [x, y + 10, x + 10, y - 150], 16, "#c98a52"); llama(c, x + 10, y - 140, 170, t, { cara: 0 }); c.fillStyle = `rgba(255,190,80,${0.12 + 0.04 * w})`; p.circulo(c, x, y - 200, 360); c.fill(); } if (t > AMIGA - 0.3) letrero(c, 610, 870, "not your friend", 100, { fondo: "#ff3b4e", color: "#fff", k: p.rebota(p.rango(t, AMIGA - 0.3, AMIGA - 0.1)), ang: -0.03 }); else if (!m) prohibido(c, 540, 1560, 300, p.rebota(p.rango(t, HARINA - 0.1, HARINA + 0.1)));
+  });
+}

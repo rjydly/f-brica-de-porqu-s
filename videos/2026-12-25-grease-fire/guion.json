@@ -1,0 +1,72 @@
+{
+  "titulo": "OIL ON FIRE? NEVER THROW WATER",
+  "idioma": "en",
+  "estilo": "viva",
+  "subtitulos": "arriba",
+  "portada": {
+    "titular": "Not the water!"
+  },
+  "voz": {
+    "idioma": "en"
+  },
+  "frases": [
+    {
+      "dice": "The pan is on fire. Never throw water on it.",
+      "resalta": "never",
+      "gancho": true
+    },
+    {
+      "dice": "I know. Fire, water. You learned that before you could read.",
+      "resalta": "read",
+      "gancho": true
+    },
+    {
+      "dice": "But this is oil. And oil floats. So the water goes straight to the bottom.",
+      "resalta": "bottom"
+    },
+    {
+      "dice": "Down there it's way hotter than boiling. The water turns into steam. All at once. And it wants out.",
+      "resalta": "steam"
+    },
+    {
+      "dice": "So it throws the burning oil up. You had a pan on fire. Now you have a ceiling on fire.",
+      "resalta": "ceiling"
+    },
+    {
+      "dice": "And don't pick it up, either. Nobody has ever walked calmly with a pan on fire.",
+      "resalta": "calmly"
+    },
+    {
+      "dice": "So, turn off the heat. Only if you can reach it. Not over the flames. You like your eyebrows.",
+      "resalta": "eyebrows"
+    },
+    {
+      "dice": "Now, the hero of this story. The lid.",
+      "resalta": "lid"
+    },
+    {
+      "dice": "Slide it on from the side. Slowly. Like you're tucking in a baby. A baby made of fire.",
+      "resalta": "side"
+    },
+    {
+      "dice": "No air, no fire. That's it. It just goes out.",
+      "resalta": "air"
+    },
+    {
+      "dice": "And don't peek. Give it time to cool. If it's quiet, it's not finished. It's waiting.",
+      "resalta": "peek"
+    },
+    {
+      "dice": "No lid? A baking sheet. Not flour. Flour burns. Flour is not your friend.",
+      "resalta": "flour"
+    },
+    {
+      "dice": "And if it's bigger than the pan, leave. Close the door. Call for help. Dinner is over.",
+      "resalta": "leave"
+    },
+    {
+      "dice": "Send this to the friend who cooks and texts.",
+      "resalta": "texts"
+    }
+  ]
+}
