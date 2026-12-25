@@ -100,6 +100,9 @@ try {
   process.env.XARXES_YOUTUBE = "youtube, bluesky";
   const [d3, registro3] = video("tres", "youtube");
   assert.deepEqual(await publica(d3, registro3, { servicios, ...callado }), ["✓ YouTube: https://youtube.example/1", "✗ Bluesky: no està connectat a cap servei"]);
+  const yt = pedidos.findLast((x) => x.u === "POST /z/posts" && x.j.platforms[0].platform === "youtube").j;
+  assert.ok(yt.tags.includes("panic for a minute") && yt.tags.every((x) => x.length <= 100) && yt.tags.join(",").length <= 500, "YouTube lleva sus etiquetas");
+  assert.equal(z.tags, undefined, "Instagram, no");
   const llaves = pedidos.filter((x) => x.u === "POST /z/posts").map((x) => x.h["idempotency-key"]);
   assert.ok(llaves.length === 2 && llaves[0] === llaves[1]);
 
