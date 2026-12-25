@@ -8,6 +8,8 @@ import { palabrasDe } from "./kokoro.mjs";
 import { Gemini } from "../automatico/gemini.mjs";
 
 export const VOZ = "Puck";
+// Cómo lo dice: el prompt del creador, con sus palabras. Va aparte del texto (speechMetadata.style), así que no se lee en voz alta.
+export const TONO = "don't make huge gaps between sentences. speaking rapidly but evenly, like a narrator of a fast-paced short video. pronounce every word fully and clearly, keep the same speed from start to finish, flow straight from one sentence into the next. natural storyteller with a dry sense of humor, varied intonation, not exaggerated";
 export const VOCES = {
   Puck: "animada", Charon: "informativa", Kore: "firme", Fenrir: "con energía", Aoede: "ligera", Leda: "juvenil",
   Orus: "firme, grave", Zephyr: "luminosa",
@@ -15,7 +17,7 @@ export const VOCES = {
 export async function toma(dir, dichos, a, firma, log = () => {}, gemini = null) {
   secretos();
   const g = gemini || new Gemini(process.env.GEMINI_API_KEY);
-  const voz = a.gemini || VOZ, idioma = a.idioma || "es", tono = a.tono || ""; // solo el texto, sin instrucciones de estilo, como en Oops History
+  const voz = a.gemini || VOZ, idioma = a.idioma || "es", tono = a.tono || TONO;
   const dirVoz = join(dir, "voz"), wav = join(dirVoz, "toma.wav");
   mkdirSync(dirVoz, { recursive: true });
   const palabras = dichos.flatMap(palabrasDe);
@@ -40,7 +42,7 @@ export async function toma(dir, dichos, a, firma, log = () => {}, gemini = null)
   const quita = Math.max(0, mejor.inicio - 0.1); // si dijo algo antes del guion, fuera
   if (quita) { const corta = join(dirVoz, "corta.wav"); ff(["-ss", quita.toFixed(3), "-i", wav, corta]); renameSync(corta, wav); }
   return {
-    firma, motor: "gemini", modelo: mejor.modelo, ajustes: { ...a, gemini: voz },
+    firma, motor: "gemini", modelo: mejor.modelo, ajustes: { ...a, gemini: voz, tono },
     palabras: mejor.palabras.map((p) => ({ dice: p.dice, desde: redondea(p.desde - quita), hasta: redondea(p.hasta - quita) })),
   };
 }
