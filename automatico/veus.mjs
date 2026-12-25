@@ -8,7 +8,9 @@ import { Gemini } from "./gemini.mjs";
 
 const videos = join(CASA, "videos"), g = new Gemini(process.env.GEMINI_API_KEY);
 let mal = 0;
-for (const { nombre } of todos(videos).filter(({ nombre: n, estado: e }) => e.aMano && !e.descartado && !existsSync(join(videos, n, "voz", "voz.mp3")))) {
+// Primero los que caducan: la cuota gratis da para unas 20 voces al día.
+const faltan = todos(videos).filter(({ nombre: n, estado: e }) => e.aMano && !e.descartado && !existsSync(join(videos, n, "voz", "voz.mp3"))).sort((a, b) => (a.estado.caduca || "9999").localeCompare(b.estado.caduca || "9999"));
+for (const { nombre } of faltan) {
   const dir = join(videos, nombre), guion = json.lee(join(dir, "guion.json"));
   console.log(`\n── ${nombre} ──`);
   guion.voz = { ...guion.voz, ...(process.env.GEMINI_VOZ ? { gemini: process.env.GEMINI_VOZ } : {}), ...(process.env.GEMINI_TONO ? { tono: process.env.GEMINI_TONO } : {}) };
