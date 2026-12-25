@@ -1,0 +1,13 @@
+// «It’s called Blue Monday. And in one minute, you’ll know who made you sad.» Corcho de detective con fotos e hilos rojos; una lupa busca; interrogante.
+import * as p from "#pincel";
+import { estilo as e } from "#estilo";
+import { voz } from "#voz";
+import { arbolito, factura, letrero, lunes, nube, rayas, texto, tira } from "../comun.js";
+const f = voz.frase(2);
+export const empieza = "it's@2", AZUL = f.en("blue"), QUIEN = f.en("who"), TRISTE = f.en("sad");
+export function pinta(c, t) {
+  const w = Math.sin(t * 4), g = t > f.en("and") - 0.1, k = p.rebota(p.rango(t, QUIEN - 0.15, QUIEN + 0.05)); void rayas;
+  p.pantalla(c, { x: 540, y: 1200, zoom: p.recorrido([[f.desde, 1.14], [AZUL, 1.02], [f.en("and"), 1], [f.hasta + 0.4, 1.12]])(t) }, () => {
+    c.fillStyle = "#d9a86c"; c.fillRect(-900, -900, 2900, 3700); c.fillStyle = "#cf9c5e"; for (let i = 0; i < 60; i++) { p.circulo(c, (i * 389) % 1300 - 100, (i * 547) % 2300, 8); c.fill(); } const F = [[250, 1230], [830, 1230], [250, 1840], [830, 1840]], D = [(c) => nube(c, 0, -20, 0.5, t, {}), (c) => factura(c, 0, 120, 0.52, t, {}), (c) => arbolito(c, 0, 125, 0.55, t, {}), (c) => { texto(c, 0, 40, "?", 210, { color: "#1f1b3d" }); }]; for (const [x, y] of F) { c.strokeStyle = "#e8334f"; c.lineWidth = 9; c.beginPath(); c.moveTo(540, 1540); c.quadraticCurveTo((x + 540) / 2, (y + 1540) / 2 + 26 * w, x, y - 130); c.stroke(); } F.forEach(([x, y], i) => { c.save(); c.translate(x, y); c.rotate([-0.07, 0.06, 0.05, -0.05][i]); const q = p.rebota(p.rango(t, f.desde + 0.05 + i * 0.12, f.desde + 0.25 + i * 0.12)); c.scale(q || 0.001, q || 0.001); e.objeto(c, (c) => e.caja(c, -160, -170, 320, 340, 10, i === 3 && t > QUIEN - 0.15 ? "#ffe04a" : "#fff")); D[i](c); e.objeto(c, (c) => e.bola(c, 0, -160, 20, "#e8334f")); c.restore(); }); c.save(); c.translate(540, 1550); c.rotate(0.03 * w); e.objeto(c, (c) => e.caja(c, -200, -230, 400, 460, 10, "#fff")); lunes(c, 0, 205, 0.68, t, { mira: 0.6 * w }); c.restore(); if (g) { const x = p.recorrido([[f.en("and"), 1200], [f.en("one"), 300], [QUIEN, 800], [f.hasta + 0.3, 830]])(t), y = p.recorrido([[f.en("and"), 1300], [f.en("one"), 1300], [QUIEN, 1830], [f.hasta + 0.3, 1840]])(t); e.objeto(c, (c) => { tira(c, [x + 120, y + 130, x + 240, y + 290], 46, "#8a5a34"); }); c.strokeStyle = "#1f1b3d"; c.lineWidth = 44; p.circulo(c, x, y, 170); c.stroke(); c.strokeStyle = "#c9cfe0"; c.lineWidth = 24; c.stroke(); c.fillStyle = "rgba(190,230,255,0.25)"; c.fill(); } letrero(c, 540, 880, t > QUIEN - 0.15 ? "WHO?" : "Blue Monday", t > QUIEN - 0.15 ? 160 : 112, { fondo: t > QUIEN - 0.15 ? "#ffe04a" : "#5a8ae8", color: t > QUIEN - 0.15 ? "#1f1b3d" : "#fff", k: t > QUIEN - 0.15 ? k : p.rebota(p.rango(t, AZUL - 0.15, AZUL + 0.05)), ang: -0.03 });
+  });
+}

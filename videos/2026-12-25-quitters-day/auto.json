@@ -7,7 +7,13 @@
   "titulo": "You will quit on January 12",
   "hechos": [
     "tema",
-    "guion"
+    "guion",
+    "voz",
+    "plan",
+    "escenas",
+    "repaso",
+    "efectos",
+    "render"
   ],
   "intentos": 1,
   "notas": [],

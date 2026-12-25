@@ -7,7 +7,13 @@
   "titulo": "On January 2 you're closest to the Sun. And freezing.",
   "hechos": [
     "tema",
-    "guion"
+    "guion",
+    "voz",
+    "plan",
+    "escenas",
+    "repaso",
+    "efectos",
+    "render"
   ],
   "intentos": 1,
   "notas": [],

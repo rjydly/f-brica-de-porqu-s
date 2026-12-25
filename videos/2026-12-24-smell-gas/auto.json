@@ -6,7 +6,13 @@
   "titulo": "SMELL GAS? NEVER TOUCH THE LIGHT SWITCH",
   "hechos": [
     "tema",
-    "guion"
+    "guion",
+    "voz",
+    "plan",
+    "escenas",
+    "repaso",
+    "efectos",
+    "render"
   ],
   "intentos": 1,
   "notas": [],

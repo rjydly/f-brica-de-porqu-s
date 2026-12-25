@@ -6,7 +6,13 @@
   "titulo": "SMOKE ALARM AT NIGHT? NEVER JUST OPEN THE DOOR",
   "hechos": [
     "tema",
-    "guion"
+    "guion",
+    "voz",
+    "plan",
+    "escenas",
+    "repaso",
+    "efectos",
+    "render"
   ],
   "intentos": 1,
   "notas": [],

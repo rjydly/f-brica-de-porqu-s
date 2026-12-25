@@ -4,7 +4,8 @@
   "estilo": "viva",
   "subtitulos": "arriba",
   "portada": {
-    "titular": "Never touch the switch"
+    "titular": "Never touch the switch",
+    "segundo": 2.8
   },
   "voz": {
     "idioma": "en"

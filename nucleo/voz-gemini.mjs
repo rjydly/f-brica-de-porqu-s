@@ -20,7 +20,7 @@ export async function toma(dir, dichos, a, firma, log = () => {}, gemini = null)
   mkdirSync(dirVoz, { recursive: true });
   const palabras = dichos.flatMap(palabrasDe);
   let mejor = null;
-  for (let i = 0; i < 3 && !(mejor?.coinciden >= 0.75); i++) { // si se come palabras o dice otras, otra toma
+  for (let i = 0; i < 2 && !(mejor?.coinciden >= 0.75); i++) { // si se come palabras o dice otras, otra toma
     let r;
     try { r = await g.habla(dichos.join(" "), { voz, tono }); }
     catch (err) { if (mejor) break; throw err; }
@@ -30,6 +30,7 @@ export async function toma(dir, dichos, a, firma, log = () => {}, gemini = null)
     log(`voz ${voz} (${r.modelo}): midiendo cada palabra…`);
     const w = spawnSync(process.env.PYTHON || "python3", [join(CASA, "automatico", "palabras.py"), crudo, entra, sale], { encoding: "utf8" });
     if (w.status !== 0) para(`No se pudieron medir las palabras de la voz (pip install -r automatico/requirements.txt):\n${String(w.stderr || w.error).slice(-800)}`);
+    if (w.stderr.trim()) log(`  ${w.stderr.trim().slice(-2000)}`);
     const m = json.lee(sale);
     log(`  ${Math.round(100 * m.coinciden)} % de las palabras, tal cual`);
     if (!mejor || m.coinciden > mejor.coinciden) { mejor = { ...m, modelo: r.modelo }; renameSync(crudo, wav); }

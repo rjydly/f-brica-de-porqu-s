@@ -1,0 +1,13 @@
+// «You can’t call anybody. You can only say, aaah.» Teo, pegado, con el móvil: «aaah»; pantalla partida: el pizzero apunta el pedido.
+import * as p from "#pincel";
+import { estilo as e } from "#estilo";
+import { voz } from "#voz";
+import { SAMIR, TEU, bocadillo, calle, farola, fondo, gente, letrero, pegado, tira } from "../comun.js";
+const f = voz.frase(9);
+export const empieza = "you@9", LLAMAR = f.en("call"), AAA = f.en("aaah");
+export function pinta(c, t) {
+  const g = t > AAA - 0.15, w = Math.sin(t * 16);
+  p.pantalla(c, { x: 540, y: 1200, zoom: p.recorrido([[f.desde, 1.08], [LLAMAR, 1], [f.hasta + 0.5, 1.08]])(t) }, () => {
+    c.save(); c.beginPath(); c.moveTo(-900, -900); c.lineTo(640, -900); c.lineTo(500, 2800); c.lineTo(-900, 2800); c.closePath(); c.clip(); calle(c, t); farola(c, 470, 2000, 1.1, t, { boca: "o", mira: -0.8, cejas: -0.4 }); const r = pegado(c, TEU, { x: 170, suelo: 2000, alto: 860, pose: "quieto", cara: g ? "grito" : "ahogo", mira: 0.6, giro: 0.05 + (g ? 0.02 * w : 0), t, manoI: [60, 1390] }, 402, { w: 46 }); e.objeto(c, (c) => { c.save(); c.translate(r.manoI[0], r.manoI[1] - 20); c.rotate(0.15); e.caja(c, -30, -70, 60, 130, 14, "#2b2a45"); c.restore(); }); c.restore(); c.save(); c.beginPath(); c.moveTo(640, -900); c.lineTo(2800, -900); c.lineTo(2800, 2800); c.lineTo(500, 2800); c.closePath(); c.clip(); fondo(c, "#ffd0a0", "#ffc592", 1880, "#c9543c"); const s = gente(c, { ...SAMIR, ropa: "#fff" }, { x: 830, suelo: 2020, alto: 860, pose: "quieto", cara: g ? "contento" : "normal", mira: g ? 0 : -0.6, giro: 0.03 * Math.sin(t * 5), t, manoD: [950, 1400], manoI: [740, 1700 + (g ? 8 * w : 0)] }); e.objeto(c, (c) => { const [x, y] = s.cabeza, R = s.radio; for (const [a, b, q] of [[-60, -150, 62], [60, -150, 62], [0, -190, 74]]) e.bola(c, x + a, y + b - R * 0.4, q, "#fff"); e.caja(c, x - 95, y - R * 0.4 - 130, 190, 62, 12, "#fff"); c.save(); c.translate(s.manoD[0], s.manoD[1] - 10); c.rotate(-0.2); e.caja(c, -26, -76, 52, 140, 20, "#e8334f"); c.restore(); e.caja(c, 640, 1720, 200, 150, 10, "#fff"); tira(c, [s.manoI[0], s.manoI[1], s.manoI[0] - 34, s.manoI[1] + 56], 14, "#ffb52e"); }); c.restore(); c.strokeStyle = "#fff"; c.lineWidth = 26; c.beginPath(); c.moveTo(640, -900); c.lineTo(500, 2800); c.stroke(); if (g) { bocadillo(c, 300, 880, "aaaah", 100, p.rebota(p.rango(t, AAA - 0.15, AAA + 0.05)) * (1 + 0.02 * w), { ang: -0.04, lado: -1 }); if (t > AAA + 0.35) bocadillo(c, 800, 1090, "extra cheese?", 58, p.rebota(p.rango(t, AAA + 0.35, AAA + 0.55)), { ang: 0.02, lado: 1 }); } else letrero(c, 540, 870, "call? how?", 116, { k: p.rebota(p.rango(t, LLAMAR - 0.1, LLAMAR + 0.1)), ang: -0.03 });
+  });
+}

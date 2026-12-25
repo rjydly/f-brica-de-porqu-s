@@ -1,0 +1,142 @@
+[
+  {
+    "archivo": "01-abric.js",
+    "empieza": 0,
+    "frases": [
+      1
+    ],
+    "que": "El Sol, enorme, se acerca y saluda; Lola tiembla con un carámbano en la nariz; le cae un abrigo encima.",
+    "desde": 0,
+    "hasta": 5.286666666666667
+  },
+  {
+    "archivo": "02-coet.js",
+    "empieza": "three@2",
+    "frases": [
+      2
+    ],
+    "que": "La Tierra se desliza hacia el Sol; un cohete va y viene a la Luna, contador de 1 a 6, cada vez más mareado.",
+    "desde": 5.286666666666667,
+    "hasta": 10.086666666666666
+  },
+  {
+    "archivo": "03-interrogatori.js",
+    "empieza": "so@3",
+    "frases": [
+      3
+    ],
+    "que": "Sala de interrogatorios: el Sol, esposado y sudando; Iris, detective, le enfoca con un flexo... que no se nota.",
+    "desde": 10.086666666666666,
+    "hasta": 12.806666666666667
+  },
+  {
+    "archivo": "04-foguera.js",
+    "empieza": "you@4",
+    "frases": [
+      4
+    ],
+    "que": "La Tierra se arrima al Sol como a una hoguera, con una nube de malvavisco; todos asienten; ¡meec!, cruz.",
+    "desde": 12.806666666666667,
+    "hasta": 19.106666666666666
+  },
+  {
+    "archivo": "05-tort.js",
+    "empieza": "the@5",
+    "frases": [
+      5
+    ],
+    "que": "La Tierra, con su eje, se tuerce; luego gorro de fiesta, y Teo, igual de torcido, apoyado en ella.",
+    "desde": 19.106666666666666,
+    "hasta": 24.446666666666665
+  },
+  {
+    "archivo": "06-pizza.js",
+    "empieza": "in@6",
+    "frases": [
+      6
+    ],
+    "que": "El rayo da de refilón en el norte; se reparte y adelgaza; una pizza con veinte manos encima.",
+    "desde": 24.446666666666665,
+    "hasta": 31.846666666666664
+  },
+  {
+    "archivo": "07-porta.js",
+    "empieza": "and@7",
+    "frases": [
+      7
+    ],
+    "que": "El Sol, con maletín, de puntillas por la oficina; el reloj marca las cinco; Nora se queda a oscuras con el flexo.",
+    "desde": 31.846666666666664,
+    "hasta": 35.24666666666667
+  },
+  {
+    "archivo": "08-platja.js",
+    "empieza": "meanwhile@8",
+    "frases": [
+      8
+    ],
+    "que": "Playa australiana: Papá Noel en bañador y chanclas, con helado; un canguro con gafas de sol.",
+    "desde": 35.24666666666667,
+    "hasta": 40.02666666666667
+  },
+  {
+    "archivo": "09-lluny.js",
+    "empieza": "now@9",
+    "frases": [
+      9
+    ],
+    "que": "La Tierra con un termómetro en la boca, colorada; el Sol, pequeño y lejos, saluda con un pañuelo.",
+    "desde": 40.02666666666667,
+    "hasta": 46.04666666666667
+  },
+  {
+    "archivo": "10-seient.js",
+    "empieza": "because@10",
+    "frases": [
+      10
+    ],
+    "que": "La Tierra señala su mitad de arriba, verde; se pone roja; Teo se sienta en pantalón corto en el coche y sale disparado.",
+    "desde": 46.04666666666667,
+    "hasta": 50.88666666666667
+  },
+  {
+    "archivo": "11-sofa.js",
+    "empieza": "so@11",
+    "frases": [
+      11
+    ],
+    "que": "El Sol y la Tierra en un sofá, enfadados, dándose la espalda; una cinta métrica entre los dos; se giran y se miran.",
+    "desde": 50.88666666666667,
+    "hasta": 54.72666666666667
+  },
+  {
+    "archivo": "12-mare.js",
+    "empieza": "that's@12",
+    "frases": [
+      12
+    ],
+    "que": "Lola llama; al otro lado, su madre con delantal, emocionada; el Sol, en la ventana, se seca una lágrima.",
+    "desde": 54.72666666666667,
+    "hasta": 57.60666666666667
+  },
+  {
+    "archivo": "13-sofa.js",
+    "empieza": "it@13",
+    "frases": [
+      13
+    ],
+    "que": "Noche; por la ventana el Sol pasa haciendo señas con un cartel; Lola y el gato, en el sofá, con la manta, ni se enteran.",
+    "desde": 57.60666666666667,
+    "hasta": 61.626666666666665
+  },
+  {
+    "archivo": "14-agost.js",
+    "empieza": "send@14",
+    "frases": [
+      14
+    ],
+    "que": "Playa a pleno sol: Samir con abrigo, gorro y bufanda; el helado se derrite y el Sol, ofendido, mira la hora.",
+    "desde": 61.626666666666665,
+    "hasta": 64.1
+  }
+]

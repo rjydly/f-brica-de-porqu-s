@@ -1,0 +1,64 @@
+{
+  "titulo": "January 18 is the saddest day of the year. Says who?",
+  "idioma": "en",
+  "estilo": "viva",
+  "subtitulos": "arriba",
+  "portada": {
+    "titular": "Says who?"
+  },
+  "voz": {
+    "idioma": "en"
+  },
+  "frases": [
+    {
+      "dice": "January eighteenth is the saddest day of the year. There's even a formula.",
+      "resalta": "saddest",
+      "gancho": true
+    },
+    {
+      "dice": "It's called Blue Monday. And in one minute, you'll know who made you sad.",
+      "resalta": "minute",
+      "gancho": true
+    },
+    {
+      "dice": "The formula has the weather. The money you owe. The days since Christmas.",
+      "resalta": "weather"
+    },
+    {
+      "dice": "And your New Year's plans. The dead ones.",
+      "resalta": "plans"
+    },
+    {
+      "dice": "You multiply all that, and you get, Monday. It looks like science. It even has letters.",
+      "resalta": "science"
+    },
+    {
+      "dice": "But a science writer looked at it, and said it doesn't even work as math.",
+      "resalta": "math"
+    },
+    {
+      "dice": "So who needed you to be sad, on one exact day?",
+      "resalta": "who"
+    },
+    {
+      "dice": "It came out in 2005. In a press release. From a travel agency.",
+      "resalta": "travel"
+    },
+    {
+      "dice": "You're sad? What a surprise. Look, a beach.",
+      "resalta": "beach"
+    },
+    {
+      "dice": "Years later, the man with the formula said, sorry. And he went to the Canary Islands.",
+      "resalta": "sorry"
+    },
+    {
+      "dice": "So Monday is innocent. Well. Of this.",
+      "resalta": "innocent"
+    },
+    {
+      "dice": "Send this to the friend who blames Monday. Even on Thursday.",
+      "resalta": "thursday"
+    }
+  ]
+}

@@ -1,0 +1,162 @@
+[
+  {
+    "archivo": "01-alarma.js",
+    "empieza": 0,
+    "frases": [
+      1
+    ],
+    "que": "La alarma, con cara, chilla en el techo; Nora sale disparada de la cama con el pelo de punta y corre hacia la puerta: prohibido.",
+    "desde": 0,
+    "hasta": 3.3866666666666667
+  },
+  {
+    "archivo": "02-toca.js",
+    "empieza": "touch@2",
+    "frases": [
+      2
+    ],
+    "que": "La mano, con cara de miedo, se acerca temblando a la puerta... toca: toc; luego al pomo, que la mira.",
+    "desde": 3.3866666666666667,
+    "hasta": 6.366666666666667
+  },
+  {
+    "archivo": "03-detras.js",
+    "empieza": "if@3",
+    "frases": [
+      3
+    ],
+    "que": "La puerta se pone al rojo; la cámara la atraviesa: al otro lado, una llama con pajarita espera con un ramo, como una cita.",
+    "desde": 6.366666666666667,
+    "hasta": 10.006666666666666
+  },
+  {
+    "archivo": "04-crece.js",
+    "empieza": "and@4",
+    "frases": [
+      4
+    ],
+    "que": "Una llamita con chupete; el cronómetro corre hasta 30 y a cada salto crece, hasta que no cabe en la pantalla.",
+    "desde": 10.006666666666666,
+    "hasta": 14.946666666666667
+  },
+  {
+    "archivo": "05-humo.js",
+    "empieza": "but@5",
+    "frases": [
+      5
+    ],
+    "que": "La llama, ofendida, se cruza de brazos; detrás crece una nube negra que la tapa y la aparta con un dedo.",
+    "desde": 14.946666666666667,
+    "hasta": 17.686666666666664
+  },
+  {
+    "archivo": "06-nana.js",
+    "empieza": "it's@6",
+    "frases": [
+      6
+    ],
+    "que": "El humo mece una cuna y canta una nana; Nora bosteza y se le cierran los ojos.",
+    "desde": 17.686666666666664,
+    "hasta": 21.126666666666665
+  },
+  {
+    "archivo": "07-fria.js",
+    "empieza": "so@7",
+    "frases": [
+      7
+    ],
+    "que": "La puerta, con bufanda y copos; Nora abre una rendija, sale humo por arriba y ella se tira al suelo, plof.",
+    "desde": 21.126666666666665,
+    "hasta": 25.266666666666666
+  },
+  {
+    "archivo": "08-termometro.js",
+    "empieza": "up@8",
+    "frases": [
+      8
+    ],
+    "que": "Un termómetro altísimo: arriba 600 °F al rojo entre el humo; la cámara baja al suelo: 100 °F y un ratoncito que pasa tan tranquilo con su maleta.",
+    "desde": 25.266666666666666,
+    "hasta": 29.746666666666666
+  },
+  {
+    "archivo": "09-gatea.js",
+    "empieza": "so@9",
+    "frases": [
+      9
+    ],
+    "que": "Nora gatea a toda velocidad por el pasillo, con el humo rozándole el pelo y el ratón marcando el camino.",
+    "desde": 29.746666666666666,
+    "hasta": 32.60666666666667
+  },
+  {
+    "archivo": "10-ventana.js",
+    "empieza": "now@10",
+    "frases": [
+      10
+    ],
+    "que": "La puerta al rojo aporrea para que le abran; Nora le dice que no con el dedo y sale por la ventana de la planta baja.",
+    "desde": 32.60666666666667,
+    "hasta": 36.32666666666667
+  },
+  {
+    "archivo": "11-tapa.js",
+    "empieza": "no@11",
+    "frases": [
+      11
+    ],
+    "que": "Por la rendija se cuela un dedo de humo; Nora embute calcetines, un jersey y un oso de peluche: chof, chof, chof.",
+    "desde": 36.32666666666667,
+    "hasta": 39.84666666666667
+  },
+  {
+    "archivo": "12-linterna.js",
+    "empieza": "call@12",
+    "frases": [
+      12
+    ],
+    "que": "Desde la calle, de noche: una ventana encendida con Nora que baila la linterna; el foco barre el cielo y llega el camión de bomberos.",
+    "desde": 39.84666666666667,
+    "hasta": 42.30666666666667
+  },
+  {
+    "archivo": "13-gato.js",
+    "empieza": "and@13",
+    "frases": [
+      13
+    ],
+    "que": "En la calle, Nora quiere volver y se frena; señala la ventana; el bombero sale con el gato en alto, que está dignísimo.",
+    "desde": 42.30666666666667,
+    "hasta": 45.48666666666667
+  },
+  {
+    "archivo": "14-fichas.js",
+    "empieza": "touch@14",
+    "frases": [
+      14
+    ],
+    "que": "Las cuatro tarjetas.",
+    "desde": 45.48666666666667,
+    "hasta": 48.946666666666665
+  },
+  {
+    "archivo": "15-duerme.js",
+    "empieza": "and@15",
+    "frases": [
+      15
+    ],
+    "que": "Nora duerme como un tronco con el gato encima; al otro lado de la puerta, el humo llama con flores y nadie le abre.",
+    "desde": 48.946666666666665,
+    "hasta": 52.42666666666667
+  },
+  {
+    "archivo": "16-pilas.js",
+    "empieza": "send@16",
+    "frases": [
+      16
+    ],
+    "que": "Bruno le saca las pilas a la alarma para el mando de la consola; ella, muda y con la boca vacía, lo mira muy fijamente.",
+    "desde": 52.42666666666667,
+    "hasta": 55.02
+  }
+]

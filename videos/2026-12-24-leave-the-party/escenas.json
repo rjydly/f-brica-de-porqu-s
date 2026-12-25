@@ -1,0 +1,162 @@
+[
+  {
+    "archivo": "01-brazos.js",
+    "empieza": 0,
+    "frases": [
+      1
+    ],
+    "que": "Samir va hacia la puerta y le salen brazos de todas partes que quieren abrazarlo; se cuela agachándose.",
+    "desde": 0,
+    "hasta": 3.106666666666667
+  },
+  {
+    "archivo": "02-telaranyas.js",
+    "empieza": "do@2",
+    "frases": [
+      2
+    ],
+    "que": "Las agujas del reloj giran hasta las 4:00; Samir, con telarañas, apretado por la tía Nora, que no lo suelta.",
+    "desde": 3.106666666666667,
+    "hasta": 5.766666666666667
+  },
+  {
+    "archivo": "03-abrigo.js",
+    "empieza": "step@3",
+    "frases": [
+      3
+    ],
+    "que": "La montaña de abrigos ronca y se traga el suyo; en la entrada, el abrigo hace de planta, en una maceta.",
+    "desde": 5.766666666666667,
+    "hasta": 10.346666666666668
+  },
+  {
+    "archivo": "04-vaso.js",
+    "empieza": "step@4",
+    "frases": [
+      4
+    ],
+    "que": "Samir avanza con el vaso en alto como una antorcha; la gente se abre como el mar.",
+    "desde": 10.346666666666668,
+    "hasta": 16.026666666666664
+  },
+  {
+    "archivo": "05-banyo.js",
+    "empieza": "step@5",
+    "frases": [
+      5
+    ],
+    "que": "Samir, con las piernas cruzadas y bailando, señala el baño; Iris y Bruno asienten muy serios.",
+    "desde": 16.026666666666664,
+    "hasta": 19.666666666666664
+  },
+  {
+    "archivo": "06-nariz.js",
+    "empieza": "nobody@6",
+    "frases": [
+      6
+    ],
+    "que": "Los tres se tapan la nariz y silban mirando al techo; del baño sale una nubecita verde.",
+    "desde": 19.666666666666664,
+    "hasta": 22.366666666666664
+  },
+  {
+    "archivo": "07-perro.js",
+    "empieza": "step@7",
+    "frases": [
+      7
+    ],
+    "que": "El perro, con gabardina y sombrero de espía, le da la pata a Samir y mira a los lados.",
+    "desde": 22.366666666666664,
+    "hasta": 27.126666666666665
+  },
+  {
+    "archivo": "08-puntillas.js",
+    "empieza": "now@8",
+    "frases": [
+      8
+    ],
+    "que": "De puntillas y silbando; echa a correr y un foco de cárcel lo pilla: vuelve a silbar. Los ojos lo siguen desde la oscuridad.",
+    "desde": 27.126666666666665,
+    "hasta": 30.546666666666663
+  },
+  {
+    "archivo": "09-libertad.js",
+    "empieza": "door@9",
+    "frases": [
+      9
+    ],
+    "que": "Cuatro planos rapidísimos: la puerta, el ascensor, la calle y los brazos abiertos bajo fuegos artificiales.",
+    "desde": 30.546666666666663,
+    "hasta": 33.70666666666667
+  },
+  {
+    "archivo": "10-mano.js",
+    "empieza": "and@10",
+    "frases": [
+      10
+    ],
+    "que": "Samir baila con los brazos arriba bajo las estrellas; mira la mano: el vaso sigue ahí y lo saluda. Zoom.",
+    "desde": 33.70666666666667,
+    "hasta": 37.086666666666666
+  },
+  {
+    "archivo": "11-llaves.js",
+    "empieza": "you@11",
+    "frases": [
+      11
+    ],
+    "que": "El vaso, feliz en la mano; arriba, en la cocina, las llaves solas bajo un foco, con una lágrima.",
+    "desde": 37.086666666666666,
+    "hasta": 40.78666666666667
+  },
+  {
+    "archivo": "12-timbre.js",
+    "empieza": "so@12",
+    "frases": [
+      12
+    ],
+    "que": "El dedo aprieta el timbre, que se sobresalta; dentro, el disco se raya y las cabezas se giran de golpe.",
+    "desde": 40.78666666666667,
+    "hasta": 43.34666666666667
+  },
+  {
+    "archivo": "13-volviste.js",
+    "empieza": "and@13",
+    "frases": [
+      13
+    ],
+    "que": "La puerta se abre de golpe: todos con gorritos, brazos arriba y confeti; Samir, delante, encogido con el vaso.",
+    "desde": 43.34666666666667,
+    "hasta": 45.66666666666667
+  },
+  {
+    "archivo": "14-cola.js",
+    "empieza": "now@14",
+    "frases": [
+      14
+    ],
+    "que": "Una cola kilométrica con el turno en la pared; Samir abraza a uno tras otro, en cadena: el número sube.",
+    "desde": 45.66666666666667,
+    "hasta": 50.16666666666667
+  },
+  {
+    "archivo": "15-verdad.js",
+    "empieza": "it's@15",
+    "frases": [
+      15
+    ],
+    "que": "El reloj a las cuatro otra vez, Samir dormido en pie con un gorrito; el perro espía sale de las sombras y guiña un ojo.",
+    "desde": 50.16666666666667,
+    "hasta": 53.52666666666667
+  },
+  {
+    "archivo": "16-cita.js",
+    "empieza": "send@16",
+    "frases": [
+      16
+    ],
+    "que": "En otra fiesta, Bruno señala el baño con cara de santo mientras camina hacia la salida; el perro espía ya le espera en la puerta con el abrigo.",
+    "desde": 53.52666666666667,
+    "hasta": 56.92
+  }
+]

@@ -1,0 +1,72 @@
+{
+  "titulo": "TONGUE STUCK TO A POLE? NEVER PULL",
+  "idioma": "en",
+  "estilo": "viva",
+  "subtitulos": "arriba",
+  "portada": {
+    "titular": "Don't pull"
+  },
+  "voz": {
+    "idioma": "en"
+  },
+  "frases": [
+    {
+      "dice": "Your tongue is stuck to a frozen pole. Never pull.",
+      "resalta": "pull",
+      "gancho": true
+    },
+    {
+      "dice": "How did you get here? It doesn't matter. Somebody said, I dare you.",
+      "resalta": "dare",
+      "gancho": true
+    },
+    {
+      "dice": "The metal is a thief. It steals the heat from your tongue. Very, very fast.",
+      "resalta": "thief"
+    },
+    {
+      "dice": "Faster than your body can send more. So your spit turns into ice. And the ice is glue.",
+      "resalta": "glue"
+    },
+    {
+      "dice": "If you pull, the pole doesn't lose anything. You do.",
+      "resalta": "lose"
+    },
+    {
+      "dice": "So stop. And breathe. Really. Warm breath, right on the metal.",
+      "resalta": "breathe"
+    },
+    {
+      "dice": "Put your hands around your mouth. Like you're telling the pole a secret.",
+      "resalta": "secret"
+    },
+    {
+      "dice": "Better? Warm water. Not hot. Somebody has to pour it on the metal, slowly.",
+      "resalta": "warm"
+    },
+    {
+      "dice": "You can't call anybody. You can only say, aaah.",
+      "resalta": "aaah"
+    },
+    {
+      "dice": "So your friend calls. The same friend who said, I dare you.",
+      "resalta": "friend"
+    },
+    {
+      "dice": "Wait until it lets go. Then, a doctor, if it hurts or it doesn't stop bleeding.",
+      "resalta": "doctor"
+    },
+    {
+      "dice": "Why doesn't this happen with ice cream? Because ice cream is a slow thief. And a nice one.",
+      "resalta": "cream"
+    },
+    {
+      "dice": "So if somebody says, I dare you, say, you first.",
+      "resalta": "first"
+    },
+    {
+      "dice": "Send this to the friend who would do it. You already know who.",
+      "resalta": "who"
+    }
+  ]
+}

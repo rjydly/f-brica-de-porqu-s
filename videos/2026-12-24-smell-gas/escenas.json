@@ -1,0 +1,152 @@
+[
+  {
+    "archivo": "01-huele.js",
+    "empieza": 0,
+    "frases": [
+      1
+    ],
+    "que": "A oscuras, la nube sale de los fogones y le envuelve la nariz a Nora; su dedo va al interruptor y cae el prohibido.",
+    "desde": 0,
+    "hasta": 3.566666666666667
+  },
+  {
+    "archivo": "02-onoff.js",
+    "empieza": "not@2",
+    "frases": [
+      2
+    ],
+    "que": "Un interruptor enorme con cara: arriba, ON tachado; abajo, OFF tachado; se queda bizco sin saber qué hacer.",
+    "desde": 3.566666666666667,
+    "hasta": 5.626666666666667
+  },
+  {
+    "archivo": "03-chispa.js",
+    "empieza": "because@3",
+    "frases": [
+      3
+    ],
+    "que": "Se abre la tapa: dos lengüetas de cobre se acercan, se tocan y nace una chispa diminuta con cresta.",
+    "desde": 5.626666666666667,
+    "hasta": 8.906666666666666
+  },
+  {
+    "archivo": "04-noche.js",
+    "empieza": "any@4",
+    "frases": [
+      4
+    ],
+    "que": "La chispa saluda tan pequeñita; en «tonight» se gira y tiene detrás la nube de gas entera: se relame.",
+    "desde": 8.906666666666666,
+    "hasta": 12.566666666666666
+  },
+  {
+    "archivo": "05-fabrica.js",
+    "empieza": "gas@5",
+    "frases": [
+      5
+    ],
+    "que": "La fábrica: el gas va limpio por el tubo, Iris, con una pinza en la nariz, le echa huevos podridos, y sale verde; al otro lado, una nariz pega un salto.",
+    "desde": 12.566666666666666,
+    "hasta": 16.726666666666667
+  },
+  {
+    "archivo": "06-estatua.js",
+    "empieza": "so@6",
+    "frases": [
+      6
+    ],
+    "que": "Nora se convierte en estatua; la tostadora, la lámpara y el hervidor le hacen señas para que los toque.",
+    "desde": 16.726666666666667,
+    "hasta": 20.086666666666666
+  },
+  {
+    "archivo": "07-ni.js",
+    "empieza": "don't@7",
+    "frases": [
+      7
+    ],
+    "que": "Una cerilla con cara se ofrece: prohibido, y se apaga de pena; un enchufe tira del cable: prohibido.",
+    "desde": 20.086666666666666,
+    "hasta": 22.586666666666666
+  },
+  {
+    "archivo": "08-movil.js",
+    "empieza": "and@8",
+    "frases": [
+      8
+    ],
+    "que": "Nora marca; del móvil saltan chispitas con cara, la nube se asoma por encima... y ella lo baja, muy despacio.",
+    "desde": 22.586666666666666,
+    "hasta": 25.886666666666667
+  },
+  {
+    "archivo": "09-fuera.js",
+    "empieza": "open@9",
+    "frases": [
+      9
+    ],
+    "que": "La ventana se abre y se lleva la nube; salen el abuelo, el peque, Nora... frena, vuelve, y sale con el gato en brazos.",
+    "desde": 25.886666666666667,
+    "hasta": 28.666666666666664
+  },
+  {
+    "archivo": "10-vecino.js",
+    "empieza": "then@10",
+    "frases": [
+      10
+    ],
+    "que": "Los tres en pijama en el sofá del vecino, Nora al teléfono y el gato encima de la cabeza de Samir, que los mira con la taza en la mano.",
+    "desde": 28.666666666666664,
+    "hasta": 31.366666666666664
+  },
+  {
+    "archivo": "11-nariz.js",
+    "empieza": "and@11",
+    "frases": [
+      11
+    ],
+    "que": "La nariz olisquea alerta; pasan las horas en un reloj, se le caen los párpados y bosteza.",
+    "desde": 31.366666666666664,
+    "hasta": 35.02666666666667
+  },
+  {
+    "archivo": "12-hamaca.js",
+    "empieza": "that@12",
+    "frases": [
+      12
+    ],
+    "que": "La nariz duerme en una hamaca; la cámara se abre y detrás de ella la nube es enorme y sonríe.",
+    "desde": 35.02666666666667,
+    "hasta": 37.60666666666667
+  },
+  {
+    "archivo": "13-pizza.js",
+    "empieza": "so@13",
+    "frases": [
+      13
+    ],
+    "que": "La pizza brilla con luz celestial detrás de la puerta; Nora se estira hacia ella y el abuelo, el peque y el gato la sujetan de la camiseta.",
+    "desde": 37.60666666666667,
+    "hasta": 40.84666666666667
+  },
+  {
+    "archivo": "14-fichas.js",
+    "empieza": "smell@14",
+    "frases": [
+      14
+    ],
+    "que": "Cuatro tarjetas, una por palabra, cada una con su dibujo en marcha.",
+    "desde": 40.84666666666667,
+    "hasta": 43.766666666666666
+  },
+  {
+    "archivo": "15-olisquea.js",
+    "empieza": "send@15",
+    "frases": [
+      15
+    ],
+    "que": "Bruno olisquea el sofá, la planta y el sobaco de Teo; se para, nos mira con la nariz enorme y Teo se aparta.",
+    "desde": 43.766666666666666,
+    "hasta": 46.98
+  }
+]
