@@ -1,0 +1,142 @@
+[
+  {
+    "archivo": "01-gruny.js",
+    "empieza": 0,
+    "frases": [
+      1
+    ],
+    "que": "El perro, a primer término, gruñe y avanza; Bruno se queda con el pie en el aire y sale disparado: cruz.",
+    "desde": 0,
+    "hasta": 2.586666666666667
+  },
+  {
+    "archivo": "02-pelota.js",
+    "empieza": "because@2",
+    "frases": [
+      2
+    ],
+    "que": "Bruno corre; ¡pop!, se convierte en pelota de tenis con patas; al perro se le hacen los ojos chiribitas.",
+    "desde": 2.586666666666667,
+    "hasta": 5.746666666666667
+  },
+  {
+    "archivo": "03-cursa.js",
+    "empieza": "and@3",
+    "frases": [
+      3
+    ],
+    "que": "Pista de atletismo: el perro adelanta a Bruno sin sudar, con toalla al cuello; marcador 4 LEGS vs 2; luego, en una hamaca.",
+    "desde": 5.746666666666667,
+    "hasta": 8.786666666666667
+  },
+  {
+    "archivo": "04-arbol.js",
+    "empieza": "so@4",
+    "frases": [
+      4
+    ],
+    "que": "Frenazo; Bruno, tieso, echa ramas y hojas; un pájaro se le posa en la cabeza y pone un huevo.",
+    "desde": 8.786666666666667,
+    "hasta": 12.546666666666667
+  },
+  {
+    "archivo": "05-duelo.js",
+    "empieza": "don't@5",
+    "frases": [
+      5
+    ],
+    "que": "Bruno se tapa la boca; primerísimo plano de ojos; pueblo del Oeste al sol, los dos con sombrero y una bola de paja.",
+    "desde": 12.546666666666667,
+    "hasta": 16.126666666666665
+  },
+  {
+    "archivo": "06-suelo.js",
+    "empieza": "look@6",
+    "frases": [
+      6
+    ],
+    "que": "Bruno estudia una baldosa; cambio a clase: el perro, de profesor con gafas y puntero, busca voluntario; todos miran al suelo.",
+    "desde": 16.126666666666665,
+    "hasta": 19.046666666666663
+  },
+  {
+    "archivo": "07-ensuma.js",
+    "empieza": "most@7",
+    "frases": [
+      7
+    ],
+    "que": "El perro olfatea los pies de Bruno, sube, bosteza y se marcha meneando la cola.",
+    "desde": 19.046666666666663,
+    "hasta": 22.026666666666664
+  },
+  {
+    "archivo": "08-mochila.js",
+    "empieza": "but@8",
+    "frases": [
+      8
+    ],
+    "que": "El perro salta con la boca abierta; Bruno pone la mochila delante; ñam: se queda con la mochila.",
+    "desde": 22.026666666666664,
+    "hasta": 25.966666666666665
+  },
+  {
+    "archivo": "09-deures.js",
+    "empieza": "homework@9",
+    "frases": [
+      9
+    ],
+    "que": "El perro mastica una libreta; en clase, Bruno se lo jura al profesor con la mano en el pecho; en la foto de prueba, el perro con papeles en la boca.",
+    "desde": 25.966666666666665,
+    "hasta": 27.906666666666666
+  },
+  {
+    "archivo": "10-bola.js",
+    "empieza": "and@10",
+    "frases": [
+      10
+    ],
+    "que": "Bruno tropieza, cae y se cierra como un armadillo; a su lado, un armadillo le da el visto bueno.",
+    "desde": 27.906666666666666,
+    "hasta": 33.10666666666667
+  },
+  {
+    "archivo": "11-fitxes.js",
+    "empieza": "stop@11",
+    "frases": [
+      11
+    ],
+    "que": "Las cuatro tarjetas.",
+    "desde": 33.10666666666667,
+    "hasta": 37.38666666666667
+  },
+  {
+    "archivo": "12-amo.js",
+    "empieza": "then@12",
+    "frases": [
+      12
+    ],
+    "que": "Bruno se levanta hecho un cromo, se gira despacio, y ahí está el abuelo con la correa vacía, silbando.",
+    "desde": 37.38666666666667,
+    "hasta": 40.72666666666667
+  },
+  {
+    "archivo": "13-nofares.js",
+    "empieza": "he@13",
+    "frases": [
+      13
+    ],
+    "que": "El abuelo sonríe; detrás, el perro se asoma con media mochila colgando de la boca.",
+    "desde": 40.72666666666667,
+    "hasta": 43.086666666666666
+  },
+  {
+    "archivo": "14-coloms.js",
+    "empieza": "send@14",
+    "frases": [
+      14
+    ],
+    "que": "Teo corre con los brazos en alto; detrás, una sola paloma andando, sin ninguna prisa.",
+    "desde": 43.086666666666666,
+    "hasta": 45.6
+  }
+]

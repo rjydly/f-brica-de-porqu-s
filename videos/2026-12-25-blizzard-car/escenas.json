@@ -1,0 +1,162 @@
+[
+  {
+    "archivo": "01-nieve.js",
+    "empieza": 0,
+    "frases": [
+      1
+    ],
+    "que": "La ventisca entierra el coche; Samir sale echando a andar, doblado por el viento: prohibido.",
+    "desde": 0,
+    "hasta": 3.046666666666667
+  },
+  {
+    "archivo": "02-pueblo.js",
+    "empieza": "it@2",
+    "frases": [
+      2
+    ],
+    "que": "Samir camina soñando con el pueblo calentito; el bocadillo se le hiela y se rompe.",
+    "desde": 3.046666666666667,
+    "hasta": 6.406666666666667
+  },
+  {
+    "archivo": "03-borra.js",
+    "empieza": "but@3",
+    "frases": [
+      3
+    ],
+    "que": "Una goma gigante va borrando la carretera, el cielo y las huellas; Samir se queda en un folio en blanco.",
+    "desde": 6.406666666666667,
+    "hasta": 11.426666666666668
+  },
+  {
+    "archivo": "04-girar.js",
+    "empieza": "you@4",
+    "frases": [
+      4
+    ],
+    "que": "Samir gira y gira en medio de la nada; a dos pasos, el coche asoma de la nieve y saluda.",
+    "desde": 11.426666666666668,
+    "hasta": 15.326666666666666
+  },
+  {
+    "archivo": "05-casa.js",
+    "empieza": "so@5",
+    "frases": [
+      5
+    ],
+    "que": "El coche se pone chimenea, buzón, cortinas y felpudo; Samir se mete y suspira.",
+    "desde": 15.326666666666666,
+    "hasta": 20.426666666666666
+  },
+  {
+    "archivo": "06-diez.js",
+    "empieza": "now@6",
+    "frases": [
+      6
+    ],
+    "que": "La llave gira, el motor ronca; un reloj con un quesito rojo de diez minutos.",
+    "desde": 20.426666666666666,
+    "hasta": 25.986666666666665
+  },
+  {
+    "archivo": "07-tubo.js",
+    "empieza": "but@7",
+    "frases": [
+      7
+    ],
+    "que": "Viaje por detrás del coche hasta el tubo de escape: tapado de nieve, con cara, tosiendo.",
+    "desde": 25.986666666666665,
+    "hasta": 29.186666666666664
+  },
+  {
+    "archivo": "08-gas.js",
+    "empieza": "if@8",
+    "frases": [
+      8
+    ],
+    "que": "El fantasma del gas choca con el tapón, da la vuelta y entra de puntillas; Samir ni se entera.",
+    "desde": 29.186666666666664,
+    "hasta": 33.04666666666667
+  },
+  {
+    "archivo": "09-cava.js",
+    "empieza": "so@9",
+    "frases": [
+      9
+    ],
+    "que": "Samir cava como un perro; ¡pop!, el tapón sale volando y el fantasma detrás, por la ventana.",
+    "desde": 33.04666666666667,
+    "hasta": 36.38666666666667
+  },
+  {
+    "archivo": "10-copo.js",
+    "empieza": "yes@10",
+    "frases": [
+      10
+    ],
+    "que": "Por la rendija entra un copo de nieve con maleta, se sienta y saluda; Samir mira a cámara.",
+    "desde": 36.38666666666667,
+    "hasta": 38.80666666666667
+  },
+  {
+    "archivo": "11-rojo.js",
+    "empieza": "now@11",
+    "frases": [
+      11
+    ],
+    "que": "Los calzoncillos rojos con corazones se despliegan en la antena; un helicóptero los ve desde lejos.",
+    "desde": 38.80666666666667,
+    "hasta": 43.50666666666667
+  },
+  {
+    "archivo": "12-luz.js",
+    "empieza": "at@12",
+    "frases": [
+      12
+    ],
+    "que": "Cae la noche en un segundo; clic: el coche es una lamparita amarilla en medio de la nada.",
+    "desde": 43.50666666666667,
+    "hasta": 46.18666666666667
+  },
+  {
+    "archivo": "13-baila.js",
+    "empieza": "and@13",
+    "frases": [
+      13
+    ],
+    "que": "Samir da palmas, mueve los dedos, baila sentado; el reno, pegado al cristal, lo ve todo.",
+    "desde": 46.18666666666667,
+    "hasta": 51.22666666666667
+  },
+  {
+    "archivo": "14-fichas.js",
+    "empieza": "stay@14",
+    "frases": [
+      14
+    ],
+    "que": "Las cuatro tarjetas.",
+    "desde": 51.22666666666667,
+    "hasta": 54.18666666666667
+  },
+  {
+    "archivo": "15-rescate.js",
+    "empieza": "then@15",
+    "frases": [
+      15
+    ],
+    "que": "Dos faros en la noche, la quitanieves frena; el conductor mira los calzoncillos, mira a Samir.",
+    "desde": 54.18666666666667,
+    "hasta": 58.60666666666667
+  },
+  {
+    "archivo": "16-chanclas.js",
+    "empieza": "send@16",
+    "frases": [
+      16
+    ],
+    "que": "Bruno al volante en bañador y chanclas, con piña colada y flotador; por fuera, el fin del mundo helado.",
+    "desde": 58.60666666666667,
+    "hasta": 61.68
+  }
+]

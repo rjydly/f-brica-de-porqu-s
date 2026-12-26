@@ -1,0 +1,84 @@
+{
+  "titulo": "How to get a can ice cold in two and a half minutes",
+  "idioma": "en",
+  "estilo": "viva",
+  "subtitulos": "arriba",
+  "portada": {
+    "titular": "Ice cold. Fast."
+  },
+  "voz": {
+    "idioma": "en"
+  },
+  "frases": [
+    {
+      "dice": "You can get a can ice cold in two and a half minutes. Without a freezer.",
+      "resalta": "ice cold",
+      "gancho": true
+    },
+    {
+      "dice": "And the secret is sitting right next to your fries.",
+      "resalta": "fries",
+      "gancho": true
+    },
+    {
+      "dice": "Because your guests are coming up the stairs. And the drinks have been in the car since Tuesday.",
+      "resalta": "Tuesday"
+    },
+    {
+      "dice": "The fridge? Ten hours. They'd have to sleep over.",
+      "resalta": "Ten"
+    },
+    {
+      "dice": "The freezer? Half an hour, at least. And you'll forget it. Everybody forgets it.",
+      "resalta": "forget"
+    },
+    {
+      "dice": "And a forgotten can has its own plans for the evening.",
+      "resalta": "plans"
+    },
+    {
+      "dice": "Why so slow? Because cold air is lazy. It barely touches the can.",
+      "resalta": "lazy"
+    },
+    {
+      "dice": "Water hugs it.",
+      "resalta": "hugs"
+    },
+    {
+      "dice": "So. A big bowl. Ice. And water. Yes, water. That's already ten minutes.",
+      "resalta": "water"
+    },
+    {
+      "dice": "And now, the secret. Salt. A lot. Like you're angry at the soup.",
+      "resalta": "Salt"
+    },
+    {
+      "dice": "Salt won't let the water freeze. So it gets colder than ice, and it stays liquid.",
+      "resalta": "colder"
+    },
+    {
+      "dice": "Can in. Two and a half minutes. And keep your hand out. It's colder than it looks.",
+      "resalta": "hand"
+    },
+    {
+      "dice": "Norwegian scientists worked it out. Somebody had to.",
+      "resalta": "Norwegian"
+    },
+    {
+      "dice": "Doorbell. Cold drinks for everybody. You're a genius.",
+      "resalta": "genius"
+    },
+    {
+      "dice": "One thing. Rinse the can first. Or everybody finds out about the salt.",
+      "resalta": "Rinse"
+    },
+    {
+      "dice": "And if somebody asks, you planned it days ago.",
+      "resalta": "planned"
+    },
+    {
+      "dice": "Send this to the friend who says, I'll bring the drinks. And brings them warm.",
+      "resalta": "warm"
+    }
+  ]
+}

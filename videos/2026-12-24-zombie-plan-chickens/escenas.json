@@ -1,0 +1,172 @@
+[
+  {
+    "archivo": "01-sala.js",
+    "empieza": 0,
+    "frases": [
+      1
+    ],
+    "que": "Sala de guerra con la sirena girando; el general estampa en la mesa una carpeta con un zombi en la portada, y todo salta.",
+    "desde": 0,
+    "hasta": 2.7666666666666666
+  },
+  {
+    "archivo": "02-hojas.js",
+    "empieza": "it@2",
+    "frases": [
+      2
+    ],
+    "que": "La carpeta se despliega como un acordeón, 1, 2, 3... 6; en la última, NOT A JOKE, y la cara del general, muy seria, pegada a ella.",
+    "desde": 2.7666666666666666,
+    "hasta": 5.866666666666667
+  },
+  {
+    "archivo": "03-ficha.js",
+    "empieza": "and@3",
+    "frases": [
+      3
+    ],
+    "que": "Un foco recorre la oscuridad; una ficha con una silueta tapada tiembla, y dos ojos rojos se encienden.",
+    "desde": 5.866666666666667,
+    "hasta": 8.966666666666667
+  },
+  {
+    "archivo": "04-buu.js",
+    "empieza": "phase@4",
+    "frases": [
+      4
+    ],
+    "que": "Teo, con una sábana de fantasma, salta delante de tres zombis haciendo ¡BU!",
+    "desde": 8.966666666666667,
+    "hasta": 11.606666666666667
+  },
+  {
+    "archivo": "05-mano.js",
+    "empieza": "they@5",
+    "frases": [
+      5
+    ],
+    "que": "Los tres zombis lo miran sin parpadear; uno aplaude con ganas... y se le cae la mano. Teo, debajo de la sábana, baja los brazos.",
+    "desde": 11.606666666666667,
+    "hasta": 12.886666666666667
+  },
+  {
+    "archivo": "06-peli.js",
+    "empieza": "phase@6",
+    "frases": [
+      6
+    ],
+    "que": "Lola camina hacia la cámara con gafas de sol, a cámara lenta; detrás explota todo... en confeti.",
+    "desde": 12.886666666666667,
+    "hasta": 15.426666666666668
+  },
+  {
+    "archivo": "07-alcalde.js",
+    "empieza": "phase@7",
+    "frases": [
+      7
+    ],
+    "que": "El alcalde, vendado y con banda, sella sin parar detrás de una montaña de papeles que crece; un zombi hace cola con su número.",
+    "desde": 15.426666666666668,
+    "hasta": 19.066666666666666
+  },
+  {
+    "archivo": "08-cromos.js",
+    "empieza": "there@8",
+    "frases": [
+      8
+    ],
+    "que": "Un álbum de cromos: se estampa el zombi con mocos y termómetro; se estampa el zombi con sombrero de bruja, soltando chispas.",
+    "desde": 19.066666666666666,
+    "hasta": 21.866666666666664
+  },
+  {
+    "archivo": "09-gallinas.js",
+    "empieza": "and@9",
+    "frases": [
+      9
+    ],
+    "que": "El tercer cromo cae de espaldas, da la vuelta... y sale una gallina de ojos rojos que asoma la cabeza fuera del marco.",
+    "desde": 21.866666666666664,
+    "hasta": 23.606666666666666
+  },
+  {
+    "archivo": "10-paja.js",
+    "empieza": "old@10",
+    "frases": [
+      10
+    ],
+    "que": "Granja de noche: del montón de paja sale una pata, un ala... y la gallina se sacude y se va tan tranquila, delante de un granjero que se queda helado.",
+    "desde": 23.606666666666666,
+    "hasta": 27.026666666666664
+  },
+  {
+    "archivo": "11-rayo.js",
+    "empieza": "that's@11",
+    "frases": [
+      11
+    ],
+    "que": "La gallina en primer plano, sobre un cielo de rayos: COC.",
+    "desde": 27.026666666666664,
+    "hasta": 28.006666666666664
+  },
+  {
+    "archivo": "12-practica.js",
+    "empieza": "so@12",
+    "frases": [
+      12
+    ],
+    "que": "Tres oficiales jovencísimos, con el lápiz en la oreja, mueven fichitas de zombi por un mapa enorme; el general asiente detrás.",
+    "desde": 28.006666666666664,
+    "hasta": 30.866666666666664
+  },
+  {
+    "archivo": "13-mapa.js",
+    "empieza": "if@13",
+    "frases": [
+      13
+    ],
+    "que": "Países con cara; un tanque de juguete avanza hacia uno, que suda, se encoge y tiembla.",
+    "desde": 30.866666666666664,
+    "hasta": 33.74666666666667
+  },
+  {
+    "archivo": "14-nadie.js",
+    "empieza": "nobody@14",
+    "frases": [
+      14
+    ],
+    "que": "El zombi, ofendido, levanta la mano y agita un cartel: HELLO?; por delante pasa la gente mirando el móvil, sin verlo.",
+    "desde": 33.74666666666667,
+    "hasta": 35.60666666666667
+  },
+  {
+    "archivo": "15-mochila.js",
+    "empieza": "and@15",
+    "frases": [
+      15
+    ],
+    "que": "Una mochila con cara abre la boca y se va tragando la garrafa, las latas, la linterna y la radio, una por palabra.",
+    "desde": 35.60666666666667,
+    "hasta": 41.32666666666667
+  },
+  {
+    "archivo": "16-apagon.js",
+    "empieza": "it@16",
+    "frases": [
+      16
+    ],
+    "que": "Tormenta en la ventana, ¡zas!, a oscuras: solo se ven ojos asustados; Nora enciende la linterna, tan tranquila, con la gallina en el sofá.",
+    "desde": 41.32666666666667,
+    "hasta": 44.626666666666665
+  },
+  {
+    "archivo": "17-corre.js",
+    "empieza": "send@17",
+    "frases": [
+      17
+    ],
+    "que": "Dos amigos corren de una horda (y de la gallina); se dan la mano... y uno acelera: el otro se da cuenta de que va el último.",
+    "desde": 44.626666666666665,
+    "hasta": 48.66
+  }
+]

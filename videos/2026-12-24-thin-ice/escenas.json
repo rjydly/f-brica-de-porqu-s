@@ -1,0 +1,152 @@
+[
+  {
+    "archivo": "01-rompe.js",
+    "empieza": 0,
+    "frases": [
+      1
+    ],
+    "que": "El hielo se abre y Teo cae al agua; la flecha hacia delante recibe su prohibido.",
+    "desde": 0,
+    "hasta": 3.8466666666666667
+  },
+  {
+    "archivo": "02-orilla.js",
+    "empieza": "i@2",
+    "frases": [
+      2
+    ],
+    "que": "La orilla, cerquísima: la cabaña con la chimenea encendida y una taza de chocolate que le saluda; Teo alarga los brazos.",
+    "desde": 3.8466666666666667,
+    "hasta": 6.1866666666666665
+  },
+  {
+    "archivo": "03-detras.js",
+    "empieza": "but@3",
+    "frases": [
+      3
+    ],
+    "que": "El hielo de delante se cuartea solo; la cámara vuelve atrás y las huellas se encienden en verde una a una.",
+    "desde": 6.1866666666666665,
+    "hasta": 9.866666666666667
+  },
+  {
+    "archivo": "04-tiempo.js",
+    "empieza": "and@4",
+    "frases": [
+      4
+    ],
+    "que": "Un cronómetro con guantes entra botando, baila y guiña el ojo.",
+    "desde": 9.866666666666667,
+    "hasta": 12.886666666666667
+  },
+  {
+    "archivo": "05-pulmones.js",
+    "empieza": "one@5",
+    "frases": [
+      5
+    ],
+    "que": "Dos pulmones con cara se hinchan como locos con el reloj de «1 MIN»; en «just breathe» se calman y flotan.",
+    "desde": 12.886666666666667,
+    "hasta": 16.946666666666665
+  },
+  {
+    "archivo": "07-diez.js",
+    "empieza": "then@6",
+    "frases": [
+      6
+    ],
+    "que": "Teo hace fuerza como un forzudo; alrededor, los diez minutos se encienden uno a uno, y brazos y piernas brillan.",
+    "desde": 16.946666666666665,
+    "hasta": 20.006666666666664
+  },
+  {
+    "archivo": "08-gira.js",
+    "empieza": "so@7",
+    "frases": [
+      7
+    ],
+    "que": "Teo gira en el agua hasta mirar atrás; una flecha en curva da la vuelta por encima y las huellas le esperan.",
+    "desde": 20.006666666666664,
+    "hasta": 22.606666666666666
+  },
+  {
+    "archivo": "09-abrigo.js",
+    "empieza": "keep@8",
+    "frases": [
+      8
+    ],
+    "que": "Teo va a quitarse el abrigo: prohibido. El abrigo se hincha de aire como un flotador y lo sube.",
+    "desde": 22.606666666666666,
+    "hasta": 25.526666666666664
+  },
+  {
+    "archivo": "10-patalea.js",
+    "empieza": "arms@9",
+    "frases": [
+      9
+    ],
+    "que": "Brazos sobre el hielo; en «kick» las piernas son un motor de lancha y Teo sube resbalando.",
+    "desde": 25.526666666666664,
+    "hasta": 29.606666666666666
+  },
+  {
+    "archivo": "11-fuera.js",
+    "empieza": "and@10",
+    "frases": [
+      10
+    ],
+    "que": "Sale resbalando de barriga como una foca, contento, y una foca aplaude; cuando va a levantarse, le cae un STOP.",
+    "desde": 29.606666666666666,
+    "hasta": 31.766666666666666
+  },
+  {
+    "archivo": "12-crac.js",
+    "empieza": "standing@11",
+    "frases": [
+      11
+    ],
+    "que": "Visto desde debajo del hielo: dos suelas aprietan, las grietas corren y un pez las mira con horror.",
+    "desde": 31.766666666666666,
+    "hasta": 35.28666666666667
+  },
+  {
+    "archivo": "13-rueda.js",
+    "empieza": "so@12",
+    "frases": [
+      12
+    ],
+    "que": "Desde arriba: Teo rueda sobre el hielo con una salchicha de verdad rodando a su lado, y el agujero se queda atrás.",
+    "desde": 35.28666666666667,
+    "hasta": 38.34666666666667
+  },
+  {
+    "archivo": "14-calor.js",
+    "empieza": "then@13",
+    "frases": [
+      13
+    ],
+    "que": "Teo llama con los dientes castañeteando; le cae una manta encima y el fuego se enciende: se derrite de gusto.",
+    "desde": 38.34666666666667,
+    "hasta": 40.74666666666667
+  },
+  {
+    "archivo": "15-fichas.js",
+    "empieza": "breathe@14",
+    "frases": [
+      14
+    ],
+    "que": "Cuatro tarjetas, una por palabra, cada una con su dibujo en marcha.",
+    "desde": 40.74666666666667,
+    "hasta": 44.10666666666667
+  },
+  {
+    "archivo": "16-aguanta.js",
+    "empieza": "send@15",
+    "frases": [
+      15
+    ],
+    "que": "Samir salta sobre el hielo con los pulgares arriba; las grietas crecen a cada salto; mira abajo, nos mira... y desaparece.",
+    "desde": 44.10666666666667,
+    "hasta": 47.34
+  }
+]

@@ -6,7 +6,13 @@
   "titulo": "BEES CHASING YOU? NEVER JUMP IN THE WATER",
   "hechos": [
     "tema",
-    "guion"
+    "guion",
+    "voz",
+    "plan",
+    "escenas",
+    "repaso",
+    "efectos",
+    "render"
   ],
   "intentos": 1,
   "notas": [],

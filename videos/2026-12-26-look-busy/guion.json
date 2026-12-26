@@ -1,0 +1,88 @@
+{
+  "titulo": "How to look very busy at work. Without working.",
+  "idioma": "en",
+  "estilo": "viva",
+  "subtitulos": "arriba",
+  "portada": {
+    "titular": "Look busy"
+  },
+  "voz": {
+    "idioma": "en"
+  },
+  "frases": [
+    {
+      "dice": "How to look very busy at work. Without working.",
+      "resalta": "Without",
+      "gancho": true
+    },
+    {
+      "dice": "Five steps. And the fifth one ruins your life.",
+      "resalta": "fifth",
+      "gancho": true
+    },
+    {
+      "dice": "Step one. Walk fast, with a paper in your hand. Nobody stops a person with a paper.",
+      "resalta": "paper"
+    },
+    {
+      "dice": "It's the menu from the pizza place. Nobody asks.",
+      "resalta": "pizza"
+    },
+    {
+      "dice": "Step two. Look at your screen, and sigh. Like it owes you money.",
+      "resalta": "sigh"
+    },
+    {
+      "dice": "Step three. Two screens. On one, a spreadsheet. On the other, a bigger spreadsheet.",
+      "resalta": "bigger"
+    },
+    {
+      "dice": "Nobody knows what it's for. Neither do you.",
+      "resalta": "Neither"
+    },
+    {
+      "dice": "Step four. If somebody comes, say, sorry, I'm in the middle of something. You are. You're in the middle of the hallway.",
+      "resalta": "middle"
+    },
+    {
+      "dice": "And step five. Answer every email at eleven at night. With one word. Noted.",
+      "resalta": "Noted"
+    },
+    {
+      "dice": "And everything was going perfectly, until the boss noticed.",
+      "resalta": "boss"
+    },
+    {
+      "dice": "She had never seen anybody work so hard. So she gave you a prize.",
+      "resalta": "prize"
+    },
+    {
+      "dice": "More work.",
+      "resalta": "More"
+    },
+    {
+      "dice": "All of Kevin's work. Kevin is on a beach now.",
+      "resalta": "Kevin"
+    },
+    {
+      "dice": "So now you walk fast, because you're late. You sigh, and it's real.",
+      "resalta": "real"
+    },
+    {
+      "dice": "And the spreadsheet? Somebody finally asked what it's for. You're presenting it on Monday. To two hundred people.",
+      "resalta": "Monday"
+    },
+    {
+      "dice": "They loved it. You're the boss now.",
+      "resalta": "boss"
+    },
+    {
+      "dice": "And at the back of the room, somebody walks by. Very fast. With a paper in their hand.",
+      "resalta": "fast"
+    },
+    {
+      "dice": "Send this to the friend who's been in the middle of something since March.",
+      "resalta": "March"
+    }
+  ]
+}
