@@ -1,0 +1,142 @@
+[
+  {
+    "archivo": "01-jefe.js",
+    "empieza": 0,
+    "frases": [
+      1
+    ],
+    "que": "El jefe, con corona y micrófono; la oficina entera, botando de risa.",
+    "desde": 0,
+    "hasta": 2.7866666666666666
+  },
+  {
+    "archivo": "02-taza.js",
+    "empieza": "why@2",
+    "frases": [
+      2
+    ],
+    "que": "La taza llama por teléfono; manos arriba ante un antifaz; todos lloran de risa.",
+    "desde": 2.7866666666666666,
+    "hasta": 7.446666666666667
+  },
+  {
+    "archivo": "03-silenci.js",
+    "empieza": "you@3",
+    "frases": [
+      3
+    ],
+    "que": "Teo, con el micrófono y toda la ilusión; tres caras de palo; pasa una planta rodadora y el grillo toca el violín.",
+    "desde": 7.446666666666667,
+    "hasta": 11.086666666666666
+  },
+  {
+    "archivo": "04-kevin.js",
+    "empieza": "you@4",
+    "frases": [
+      4
+    ],
+    "que": "Primer plano de Kevin: la sonrisa es de papel, pegada con cinta; se despega de un lado y debajo hay cara de lunes.",
+    "desde": 11.086666666666666,
+    "hasta": 13.706666666666667
+  },
+  {
+    "archivo": "05-prova.js",
+    "empieza": "but@5",
+    "frases": [
+      5
+    ],
+    "que": "Pantalla partida: arriba, chistes y caras de palo; abajo, el mismo chico con el saco: lluvia de billetes.",
+    "desde": 13.706666666666667,
+    "hasta": 19.766666666666666
+  },
+  {
+    "archivo": "06-saco.js",
+    "empieza": "guess@6",
+    "frases": [
+      6
+    ],
+    "que": "El saco de dinero, solo en el escenario, bajo el foco, saluda; le llueven rosas y «HA».",
+    "desde": 19.766666666666666,
+    "hasta": 21.326666666666664
+  },
+  {
+    "archivo": "07-sola.js",
+    "empieza": "and@7",
+    "frases": [
+      7
+    ],
+    "que": "Nora, sola ante una tele, mira a los lados y se parte de risa; una planta, con cara, lo ve todo.",
+    "desde": 21.326666666666664,
+    "hasta": 25.606666666666666
+  },
+  {
+    "archivo": "08-cervell.js",
+    "empieza": "so@8",
+    "frases": [
+      8
+    ],
+    "que": "El cerebro, con el cartel «friends?», corre desesperado detrás de una corona que se aleja.",
+    "desde": 25.606666666666666,
+    "hasta": 30.046666666666663
+  },
+  {
+    "archivo": "09-please.js",
+    "empieza": "that's@9",
+    "frases": [
+      9
+    ],
+    "que": "Un «HA HA» con patas, de rodillas, ofrece un ramo a la corona.",
+    "desde": 30.046666666666663,
+    "hasta": 34.126666666666665
+  },
+  {
+    "archivo": "10-trenta.js",
+    "empieza": "we@10",
+    "frases": [
+      10
+    ],
+    "que": "Izquierda: Iris sola, un «ha»; derecha: tres amigos y treinta «HA»; luego, un «hola» y se caen de risa.",
+    "desde": 34.126666666666665,
+    "hasta": 38.626666666666665
+  },
+  {
+    "archivo": "11-foco.js",
+    "empieza": "so@11",
+    "frases": [
+      11
+    ],
+    "que": "Sala a oscuras; la taza, con lupa y sombrero de detective; el foco recorre caras y se para en la corona.",
+    "desde": 38.626666666666665,
+    "hasta": 41.84666666666667
+  },
+  {
+    "archivo": "12-corona.js",
+    "empieza": "and@12",
+    "frases": [
+      12
+    ],
+    "que": "Todos se ríen de Teo; él se toca la cabeza, ¡clin!, y hay una corona.",
+    "desde": 41.84666666666667,
+    "hasta": 45.14666666666667
+  },
+  {
+    "archivo": "13-banc.js",
+    "empieza": "but@13",
+    "frases": [
+      13
+    ],
+    "que": "Teo, sin corona y con los bolsillos vacíos; Lola, en el banco, muerta de risa; un corazón los rodea.",
+    "desde": 45.14666666666667,
+    "hasta": 48.70666666666667
+  },
+  {
+    "archivo": "14-gratis.js",
+    "empieza": "send@14",
+    "frases": [
+      14
+    ],
+    "que": "Lola, por el suelo de risa; la taza atracada, con el ojo morado, saluda orgullosa.",
+    "desde": 48.70666666666667,
+    "hasta": 51.82
+  }
+]

@@ -1,0 +1,162 @@
+[
+  {
+    "archivo": "01-piscina.js",
+    "empieza": 0,
+    "frases": [
+      1
+    ],
+    "que": "Bruno corre con la nube detrás hacia la piscina y salta en bomba; en el aire, el prohibido.",
+    "desde": 0,
+    "hasta": 3.026666666666667
+  },
+  {
+    "archivo": "02-esperan.js",
+    "empieza": "they'll@2",
+    "frases": [
+      2
+    ],
+    "que": "Partido por la mitad: abajo, Bruno se va poniendo morado; arriba, las abejas en colchonetas miran el reloj.",
+    "desde": 3.026666666666667,
+    "hasta": 6.926666666666667
+  },
+  {
+    "archivo": "03-corre.js",
+    "empieza": "so@3",
+    "frases": [
+      3
+    ],
+    "que": "La colmena, furiosa, señala la salida; Bruno sale disparado como un cohete.",
+    "desde": 6.926666666666667,
+    "hasta": 9.106666666666667
+  },
+  {
+    "archivo": "04-milla.js",
+    "empieza": "and@4",
+    "frases": [
+      4
+    ],
+    "que": "El fondo vuela; el cuentametros sube hasta ¼; las abejas corren con cintas en la cabeza.",
+    "desde": 9.106666666666667,
+    "hasta": 12.746666666666666
+  },
+  {
+    "archivo": "05-campos.js",
+    "empieza": "that's@5",
+    "frases": [
+      5
+    ],
+    "que": "Desde arriba: cuatro campos seguidos; Bruno los cruza dejando un rastro y un «AAAH» en cada uno.",
+    "desde": 12.746666666666666,
+    "hasta": 16.406666666666666
+  },
+  {
+    "archivo": "06-guerra.js",
+    "empieza": "and@6",
+    "frases": [
+      6
+    ],
+    "que": "Un manotazo que casi roza a una abejita; cambio: la general con casco, el mapa y la corneta.",
+    "desde": 16.406666666666666,
+    "hasta": 19.706666666666663
+  },
+  {
+    "archivo": "07-platano.js",
+    "empieza": "because@7",
+    "frases": [
+      7
+    ],
+    "que": "Picotazo en el trasero, bote; del aguijón sube un olor que toma forma de plátano con cara.",
+    "desde": 19.706666666666663,
+    "hasta": 22.906666666666666
+  },
+  {
+    "archivo": "08-diana.js",
+    "empieza": "to@8",
+    "frases": [
+      8
+    ],
+    "que": "Bruno huele, feliz, con un plátano en la mano; las gafas de la abeja: la misma escena con una diana en el trasero.",
+    "desde": 22.906666666666666,
+    "hasta": 26.566666666666666
+  },
+  {
+    "archivo": "09-bandido.js",
+    "empieza": "so@9",
+    "frases": [
+      9
+    ],
+    "que": "Bruno se sube la camiseta hasta la nariz como un bandido; una abeja le compara con un cartel de «se busca».",
+    "desde": 26.566666666666666,
+    "hasta": 29.866666666666664
+  },
+  {
+    "archivo": "10-puerta.js",
+    "empieza": "now@10",
+    "frases": [
+      10
+    ],
+    "que": "Casa, coche y una nevera de cartón compiten; Bruno se mete de cabeza en el coche.",
+    "desde": 29.866666666666664,
+    "hasta": 33.38666666666667
+  },
+  {
+    "archivo": "11-cinturon.js",
+    "empieza": "a@11",
+    "frases": [
+      11
+    ],
+    "que": "Dentro del coche: dos abejas con el cinturón puesto en el asiento de al lado; fuera, mil pegadas al cristal.",
+    "desde": 33.38666666666667,
+    "hasta": 35.906666666666666
+  },
+  {
+    "archivo": "12-aguijones.js",
+    "empieza": "then@12",
+    "frases": [
+      12
+    ],
+    "que": "Bruno se arranca aguijones a toda velocidad y salen volando como dardos; una abeja saca tarjetas con números.",
+    "desde": 35.906666666666666,
+    "hasta": 40.22666666666667
+  },
+  {
+    "archivo": "13-911.js",
+    "empieza": "lots@13",
+    "frases": [
+      13
+    ],
+    "que": "Bruno, hinchado y con las manos al cuello; el teléfono, serio, marca 9-1-1; llega la ambulancia.",
+    "desde": 40.22666666666667,
+    "hasta": 43.24666666666667
+  },
+  {
+    "archivo": "14-fichas.js",
+    "empieza": "run@14",
+    "frases": [
+      14
+    ],
+    "que": "Las cuatro tarjetas.",
+    "desde": 43.24666666666667,
+    "hasta": 46.68666666666667
+  },
+  {
+    "archivo": "15-toallas.js",
+    "empieza": "and@15",
+    "frases": [
+      15
+    ],
+    "que": "La piscina, ocupada: abejas con gafas de sol, flotadores, cócteles y toallas; una salta en bomba.",
+    "desde": 46.68666666666667,
+    "hasta": 49.88666666666667
+  },
+  {
+    "archivo": "16-una.js",
+    "empieza": "send@16",
+    "frases": [
+      16
+    ],
+    "que": "Teo, subido a la silla con una zapatilla, grita; una abeja pequeñita con un paraguas lo saluda.",
+    "desde": 49.88666666666667,
+    "hasta": 52.6
+  }
+]

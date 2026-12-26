@@ -6,7 +6,13 @@
   "titulo": "ALLIGATOR? NEVER RUN ZIGZAG",
   "hechos": [
     "tema",
-    "guion"
+    "guion",
+    "voz",
+    "plan",
+    "escenas",
+    "repaso",
+    "efectos",
+    "render"
   ],
   "intentos": 1,
   "notas": [],

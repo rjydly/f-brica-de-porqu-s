@@ -1,0 +1,142 @@
+[
+  {
+    "archivo": "01-darrere.js",
+    "empieza": 0,
+    "frases": [
+      1
+    ],
+    "que": "Iris esquía hacia nosotros; detrás crece una ola de nieve encantada de conocerla; prohibido.",
+    "desde": 0,
+    "hasta": 2.8666666666666667
+  },
+  {
+    "archivo": "02-velocitat.js",
+    "empieza": "you're@2",
+    "frases": [
+      2
+    ],
+    "que": "Dos marcadores: Iris, 20; la nieve, de 0 a 80 mientras un cronómetro cuenta cinco.",
+    "desde": 2.8666666666666667,
+    "hasta": 7.626666666666667
+  },
+  {
+    "archivo": "03-autopista.js",
+    "empieza": "that's@3",
+    "frases": [
+      3
+    ],
+    "que": "El alud, por el carril rápido, adelanta a dos coches; luego, la montaña entera detrás, con maleta.",
+    "desde": 7.626666666666667,
+    "hasta": 11.886666666666667
+  },
+  {
+    "archivo": "04-costat.js",
+    "empieza": "so@4",
+    "frases": [
+      4
+    ],
+    "que": "Desde arriba: la lengua de nieve baja; Iris gira y se sale por el lado; flecha verde.",
+    "desde": 11.886666666666667,
+    "hasta": 15.926666666666668
+  },
+  {
+    "archivo": "05-boca.js",
+    "empieza": "can't@5",
+    "frases": [
+      5
+    ],
+    "que": "Primer plano de Iris, boca con cremallera; un copo con cara y servilleta espera a que la abra.",
+    "desde": 15.926666666666668,
+    "hasta": 21.146666666666665
+  },
+  {
+    "archivo": "06-patates.js",
+    "empieza": "fight@6",
+    "frases": [
+      6
+    ],
+    "que": "Iris nada hacia arriba en la nieve; una bolsa de patatas se agita y la grande, con cara, llega arriba.",
+    "desde": 21.146666666666665,
+    "hasta": 25.306666666666665
+  },
+  {
+    "archivo": "07-cova.js",
+    "empieza": "and@7",
+    "frases": [
+      7
+    ],
+    "que": "La nieve frena; Iris, bajo la superficie, se pone las manos delante y se abre una cuevecita con luz.",
+    "desde": 25.306666666666665,
+    "hasta": 28.826666666666664
+  },
+  {
+    "archivo": "08-ciment.js",
+    "empieza": "because@8",
+    "frases": [
+      8
+    ],
+    "que": "La nieve se vuelve gris, clac; un cartel de obra; un dedo con cara intenta moverse, suda, y nada.",
+    "desde": 28.826666666666664,
+    "hasta": 32.56666666666667
+  },
+  {
+    "archivo": "09-casament.js",
+    "empieza": "that@9",
+    "frases": [
+      9
+    ],
+    "que": "Iris respira despacio en su cueva; en la nube de pensar, papeles; luego, el vídeo de la boda, hora 3.",
+    "desde": 32.56666666666667,
+    "hasta": 37.86666666666667
+  },
+  {
+    "archivo": "10-nou.js",
+    "empieza": "now@10",
+    "frases": [
+      10
+    ],
+    "que": "Diez muñecos de nieve; un cronómetro hasta 15; nueve levantan los brazos y al décimo lo empujan los demás para que salga.",
+    "desde": 37.86666666666667,
+    "hasta": 41.88666666666667
+  },
+  {
+    "archivo": "11-amiga.js",
+    "empieza": "and@11",
+    "frases": [
+      11
+    ],
+    "que": "El helicóptero, en el garaje, bosteza; Nora, radar en mano, cava como un perro.",
+    "desde": 41.88666666666667,
+    "hasta": 47.72666666666667
+  },
+  {
+    "archivo": "12-culpa.js",
+    "empieza": "the@12",
+    "frases": [
+      12
+    ],
+    "que": "Rueda de reconocimiento: Iris y sus amigos silban y miran al techo; el alud los señala.",
+    "desde": 47.72666666666667,
+    "hasta": 52.86666666666667
+  },
+  {
+    "archivo": "13-temps.js",
+    "empieza": "so@13",
+    "frases": [
+      13
+    ],
+    "que": "El alud, con corbata, presenta el tiempo ante un mapa de montañas: verde, naranja, rojo.",
+    "desde": 52.86666666666667,
+    "hasta": 57.36666666666667
+  },
+  {
+    "archivo": "14-pala.js",
+    "empieza": "send@14",
+    "frases": [
+      14
+    ],
+    "que": "Iris, envuelta en una manta, y Nora, con la pala al hombro y chocolate caliente; un corazón.",
+    "desde": 57.36666666666667,
+    "hasta": 60.62
+  }
+]

@@ -7,7 +7,13 @@
   "titulo": "Why does everyone laugh at the boss's bad jokes?",
   "hechos": [
     "tema",
-    "guion"
+    "guion",
+    "voz",
+    "plan",
+    "escenas",
+    "repaso",
+    "efectos",
+    "render"
   ],
   "intentos": 1,
   "notas": [],

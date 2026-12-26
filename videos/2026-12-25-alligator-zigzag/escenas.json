@@ -1,0 +1,142 @@
+[
+  {
+    "archivo": "01-zigzag.js",
+    "empieza": 0,
+    "frases": [
+      1
+    ],
+    "que": "Bruno corre haciendo eses, en chanclas; el caimán, detrás, va recto y feliz; prohibido.",
+    "desde": 0,
+    "hasta": 2.546666666666667
+  },
+  {
+    "archivo": "02-maquina.js",
+    "empieza": "everybody@2",
+    "frases": [
+      2
+    ],
+    "que": "El consejo, en un póster; luego, el caimán con gafas lo teclea en su despacho.",
+    "desde": 2.546666666666667,
+    "hasta": 7.806666666666667
+  },
+  {
+    "archivo": "03-mapa.js",
+    "empieza": "a@3",
+    "frases": [
+      3
+    ],
+    "que": "Desde arriba: dos caminos hacia la meta; el tuyo hace eses; el caimán va recto y te espera al final con flores.",
+    "desde": 7.806666666666667,
+    "hasta": 11.106666666666667
+  },
+  {
+    "archivo": "04-recte.js",
+    "empieza": "so@4",
+    "frases": [
+      4
+    ],
+    "que": "Bruno recto; el caimán acelera, 9 mph, y de golpe se duerme con gorro.",
+    "desde": 11.106666666666667,
+    "hasta": 17.126666666666665
+  },
+  {
+    "archivo": "05-xancles.js",
+    "empieza": "you@5",
+    "frases": [
+      5
+    ],
+    "que": "Bruno cruza la meta; luego, primer plano: las chanclas corren solas, con cara.",
+    "desde": 17.126666666666665,
+    "hasta": 19.206666666666663
+  },
+  {
+    "archivo": "06-tronc.js",
+    "empieza": "but@6",
+    "frases": [
+      6
+    ],
+    "que": "El caimán, en una hamaca; luego, el tronco con ojos en el agua silba.",
+    "desde": 19.206666666666663,
+    "hasta": 24.426666666666666
+  },
+  {
+    "archivo": "07-ulls.js",
+    "empieza": "so@7",
+    "frases": [
+      7
+    ],
+    "que": "Primer plano del tronco: parpadea; Bruno, en la orilla con la toalla, se queda de piedra.",
+    "desde": 24.426666666666666,
+    "hasta": 26.606666666666666
+  },
+  {
+    "archivo": "08-lluita.js",
+    "empieza": "and@8",
+    "frases": [
+      8
+    ],
+    "que": "Bruno, tumbado con una flor; se levanta furioso; en el caimán, dos dianas: ojos y morro.",
+    "desde": 26.606666666666666,
+    "hasta": 30.986666666666665
+  },
+  {
+    "archivo": "09-pesat.js",
+    "empieza": "alligators@9",
+    "frases": [
+      9
+    ],
+    "que": "Restaurante: el caimán, con servilleta; bajo la campana sale Bruno gritando con un megáfono; el caimán se tapa los oídos.",
+    "desde": 30.986666666666665,
+    "hasta": 34.34666666666667
+  },
+  {
+    "archivo": "10-cinta.js",
+    "empieza": "here's@10",
+    "frases": [
+      10
+    ],
+    "que": "La boca aplasta un cochecito; luego, el morro con cinta y el caimán, resignado.",
+    "desde": 34.34666666666667,
+    "hasta": 40.60666666666667
+  },
+  {
+    "archivo": "11-expert.js",
+    "empieza": "don't@11",
+    "frases": [
+      11
+    ],
+    "que": "Bruno, muy decidido, estira un trozo de cinta; se le pega en las manos y en la cara.",
+    "desde": 40.60666666666667,
+    "hasta": 43.36666666666667
+  },
+  {
+    "archivo": "12-entrepa.js",
+    "empieza": "stay@12",
+    "frases": [
+      12
+    ],
+    "que": "Bruno da un paso atrás; luego, tira un bocadillo; el caimán mira el bocadillo… y a Bruno.",
+    "desde": 43.36666666666667,
+    "hasta": 47.54666666666667
+  },
+  {
+    "archivo": "13-pensa.js",
+    "empieza": "and@13",
+    "frases": [
+      13
+    ],
+    "que": "El caimán, con la barbilla apoyada, sueña: Bruno entre dos panes, saludando.",
+    "desde": 47.54666666666667,
+    "hasta": 49.626666666666665
+  },
+  {
+    "archivo": "14-carinyo.js",
+    "empieza": "send@14",
+    "frases": [
+      14
+    ],
+    "que": "Lola le rasca la cabeza al caimán; él, desconcertado, mueve la cola; ella, corazones; Bruno, detrás, se tapa la cara.",
+    "desde": 49.626666666666665,
+    "hasta": 51.86
+  }
+]

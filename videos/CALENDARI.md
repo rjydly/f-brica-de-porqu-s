@@ -3,25 +3,19 @@
 Ho escriu la fàbrica sola (`automatico/calendario.mjs`). És només un pla: **res d'això no està programat ni publicat.** Si passa un
 dia sense publicar, tot es corre un dia. ⚠️ vol dir que hi ha alguna dada per comprovar.
 
-Vídeos a punt: 6 de YouTube i 7 d'Instagram.
+Vídeos a punt: 11 de YouTube i 10 d'Instagram.
 
 | Dia | YouTube 1 | YouTube 2 | Instagram 1 | Instagram 2 |
 |---|---|---|---|---|
 | diumenge, 27 de desembre | [POWER LINE ON CAR? NEVER STEP OUT](2026-12-22-power-line-car/) | [DRIVING IN A TORNADO? NEVER HIDE UNDER A BRIDGE](2026-12-22-tornado-overpass/) | [2 movies and a 1969 book. Or Dune: Part Three in one minute.](2026-12-22-dune-part-three/) | [Why the ugly guy gets more dates than you](2026-12-22-ugly-guy-dates/) |
 | dilluns, 28 de desembre | [CAUGHT IN A RIP CURRENT? NEVER SWIM TO SHORE](2026-12-24-rip-current/) | [SMELL GAS? NEVER TOUCH THE LIGHT SWITCH](2026-12-24-smell-gas/) | [On January 2 you're closest to the Sun. And freezing.](2026-12-25-closest-sun/) | [Your friend is not five minutes away](2026-12-24-five-minutes-away/) |
 | dimarts, 29 de desembre | [SMOKE ALARM AT NIGHT? NEVER JUST OPEN THE DOOR](2026-12-24-smoke-alarm/) | [FELL THROUGH THE ICE? NEVER CLIMB FORWARD](2026-12-24-thin-ice/) | [Why do they text back the second you stop caring?](2026-12-24-text-back/) | [The Pentagon has a real plan for zombies](2026-12-24-zombie-plan-chickens/) |
-| dijous, 31 de desembre | — | — | [You will quit on January 12](2026-12-25-quitters-day/) | — |
+| dimecres, 30 de desembre | [BEES CHASING YOU? NEVER JUMP IN THE WATER](2026-12-25-bees-chase/) | [CAR STUCK IN A BLIZZARD? NEVER WALK FOR HELP](2026-12-25-blizzard-car/) | [Why does your brain save your worst moments for bedtime?](2026-12-25-bedtime-cringe/) | [Why does everyone laugh at the boss's bad jokes?](2026-12-25-boss-jokes/) |
+| dijous, 31 de desembre | [ALLIGATOR? NEVER RUN ZIGZAG](2026-12-25-alligator-zigzag/) | [ANGRY DOG? NEVER RUN](2026-12-25-angry-dog/) | [New Year is on January 1 because of a wall in Spain](2026-12-24-new-year-wall/) | [You will quit on January 12](2026-12-25-quitters-day/) |
+| divendres, 1 de gener | [AVALANCHE? NEVER TRY TO OUTRUN IT](2026-12-25-avalanche/) | — | — | — |
 
 ## S'estan fent
 
-- Instagram: [New Year is on January 1 because of a wall in Spain](2026-12-24-new-year-wall/)
-- YouTube: [ALLIGATOR? NEVER RUN ZIGZAG](2026-12-25-alligator-zigzag/)
-- YouTube: [ANGRY DOG? NEVER RUN](2026-12-25-angry-dog/)
-- YouTube: [AVALANCHE? NEVER TRY TO OUTRUN IT](2026-12-25-avalanche/)
-- Instagram: [Why does your brain save your worst moments for bedtime?](2026-12-25-bedtime-cringe/)
-- YouTube: [BEES CHASING YOU? NEVER JUMP IN THE WATER](2026-12-25-bees-chase/)
-- YouTube: [CAR STUCK IN A BLIZZARD? NEVER WALK FOR HELP](2026-12-25-blizzard-car/)
-- Instagram: [Why does everyone laugh at the boss's bad jokes?](2026-12-25-boss-jokes/)
 - YouTube: [BRAKES GONE? NEVER TURN OFF THE ENGINE](2026-12-25-brakes-gone/)
 - YouTube: [BURNED YOUR HAND? NEVER USE ICE](2026-12-25-burn-ice/)
 - Instagram: [Why can't you say no to a party you don't want to go to?](2026-12-25-cant-say-no/)

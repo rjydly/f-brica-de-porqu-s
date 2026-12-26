@@ -1,0 +1,142 @@
+[
+  {
+    "archivo": "01-llit.js",
+    "empieza": 0,
+    "frases": [
+      1
+    ],
+    "que": "Iris, en la cama, casi dormida; el cerebro, con palomitas y mando, le da al play y ella abre los ojos.",
+    "desde": 0,
+    "hasta": 3.146666666666667
+  },
+  {
+    "archivo": "02-mom.js",
+    "empieza": "lights@2",
+    "frases": [
+      2
+    ],
+    "que": "Se apaga la lámpara; el cerebro la toca en el hombro; la escena de clase: «mom?».",
+    "desde": 3.146666666666667,
+    "hasta": 8.546666666666667
+  },
+  {
+    "archivo": "03-peli.js",
+    "empieza": "all@3",
+    "frases": [
+      3
+    ],
+    "que": "El cerebro, con corbata y papeles volando; luego, en el sofá, con palomitas.",
+    "desde": 8.546666666666667,
+    "hasta": 15.026666666666667
+  },
+  {
+    "archivo": "04-cartell.js",
+    "empieza": "you@4",
+    "frases": [
+      4
+    ],
+    "que": "Cartel de cine con bombillas: YOU, BEING WEIRD; en la foto, Iris con aparato baila sola.",
+    "desde": 15.026666666666667,
+    "hasta": 17.526666666666664
+  },
+  {
+    "archivo": "05-karaoke.js",
+    "empieza": "so@5",
+    "frases": [
+      5
+    ],
+    "que": "La científica toma nota; Bruno canta con foco; luego, el altavoz le repite, solo, un gallo.",
+    "desde": 17.526666666666664,
+    "hasta": 24.226666666666667
+  },
+  {
+    "archivo": "06-alarma.js",
+    "empieza": "inside@6",
+    "frases": [
+      6
+    ],
+    "que": "Bruno entra en el escáner; dentro de la cabeza, la alarma, roja, salta.",
+    "desde": 24.226666666666667,
+    "hasta": 28.266666666666666
+  },
+  {
+    "archivo": "07-dormir.js",
+    "empieza": "then@7",
+    "frases": [
+      7
+    ],
+    "que": "Bruno duerme en una cama de laboratorio; el altavoz, a su lado, abre un ojo y sonríe.",
+    "desde": 28.266666666666666,
+    "hasta": 30.686666666666664
+  },
+  {
+    "archivo": "08-baixeta.js",
+    "empieza": "the@8",
+    "frases": [
+      8
+    ],
+    "que": "Barra de sueño que sube; la alarma pierde volumen, se pone gorro y bosteza.",
+    "desde": 30.686666666666664,
+    "hasta": 34.28666666666667
+  },
+  {
+    "archivo": "09-escombriaire.js",
+    "empieza": "that's@9",
+    "frases": [
+      9
+    ],
+    "que": "El cerebro, con gorra y farol; guarda la foto en un álbum; lanza la bolsa OUCH a un cubo.",
+    "desde": 34.28666666666667,
+    "hasta": 38.88666666666667
+  },
+  {
+    "archivo": "10-torna.js",
+    "empieza": "bad@10",
+    "frases": [
+      10
+    ],
+    "que": "Las tres de la mañana; la bolsa vuelve a entrar por la ventana y se sienta al pie de la cama.",
+    "desde": 38.88666666666667,
+    "hasta": 40.96666666666667
+  },
+  {
+    "archivo": "11-neteja.js",
+    "empieza": "so@11",
+    "frases": [
+      11
+    ],
+    "que": "Iris discute con el cerebro a gritos; tras la puerta, la cuadrilla de limpieza, con fregona, mira el reloj.",
+    "desde": 40.96666666666667,
+    "hasta": 44.78666666666667
+  },
+  {
+    "archivo": "12-honey.js",
+    "empieza": "and@12",
+    "frases": [
+      12
+    ],
+    "que": "La profe, en su cama, feliz; de golpe, ojos como platos: «honey».",
+    "desde": 44.78666666666667,
+    "hasta": 49.92666666666667
+  },
+  {
+    "archivo": "13-cinema.js",
+    "empieza": "everybody's@13",
+    "frases": [
+      13
+    ],
+    "que": "Bloque de pisos de noche: en cada ventana, un cerebro mira su tele; luego, tu cine: vacío, una palomita con cara.",
+    "desde": 49.92666666666667,
+    "hasta": 53.24666666666667
+  },
+  {
+    "archivo": "14-nora.js",
+    "empieza": "send@14",
+    "frases": [
+      14
+    ],
+    "que": "Partida: Iris en su cama escribe; Nora, en la suya, se parte de risa; un corazón de burla.",
+    "desde": 53.24666666666667,
+    "hasta": 56.58
+  }
+]

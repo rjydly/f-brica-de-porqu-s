@@ -1,0 +1,162 @@
+[
+  {
+    "archivo": "01-brindis.js",
+    "empieza": 0,
+    "frases": [
+      1
+    ],
+    "que": "Brindis con fuegos artificiales; el suelo se abre en dos y debajo, a lo suyo, un señor con barba pone una piedra en una muralla.",
+    "desde": 0,
+    "hasta": 3.3266666666666667
+  },
+  {
+    "archivo": "02-elefante.js",
+    "empieza": "there@2",
+    "frases": [
+      2
+    ],
+    "que": "Un elefante con gorro de fiesta cruza la pantalla a la carrera, arrastrando guirnaldas; detrás, una mesa que vuela.",
+    "desde": 3.3266666666666667,
+    "hasta": 6.726666666666667
+  },
+  {
+    "archivo": "03-pueblo.js",
+    "empieza": "two@3",
+    "frases": [
+      3
+    ],
+    "que": "El calendario gira hacia atrás; un pueblecito en la colina, y el vecino pone piedra sobre piedra silbando.",
+    "desde": 6.726666666666667,
+    "hasta": 10.666666666666666
+  },
+  {
+    "archivo": "04-no.js",
+    "empieza": "rome@4",
+    "frases": [
+      4
+    ],
+    "que": "Un romano gigante tapa el sol y planta la mano; el vecino, sin dejar de mirarle a los ojos, pone otra piedra. Toc.",
+    "desde": 10.666666666666666,
+    "hasta": 13.306666666666667
+  },
+  {
+    "archivo": "05-choca.js",
+    "empieza": "so@5",
+    "frases": [
+      5
+    ],
+    "que": "El general sale al galope con la espada en alto... y ¡bong!, choca con un calendario de piedra que lo mira.",
+    "desde": 13.306666666666667,
+    "hasta": 16.826666666666664
+  },
+  {
+    "archivo": "06-tarde.js",
+    "empieza": "every@6",
+    "frases": [
+      6
+    ],
+    "que": "La legión camina sin parar por un camino eterno: pasan primavera, verano, otoño y nieve, y siguen; al general le crece la barba.",
+    "desde": 16.826666666666664,
+    "hasta": 21.246666666666666
+  },
+  {
+    "archivo": "07-empujan.js",
+    "empieza": "so@7",
+    "frases": [
+      7
+    ],
+    "que": "Los senadores, en toga, empujan el calendario de piedra; las hojas pasan hacia atrás, MAR, FEB... ¡clac!, JAN 1.",
+    "desde": 21.246666666666666,
+    "hasta": 24.846666666666664
+  },
+  {
+    "archivo": "08-legion.js",
+    "empieza": "and@8",
+    "frases": [
+      8
+    ],
+    "que": "El general mira su reloj de sol, tan contento; la cámara se abre y detrás hay filas y filas de cascos. El vecino sigue con sus piedras.",
+    "desde": 24.846666666666664,
+    "hasta": 28.046666666666663
+  },
+  {
+    "archivo": "09-ojos.js",
+    "empieza": "he@9",
+    "frases": [
+      9
+    ],
+    "que": "El general entra silbando en un bosque donde cada arbusto tiene ojos; se encienden todos a la vez y se queda clavado.",
+    "desde": 28.046666666666663,
+    "hasta": 30.606666666666666
+  },
+  {
+    "archivo": "10-diez.js",
+    "empieza": "so@10",
+    "frases": [
+      10
+    ],
+    "que": "El general vuelve con vendas, tirita y muletas... se aparta, y detrás de él desfilan diez elefantes; cuenta que sube hasta el 10.",
+    "desde": 30.606666666666666,
+    "hasta": 33.32666666666667
+  },
+  {
+    "archivo": "11-poc.js",
+    "empieza": "it@11",
+    "frases": [
+      11
+    ],
+    "que": "El elefante empuja la muralla y se agrieta; arriba, una piedra con cara se asoma, resbala a cámara lenta... poc.",
+    "desde": 33.32666666666667,
+    "hasta": 37.42666666666667
+  },
+  {
+    "archivo": "12-estampida.js",
+    "empieza": "the@12",
+    "frases": [
+      12
+    ],
+    "que": "Trompetazo con la trompa al cielo; todos los elefantes dan media vuelta y los romanos salen volando como bolos.",
+    "desde": 37.42666666666667,
+    "hasta": 42.16666666666667
+  },
+  {
+    "archivo": "13-ruina.js",
+    "empieza": "the@13",
+    "frases": [
+      13
+    ],
+    "que": "La muralla, comida por la hierba, con una lagartija y una turista; y clavado en ella, un calendario de cocina de hoy: JAN 1.",
+    "desde": 42.16666666666667,
+    "hasta": 46.406666666666666
+  },
+  {
+    "archivo": "14-gimnasio.js",
+    "empieza": "so@14",
+    "frases": [
+      14
+    ],
+    "que": "Nora, con chándal nuevo y cinta, delante de un gimnasio de neón; a su lado aparece el general vendado, le pone la mano en el hombro y asiente.",
+    "desde": 46.406666666666666,
+    "hasta": 49.92666666666667
+  },
+  {
+    "archivo": "15-cinta.js",
+    "empieza": "he@15",
+    "frases": [
+      15
+    ],
+    "que": "Dentro del gimnasio: el elefante corre en la cinta con cinta en la frente; el general, en la de al lado, sale despedido hacia atrás.",
+    "desde": 49.92666666666667,
+    "hasta": 52.20666666666667
+  },
+  {
+    "archivo": "16-esterilla.js",
+    "empieza": "send@16",
+    "frases": [
+      16
+    ],
+    "que": "Bruno ronca encima de la esterilla, abrazado a una pesa; el elefante, de puntillas, lo tapa con una manta y se queda dormido encima.",
+    "desde": 52.20666666666667,
+    "hasta": 55.26
+  }
+]
