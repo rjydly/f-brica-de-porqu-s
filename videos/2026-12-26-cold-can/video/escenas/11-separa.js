@@ -1,0 +1,14 @@
+// «Salt won't let the water freeze. So it gets colder than ice, and it stays liquid.» Dos gotas quieren darse la mano para hacerse hielo; un granito de sal se mete en medio. El termómetro baja de cero.
+import * as p from "#pincel";
+import { estilo as e } from "#estilo";
+import { voz } from "#voz";
+import { ojos, tira, fondo, entra, gota, termo, texto, letrero } from "../comun.js";
+const f = voz.frase(11);
+export const empieza = "salt@11", DEIXA = f.en("won't"), CONGELA = f.en("freeze"), FREDA = f.en("colder"), LIQUID = f.en("liquid");
+export function pinta(c, t) {
+  const w = Math.sin(t * 6), FIN = f.hasta, zoom = p.recorrido([[f.desde, 1.02], [CONGELA, 1.06], [f.en('so') - 0.05, 1.02], [LIQUID, 1.05], [FIN + 0.4, 1.1]])(t);
+  p.pantalla(c, { x: 540, y: 1200, zoom }, () => {
+    const n = t > f.en("so") - 0.05, a = p.suaviza(p.rango(t, f.desde, DEIXA - 0.05)), s = p.rebota(p.rango(t, DEIXA - 0.1, DEIXA + 0.15)); fondo(c, "#bfe6ff", "#aeddfb", 2100, "#6fa8dc"); if (!n) { const d = p.mezcla(330, 250, a) + 90 * s; for (const q of [-1, 1]) gota(c, 540 + q * d, 1980, 1.5, t + q, { boca: s > 0.5 ? "mal" : "feliz", cejas: s > 0.5 ? -0.7 : 0, mira: -q * 0.9, brazos: [[-q * (110 + 60 * a - 50 * s), -190 + 20 * w], [q * 150, -60]] }); if (s > 0) { c.save(); c.translate(540, 1780); c.scale(s, s); c.rotate(0.06 * Math.sin(t * 10)); e.objeto(c, (c) => { for (const q of [-1, 1]) { tira(c, [q * 80, 0, q * 170, -30 + 10 * w], 30, "#fff"); e.bola(c, q * 180, -34 + 10 * w, 34, "#fff"); } e.caja(c, -110, -120, 220, 230, 26, "#ffffff"); }); ojos(c, 0, -20, 1.25, t, { boca: "raya", cejas: 0.9 }); c.restore(); } letrero(c, 540, 850, t > CONGELA - 0.2 ? "no freezing here" : "no hands!", t > CONGELA - 0.2 ? 104 : 134, { fondo: t > CONGELA - 0.2 ? "#ffd23f" : "#ff4f5c", color: t > CONGELA - 0.2 ? undefined : "#fff", k: entra(t, t > CONGELA - 0.2 ? CONGELA - 0.2 : DEIXA - 0.05), ang: -0.03 }); return; }
+    const k = p.mezcla(0.62, 0.12, p.suaviza(p.rango(t, f.en("so"), FREDA + 0.4))); termo(c, 210, 1900, 1.15, k, t); texto(c, 370, 1560, "0", 110, { color: "#fff", contorno: "#1f1b3d" }); c.fillStyle = "#1f1b3d"; c.fillRect(250, 1556, 70, 8); const L = t > LIQUID - 0.4; gota(c, 740, 1980 + 20 * Math.abs(w), 1.7, t, { boca: L ? "risa" : "listo", cejas: 0.4, mira: -0.4, brazos: [[-200, -160 - (L ? 90 : 0) + 20 * w], [200, -160 - (L ? 90 : 0) - 20 * w]], col: "#3a7fe0" }); const [gx, gy] = [740, 1980 + 20 * Math.abs(w) - 1.7 * 150]; e.objeto(c, (c) => { for (const q of [-1, 1]) e.caja(c, gx + q * 84 - 78, gy - 74, 156, 130, 44, "#2b2a45"); e.caja(c, gx - 30, gy - 40, 60, 18, 4, "#2b2a45"); }); for (let i = 0; i < 8; i++) { const q = (t * 0.45 + i / 8) % 1; c.fillStyle = "#fff"; p.estrella(c, 60 + i * 140, 950 + 1050 * q, 6, 22, 8, t + i); c.fill(); } letrero(c, 540, 850, L ? "still liquid" : "colder than ice", L ? 128 : 112, { fondo: L ? "#8fdcff" : "#fff", k: entra(t, L ? LIQUID - 0.4 : FREDA - 0.15), ang: 0.03 });
+  });
+}

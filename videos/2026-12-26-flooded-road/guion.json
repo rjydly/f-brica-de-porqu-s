@@ -1,0 +1,84 @@
+{
+  "titulo": "FLOODED ROAD? NEVER DRIVE THROUGH IT",
+  "idioma": "en",
+  "estilo": "viva",
+  "subtitulos": "arriba",
+  "portada": {
+    "titular": "It's a trap"
+  },
+  "voz": {
+    "idioma": "en"
+  },
+  "frases": [
+    {
+      "dice": "The road ahead is flooded. Never drive through it.",
+      "resalta": "Never",
+      "gancho": true
+    },
+    {
+      "dice": "I know. It's thirty feet. You can see the other side. And you're late.",
+      "resalta": "late",
+      "gancho": true
+    },
+    {
+      "dice": "But your car has a secret. It's a boat. A really bad one.",
+      "resalta": "boat"
+    },
+    {
+      "dice": "When the water reaches the floor, every extra foot pushes up with almost five thousand pounds.",
+      "resalta": "five"
+    },
+    {
+      "dice": "Your car weighs three and a half. So the car loses.",
+      "resalta": "loses"
+    },
+    {
+      "dice": "The tires let go of the road. You turn the wheel. Nobody answers.",
+      "resalta": "Nobody"
+    },
+    {
+      "dice": "The river is driving now. And the river has no license.",
+      "resalta": "river"
+    },
+    {
+      "dice": "But my car is big. Sure. Two feet of rushing water takes trucks too.",
+      "resalta": "trucks"
+    },
+    {
+      "dice": "And here's what you can't see. Maybe the road isn't there anymore.",
+      "resalta": "road"
+    },
+    {
+      "dice": "The water eats it from below. And from above, it all looks the same.",
+      "resalta": "below"
+    },
+    {
+      "dice": "So, how do you cross a flooded road? You don't. You turn around.",
+      "resalta": "around"
+    },
+    {
+      "dice": "That's the whole trick. It even rhymes. Turn around, don't drown.",
+      "resalta": "rhymes"
+    },
+    {
+      "dice": "There's a barrier? Don't go around it. Somebody got very wet to put it there.",
+      "resalta": "barrier"
+    },
+    {
+      "dice": "At night, slow down. Water on the road looks exactly like road.",
+      "resalta": "night"
+    },
+    {
+      "dice": "Already trapped in moving water? Stay in the car. If it gets inside, get on the roof, and call for help.",
+      "resalta": "roof"
+    },
+    {
+      "dice": "More than half of flood drownings start in a car. With somebody saying, it's not that deep.",
+      "resalta": "half"
+    },
+    {
+      "dice": "Send this to the friend who always says, it's not that deep.",
+      "resalta": "friend"
+    }
+  ]
+}

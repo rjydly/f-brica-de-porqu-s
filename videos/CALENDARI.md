@@ -3,21 +3,18 @@
 Ho escriu la fàbrica sola (`automatico/calendario.mjs`). És només un pla: **res d'això no està programat ni publicat.** Si passa un
 dia sense publicar, tot es corre un dia. ⚠️ vol dir que hi ha alguna dada per comprovar.
 
-Vídeos a punt: 5 de YouTube i 5 d'Instagram.
+Vídeos a punt: 6 de YouTube i 7 d'Instagram.
 
 | Dia | YouTube 1 | YouTube 2 | Instagram 1 | Instagram 2 |
 |---|---|---|---|---|
 | diumenge, 27 de desembre | [POWER LINE ON CAR? NEVER STEP OUT](2026-12-22-power-line-car/) | [DRIVING IN A TORNADO? NEVER HIDE UNDER A BRIDGE](2026-12-22-tornado-overpass/) | [2 movies and a 1969 book. Or Dune: Part Three in one minute.](2026-12-22-dune-part-three/) | [Why the ugly guy gets more dates than you](2026-12-22-ugly-guy-dates/) |
 | dilluns, 28 de desembre | [CAUGHT IN A RIP CURRENT? NEVER SWIM TO SHORE](2026-12-24-rip-current/) | [SMELL GAS? NEVER TOUCH THE LIGHT SWITCH](2026-12-24-smell-gas/) | [On January 2 you're closest to the Sun. And freezing.](2026-12-25-closest-sun/) | [Your friend is not five minutes away](2026-12-24-five-minutes-away/) |
-| dimarts, 29 de desembre | [SMOKE ALARM AT NIGHT? NEVER JUST OPEN THE DOOR](2026-12-24-smoke-alarm/) | — | — | — |
+| dimarts, 29 de desembre | [SMOKE ALARM AT NIGHT? NEVER JUST OPEN THE DOOR](2026-12-24-smoke-alarm/) | [FELL THROUGH THE ICE? NEVER CLIMB FORWARD](2026-12-24-thin-ice/) | [Why do they text back the second you stop caring?](2026-12-24-text-back/) | [The Pentagon has a real plan for zombies](2026-12-24-zombie-plan-chickens/) |
 | dijous, 31 de desembre | — | — | [You will quit on January 12](2026-12-25-quitters-day/) | — |
 
 ## S'estan fent
 
 - Instagram: [New Year is on January 1 because of a wall in Spain](2026-12-24-new-year-wall/)
-- Instagram: [Why do they text back the second you stop caring?](2026-12-24-text-back/)
-- YouTube: [FELL THROUGH THE ICE? NEVER CLIMB FORWARD](2026-12-24-thin-ice/)
-- Instagram: [The Pentagon has a real plan for zombies](2026-12-24-zombie-plan-chickens/)
 - YouTube: [ALLIGATOR? NEVER RUN ZIGZAG](2026-12-25-alligator-zigzag/)
 - YouTube: [ANGRY DOG? NEVER RUN](2026-12-25-angry-dog/)
 - YouTube: [AVALANCHE? NEVER TRY TO OUTRUN IT](2026-12-25-avalanche/)
@@ -60,6 +57,10 @@ Vídeos a punt: 5 de YouTube i 5 d'Instagram.
 - YouTube: [TONGUE STUCK TO A POLE? NEVER PULL](2026-12-25-tongue-pole/)
 - Instagram: [How to wake someone up nicely](2026-12-25-wake-up-nicely/)
 - Instagram: [How to find out who's secretly watching you](2026-12-25-yawn-spy/)
+- Instagram: [How to get a can ice cold in two and a half minutes](2026-12-26-cold-can/)
+- YouTube: [FLOODED ROAD? NEVER DRIVE THROUGH IT](2026-12-26-flooded-road/)
+- Instagram: [How to look very busy at work. Without working.](2026-12-26-look-busy/)
+- YouTube: [YOUR SLEEVE IS ON FIRE? NEVER RUN](2026-12-26-sleeve-fire/)
 
 ## Ja no hi arriben a temps
 

@@ -1,0 +1,14 @@
+// «And this is only for clothes on fire. Smoke alarm? Don't roll. Walk out.» Suena la alarma de humo: todos salen andando hacia EXIT, y Bruno cruza el pasillo rodando.
+import * as p from "#pincel";
+import { estilo as e } from "#estilo";
+import { voz } from "#voz";
+import { gente, fondo, entra, llama, alarma, rueda, sombra, texto, letrero, NORA, BRUNO, LOLA, SAMIR } from "../comun.js";
+const f = voz.frase(16);
+export const empieza = "and@16", SOLO = f.en("only"), HUMO = f.en("smoke"), NO = f.en("don't"), ANDA = f.en("walk");
+export function pinta(c, t) {
+  const w = Math.sin(t * 6), FIN = f.hasta, zoom = p.recorrido([[f.desde, 1], [HUMO, 1.04], [NO, 1.02], [FIN + 0.4, 1.1]])(t);
+  p.pantalla(c, { x: 540, y: 1200, zoom }, () => {
+    const n = t > ANDA - 0.12, x = p.recorrido([[HUMO - 0.2, 1250], [ANDA - 0.3, 420], [FIN + 0.5, 420]])(t); fondo(c, "#ffeec2", "#ffe7ae", 1880, "#c9a06c"); e.objeto(c, (c) => { e.caja(c, 60, 1180, 300, 710, 14, "#8a5a3a"); e.caja(c, 84, 1206, 252, 684, 8, "#9fe0ff"); e.caja(c, 70, 1040, 280, 110, 20, "#3fb85a"); }); texto(c, 210, 1098, "EXIT", 84, { color: "#fff" }); alarma(c, 800, 1010, 120, t, { suena: t > HUMO - 0.2 ? 1 : 0, boca: t > HUMO - 0.2 ? "o" : "feliz", cejas: t > HUMO - 0.2 ? 0.8 : 0 }); [[NORA, 0], [SAMIR, 1], [LOLA, 2]].forEach(([Q, i]) => { const X = 900 - i * 10 + i * 260 - 330 * p.rango(t, HUMO, FIN + 0.4) * 1.6; sombra(c, X, 1916, 110); c.save(); c.translate(X, 0); c.scale(-1, 1); gente(c, Q, { x: 0, suelo: 1910, alto: 760, pose: t > HUMO ? "camina" : "quieto", cara: t > NO - 0.2 ? "duda" : "normal", mira: t > NO - 0.2 ? 0.3 : 0.7, miraY: t > NO - 0.2 ? 0.8 : 0, t: t + i * 0.2 }); c.restore(); }); if (t > HUMO - 0.2 && !n) { sombra(c, x, 2130, 340); rueda(c, x, 2030, 0.86, -t * 7, { t, col: "#4cc38a", cinta: "#fff", pant: "#5c4436", piel: "#ffd2b0", pelo: "#e0962c", zap: "#3a68d8", tapa: 0 }); } if (n) { sombra(c, 520, 2136, 170); const q = p.suaviza(p.rango(t, ANDA - 0.3, ANDA)); gente(c, { ...BRUNO, ropa: "#4cc38a" }, { x: 520 - 160 * p.rango(t, ANDA, FIN + 0.3), suelo: 2130, alto: 780 * (0.5 + 0.5 * q), pose: "camina", cara: "listo", mira: -0.8, t }); }
+    if (t > SOLO - 0.1 && t < HUMO - 0.25) { letrero(c, 540, 850, "clothes on fire only", 88, { fondo: "#ffd23f", k: entra(t, SOLO - 0.1), ang: -0.02 }); const z = p.rebota(p.rango(t, SOLO + 0.1, SOLO + 0.35)); if (z > 0.05) { c.save(); c.translate(560, 1330); c.scale(z, z); e.objeto(c, (c) => e.pieza(c, (g) => p.poligonoRedondo(g, [[-60, -110], [60, -110], [160, -50], [120, 30], [86, 6], [86, 140], [-86, 140], [-86, 6], [-120, 30], [-160, -50]], 16), "#a06bff")); llama(c, 120, 10, 210, t, { boca: "risa" }); c.restore(); } } if (t > NO - 0.15) letrero(c, 540, 830, n ? "walk out" : "don't roll", 130, { fondo: n ? "#8fe05c" : "#ff5c5c", color: n ? "#1f1b3d" : "#fff", k: entra(t, n ? ANDA - 0.12 : NO - 0.15), ang: -0.03 });
+  });
+}

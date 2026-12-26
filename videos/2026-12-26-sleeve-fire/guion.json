@@ -1,0 +1,84 @@
+{
+  "titulo": "YOUR SLEEVE IS ON FIRE? NEVER RUN",
+  "idioma": "en",
+  "estilo": "viva",
+  "subtitulos": "arriba",
+  "portada": {
+    "titular": "Don't run"
+  },
+  "voz": {
+    "idioma": "en"
+  },
+  "frases": [
+    {
+      "dice": "Your sleeve is on fire. Never run.",
+      "resalta": "Never",
+      "gancho": true
+    },
+    {
+      "dice": "Everything in your body says, run. Your legs already voted.",
+      "resalta": "legs",
+      "gancho": true
+    },
+    {
+      "dice": "But a fire eats air. And when you run, you're serving it dinner.",
+      "resalta": "dinner"
+    },
+    {
+      "dice": "The faster you go, the bigger it gets. You're not escaping. You're delivering.",
+      "resalta": "delivering"
+    },
+    {
+      "dice": "And you can't leave it behind. It's wearing your shirt.",
+      "resalta": "shirt"
+    },
+    {
+      "dice": "So do the strangest thing. Stop.",
+      "resalta": "Stop"
+    },
+    {
+      "dice": "Drop. Flat on the floor. Flames climb. And standing up, you're the ladder.",
+      "resalta": "ladder"
+    },
+    {
+      "dice": "Cover your face with your hands.",
+      "resalta": "Cover"
+    },
+    {
+      "dice": "And roll. Over and over. Like a hot dog at a gas station.",
+      "resalta": "hot dog"
+    },
+    {
+      "dice": "Every turn, you crush the fire against the floor. No air, no dinner.",
+      "resalta": "crush"
+    },
+    {
+      "dice": "Don't stop after one. Keep going until it's completely out.",
+      "resalta": "completely"
+    },
+    {
+      "dice": "Can't get down on the floor? Smother it with a blanket or a towel.",
+      "resalta": "blanket"
+    },
+    {
+      "dice": "And if it's your friend? They'll run. Everybody runs. Stop them, get them down, and blanket on top.",
+      "resalta": "friend"
+    },
+    {
+      "dice": "Fire's out? Cool running water. And not butter. You're not toast.",
+      "resalta": "butter"
+    },
+    {
+      "dice": "Clothes stuck to the skin? Leave them there, and call for help.",
+      "resalta": "help"
+    },
+    {
+      "dice": "And this is only for clothes on fire. Smoke alarm? Don't roll. Walk out.",
+      "resalta": "alarm"
+    },
+    {
+      "dice": "Send this to the friend with the big sleeves, and all the candles.",
+      "resalta": "candles"
+    }
+  ]
+}
