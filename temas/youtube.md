@@ -48,6 +48,13 @@ El reel més vist (l'alerta nuclear a l'escola) hi afegeix tres coses, i valen p
   que t'estimes. El perill s'acaba amb un alleujament, no amb un consell.
 - **Frases de tres a sis paraules quan hi ha acció:** «You turn around.», «Don't go look.», «Then silence.»
 
+## El to
+
+- És una història amb tensió, no un monòleg còmic: qui mira és dins del lloc, el perill avança i cada frase fa passar una cosa o
+  explica per què. Als vídeos de referència de perills gairebé no hi ha acudits: com a molt una frase de cada deu, i la del tancament.
+- Es dibuixa el lloc de debò (el carrer amb pluja, la classe, l'autobús ple), amb gent que reacciona. Els objectes amb cara i els
+  fons de raigs, només de tant en tant.
+
 ## Els límits
 
 - Cada consell (què fer i què no fer) surt d'una font de les que es donen, amb la seva cita. Si no hi surt, no es diu.
