@@ -6,7 +6,13 @@
   "titulo": "EARTHQUAKE? NEVER STAND IN THE DOORWAY",
   "hechos": [
     "tema",
-    "guion"
+    "guion",
+    "voz",
+    "plan",
+    "escenas",
+    "repaso",
+    "efectos",
+    "render"
   ],
   "intentos": 1,
   "notas": [],

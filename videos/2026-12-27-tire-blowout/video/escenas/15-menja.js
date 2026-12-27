@@ -1,0 +1,13 @@
+// «So once a month, feed them. The right number is on the driver's door. Not on the tire.» La rueda, con babero, come aire de la manguera como un espagueti; la puerta enseña el número bueno.
+import * as p from "#pincel";
+import { estilo as e } from "#estilo";
+import { voz } from "#voz";
+import { tira, fondo, rayos, entra, COL, goma, sombra, texto, letrero, prohibido } from "../comun.js";
+const f = voz.frase(15);
+export const empieza = "so@15", MES = f.en("month"), COME = f.en("feed"), PUERTA = f.en("door"), NO = f.en("not");
+export function pinta(c, t) {
+  const w = Math.sin(t * 6), FIN = f.hasta, zoom = p.recorrido([[f.desde, 1.02], [COME, 1.06], [PUERTA - 0.4, 1], [FIN + 0.4, 1.08]])(t);
+  p.pantalla(c, { x: 540, y: 1200, zoom }, () => {
+    const n = t > f.en("the") - 0.1; if (!n) { rayos(c, t, "#8fe0b0", "#80d8a4", 1500); const k = p.rango(t, COME - 0.1, FIN), b = 1 + 0.05 * Math.abs(Math.sin(t * 9)); sombra(c, 540, 2016, 330); e.objeto(c, (c) => { const y = 1720 + 12 * w; tira(c, [1300, 1450, 960, 1950 + 60 * w, 640, y], 46, "#ff5c5c"); e.caja(c, 580, y - 30, 90, 60, 12, "#ffd23f"); }); goma(c, 540, 2000, 1.6 * b, t, { prima: 0.7 + 0.3 * Math.min(1, k * 1.6), boca: "o", cierra: k > 0.05 ? 1 : 0, cejas: 0.2 }); e.objeto(c, (c) => e.pieza(c, (g) => { g.beginPath(); g.moveTo(400, 1850); g.quadraticCurveTo(540, 1910, 680, 1850); g.quadraticCurveTo(720, 2010, 540, 2030); g.quadraticCurveTo(360, 2010, 400, 1850); g.closePath(); }, "#fff")); letrero(c, 540, 850, "once a month", 124, { fondo: "#ffd23f", k: entra(t, MES - 0.2), ang: -0.03 }); return; } const q = t > NO - 0.1, u = p.suaviza(p.rango(t, f.en("the"), PUERTA)); fondo(c, "#cfe6ff", "#c0dcfb", 2060, "#7f9ed8"); if (!q) { e.objeto(c, (c) => { e.caja(c, 60, 1040, 960, 1010, 120, COL); e.caja(c, 170, 1110, 740, 330, 60, "#dff3ff"); e.caja(c, 760, 1560, 160, 50, 24, "#c9cfe0"); }); c.save(); c.translate(430, 1730); c.scale(0.7 + 0.5 * u, 0.7 + 0.5 * u); c.rotate(-0.04 + 0.02 * w); e.objeto(c, (c) => e.caja(c, -210, -140, 420, 280, 20, "#fff")); texto(c, 0, -80, "TIRES", 70, { color: "#3a4468" }); texto(c, 0, 40, "33 PSI", 116, { color: "#ff3b4e" }); c.restore(); letrero(c, 540, 850, "driver's door", 124, { fondo: "#8fe05c", k: entra(t, PUERTA - 0.2), ang: 0.03 }); return; } sombra(c, 540, 2036, 330); goma(c, 540, 2010, 1.75, t, { boca: "o", cejas: 0.5, mira: 0.8, miraY: -0.3 }); texto(c, 540, 1920, "MAX 51", 84, { color: "#fff", ang: 0.02 }); prohibido(c, 540, 1660, 400, entra(t, NO)); letrero(c, 540, 850, "not this one", 130, { fondo: "#ff3b4e", color: "#fff", k: entra(t, NO - 0.05), ang: -0.03 });
+  });
+}

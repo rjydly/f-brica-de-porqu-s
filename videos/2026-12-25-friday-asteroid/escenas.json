@@ -1,0 +1,142 @@
+[
+  {
+    "archivo": "01-frega.js",
+    "empieza": 0,
+    "frases": [
+      1
+    ],
+    "que": "Apofis pasa como un cohete; la Tierra y el satélite se agachan.",
+    "desde": 0,
+    "hasta": 6.046666666666667
+  },
+  {
+    "archivo": "02-divendres.js",
+    "empieza": "april@2",
+    "frases": [
+      2
+    ],
+    "que": "El calendario se pone el antifaz; un gato negro cruza por arriba; el universo ríe.",
+    "desde": 6.046666666666667,
+    "hasta": 10.266666666666667
+  },
+  {
+    "archivo": "03-caos.js",
+    "empieza": "it's@3",
+    "frases": [
+      3
+    ],
+    "que": "Jeroglífico en la pared: la serpiente se enrosca, y al lado Apofis posa con su nombre en la tarjeta.",
+    "desde": 10.266666666666667,
+    "hasta": 15.406666666666666
+  },
+  {
+    "archivo": "04-volant.js",
+    "empieza": "it's@4",
+    "frases": [
+      4
+    ],
+    "que": "Apofis tumbado junto al rascacielos, igual de largo; dentro, un volante que gira solo.",
+    "desde": 15.406666666666666,
+    "hasta": 19.206666666666663
+  },
+  {
+    "archivo": "05-ruleta.js",
+    "empieza": "in@5",
+    "frases": [
+      5
+    ],
+    "que": "El científico suda ante la pizarra; una ruleta enorme gira y la bola se acerca a la casilla de la Tierra.",
+    "desde": 19.206666666666663,
+    "hasta": 23.686666666666664
+  },
+  {
+    "archivo": "06-correu.js",
+    "empieza": "it@6",
+    "frases": [
+      6
+    ],
+    "que": "El científico, con gorro de Papá Noel, y la flecha temblando encima de «Send».",
+    "desde": 23.686666666666664,
+    "hasta": 26.326666666666664
+  },
+  {
+    "archivo": "07-foto.js",
+    "empieza": "a@7",
+    "frases": [
+      7
+    ],
+    "que": "De un cajón sale la foto de Apofis posando; segundo correo: «never mind».",
+    "desde": 26.326666666666664,
+    "hasta": 31.686666666666664
+  },
+  {
+    "archivo": "08-cent.js",
+    "empieza": "they@8",
+    "frases": [
+      8
+    ],
+    "que": "El científico envejece ante el telescopio, hoja a hoja; luego sello de cien años; la Tierra se seca la frente.",
+    "desde": 31.686666666666664,
+    "hasta": 36.34666666666667
+  },
+  {
+    "archivo": "09-milles.js",
+    "empieza": "by@9",
+    "frases": [
+      9
+    ],
+    "que": "Cinta métrica larguísima entre la Tierra y Apofis; la Tierra, en tumbona y con gafas de sol.",
+    "desde": 36.34666666666667,
+    "hasta": 39.50666666666667
+  },
+  {
+    "archivo": "10-ascensor.js",
+    "empieza": "in@10",
+    "frases": [
+      10
+    ],
+    "que": "El ascensor, vacío; Apofis, pegado a la nuca de la Tierra, respirando.",
+    "desde": 39.50666666666667,
+    "hasta": 42.92666666666667
+  },
+  {
+    "archivo": "11-terrat.js",
+    "empieza": "you@11",
+    "frases": [
+      11
+    ],
+    "que": "Lola tira el telescopio por encima del hombro; en la azotea, ella y Teo miran el punto brillante que cruza y saluda.",
+    "desde": 42.92666666666667,
+    "hasta": 46.04666666666667
+  },
+  {
+    "archivo": "12-mobil.js",
+    "empieza": "in@12",
+    "frases": [
+      12
+    ],
+    "que": "Bruno, en la cama, con el móvil; Apofis pasa en la pantalla y el dedo ya sube al siguiente vídeo, un gato.",
+    "desde": 46.04666666666667,
+    "hasta": 48.946666666666665
+  },
+  {
+    "archivo": "13-traveta.js",
+    "empieza": "and@13",
+    "frases": [
+      13
+    ],
+    "que": "Apofis llega chulo; la Tierra saca el pie; él sale rodando y se va cojeando, con tirita.",
+    "desde": 48.946666666666665,
+    "hasta": 55.02666666666667
+  },
+  {
+    "archivo": "14-perdo.js",
+    "empieza": "send@14",
+    "frases": [
+      14
+    ],
+    "que": "Nora, con flores, ante la puerta de Teo; el reloj de arena, con cara, la mira y se da golpecitos en la muñeca.",
+    "desde": 55.02666666666667,
+    "hasta": 58.64
+  }
+]

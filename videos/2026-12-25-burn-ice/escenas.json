@@ -1,0 +1,142 @@
+[
+  {
+    "archivo": "01-gel.js",
+    "empieza": 0,
+    "frases": [
+      1
+    ],
+    "que": "Bruno toca la sartén, salta; la mano, roja, con cara; el cubito con capa llega volando; prohibido.",
+    "desde": 0,
+    "hasta": 2.4466666666666668
+  },
+  {
+    "archivo": "02-mates.js",
+    "empieza": "i@2",
+    "frases": [
+      2
+    ],
+    "que": "Pizarra: llama + cubito = mano feliz; un gran suspenso.",
+    "desde": 2.4466666666666668,
+    "hasta": 5.046666666666667
+  },
+  {
+    "archivo": "03-dany.js",
+    "empieza": "but@3",
+    "frases": [
+      3
+    ],
+    "que": "La mano, triste, bajo su nubecita; el cubito la abraza; la mano se pone azul y tiembla.",
+    "desde": 5.046666666666667,
+    "hasta": 9.346666666666668
+  },
+  {
+    "archivo": "04-mantega.js",
+    "empieza": "butter@4",
+    "frases": [
+      4
+    ],
+    "que": "La mantequilla, feliz sobre la tostada; luego le pone a la mano un abrigo y un gorro; la mano suda.",
+    "desde": 9.346666666666668,
+    "hasta": 13.166666666666666
+  },
+  {
+    "archivo": "05-dents.js",
+    "empieza": "toothpaste@5",
+    "frases": [
+      5
+    ],
+    "que": "El tubo se acerca con el cepillo; la mano sonríe… con dentadura postiza.",
+    "desde": 13.166666666666666,
+    "hasta": 15.786666666666667
+  },
+  {
+    "archivo": "06-aixeta.js",
+    "empieza": "what@6",
+    "frases": [
+      6
+    ],
+    "que": "El grifo, aburridísimo, bosteza; cae el agua; la mano entra y suspira.",
+    "desde": 15.786666666666667,
+    "hasta": 19.986666666666665
+  },
+  {
+    "archivo": "07-vint.js",
+    "empieza": "and@7",
+    "frases": [
+      7
+    ],
+    "que": "El reloj con cara: 5 segundos, tachado; la aguja corre hasta los veinte minutos.",
+    "desde": 19.986666666666665,
+    "hasta": 22.146666666666665
+  },
+  {
+    "archivo": "08-episodi.js",
+    "empieza": "yes@8",
+    "frases": [
+      8
+    ],
+    "que": "Bruno, con la mano bajo el grifo, ve una serie en la puerta de la nevera; come palomitas con la otra.",
+    "desde": 22.146666666666665,
+    "hasta": 25.226666666666667
+  },
+  {
+    "archivo": "09-anell.js",
+    "empieza": "while@9",
+    "frases": [
+      9
+    ],
+    "que": "Un dedo con cara y un anillo con cara: el dedo se hincha y el anillo sufre; antes, el anillo sale volando.",
+    "desde": 25.226666666666667,
+    "hasta": 29.046666666666663
+  },
+  {
+    "archivo": "10-film.js",
+    "empieza": "then@10",
+    "frases": [
+      10
+    ],
+    "que": "El rollo, emocionadísimo, cubre la mano; el bocadillo, sin tapar, celoso.",
+    "desde": 29.046666666666663,
+    "hasta": 32.82666666666667
+  },
+  {
+    "archivo": "11-butllofa.js",
+    "empieza": "you@11",
+    "frases": [
+      11
+    ],
+    "que": "La ampolla, redonda, con casco y cara; un dedo enorme se acerca; ella saca el escudo.",
+    "desde": 32.82666666666667,
+    "hasta": 36.36666666666667
+  },
+  {
+    "archivo": "12-ajuda.js",
+    "empieza": "and@12",
+    "frases": [
+      12
+    ],
+    "que": "La mano se mide con una silueta más grande; luego, Bruno corre al hospital con el brazo en alto.",
+    "desde": 36.36666666666667,
+    "hasta": 40.36666666666667
+  },
+  {
+    "archivo": "13-esmorzar.js",
+    "empieza": "so@13",
+    "frases": [
+      13
+    ],
+    "que": "Los tres en la mesa: cada uno recibe su tachón; luego, mantel y zumo: desayuno.",
+    "desde": 40.36666666666667,
+    "hasta": 44.86666666666667
+  },
+  {
+    "archivo": "14-dit.js",
+    "empieza": "send@14",
+    "frases": [
+      14
+    ],
+    "que": "Lola, muy científica, acerca el dedo; la sartén abre los ojos y niega.",
+    "desde": 44.86666666666667,
+    "hasta": 48.24
+  }
+]

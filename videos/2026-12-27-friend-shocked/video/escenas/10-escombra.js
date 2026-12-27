@@ -1,0 +1,13 @@
+// «Can't do it? Stand on something dry. And push the cable away with something dry that isn't metal. A broom. A wooden chair.» Lola, subida a un libro gordo, aparta con la escoba el cable, que gruñe; al lado, una silla de madera saluda.
+import * as p from "#pincel";
+import { estilo as e } from "#estilo";
+import { voz } from "#voz";
+import { ojos, gente, tira, fondo, rayos, entra, chispa, LOL, clavilla, granera, sombra, letrero } from "../comun.js";
+const f = voz.frase(10);
+export const empieza = "can't@10", SEC = f.en("dry"), EMPENY = f.en("push"), METALL = f.en("metal"), ESC = f.en("broom"), CADIRA = f.en("chair");
+export function pinta(c, t) {
+  const w = Math.sin(t * 6), FIN = f.hasta, zoom = p.recorrido([[f.desde, 1.02], [EMPENY, 1.0], [ESC, 1.05], [FIN + 0.4, 1.08]])(t);
+  p.pantalla(c, { x: 540, y: 1200, zoom }, () => {
+    fondo(c, "#cfe6ff", "#c0dcfb", 2060, "#7f9ed8"); const m = t > ESC - 0.1, h = t > CADIRA - 0.25, u = p.rango(t, EMPENY - 0.1, METALL), P = 30 * Math.sin(t * 6), cx = 800 + 90 * p.suaviza(u) + (u > 0 ? P * 0.6 : 0); if (h) { rayos(c, t, "#ffe08a", "#ffd76a", 1500); const J = 24 * Math.abs(Math.sin(t * 8)); sombra(c, 540, 2036, 280); e.objeto(c, (c) => { for (const x of [340, 680]) e.caja(c, x, 1660 - J, 56, 380, 14, "#a8613a"); e.caja(c, 330, 1160 - J, 60, 560, 16, "#a8613a"); e.caja(c, 690, 1160 - J, 60, 560, 16, "#a8613a"); e.caja(c, 300, 1180 - J, 480, 260, 40, "#c98a4a"); e.caja(c, 290, 1640 - J, 500, 80, 24, "#c98a4a"); }); ojos(c, 540, 1290 - J, 1.7, t, { boca: "risa", mira: 0.6 * w }); letrero(c, 540, 850, "wooden chair", 124, { fondo: "#8fe05c", k: entra(t, CADIRA - 0.2), ang: 0.03 }); return; } e.objeto(c, (c) => { e.caja(c, 110, 1950, 420, 100, 16, "#ff5c5c"); e.caja(c, 130, 1976, 390, 50, 8, "#fff"); }); tira(c, [cx, 1900, cx + 130, 2080, 1300, 1980], 40, "#33324f"); clavilla(c, cx - 10, 1890, 1.1, Math.PI + 0.3 + 0.1 * w); ojos(c, cx + 14, 1880, 0.8, t, { boca: "mal", cejas: 0.9, mira: -0.8 }); if (u > 0) for (let i = 0; i < 2; i++) chispa(c, cx - 150, 1830, cx - 230, 1720 + i * 150, 1, { semilla: "q" + i + Math.floor(t * 7), w: 12 }); const g = gente(c, LOL, { x: 320, suelo: 1950, alto: 880, pose: "quieto", cara: u > 0 ? "enfado" : "listo", mira: 0.8, t, manoD: [500 + P * 0.5, 1590], manoI: [440 + P * 0.5, 1650] }); if (t > SEC) granera(c, 300 + P * 0.5, 1520, 0.62, -0.95, t, { boca: "raya", cejas: 0.8 }); void g; letrero(c, 540, 850, m ? "a broom" : u > 0.5 ? "dry, NOT metal" : "stand on: DRY", 112, { fondo: m ? "#ffd76a" : u > 0.5 ? "#ffd23f" : "#8fe05c", k: entra(t, m ? ESC - 0.1 : u > 0.5 ? f.en("dry", 2) : SEC - 0.2), ang: -0.03 });
+  });
+}

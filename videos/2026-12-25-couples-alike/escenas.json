@@ -1,0 +1,142 @@
+[
+  {
+    "archivo": "01-iguals.js",
+    "empieza": 0,
+    "frases": [
+      1
+    ],
+    "que": "Dos personas idénticas hacen a la vez el mismo gesto; los carteles los van tachando.",
+    "desde": 0,
+    "hasta": 5.226666666666667
+  },
+  {
+    "archivo": "02-arrugues.js",
+    "empieza": "for@2",
+    "frases": [
+      2
+    ],
+    "que": "La ciencia, con bata, enseña un corazón; la pareja, ya con canas, se ríe y las arrugas salen a la vez.",
+    "desde": 5.226666666666667,
+    "hasta": 10.066666666666666
+  },
+  {
+    "archivo": "03-mig.js",
+    "empieza": "twentyfive@3",
+    "frases": [
+      3
+    ],
+    "que": "Las dos caras se acercan por un raíl, chocan en el centro y sale una sola, mitad y mitad.",
+    "desde": 10.066666666666666,
+    "hasta": 12.746666666666666
+  },
+  {
+    "archivo": "04-dotze.js",
+    "empieza": "it@4",
+    "frases": [
+      4
+    ],
+    "que": "Un libro enorme y orgulloso se abre; dentro, doce parejitas diminutas saludan.",
+    "desde": 12.746666666666666,
+    "hasta": 15.686666666666667
+  },
+  {
+    "archivo": "05-fotos.js",
+    "empieza": "so@5",
+    "frases": [
+      5
+    ],
+    "que": "Pared de fotos que se llena; contador hasta 517; luego, una foto de boda y otra de mayores con una lupa encima.",
+    "desde": 15.686666666666667,
+    "hasta": 21.506666666666664
+  },
+  {
+    "archivo": "06-agulla.js",
+    "empieza": "and@6",
+    "frases": [
+      6
+    ],
+    "que": "Un medidor de parecido, con cara, no se mueve; le dan golpecitos; un caracol lo adelanta.",
+    "desde": 21.506666666666664,
+    "hasta": 24.086666666666666
+  },
+  {
+    "archivo": "07-casament.js",
+    "empieza": "they@7",
+    "frases": [
+      7
+    ],
+    "que": "La boda: novio y novia con la misma cara; el cura mira a uno, mira al otro, y se seca el sudor.",
+    "desde": 24.086666666666666,
+    "hasta": 26.266666666666666
+  },
+  {
+    "archivo": "08-festa.js",
+    "empieza": "so@8",
+    "frases": [
+      8
+    ],
+    "que": "Teo entra; entre la gente, ella, con su misma cara; foco y corazones.",
+    "desde": 26.266666666666666,
+    "hasta": 33.28666666666667
+  },
+  {
+    "archivo": "09-mirall.js",
+    "empieza": "because@9",
+    "frases": [
+      9
+    ],
+    "que": "Teo le guiña un ojo al espejo; el espejo, con cara propia, está harto.",
+    "desde": 33.28666666666667,
+    "hasta": 37.86666666666667
+  },
+  {
+    "archivo": "10-jaqueta.js",
+    "empieza": "the@10",
+    "frases": [
+      10
+    ],
+    "que": "La chaqueta, en el banquillo de los acusados, levanta las mangas; luego, Teo, bolsas en mano, silba.",
+    "desde": 37.86666666666667,
+    "hasta": 40.906666666666666
+  },
+  {
+    "archivo": "11-gos.js",
+    "empieza": "and@11",
+    "frases": [
+      11
+    ],
+    "que": "Nora y su perro, mismo flequillo y misma mirada, giran la cabeza a la vez.",
+    "desde": 40.906666666666666,
+    "hasta": 46.82666666666667
+  },
+  {
+    "archivo": "12-mobil.js",
+    "empieza": "so@12",
+    "frases": [
+      12
+    ],
+    "que": "Un móvil gigante pasa fotos con el dedo; a su lado, un reloj con cara espera y tamborilea.",
+    "desde": 46.82666666666667,
+    "hasta": 50.42666666666667
+  },
+  {
+    "archivo": "13-veus.js",
+    "empieza": "you@13",
+    "frases": [
+      13
+    ],
+    "que": "La foto, muy cerca: él, ella y el perro, los tres con la misma cara; giran los ojos hacia nosotros.",
+    "desde": 50.42666666666667,
+    "hasta": 51.70666666666667
+  },
+  {
+    "archivo": "14-germans.js",
+    "empieza": "send@14",
+    "frases": [
+      14
+    ],
+    "que": "El camarero señala a uno y a otro; los dos, ofendidos a la vez, en el mismo sofá.",
+    "desde": 51.70666666666667,
+    "hasta": 54.82
+  }
+]

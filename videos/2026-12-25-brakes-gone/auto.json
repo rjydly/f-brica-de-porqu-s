@@ -6,7 +6,13 @@
   "titulo": "BRAKES GONE? NEVER TURN OFF THE ENGINE",
   "hechos": [
     "tema",
-    "guion"
+    "guion",
+    "voz",
+    "plan",
+    "escenas",
+    "repaso",
+    "efectos",
+    "render"
   ],
   "intentos": 1,
   "notas": [],

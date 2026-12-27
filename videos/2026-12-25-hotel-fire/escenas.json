@@ -1,0 +1,142 @@
+[
+  {
+    "archivo": "01-ascensor.js",
+    "empieza": 0,
+    "frases": [
+      1
+    ],
+    "que": "Samir, en albornoz y con maleta, corre hacia el ascensor, que sonríe demasiado; el humo asoma; prohibido.",
+    "desde": 0,
+    "hasta": 2.706666666666667
+  },
+  {
+    "archivo": "02-barnus.js",
+    "empieza": "i@2",
+    "frases": [
+      2
+    ],
+    "que": "Tres golpes: el 9, la maleta, el albornoz.",
+    "desde": 2.706666666666667,
+    "hasta": 6.706666666666667
+  },
+  {
+    "archivo": "03-ding.js",
+    "empieza": "but@3",
+    "frases": [
+      3
+    ],
+    "que": "Dentro, Samir baja: 9, 8, 7… 6; se abren las puertas y la llama saluda.",
+    "desde": 6.706666666666667,
+    "hasta": 10.926666666666668
+  },
+  {
+    "archivo": "04-ma.js",
+    "empieza": "so@4",
+    "frases": [
+      4
+    ],
+    "que": "Cartel de escaleras; luego la puerta 904, con cara, y el dorso de la mano que la toca.",
+    "desde": 10.926666666666668,
+    "hasta": 14.766666666666667
+  },
+  {
+    "archivo": "05-clau.js",
+    "empieza": "it's@5",
+    "frases": [
+      5
+    ],
+    "que": "La puerta, fresquita, con bufanda; la tarjeta-llave, con cara, salta a la mano.",
+    "desde": 14.766666666666667,
+    "hasta": 20.426666666666666
+  },
+  {
+    "archivo": "06-gatejar.js",
+    "empieza": "smoke@6",
+    "frases": [
+      6
+    ],
+    "que": "El humo ocupa el techo y busca; Samir, a gatas por debajo, avanza.",
+    "desde": 20.426666666666666,
+    "hasta": 24.146666666666665
+  },
+  {
+    "archivo": "07-companyia.js",
+    "empieza": "nobody's@7",
+    "frases": [
+      7
+    ],
+    "que": "Samir mira a los lados; de frente llega Lola a gatas, con rulos; se saludan con la cabeza.",
+    "desde": 24.146666666666665,
+    "hasta": 26.526666666666664
+  },
+  {
+    "archivo": "08-calenta.js",
+    "empieza": "the@8",
+    "frases": [
+      8
+    ],
+    "que": "La puerta, colorada, suda y aguanta a la llama de detrás; Samir le manda corazones.",
+    "desde": 26.526666666666664,
+    "hasta": 30.386666666666667
+  },
+  {
+    "archivo": "09-tovalloles.js",
+    "empieza": "now@9",
+    "frases": [
+      9
+    ],
+    "que": "Torre de once toallas; una ducha; y a tapar la rendija.",
+    "desde": 30.386666666666667,
+    "hasta": 36.266666666666666
+  },
+  {
+    "archivo": "10-telefon.js",
+    "empieza": "turn@10",
+    "frases": [
+      10
+    ],
+    "que": "El aire, con cara, se apaga; Samir al teléfono: 904.",
+    "desde": 36.266666666666666,
+    "hasta": 39.766666666666666
+  },
+  {
+    "archivo": "11-finestra.js",
+    "empieza": "then@11",
+    "frases": [
+      11
+    ],
+    "que": "Desde fuera: Samir en la ventana; coge el cinturón del albornoz… no; ondea una toalla.",
+    "desde": 39.766666666666666,
+    "hasta": 44.28666666666667
+  },
+  {
+    "archivo": "12-compta.js",
+    "empieza": "and@12",
+    "frases": [
+      12
+    ],
+    "que": "Pasillo: puertas que se numeran 1, 2, 3; se apaga la luz y la mano las vuelve a contar.",
+    "desde": 44.28666666666667,
+    "hasta": 49.96666666666667
+  },
+  {
+    "archivo": "13-aigua.js",
+    "empieza": "it@13",
+    "frases": [
+      13
+    ],
+    "que": "La nevera se abre: una botella de agua, con corona y etiqueta de 9 $, mira por encima del hombro.",
+    "desde": 49.96666666666667,
+    "hasta": 53.82666666666667
+  },
+  {
+    "archivo": "14-maletes.js",
+    "empieza": "send@14",
+    "frases": [
+      14
+    ],
+    "que": "Lola entra en recepción con tres maletas con cara, una encima de otra; la de arriba, un perrito.",
+    "desde": 53.82666666666667,
+    "hasta": 57.14
+  }
+]

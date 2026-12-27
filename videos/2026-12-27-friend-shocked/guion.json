@@ -1,0 +1,84 @@
+{
+  "titulo": "FRIEND GETTING SHOCKED? NEVER GRAB THEM",
+  "idioma": "en",
+  "estilo": "viva",
+  "subtitulos": "arriba",
+  "portada": {
+    "titular": "Hands off"
+  },
+  "voz": {
+    "idioma": "en"
+  },
+  "frases": [
+    {
+      "dice": "Your friend is getting an electric shock. Never grab them.",
+      "resalta": "Never",
+      "gancho": true
+    },
+    {
+      "dice": "I know. You want to pull them off. That's exactly what the electricity wants.",
+      "resalta": "wants",
+      "gancho": true
+    },
+    {
+      "dice": "Because it doesn't see two people. It sees one long cable.",
+      "resalta": "cable"
+    },
+    {
+      "dice": "And why don't they just let go? They can't.",
+      "resalta": "can't"
+    },
+    {
+      "dice": "Your muscles run on tiny electric orders. And the wall is shouting.",
+      "resalta": "shouting"
+    },
+    {
+      "dice": "The muscles that close your hand are stronger than the ones that open it. So the hand holds on.",
+      "resalta": "stronger"
+    },
+    {
+      "dice": "Sixteen thousandths of an amp is enough. Your toaster uses hundreds of times that.",
+      "resalta": "toaster"
+    },
+    {
+      "dice": "So. Hands off. And kill the power.",
+      "resalta": "power"
+    },
+    {
+      "dice": "Pull the plug. Or go to the breaker, and turn everything off. The switch on the toaster may not be enough.",
+      "resalta": "breaker"
+    },
+    {
+      "dice": "Can't do it? Stand on something dry. And push the cable away with something dry that isn't metal. A broom. A wooden chair.",
+      "resalta": "broom"
+    },
+    {
+      "dice": "That broom has waited its whole life for this.",
+      "resalta": "broom"
+    },
+    {
+      "dice": "Is there water on the floor? Stay out of it. Wet skin lets in up to a hundred times more current.",
+      "resalta": "hundred"
+    },
+    {
+      "dice": "Power's off? Now you can touch them. Call nine one one.",
+      "resalta": "touch"
+    },
+    {
+      "dice": "Not breathing, not moving? Push hard and fast in the middle of the chest, until help comes.",
+      "resalta": "hard"
+    },
+    {
+      "dice": "And a cable down on the street? That's another game. No broom. Stay far away, and call.",
+      "resalta": "away"
+    },
+    {
+      "dice": "And the toaster? Back to toast. Like nothing happened.",
+      "resalta": "toast"
+    },
+    {
+      "dice": "Send this to the friend you'd trust with the broom.",
+      "resalta": "broom"
+    }
+  ]
+}
