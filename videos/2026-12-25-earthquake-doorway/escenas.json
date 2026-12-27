@@ -1,0 +1,142 @@
+[
+  {
+    "archivo": "01-marc.js",
+    "empieza": 0,
+    "frases": [
+      1
+    ],
+    "que": "Tiembla todo; Bruno sale disparado hacia el marco, que se relame; cruz.",
+    "desde": 0,
+    "hasta": 3.026666666666667
+  },
+  {
+    "archivo": "02-avia.js",
+    "empieza": "I@2",
+    "frases": [
+      2
+    ],
+    "que": "La abuela y el profesor señalan el marco, muy seguros; telarañas de vieja historia.",
+    "desde": 3.026666666666667,
+    "hasta": 8.026666666666667
+  },
+  {
+    "archivo": "03-foto.js",
+    "empieza": "it@3",
+    "frases": [
+      3
+    ],
+    "que": "Foto sepia: la casita de barro, contenta; se derrumba; queda el marco, con medalla.",
+    "desde": 8.026666666666667,
+    "hasta": 15.046666666666667
+  },
+  {
+    "archivo": "04-forat.js",
+    "empieza": "but@4",
+    "frases": [
+      4
+    ],
+    "que": "La casa de Bruno, moderna, con cara; zoom a la puerta: un agujero, por el que pasa el gato.",
+    "desde": 15.046666666666667,
+    "hasta": 19.806666666666665
+  },
+  {
+    "archivo": "05-porta.js",
+    "empieza": "with@5",
+    "frases": [
+      5
+    ],
+    "que": "La hoja se abre y se cierra, cada vez más; Bruno la mira ir y venir; ¡pam!",
+    "desde": 19.806666666666665,
+    "hasta": 23.586666666666666
+  },
+  {
+    "archivo": "06-maons.js",
+    "empieza": "and@6",
+    "frases": [
+      6
+    ],
+    "que": "Bruno asoma a la calle; caen ladrillos, una maceta y, al final, una bañera.",
+    "desde": 23.586666666666666,
+    "hasta": 26.646666666666665
+  },
+  {
+    "archivo": "07-tres.js",
+    "empieza": "so@7",
+    "frases": [
+      7
+    ],
+    "que": "Las tres tarjetas.",
+    "desde": 26.646666666666665,
+    "hasta": 30.706666666666663
+  },
+  {
+    "archivo": "08-genolls.js",
+    "empieza": "drop@8",
+    "frases": [
+      8
+    ],
+    "que": "El suelo, con cara de travieso, da un tirón a la alfombra; Bruno ya está agachado y le saca la lengua.",
+    "desde": 30.706666666666663,
+    "hasta": 33.74666666666667
+  },
+  {
+    "archivo": "09-castell.js",
+    "empieza": "get@9",
+    "frases": [
+      9
+    ],
+    "que": "Bruno, debajo de la mesa; al recordar, la mesa se vuelve castillo, con bandera, corona y osito.",
+    "desde": 33.74666666666667,
+    "hasta": 38.22666666666667
+  },
+  {
+    "archivo": "10-pota.js",
+    "empieza": "and@10",
+    "frases": [
+      10
+    ],
+    "que": "La mesa corre con zapatillas y arrastra a Bruno, agarrado a una pata.",
+    "desde": 38.22666666666667,
+    "hasta": 42.78666666666667
+  },
+  {
+    "archivo": "11-llit.js",
+    "empieza": "in@11",
+    "frases": [
+      11
+    ],
+    "que": "Bruno en la cama que salta, almohada en la cabeza; el despertador, castigado; pulgar arriba.",
+    "desde": 42.78666666666667,
+    "hasta": 49.80666666666667
+  },
+  {
+    "archivo": "12-motor.js",
+    "empieza": "in@12",
+    "frases": [
+      12
+    ],
+    "que": "El coche salta como una coctelera; freno; Bruno abre el capó y el motor, con cara, niega.",
+    "desde": 49.80666666666667,
+    "hasta": 53.68666666666667
+  },
+  {
+    "archivo": "13-repliques.js",
+    "empieza": "when@13",
+    "frases": [
+      13
+    ],
+    "que": "Todo para; Bruno suspira; toc, toc: el terremoto vuelve con tres pequeños.",
+    "desde": 53.68666666666667,
+    "hasta": 59.20666666666667
+  },
+  {
+    "archivo": "14-abraca.js",
+    "empieza": "send@14",
+    "frases": [
+      14
+    ],
+    "que": "Samir abraza el marco con ternura; el marco guiña un ojo a cámara; la hoja ya coge impulso.",
+    "desde": 59.20666666666667,
+    "hasta": 62.36
+  }
+]

@@ -1,0 +1,132 @@
+[
+  {
+    "archivo": "01-convit.js",
+    "empieza": 0,
+    "frases": [
+      1
+    ],
+    "que": "Nora, en pijama en el sofá; la invitación salta del móvil con confeti; ella dice que no con la cabeza y se hunde.",
+    "desde": 0,
+    "hasta": 2.7466666666666666
+  },
+  {
+    "archivo": "02-polze.js",
+    "empieza": "saturday@2",
+    "frases": [
+      2
+    ],
+    "que": "Los mensajes caen en el móvil; el pulgar escribe «sounds fun!» y le crece la nariz.",
+    "desde": 2.7466666666666666,
+    "hasta": 8.226666666666667
+  },
+  {
+    "archivo": "03-tele.js",
+    "empieza": "because@3",
+    "frases": [
+      3
+    ],
+    "que": "Una tele con antenas en la cabeza de Nora: drama por capítulos.",
+    "desde": 8.226666666666667,
+    "hasta": 14.966666666666667
+  },
+  {
+    "archivo": "04-prova.js",
+    "empieza": "so@4",
+    "frases": [
+      4
+    ],
+    "que": "Un plató con dos sillas; Iris lanza el sobre; Bruno levanta el NO; el científico apunta.",
+    "desde": 14.966666666666667,
+    "hasta": 20.066666666666666
+  },
+  {
+    "archivo": "05-odia.js",
+    "empieza": "the@5",
+    "frases": [
+      5
+    ],
+    "que": "Bruno, encogido; detrás crece una Iris gigante con cuernos y rayos.",
+    "desde": 20.066666666666666,
+    "hasta": 22.826666666666664
+  },
+  {
+    "archivo": "06-patates.js",
+    "empieza": "and@6",
+    "frases": [
+      6
+    ],
+    "que": "Iris, normal, en su sofá: puchero de un segundo con cronómetro, encogida de hombros y patatas.",
+    "desde": 22.826666666666664,
+    "hasta": 27.346666666666664
+  },
+  {
+    "archivo": "07-raons.js",
+    "empieza": "you@7",
+    "frases": [
+      7
+    ],
+    "que": "Un NO enorme; las razones entran, lo empujan y se queda pequeño.",
+    "desde": 27.346666666666664,
+    "hasta": 33.586666666666666
+  },
+  {
+    "archivo": "08-pijama.js",
+    "empieza": "and@8",
+    "frases": [
+      8
+    ],
+    "que": "Nora, vestida, lee «I can’t come»; giro y aparece en pijama bailando.",
+    "desde": 33.586666666666666,
+    "hasta": 39.30666666666667
+  },
+  {
+    "archivo": "09-canvi.js",
+    "empieza": "then@9",
+    "frases": [
+      9
+    ],
+    "que": "Las dos sillas dan media vuelta; el miedo, enorme, se desinfla hasta caber en la mano.",
+    "desde": 39.30666666666667,
+    "hasta": 44.18666666666667
+  },
+  {
+    "archivo": "10-recepta.js",
+    "empieza": "so@10",
+    "frases": [
+      10
+    ],
+    "que": "Tres bloques caen y encajan; la tos, un virus de cartón con cara, intenta colarse y sale despedida.",
+    "desde": 44.18666666666667,
+    "hasta": 48.50666666666667
+  },
+  {
+    "archivo": "11-maleta.js",
+    "empieza": "just@11",
+    "frases": [
+      11
+    ],
+    "que": "Los NO se apilan delante de la puerta; la invitación, con maleta, da media vuelta y se va.",
+    "desde": 48.50666666666667,
+    "hasta": 51.74666666666667
+  },
+  {
+    "archivo": "12-amfitriona.js",
+    "empieza": "oh@12",
+    "frases": [
+      12
+    ],
+    "que": "La casa de Iris con globos; ella, arreglada, se abre la bata: debajo, pijama; mira el móvil con los dedos cruzados.",
+    "desde": 51.74666666666667,
+    "hasta": 54.92666666666667
+  },
+  {
+    "archivo": "13-excusa.js",
+    "empieza": "send@13",
+    "frases": [
+      13
+    ],
+    "que": "Lola ensaya excusas delante del espejo: tos, termómetro, gato en brazos.",
+    "desde": 54.92666666666667,
+    "hasta": 59.04
+  }
+]

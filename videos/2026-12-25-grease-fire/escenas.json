@@ -1,0 +1,142 @@
+[
+  {
+    "archivo": "01-aigua.js",
+    "empieza": 0,
+    "frases": [
+      1
+    ],
+    "que": "La sartén en llamas, riéndose; Samir llega corriendo con el cubo; prohibido.",
+    "desde": 0,
+    "hasta": 2.4066666666666667
+  },
+  {
+    "archivo": "02-bebe.js",
+    "empieza": "I@2",
+    "frases": [
+      2
+    ],
+    "que": "Un bebé con casco de bombero riega un fueguecito de juguete; libro al revés.",
+    "desde": 2.4066666666666667,
+    "hasta": 5.046666666666667
+  },
+  {
+    "archivo": "03-fons.js",
+    "empieza": "but@3",
+    "frases": [
+      3
+    ],
+    "que": "Corte de la sartén: el aceite dorado, tranquilo, en flotador; las gotas se hunden de cabeza.",
+    "desde": 5.046666666666667,
+    "hasta": 8.506666666666666
+  },
+  {
+    "archivo": "04-vapor.js",
+    "empieza": "down@4",
+    "frases": [
+      4
+    ],
+    "que": "En el fondo al rojo, las gotas sudan, se ponen coloradas y se hinchan hasta apretarse como globos.",
+    "desde": 8.506666666666666,
+    "hasta": 14.466666666666667
+  },
+  {
+    "archivo": "05-sostre.js",
+    "empieza": "so@5",
+    "frases": [
+      5
+    ],
+    "que": "La llamarada sale disparada hasta el techo; Samir, tiznado; el techo, con cara, grita.",
+    "desde": 14.466666666666667,
+    "hasta": 19.146666666666665
+  },
+  {
+    "archivo": "06-calma.js",
+    "empieza": "and@6",
+    "frases": [
+      6
+    ],
+    "que": "Samir corre por la casa con la sartén en llamas; cada mueble por el que pasa se enciende.",
+    "desde": 19.146666666666665,
+    "hasta": 23.146666666666665
+  },
+  {
+    "archivo": "07-celles.js",
+    "empieza": "so@7",
+    "frases": [
+      7
+    ],
+    "que": "La mano gira el mando; primer plano de las cejas de Samir, que se abrazan, con cara.",
+    "desde": 23.146666666666665,
+    "hasta": 27.526666666666664
+  },
+  {
+    "archivo": "08-heroi.js",
+    "empieza": "now@8",
+    "frases": [
+      8
+    ],
+    "que": "Foco; cae la tapa con capa y pose de superhéroe.",
+    "desde": 27.526666666666664,
+    "hasta": 30.326666666666664
+  },
+  {
+    "archivo": "09-bressol.js",
+    "empieza": "slide@9",
+    "frases": [
+      9
+    ],
+    "que": "La tapa entra de lado; la llama, con chupete, se encoge y bosteza bajo ella.",
+    "desde": 30.326666666666664,
+    "hasta": 35.52666666666667
+  },
+  {
+    "archivo": "10-aire.js",
+    "empieza": "no@10",
+    "frases": [
+      10
+    ],
+    "que": "Bajo la tapa de cristal, la llama boquea, encoge y queda en un hilillo de humo con cara de angelito.",
+    "desde": 35.52666666666667,
+    "hasta": 38.50666666666667
+  },
+  {
+    "archivo": "11-espia.js",
+    "empieza": "and@11",
+    "frases": [
+      11
+    ],
+    "que": "Samir, tentado, acerca la mano a la tapa; por la rendija, oscuridad y dos ojos de fuego.",
+    "desde": 38.50666666666667,
+    "hasta": 43.52666666666667
+  },
+  {
+    "archivo": "12-farina.js",
+    "empieza": "no@12",
+    "frases": [
+      12
+    ],
+    "que": "La bandeja saluda; el saco de harina sonríe... y enciende una cerilla.",
+    "desde": 43.52666666666667,
+    "hasta": 47.80666666666667
+  },
+  {
+    "archivo": "13-fora.js",
+    "empieza": "and@13",
+    "frases": [
+      13
+    ],
+    "que": "Samir y el gato salen; la puerta se cierra; en la acera, llama y llega una pizza.",
+    "desde": 47.80666666666667,
+    "hasta": 52.32666666666667
+  },
+  {
+    "archivo": "14-mobil.js",
+    "empieza": "send@14",
+    "frases": [
+      14
+    ],
+    "que": "Bruno, de espaldas a los fogones, encantado con el móvil; la sartén echa humo, luego una llamita que se asoma y mira la pantalla.",
+    "desde": 52.32666666666667,
+    "hasta": 54.94
+  }
+]

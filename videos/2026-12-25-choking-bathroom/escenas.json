@@ -1,0 +1,142 @@
+[
+  {
+    "archivo": "01-corre.js",
+    "empieza": 0,
+    "frases": [
+      1
+    ],
+    "que": "Samir se pone morado en la mesa; sale corriendo hacia la puerta del baño: cruz en la puerta.",
+    "desde": 0,
+    "hasta": 3.206666666666667
+  },
+  {
+    "archivo": "02-miran.js",
+    "empieza": "but@2",
+    "frases": [
+      2
+    ],
+    "que": "Todo el restaurante gira la cabeza a la vez; Samir, morado, sonríe con los mofletes llenos y saluda.",
+    "desde": 3.206666666666667,
+    "hasta": 7.746666666666667
+  },
+  {
+    "archivo": "03-lavabo.js",
+    "empieza": "and@3",
+    "frases": [
+      3
+    ],
+    "que": "En el baño, el lavabo y el espejo, con cara, se miran y se encogen; grillos.",
+    "desde": 7.746666666666667,
+    "hasta": 11.686666666666667
+  },
+  {
+    "archivo": "04-manos.js",
+    "empieza": "so@4",
+    "frases": [
+      4
+    ],
+    "que": "Samir vuelve a la silla y se lleva las manos al cuello; una por una, a todas las cabezas les salta un ¡!",
+    "desde": 11.686666666666667,
+    "hasta": 16.106666666666666
+  },
+  {
+    "archivo": "05-tose.js",
+    "empieza": "can@5",
+    "frases": [
+      5
+    ],
+    "que": "Samir tose y todo salta; al final le sale humo y pasa un coche viejo tosiendo igual que él.",
+    "desde": 16.106666666666666,
+    "hasta": 20.386666666666667
+  },
+  {
+    "archivo": "06-cinco.js",
+    "empieza": "no@6",
+    "frases": [
+      6
+    ],
+    "que": "Nora le da con la mano en la espalda, cinco; lo abraza por detrás y aprieta, cinco; un contador de puntitos.",
+    "desde": 20.386666666666667,
+    "hasta": 27.026666666666664
+  },
+  {
+    "archivo": "07-gato.js",
+    "empieza": "but@7",
+    "frases": [
+      7
+    ],
+    "que": "Samir en el sofá, feliz, con un bocadillo gigante; se atraganta; el gato se lima las uñas.",
+    "desde": 27.026666666666664,
+    "hasta": 30.906666666666666
+  },
+  {
+    "archivo": "08-altavoz.js",
+    "empieza": "call@8",
+    "frases": [
+      8
+    ],
+    "que": "El teléfono marca, le sale un megáfono y se pone firme sobre la mesa; ondas.",
+    "desde": 30.906666666666666,
+    "hasta": 33.14666666666667
+  },
+  {
+    "archivo": "09-silla.js",
+    "empieza": "then@9",
+    "frases": [
+      9
+    ],
+    "que": "La silla se remanga y se pone delante; Samir se dobla sobre el respaldo y empuja; ¡paf!",
+    "desde": 33.14666666666667,
+    "hasta": 37.72666666666667
+  },
+  {
+    "archivo": "10-pulso.js",
+    "empieza": "it@10",
+    "frases": [
+      10
+    ],
+    "que": "Un gimnasio: pulso entre la silla y dos manos con cara; gana la silla, medalla y confeti; el gato pone nota.",
+    "desde": 37.72666666666667,
+    "hasta": 42.28666666666667
+  },
+  {
+    "archivo": "11-fichas.js",
+    "empieza": "stay@11",
+    "frases": [
+      11
+    ],
+    "que": "Las cuatro tarjetas.",
+    "desde": 42.28666666666667,
+    "hasta": 45.96666666666667
+  },
+  {
+    "archivo": "12-vuela.js",
+    "empieza": "and@12",
+    "frases": [
+      12
+    ],
+    "que": "El filete, con cara de felicidad, cruza el restaurante a cámara lenta por delante de todas las caras; ¡plof!, en la sopa.",
+    "desde": 45.96666666666667,
+    "hasta": 49.446666666666665
+  },
+  {
+    "archivo": "13-rico.js",
+    "empieza": "he@13",
+    "frases": [
+      13
+    ],
+    "que": "El abuelo, con sopa en las gafas, prueba una cucharada; se le iluminan los ojos y da un pulgar; el filete flota feliz.",
+    "desde": 49.446666666666665,
+    "hasta": 52.24666666666667
+  },
+  {
+    "archivo": "14-roba.js",
+    "empieza": "send@14",
+    "frases": [
+      14
+    ],
+    "que": "Bruno abrazado a una montaña de comida, engullendo y mirando a los lados; aparece una mano por la patata y él gruñe.",
+    "desde": 52.24666666666667,
+    "hasta": 55.36
+  }
+]

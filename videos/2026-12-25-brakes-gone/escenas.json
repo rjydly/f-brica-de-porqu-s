@@ -1,0 +1,142 @@
+[
+  {
+    "archivo": "01-pedal.js",
+    "empieza": 0,
+    "frases": [
+      1
+    ],
+    "que": "Teo al volante, el pedal se hunde; la mano se le va a la llave, que sonríe; prohibido.",
+    "desde": 0,
+    "hasta": 2.566666666666667
+  },
+  {
+    "archivo": "02-baixada.js",
+    "empieza": "it@2",
+    "frases": [
+      2
+    ],
+    "que": "El coche, con cascos, cantando cuesta abajo.",
+    "desde": 2.566666666666667,
+    "hasta": 8.506666666666666
+  },
+  {
+    "archivo": "03-nevera.js",
+    "empieza": "turn@3",
+    "frases": [
+      3
+    ],
+    "que": "Clic; el volante se convierte en una nevera y Teo intenta girarla con todo el cuerpo.",
+    "desde": 8.506666666666666,
+    "hasta": 11.606666666666667
+  },
+  {
+    "archivo": "04-bitlles.js",
+    "empieza": "so@4",
+    "frases": [
+      4
+    ],
+    "que": "El coche, dentro de una bola de bolos; los bolos, con cara de susto; pleno.",
+    "desde": 11.606666666666667,
+    "hasta": 15.866666666666667
+  },
+  {
+    "archivo": "05-gas.js",
+    "empieza": "so@5",
+    "frases": [
+      5
+    ],
+    "que": "La llave se queda tranquila; el zapato se levanta y el acelerador, verde, suspira.",
+    "desde": 15.866666666666667,
+    "hasta": 18.226666666666667
+  },
+  {
+    "archivo": "06-bomba.js",
+    "empieza": "pump@6",
+    "frases": [
+      6
+    ],
+    "que": "El zapato pisa el pedal rojo, uno, dos, tres, cuatro; la aguja del manómetro se despierta.",
+    "desde": 18.226666666666667,
+    "hasta": 22.406666666666666
+  },
+  {
+    "archivo": "07-abs.js",
+    "empieza": "antilock@7",
+    "frases": [
+      7
+    ],
+    "que": "El pie aprieta sin soltar; al lado, Lola machaca el botón del ascensor.",
+    "desde": 22.406666666666666,
+    "hasta": 27.866666666666664
+  },
+  {
+    "archivo": "08-motor.js",
+    "empieza": "nothing@8",
+    "frases": [
+      8
+    ],
+    "que": "La palanca baja 4, 3, 2; el motor grita y suda; el freno, en la tumbona.",
+    "desde": 27.866666666666664,
+    "hasta": 34.28666666666667
+  },
+  {
+    "archivo": "09-ma.js",
+    "empieza": "then@9",
+    "frases": [
+      9
+    ],
+    "que": "La palanca sube a pasitos; luego, desde arriba, el coche hace piruetas bajo una bola de discoteca.",
+    "desde": 34.28666666666667,
+    "hasta": 39.10666666666667
+  },
+  {
+    "archivo": "10-park.js",
+    "empieza": "and@10",
+    "frases": [
+      10
+    ],
+    "que": "La P, vestida de guardia, con el brazo en alto; detrás, coches aparcados durmiendo.",
+    "desde": 39.10666666666667,
+    "hasta": 43.66666666666667
+  },
+  {
+    "archivo": "11-sorra.js",
+    "empieza": "hazards@11",
+    "frases": [
+      11
+    ],
+    "que": "Intermitentes y claxon; rampa de arena: el coche se hunde, feliz, con cubo y pala.",
+    "desde": 43.66666666666667,
+    "hasta": 50.906666666666666
+  },
+  {
+    "archivo": "12-crida.js",
+    "empieza": "stopped@12",
+    "frases": [
+      12
+    ],
+    "que": "Todo quieto; Teo gira la llave, sonríe... y grita.",
+    "desde": 50.906666666666666,
+    "hasta": 54.68666666666667
+  },
+  {
+    "archivo": "13-ex.js",
+    "empieza": "and@13",
+    "frases": [
+      13
+    ],
+    "que": "El pedal, con flores y ojitos; en el móvil, a las 2:00: «hey».",
+    "desde": 54.68666666666667,
+    "hasta": 59.72666666666667
+  },
+  {
+    "archivo": "14-soroll.js",
+    "empieza": "send@14",
+    "frases": [
+      14
+    ],
+    "que": "Bruno conduce encantado; el coche pierde un tornillo, un tubo y una puerta; Nora, a su lado, no.",
+    "desde": 59.72666666666667,
+    "hasta": 62.62
+  }
+]
