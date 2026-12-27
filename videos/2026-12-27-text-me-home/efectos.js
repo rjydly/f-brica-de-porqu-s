@@ -1,0 +1,22 @@
+// Los efectos de sonido: cada uno en lo que se mueve, en su fotograma (guia/sonido.md).
+import { voz } from "#voz";
+import { TEXT as TEXT0, MILLOR as MILLOR0, HOME as HOME0 } from "./video/escenas/01-fanal.js";
+import { ESPERA as ESPERA1, GOSSOS as GOSSOS1 } from "./video/escenas/02-porta.js";
+import { MILIO as MILIO2, RASTRE as RASTRE2, DOTZE as DOTZE2 } from "./video/escenas/03-nas.js";
+import { DOTZE as DOTZE3, OLOR as OLOR3, FREGIDES as FREGIDES3 } from "./video/escenas/04-patates.js";
+import { HELI as HELI4, MILLES as MILLES4, CALOR as CALOR4 } from "./video/escenas/05-heli.js";
+import { MANTA as MANTA5, CEREALS as CEREALS5 } from "./video/escenas/06-termica.js";
+import { CORDA as CORDA6, AGAFA as AGAFA6, ESCRIU as ESCRIU6, HOME as HOME6 } from "./video/escenas/07-corda.js";
+import { AMIGA as AMIGA7, DESPERTA as DESPERTA7, K as K7 } from "./video/escenas/08-k.js";
+import { AMIC as AMIC8, MAI as MAI8, DIU as DIU8 } from "./video/escenas/09-roncs.js";
+const lista = [], suena = (sonido, t, op = {}) => lista.push({ sonido, t, ...op }), f = (n) => voz.frase(n);
+suena("pop", f(1).desde + 0.05, { nivel: -4 }); suena("zas", MILLOR0-0.1, { nivel: -5 }); suena("tecla", HOME0-0.45, { nivel: -4 }); suena("tecla", HOME0-0.3, { nivel: -4 }); suena("tecla", HOME0-0.15, { nivel: -4 }); suena("tecla", HOME0, { nivel: -4 }); suena("campana", HOME0+0.1, { nivel: -5, tono: 1.3, que: "enviado" });
+suena("golpe", f(2).desde+0.05, { nivel: -3 }); suena("golpe", f(2).desde+0.3, { nivel: -3 }); suena("golpe", ESPERA1, { nivel: -3 }); suena("madera", GOSSOS1-0.1, { nivel: -2, tono: 0.8, que: "puerta" }); suena("aviso", GOSSOS1+0.1, { nivel: -6, tono: 0.7 });
+suena("aviso", f(3).desde+0.1, { nivel: -6, tono: 0.6, que: "olfatea" }); suena("campana", MILIO2-0.3, { nivel: -4 }); suena("roce", f(3).en('they')+0.1, { nivel: -6, tono: 1.4 }); suena("pop", DOTZE2-0.15, { nivel: -4 });
+suena("tic", f(4).desde+0.2, { nivel: -6 }); suena("tic", DOTZE3, { nivel: -6, tono: 1.2 }); suena("roce", OLOR3, { nivel: -5, tono: 1.4, que: "olfatea" }); suena("pop", FREGIDES3-0.15, { nivel: -4 });
+suena("zas-largo", f(5).desde, { nivel: -3, tono: 0.7, que: "helicóptero" }); suena("latido", HELI4, { nivel: -4, tono: 1.6 }); suena("latido", HELI4+0.3, { nivel: -4, tono: 1.6 }); suena("zas", MILLES4-0.3, { nivel: -4 }); suena("clic", CALOR4-0.4, { nivel: -4 }); suena("pitido", CALOR4, { nivel: -6 });
+suena("pitido", f(6).desde+0.1, { nivel: -4 }); suena("pitido", MANTA5, { nivel: -6, tono: 1.2 }); suena("aplasta", CEREALS5-0.1, { nivel: -4, tono: 1.5, que: "cruje" }); suena("aplasta", CEREALS5+0.3, { nivel: -4, tono: 1.6 });
+suena("zas-largo", f(7).desde, { nivel: -4, tono: 1.2, que: "baja" }); suena("golpe", CORDA6+0.15, { nivel: -5 }); suena("zas", AGAFA6, { nivel: -4, tono: 1.3 }); suena("tecla", ESCRIU6, { nivel: -3 }); suena("tecla", ESCRIU6+0.2, { nivel: -3 }); suena("tecla", ESCRIU6+0.4, { nivel: -3 }); suena("campana", HOME6, { nivel: -4, tono: 1.3 });
+suena("tic", f(8).desde+0.3, { nivel: -6 }); suena("tic", DESPERTA7-0.4, { nivel: -6 }); suena("tic", DESPERTA7, { nivel: -6 }); suena("pop", K7-0.1, { nivel: -2, tono: 0.8, que: "mensaje" });
+suena("roce", f(9).desde+0.2, { nivel: -5, tono: 0.5, que: "ronca" }); suena("pitido", AMIC8, { nivel: -5 }); suena("pitido", MAI8-0.1, { nivel: -4 }); suena("pitido", DIU8, { nivel: -4 }); suena("golpe-grave", DIU8+0.3, { nivel: -6 });
+export default lista;

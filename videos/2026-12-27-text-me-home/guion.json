@@ -1,0 +1,52 @@
+{
+  "titulo": "When they say text me when you get home, text home.",
+  "idioma": "en",
+  "estilo": "viva",
+  "subtitulos": "arriba",
+  "portada": {
+    "titular": "Text home"
+  },
+  "voz": {
+    "idioma": "en"
+  },
+  "frases": [
+    {
+      "dice": "When a friend says, text me when you get home, the best thing to do is text, home.",
+      "resalta": "home",
+      "gancho": true
+    },
+    {
+      "dice": "And not wait for the bloodhounds.",
+      "resalta": "bloodhounds",
+      "gancho": true
+    },
+    {
+      "dice": "Two hundred and thirty million smell cells each. They can follow a trail that's twelve days old.",
+      "resalta": "trail"
+    },
+    {
+      "dice": "Yours is twelve minutes old. And it smells like fries.",
+      "resalta": "fries"
+    },
+    {
+      "dice": "Then comes the helicopter. Two hundred miles an hour, and a camera that sees heat.",
+      "resalta": "heat"
+    },
+    {
+      "dice": "It finds you right away. Under a blanket. Eating cereal.",
+      "resalta": "cereal"
+    },
+    {
+      "dice": "Somebody comes down on a rope, takes your phone, and types it for you. Home.",
+      "resalta": "types"
+    },
+    {
+      "dice": "And your friend, who's been awake this whole time, answers. K.",
+      "resalta": "K"
+    },
+    {
+      "dice": "Send this to the friend who gets home, and never says it.",
+      "resalta": "says"
+    }
+  ]
+}

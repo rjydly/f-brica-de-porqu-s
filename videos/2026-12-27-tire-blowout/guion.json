@@ -1,0 +1,84 @@
+{
+  "titulo": "TIRE BLOWS OUT? NEVER HIT THE BRAKES",
+  "idioma": "en",
+  "estilo": "viva",
+  "subtitulos": "arriba",
+  "portada": {
+    "titular": "Don't brake"
+  },
+  "voz": {
+    "idioma": "en"
+  },
+  "frases": [
+    {
+      "dice": "Your tire just exploded. Never hit the brakes.",
+      "resalta": "Never",
+      "gancho": true
+    },
+    {
+      "dice": "I know. It sounds like a bomb. And your right foot already has a plan.",
+      "resalta": "foot",
+      "gancho": true
+    },
+    {
+      "dice": "But your car stands on four feet. Now it has three, and a pancake.",
+      "resalta": "pancake"
+    },
+    {
+      "dice": "Slam the brakes, and the good tires grab the road. The pancake slides.",
+      "resalta": "slides"
+    },
+    {
+      "dice": "So the car starts to spin. With you inside.",
+      "resalta": "spin"
+    },
+    {
+      "dice": "It already pulls to one side. Like the shopping cart with the bad wheel.",
+      "resalta": "cart"
+    },
+    {
+      "dice": "So. Two hands on the wheel. Hold it straight. Small moves.",
+      "resalta": "straight"
+    },
+    {
+      "dice": "And your foot? Off the gas. Slowly. Like you're sneaking out of a baby's room.",
+      "resalta": "Slowly"
+    },
+    {
+      "dice": "And here's the weird part. The dead tire is the brake now. It drags, and it slows you down for free.",
+      "resalta": "free"
+    },
+    {
+      "dice": "You just stay in your lane. And breathe.",
+      "resalta": "lane"
+    },
+    {
+      "dice": "Straight and slow? Now you can brake. Softly. Like there's a cake on the back seat.",
+      "resalta": "cake"
+    },
+    {
+      "dice": "Pull over, far from the traffic. Hazard lights on.",
+      "resalta": "Hazard"
+    },
+    {
+      "dice": "And tires don't blow up because they hate you. Most of the time, they were hungry.",
+      "resalta": "hungry"
+    },
+    {
+      "dice": "Not enough air makes heat. And heat makes boom.",
+      "resalta": "heat"
+    },
+    {
+      "dice": "So once a month, feed them. The right number is on the driver's door. Not on the tire.",
+      "resalta": "door"
+    },
+    {
+      "dice": "And check the spare too. It's been alone in the dark since you bought the car.",
+      "resalta": "spare"
+    },
+    {
+      "dice": "Send this to the friend whose dashboard has been screaming since October.",
+      "resalta": "October"
+    }
+  ]
+}

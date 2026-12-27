@@ -1,0 +1,13 @@
+// «When somebody gets you in front of people, your body hits the alarm. And the alarm closes the library.» Una mano aporrea el botón rojo de la alarma; la biblioteca de las palabras baja la persiana.
+import * as p from "#pincel";
+import { estilo as e } from "#estilo";
+import { voz } from "#voz";
+import { gente, tira, fondo, rayos, entra, BRB, biblio, sombra, tiembla, letrero, NORA, TEO, LOLA, SAMIR } from "../comun.js";
+const f = voz.frase(5);
+export const empieza = "when@5", GENT = f.en("people"), ALARMA = f.en("alarm"), TANCA = f.en("closes"), BIBLIO = f.en("library");
+export function pinta(c, t) {
+  const w = Math.sin(t * 6), FIN = f.hasta, zoom = p.recorrido([[f.desde, 1.02], [GENT, 1.05], [ALARMA, 1.0], [FIN + 0.4, 1.08]])(t);
+  p.pantalla(c, { x: 540, y: 1200, zoom }, () => {
+    const n = t > f.en("and") - 0.05, a = t > f.en("your") - 0.1; if (!a) { fondo(c, "#8a7ae0", "#8070d8", 2060, "#4f468c"); c.fillStyle = "rgba(255,246,200,0.3)"; p.poligono(c, [[440, 600], [640, 600], [880, 2080], [200, 2080]]); c.fill(); [[NORA, 130], [SAMIR, 330], [LOLA, 760], [TEO, 960]].forEach(([Q, x], i) => gente(c, Q, { x, suelo: 1900, alto: 760, pose: "senala", cara: "listo", mira: x < 540 ? 0.8 : -0.8, giro: 0.03 * Math.sin(t * 5 + i), t: t + i })); sombra(c, 540, 2076, 180); gente(c, BRB, { x: 540, suelo: 2070, alto: 900, pose: "tiembla", cara: "susto", mira: w, t }); letrero(c, 540, 850, "everyone's looking", 100, { k: entra(t, GENT - 0.4), ang: 0.03 }); return; } if (!n) { const h = p.latido(t, ALARMA, 0.25), z = tiembla(t, ALARMA, 0.5, 26); rayos(c, t * 3, "#ff8a7a", "#ff7b6a", 1600); c.save(); c.translate(z[0], z[1]); e.objeto(c, (c) => { e.caja(c, 200, 1780, 680, 220, 50, "#5a628a"); e.pieza(c, (g) => p.ovalo(g, 540, 1770 + 36 * h, 240, 100), "#ff3b4e"); }); const Y = p.mezcla(1300, 1640, h); tira(c, [1100, 900, 900, 1200, 640, Y], 120, "#ffd2b0"); e.objeto(c, (c) => e.bola(c, 560, Y + 30, 120, "#ffd2b0")); c.restore(); for (const q of [-1, 1]) { c.save(); c.translate(540 + q * 400, 1330); c.rotate(q * 0.3 + 0.25 * Math.sin(t * 40) * (t > ALARMA ? 1 : 0)); e.objeto(c, (c) => { e.pieza(c, (g) => { g.beginPath(); g.arc(0, 0, 90, Math.PI, 0); g.lineTo(110, 50); g.lineTo(-110, 50); g.closePath(); }, "#ffd23f"); }); c.restore(); } letrero(c, 540, 850, "ALAAARM", 164, { fondo: "#ff3b4e", color: "#fff", k: entra(t, ALARMA - 0.05), ang: -0.03 }); return; } rayos(c, t, "#ffb0a0", "#ffa494", 1500); const k = p.rebota(p.rango(t, TANCA - 0.1, BIBLIO)); biblio(c, 540, 1990, 1.15, t, { tanca: t > TANCA - 0.1 ? k : 0, boca: k > 0.5 ? "raya" : "o", cejas: k > 0.5 ? 0.8 : -0.6, mira: 0.7 * w }); letrero(c, 540, 1690, "CLOSED", 120, { fondo: "#ff3b4e", color: "#fff", k: entra(t, BIBLIO), ang: -0.06 });
+  });
+}

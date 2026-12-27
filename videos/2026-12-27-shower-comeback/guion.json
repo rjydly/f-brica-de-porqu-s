@@ -1,0 +1,76 @@
+{
+  "titulo": "Why do you always find the perfect comeback three hours later?",
+  "idioma": "en",
+  "estilo": "viva",
+  "subtitulos": "arriba",
+  "portada": {
+    "titular": "Too late"
+  },
+  "voz": {
+    "idioma": "en"
+  },
+  "frases": [
+    {
+      "dice": "Why do you always find the perfect comeback three hours later?",
+      "resalta": "comeback",
+      "gancho": true
+    },
+    {
+      "dice": "In the shower. Against the shampoo.",
+      "resalta": "shampoo",
+      "gancho": true
+    },
+    {
+      "dice": "At lunch, somebody said, wow, you look tired. And you said, you too. Thanks.",
+      "resalta": "too"
+    },
+    {
+      "dice": "You're not slow. Your brain was busy.",
+      "resalta": "busy"
+    },
+    {
+      "dice": "When somebody gets you in front of people, your body hits the alarm. And the alarm closes the library.",
+      "resalta": "library"
+    },
+    {
+      "dice": "Scientists tried it. They stressed people out, and then asked for a list of words they'd learned.",
+      "resalta": "words"
+    },
+    {
+      "dice": "Fewer words came back. And the emotional ones went missing.",
+      "resalta": "emotional"
+    },
+    {
+      "dice": "Exactly the ones you needed.",
+      "resalta": "needed"
+    },
+    {
+      "dice": "Then, three hours later. Warm water. Nobody looking. And the library opens again.",
+      "resalta": "opens"
+    },
+    {
+      "dice": "Your mind goes for a walk. And it comes back with the perfect line.",
+      "resalta": "walk"
+    },
+    {
+      "dice": "And you destroy the shampoo.",
+      "resalta": "destroy"
+    },
+    {
+      "dice": "The French have a name for it. Staircase wit. Because you find it at the bottom of the stairs. When the party's over.",
+      "resalta": "stairs"
+    },
+    {
+      "dice": "So next time, don't fight. Just say, give me three hours.",
+      "resalta": "hours"
+    },
+    {
+      "dice": "And the person who said you look tired? They're in the shower right now. Losing to you. About something you said in March.",
+      "resalta": "March"
+    },
+    {
+      "dice": "Send this to the friend who texts you, you know what I should have said?",
+      "resalta": "said"
+    }
+  ]
+}
