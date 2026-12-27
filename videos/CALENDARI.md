@@ -1,16 +1,32 @@
 # Calendari
 
-Ho escriu la fàbrica sola (`automatico/calendario.mjs`). És només un pla: **res d'això no està programat ni publicat.** Si passa un
+Ho escriu la fàbrica sola (`automatico/calendario.mjs`). És només un pla: **de la taula, res no està programat ni publicat.** Si passa un
 dia sense publicar, tot es corre un dia. ⚠️ vol dir que hi ha alguna dada per comprovar.
 
-Vídeos a punt: 10 de YouTube i 7 d'Instagram.
+Vídeos a punt: 2 de YouTube i 0 d'Instagram.
+
+## Ja programats (hora de Barcelona)
+
+- dilluns, 28 de desembre, 10:14 · YouTube: [POWER LINE ON CAR? NEVER STEP OUT](2026-12-22-power-line-car/)
+- dilluns, 28 de desembre, 11:53 · Instagram: [2 movies and a 1969 book. Or Dune: Part Three in one minute.](2026-12-22-dune-part-three/)
+- dilluns, 28 de desembre, 13:18 · YouTube: [DRIVING IN A TORNADO? NEVER HIDE UNDER A BRIDGE](2026-12-22-tornado-overpass/)
+- dilluns, 28 de desembre, 15:32 · Instagram: [Why the ugly guy gets more dates than you](2026-12-22-ugly-guy-dates/)
+- dimarts, 29 de desembre, 10:42 · YouTube: [CAUGHT IN A RIP CURRENT? NEVER SWIM TO SHORE](2026-12-24-rip-current/)
+- dimarts, 29 de desembre, 12:21 · Instagram: [Your friend is not five minutes away](2026-12-24-five-minutes-away/)
+- dimarts, 29 de desembre, 13:41 · YouTube: [SMELL GAS? NEVER TOUCH THE LIGHT SWITCH](2026-12-24-smell-gas/)
+- dimarts, 29 de desembre, 15:16 · Instagram: [Why do they text back the second you stop caring?](2026-12-24-text-back/)
+- dimecres, 30 de desembre, 10:27 · YouTube: [SMOKE ALARM AT NIGHT? NEVER JUST OPEN THE DOOR](2026-12-24-smoke-alarm/)
+- dimecres, 30 de desembre, 11:41 · Instagram: [Why does everyone laugh at the boss's bad jokes?](2026-12-25-boss-jokes/)
+- dimecres, 30 de desembre, 13:34 · YouTube: [FELL THROUGH THE ICE? NEVER CLIMB FORWARD](2026-12-24-thin-ice/)
+- dimecres, 30 de desembre, 15:38 · Instagram: [Why do couples start to look alike?](2026-12-25-couples-alike/)
+- dijous, 31 de desembre, 10:11 · YouTube: [BEES CHASING YOU? NEVER JUMP IN THE WATER](2026-12-25-bees-chase/)
+- dijous, 31 de desembre, 12:21 · Instagram: [You will quit on January 12](2026-12-25-quitters-day/)
+- dijous, 31 de desembre, 13:11 · YouTube: [CAR STUCK IN A BLIZZARD? NEVER WALK FOR HELP](2026-12-25-blizzard-car/)
+
+## Per programar
 
 | Dia | YouTube 1 | YouTube 2 | Instagram 1 | Instagram 2 |
 |---|---|---|---|---|
-| dilluns, 28 de desembre | [POWER LINE ON CAR? NEVER STEP OUT](2026-12-22-power-line-car/) | [DRIVING IN A TORNADO? NEVER HIDE UNDER A BRIDGE](2026-12-22-tornado-overpass/) | [2 movies and a 1969 book. Or Dune: Part Three in one minute.](2026-12-22-dune-part-three/) | [Why the ugly guy gets more dates than you](2026-12-22-ugly-guy-dates/) |
-| dimarts, 29 de desembre | [CAUGHT IN A RIP CURRENT? NEVER SWIM TO SHORE](2026-12-24-rip-current/) | [SMELL GAS? NEVER TOUCH THE LIGHT SWITCH](2026-12-24-smell-gas/) | [Your friend is not five minutes away](2026-12-24-five-minutes-away/) | [Why do they text back the second you stop caring?](2026-12-24-text-back/) |
-| dimecres, 30 de desembre | [SMOKE ALARM AT NIGHT? NEVER JUST OPEN THE DOOR](2026-12-24-smoke-alarm/) | [FELL THROUGH THE ICE? NEVER CLIMB FORWARD](2026-12-24-thin-ice/) | [Why does everyone laugh at the boss's bad jokes?](2026-12-25-boss-jokes/) | [Why do couples start to look alike?](2026-12-25-couples-alike/) |
-| dijous, 31 de desembre | [BEES CHASING YOU? NEVER JUMP IN THE WATER](2026-12-25-bees-chase/) | [CAR STUCK IN A BLIZZARD? NEVER WALK FOR HELP](2026-12-25-blizzard-car/) | [You will quit on January 12](2026-12-25-quitters-day/) | — |
 | divendres, 1 de gener | [AVALANCHE? NEVER TRY TO OUTRUN IT](2026-12-25-avalanche/) | [CHOKING? NEVER GO TO THE BATHROOM](2026-12-25-choking-bathroom/) | — | — |
 
 ## S'estan fent

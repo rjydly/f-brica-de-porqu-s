@@ -39,6 +39,11 @@ try {
   const l = calendario(v, hoy);
   assert.deepEqual([l.listos.map((x) => `${x.nombre} ${x.dia} ${x.turno}`).slice(2), l.libre.youtube], [["c 2026-12-25 1", "d 2026-12-25 2", "i 2026-12-26 1"], "2026-12-26"]);
   rmSync(join(v, "i"), { recursive: true });
+  json.escribe(join(v, "h", "publicado.json"), { youtube: { programado: "2026-12-24T09:14:00.000Z" } }); // un hueco ya dado: no se ofrece otra vez
+  assert.deepEqual(calendario(v, hoy).listos.map((x) => `${x.nombre} ${x.dia} ${x.turno}`), ["e 2026-12-24 2", "a 2026-12-25 1", "c 2026-12-25 2", "d 2026-12-26 1"]);
+  escribeCalendario(v, hoy);
+  assert.match(readFileSync(join(v, "CALENDARI.md"), "utf8"), /dijous, 24 de desembre, 10:14 · YouTube: \[h\]/);
+  json.escribe(join(v, "h", "publicado.json"), {});
   escribeCalendario(v, hoy);
   assert.match(readFileSync(join(v, "CALENDARI.md"), "utf8"), /\| dijous, 24 de desembre \| \[e\]\(e\/\) \| \[a\]\(a\/\) \| — \| — \|[\s\S]*Ja no hi arriben a temps[\s\S]*\[f\]/);
 } finally { rmSync(tmp, { recursive: true, force: true }); }
