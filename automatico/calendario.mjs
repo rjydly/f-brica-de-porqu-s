@@ -1,6 +1,6 @@
 // Qué día saldrá cada vídeo terminado: los que diga produccio.json («alDia») por red y día, desde mañana. No publica nada.
 // Se calcula cada vez con lo que hay en videos/: si pasa un día sin publicar, todo se corre un día y nunca queda un hueco atrás.
-// En el auto.json de un vídeo: caduca (último día en que tiene sentido: va delante, y si no llega se aparta), desde (el primero en que puede salir) y descartado.
+// En el auto.json de un vídeo: caduca (último día en que tiene sentido: va delante, y si no llega se aparta), desde (el primero en que puede salir), pronto (delante de los demás) y descartado.
 // Sin dependencias, como toca.mjs.
 import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -20,7 +20,7 @@ export function calendario(videos, d = new Date()) {
   const { alDia } = produccion(videos), primero = suma(enBarcelona(d), 1), listos = [], tarde = [], libre = {};
   for (const red of Object.keys(REDES)) {
     const suyos = todos(videos).filter(({ nombre, estado: e }) => (e.red || "youtube") === red && e.hechos.includes("render") && !e.descartado && !existsSync(join(videos, nombre, "publicado.json")))
-      .sort((a, b) => (a.estado.caduca || "9").localeCompare(b.estado.caduca || "9") || (a.estado.creado || "").localeCompare(b.estado.creado || "") || (a.nombre < b.nombre ? -1 : 1));
+      .sort((a, b) => (a.estado.caduca || "9").localeCompare(b.estado.caduca || "9") || !!b.estado.pronto - !!a.estado.pronto || (a.estado.creado || "").localeCompare(b.estado.creado || "") || (a.nombre < b.nombre ? -1 : 1));
     for (let dia = primero; suyos.length || !libre[red]; dia = suma(dia, 1)) {
       let turno = 0;
       while (turno < alDia) {

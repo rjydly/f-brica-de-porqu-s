@@ -1,0 +1,84 @@
+{
+  "titulo": "NUCLEAR ALERT AT THE SUPERMARKET? NEVER RUN TO YOUR CAR",
+  "idioma": "en",
+  "estilo": "viva",
+  "subtitulos": "arriba",
+  "portada": {
+    "titular": "Stay inside"
+  },
+  "voz": {
+    "idioma": "en"
+  },
+  "frases": [
+    {
+      "dice": "You're at the supermarket. Nuclear alert. Never run to your car.",
+      "resalta": "Never",
+      "gancho": true
+    },
+    {
+      "dice": "I know. It has doors, a roof and your favorite songs.",
+      "resalta": "songs",
+      "gancho": true
+    },
+    {
+      "dice": "But a car is thin metal and glass. Against radiation, it's basically a raincoat.",
+      "resalta": "raincoat"
+    },
+    {
+      "dice": "And three hundred people just had the same idea. One exit.",
+      "resalta": "exit"
+    },
+    {
+      "dice": "So turn around. Go back in. And stay away from the windows.",
+      "resalta": "windows"
+    },
+    {
+      "dice": "Go to the middle of the store. Or the basement, if there is one.",
+      "resalta": "middle"
+    },
+    {
+      "dice": "Get down. Face down. Cover your head. And don't look at the flash.",
+      "resalta": "flash"
+    },
+    {
+      "dice": "Boom. Then silence. Now everybody wants to go home. Don't.",
+      "resalta": "Don't"
+    },
+    {
+      "dice": "Because something is coming down outside. It looks like sand. It's called fallout, and it's radioactive.",
+      "resalta": "fallout"
+    },
+    {
+      "dice": "You have ten minutes or more before it lands. And the first hours are the worst.",
+      "resalta": "ten"
+    },
+    {
+      "dice": "So you stay inside for a whole day. In a supermarket.",
+      "resalta": "supermarket"
+    },
+    {
+      "dice": "Honestly? You won. Cans, boxes, bottles. All safe. Just wipe them first.",
+      "resalta": "safe"
+    },
+    {
+      "dice": "And your mom? She's inside too. Don't go get her. She'd say the same.",
+      "resalta": "mom"
+    },
+    {
+      "dice": "But your phone might die. And one thing in here knows when you can leave.",
+      "resalta": "one"
+    },
+    {
+      "dice": "Aisle nine. A radio. With batteries.",
+      "resalta": "radio"
+    },
+    {
+      "dice": "When it says it's safe, you go home. And yes. There's still a line at the checkout.",
+      "resalta": "line"
+    },
+    {
+      "dice": "Send this to the friend who always forgets where they parked.",
+      "resalta": "parked"
+    }
+  ]
+}

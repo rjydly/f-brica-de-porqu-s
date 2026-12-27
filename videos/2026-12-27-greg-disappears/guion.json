@@ -1,0 +1,76 @@
+{
+  "titulo": "MAKE HIM DISAPPEAR WITH ONE EYE",
+  "idioma": "en",
+  "estilo": "viva",
+  "subtitulos": "arriba",
+  "portada": {
+    "titular": "One eye. Try it."
+  },
+  "voz": {
+    "idioma": "en"
+  },
+  "frases": [
+    {
+      "dice": "Close your left eye. I'm going to make this guy disappear.",
+      "resalta": "left",
+      "gancho": true
+    },
+    {
+      "dice": "This is Greg. Greg has no idea.",
+      "resalta": "Greg",
+      "gancho": true
+    },
+    {
+      "dice": "Hold the phone far away. And look at the star. Only the star.",
+      "resalta": "star"
+    },
+    {
+      "dice": "Greg is going to wave at you. Ignore Greg.",
+      "resalta": "Ignore"
+    },
+    {
+      "dice": "Now bring the phone closer. Slowly. Keep looking at the star. Closer. Closer. And Greg is gone.",
+      "resalta": "closer"
+    },
+    {
+      "dice": "Didn't work? You closed the other left. Go back and try again.",
+      "resalta": "other"
+    },
+    {
+      "dice": "Because Greg never moved. The hole is in your eye.",
+      "resalta": "hole"
+    },
+    {
+      "dice": "All the wires in your eye leave through one spot in the back. And in that spot, you can't see a thing.",
+      "resalta": "spot"
+    },
+    {
+      "dice": "You have one in each eye. And nobody told you.",
+      "resalta": "each"
+    },
+    {
+      "dice": "So why don't you see two black holes? Because your brain covers them up.",
+      "resalta": "brain"
+    },
+    {
+      "dice": "It looks at what's around, and paints over it. It did that to Greg.",
+      "resalta": "paints"
+    },
+    {
+      "dice": "Want to catch it? Left eye closed. Star again. Now bring this broken line closer. See? Your brain just fixed it.",
+      "resalta": "line"
+    },
+    {
+      "dice": "They say King Charles the Second loved this trick. One eye closed, and his guests lost their heads.",
+      "resalta": "heads"
+    },
+    {
+      "dice": "And don't try it with an octopus. Its wires go out the back. No hole.",
+      "resalta": "octopus"
+    },
+    {
+      "dice": "Now comment who you'd make disappear first. Sorry, Greg.",
+      "resalta": "who"
+    }
+  ]
+}

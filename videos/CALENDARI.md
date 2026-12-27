@@ -50,6 +50,8 @@ Vídeos a punt: 17 de YouTube i 13 d'Instagram.
 - Instagram: [How to look very busy at work. Without working.](2026-12-26-look-busy/)
 - YouTube: [YOUR SLEEVE IS ON FIRE? NEVER RUN](2026-12-26-sleeve-fire/)
 - YouTube: [FRIEND GETTING SHOCKED? NEVER GRAB THEM](2026-12-27-friend-shocked/)
+- YouTube: [MAKE HIM DISAPPEAR WITH ONE EYE](2026-12-27-greg-disappears/)
+- YouTube: [NUCLEAR ALERT AT THE SUPERMARKET? NEVER RUN TO YOUR CAR](2026-12-27-nuclear-supermarket/)
 - Instagram: [Why do you always find the perfect comeback three hours later?](2026-12-27-shower-comeback/)
 - Instagram: [When they say text me when you get home, text home.](2026-12-27-text-me-home/)
 - YouTube: [TIRE BLOWS OUT? NEVER HIT THE BRAKES](2026-12-27-tire-blowout/)
