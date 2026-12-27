@@ -1,0 +1,13 @@
+// «But your phone might die. And one thing in here knows when you can leave.» El móvil se queda sin batería y se duerme; al fondo del pasillo oscuro, algo brilla.
+import * as p from "#pincel";
+import { estilo as e } from "#estilo";
+import { voz } from "#voz";
+import { ojos, gente, fondo, entra, movil, LOL, texto, letrero } from "../comun.js";
+const f = voz.frase(14);
+export const empieza = "but@14", MOR = f.en("die"), COSA = f.en("thing"), SAP = f.en("knows");
+export function pinta(c, t) {
+  const w = Math.sin(t * 6), FIN = f.hasta, zoom = p.recorrido([[f.desde, 1.02], [MOR, 1.08], [f.en('one') - 0.05, 1.0], [FIN + 0.4, 1.14]])(t);
+  p.pantalla(c, { x: 540, y: 1200, zoom }, () => {
+    const n = t > f.en("one") - 0.05; if (!n) { fondo(c, "#8f86d8", "#877dd0"); const u = p.rango(t, MOR - 0.15, MOR + 0.25); movil(c, 540, 1500 + 40 * u, 1.75, t, { ang: 0.04 * w * (1 - u) + 0.16 * u, dentro: (c) => { c.fillStyle = u > 0.4 ? "#33324f" : "#dff3ff"; c.fillRect(-140, -250, 280, 500); c.strokeStyle = u > 0.4 ? "#fff" : "#1f1b3d"; c.lineWidth = 10; c.strokeRect(-64, -190, 118, 60); c.fillStyle = "#ff3b4e"; c.fillRect(-56, -182, u > 0.4 ? 0 : 20 + 6 * w, 44); c.fillStyle = c.strokeStyle; c.fillRect(56, -174, 12, 28); if (u > 0.4) { c.fillStyle = "#8a92c8"; p.ovalo(c, 0, 20, 116, 92); c.fill(); } ojos(c, 0, 0, 1.25, t, { boca: u > 0.4 ? "raya" : "mal", cierra: u > 0.4, cejas: u > 0.4 ? 0 : -0.8 }); } }); letrero(c, 540, 850, t > MOR - 0.15 ? "bye." : "1%", 150, { fondo: t > MOR - 0.15 ? "#fff" : "#ff5c5c", color: t > MOR - 0.15 ? undefined : "#fff", k: entra(t, t > MOR - 0.15 ? MOR - 0.12 : f.desde + 0.1), ang: 0.03 }); return; } c.fillStyle = "#33306a"; c.fillRect(-900, -900, 2900, 3800); for (const q of [-1, 1]) for (let i = 0; i < 4; i++) { const a = 1 - i * 0.2, x0 = 540 + q * 620 * a, x1 = 540 + q * 620 * (a - 0.18), h0 = 780 * a, h1 = 780 * (a - 0.18); c.fillStyle = i % 2 ? "#5a55a0" : "#4d4892"; p.poligono(c, [[x0, 1450 - h0 * 0.75], [x1, 1450 - h1 * 0.75], [x1, 1450 + h1 * 0.55], [x0, 1450 + h0 * 0.55]]); c.fill(); for (let j = 0; j < 3; j++) { c.fillStyle = ["#7a74c8", "#8a7ad0", "#6a86c8"][(i + j) % 3]; const y = 1450 - h1 * 0.5 + j * h1 * 0.4; c.fillRect(Math.min(x0, x1) + 14, y, Math.abs(x0 - x1) - 28, h1 * 0.22); } } const g = 1 + 0.12 * Math.sin(t * 7); for (const [R, a] of [[330, 0.16], [220, 0.24], [120, 0.5]]) { c.fillStyle = "rgba(255,226,120," + a + ")"; p.circulo(c, 540, 1450, R * g); c.fill(); } texto(c, 540, 1450, "?", 170 * g, { color: "#fff", contorno: "#1f1b3d" }); letrero(c, 540, 850, "who's that?", 126, { fondo: "#ffd23f", k: entra(t, COSA - 0.05), ang: -0.03 }); gente(c, LOL, { x: 200, suelo: 2300, alto: 900, pose: "quieto", cara: "susto", mira: 0.8, miraY: -0.2, t });
+  });
+}
