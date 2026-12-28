@@ -7,7 +7,13 @@
   "titulo": "How to look very busy at work. Without working.",
   "hechos": [
     "tema",
-    "guion"
+    "guion",
+    "voz",
+    "plan",
+    "escenas",
+    "repaso",
+    "efectos",
+    "render"
   ],
   "intentos": 1,
   "notas": [],
