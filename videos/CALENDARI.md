@@ -3,7 +3,7 @@
 Ho escriu la fàbrica sola (`automatico/calendario.mjs`). És només un pla: **de la taula, res no està programat ni publicat.** Si passa un
 dia sense publicar, tot es corre un dia. ⚠️ vol dir que hi ha alguna dada per comprovar.
 
-Vídeos a punt: 2 de YouTube i 0 d'Instagram.
+Vídeos a punt: 8 de YouTube i 7 d'Instagram.
 
 ## Ja programats (hora de Barcelona)
 
@@ -27,23 +27,18 @@ Vídeos a punt: 2 de YouTube i 0 d'Instagram.
 
 | Dia | YouTube 1 | YouTube 2 | Instagram 1 | Instagram 2 |
 |---|---|---|---|---|
-| divendres, 1 de gener | [AVALANCHE? NEVER TRY TO OUTRUN IT](2026-12-25-avalanche/) | [CHOKING? NEVER GO TO THE BATHROOM](2026-12-25-choking-bathroom/) | — | — |
+| dijous, 31 de desembre | — | — | — | [One word gets you to the front of the line](2026-12-25-one-word-line/) |
+| divendres, 1 de gener | [CAUGHT IN LIGHTNING? NEVER LIE FLAT](2026-12-25-lightning-flat/) | [THE SEA DISAPPEARED? NEVER GO LOOK](2026-12-25-sea-disappears/) | [How to beat the guy who knows everything](2026-12-25-know-it-all/) | [Why do you look great in the mirror and terrible in photos?](2026-12-25-mirror-photo/) |
+| dissabte, 2 de gener | [MAKE HIM DISAPPEAR WITH ONE EYE](2026-12-27-greg-disappears/) | [NUCLEAR ALERT AT THE SUPERMARKET? NEVER RUN TO YOUR CAR](2026-12-27-nuclear-supermarket/) | [Why does the boring guy get the second date?](2026-12-25-second-date/) | [How to look very busy at work. Without working.](2026-12-26-look-busy/) |
+| diumenge, 3 de gener | [JELLYFISH STING? NEVER PEE ON IT](2026-12-25-jellyfish-pee/) | [AVALANCHE? NEVER TRY TO OUTRUN IT](2026-12-25-avalanche/) | [Why do you always find the perfect comeback three hours later?](2026-12-27-shower-comeback/) | [If you miss someone, just say hey](2026-12-25-just-say-hey/) |
+| dilluns, 4 de gener | [CHOKING? NEVER GO TO THE BATHROOM](2026-12-25-choking-bathroom/) | [LOST IN THE WOODS? NEVER KEEP WALKING](2026-12-25-lost-woods/) | — | — |
 
 ## S'estan fent
 
-- YouTube: [JELLYFISH STING? NEVER PEE ON IT](2026-12-25-jellyfish-pee/)
-- Instagram: [If you miss someone, just say hey](2026-12-25-just-say-hey/)
-- Instagram: [How to beat the guy who knows everything](2026-12-25-know-it-all/)
-- YouTube: [CAUGHT IN LIGHTNING? NEVER LIE FLAT](2026-12-25-lightning-flat/)
-- YouTube: [LOST IN THE WOODS? NEVER KEEP WALKING](2026-12-25-lost-woods/)
-- Instagram: [Why do you look great in the mirror and terrible in photos?](2026-12-25-mirror-photo/)
 - YouTube: [MOOSE CHARGING? NEVER STAND STILL](2026-12-25-moose-charge/)
 - Instagram: [How to become a morning person in five easy steps](2026-12-25-morning-person/)
-- Instagram: [One word gets you to the front of the line](2026-12-25-one-word-line/)
 - YouTube: [POWER OUT? NEVER GRILL INDOORS](2026-12-25-power-out-grill/)
 - Instagram: [January 18 is the saddest day of the year. Says who?](2026-12-25-saddest-monday/)
-- YouTube: [THE SEA DISAPPEARED? NEVER GO LOOK](2026-12-25-sea-disappears/)
-- Instagram: [Why does the boring guy get the second date?](2026-12-25-second-date/)
 - Instagram: [Why does everyone stare at the stain on your shirt?](2026-12-25-stain-stare/)
 - Instagram: [How to get a song out of your head](2026-12-25-stuck-song/)
 - Instagram: [The sun sneezes and you have eighteen hours](2026-12-25-sun-sneeze/)
@@ -52,13 +47,13 @@ Vídeos a punt: 2 de YouTube i 0 d'Instagram.
 - Instagram: [How to find out who's secretly watching you](2026-12-25-yawn-spy/)
 - Instagram: [How to get a can ice cold in two and a half minutes](2026-12-26-cold-can/)
 - YouTube: [FLOODED ROAD? NEVER DRIVE THROUGH IT](2026-12-26-flooded-road/)
-- Instagram: [How to look very busy at work. Without working.](2026-12-26-look-busy/)
 - YouTube: [YOUR SLEEVE IS ON FIRE? NEVER RUN](2026-12-26-sleeve-fire/)
 - YouTube: [FRIEND GETTING SHOCKED? NEVER GRAB THEM](2026-12-27-friend-shocked/)
-- YouTube: [MAKE HIM DISAPPEAR WITH ONE EYE](2026-12-27-greg-disappears/)
-- YouTube: [NUCLEAR ALERT AT THE SUPERMARKET? NEVER RUN TO YOUR CAR](2026-12-27-nuclear-supermarket/)
-- Instagram: [Why do you always find the perfect comeback three hours later?](2026-12-27-shower-comeback/)
 - Instagram: [When they say text me when you get home, text home.](2026-12-27-text-me-home/)
+- YouTube: [NOISE DOWNSTAIRS AT NIGHT? NEVER GO LOOK](2026-12-28-break-in-night/)
+- Instagram: [How to make your ex regret everything in five steps](2026-12-28-ex-regret/)
+- Instagram: [Your phone can find a hidden camera in your Airbnb](2026-12-28-hidden-camera/)
+- YouTube: [PHONE ON THE SUBWAY TRACKS? NEVER CLIMB DOWN](2026-12-28-subway-phone/)
 
 ## Ja no hi arriben a temps
 
