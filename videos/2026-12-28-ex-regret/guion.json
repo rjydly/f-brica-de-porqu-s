@@ -1,0 +1,68 @@
+{
+  "titulo": "How to make your ex regret everything in five steps",
+  "idioma": "en",
+  "estilo": "viva",
+  "subtitulos": "arriba",
+  "portada": {
+    "titular": "Hi, grandma"
+  },
+  "voz": {
+    "idioma": "en"
+  },
+  "frases": [
+    {
+      "dice": "How to make your ex regret everything, in five steps.",
+      "resalta": "regret",
+      "gancho": true
+    },
+    {
+      "dice": "A joke tutorial. And yes, your grandma is involved.",
+      "resalta": "grandma",
+      "gancho": true
+    },
+    {
+      "dice": "Step one. Post a photo of your dinner, with somebody else's hand in it. Don't say whose. It's your cousin's.",
+      "resalta": "hand"
+    },
+    {
+      "dice": "Step two. Go to the gym once. Take forty photos. That's your whole year of gym.",
+      "resalta": "forty"
+    },
+    {
+      "dice": "Step three. Laugh in every picture. Nobody is that happy at a bus stop. You are.",
+      "resalta": "bus"
+    },
+    {
+      "dice": "Step four. Never look at their stories. That's what your grandma's account is for.",
+      "resalta": "account"
+    },
+    {
+      "dice": "Step five. Run into them by accident. It's the fourth accident this week.",
+      "resalta": "accident"
+    },
+    {
+      "dice": "And everything was going perfectly, until Sunday. Two in the morning. You're looking at their photos. From 2019.",
+      "resalta": "Sunday"
+    },
+    {
+      "dice": "And your thumb slips.",
+      "resalta": "thumb"
+    },
+    {
+      "dice": "A heart. On a beach photo. From grandma.",
+      "resalta": "heart"
+    },
+    {
+      "dice": "And your ex writes back. Hi, grandma. Tell her I say hi. And say hi to the cousin. I recognized the hand.",
+      "resalta": "cousin"
+    },
+    {
+      "dice": "So now you have no ex, and no secrets. And your grandma is having lunch with them on Thursday.",
+      "resalta": "Thursday"
+    },
+    {
+      "dice": "Send this to the friend who still has grandma's password.",
+      "resalta": "password"
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "titulo": "PHONE ON THE SUBWAY TRACKS? NEVER CLIMB DOWN",
+  "idioma": "en",
+  "estilo": "viva",
+  "subtitulos": "arriba",
+  "portada": {
+    "titular": "Don't jump"
+  },
+  "voz": {
+    "idioma": "en"
+  },
+  "frases": [
+    {
+      "dice": "Your phone just fell on the subway tracks. Never climb down.",
+      "resalta": "Never",
+      "gancho": true
+    },
+    {
+      "dice": "It's right there. The screen is still on. And almost everyone forgets one person.",
+      "resalta": "one",
+      "gancho": true
+    },
+    {
+      "dice": "It looks easy. One jump down. One jump up.",
+      "resalta": "easy"
+    },
+    {
+      "dice": "But one of those rails carries six hundred volts. And down there, you may not know which one.",
+      "resalta": "volts"
+    },
+    {
+      "dice": "The sign says three minutes. Don't trust it.",
+      "resalta": "three"
+    },
+    {
+      "dice": "The next train can come sooner. And a train can't swerve.",
+      "resalta": "train"
+    },
+    {
+      "dice": "So you step back. Behind the yellow line.",
+      "resalta": "back"
+    },
+    {
+      "dice": "You find somebody who works here. You point. That one.",
+      "resalta": "point"
+    },
+    {
+      "dice": "They have a tool for this. A long pole, with a grabber at the end.",
+      "resalta": "pole"
+    },
+    {
+      "dice": "And who does everyone forget? The stranger next to you.",
+      "resalta": "stranger"
+    },
+    {
+      "dice": "Because if you get stuck down there, they jump in too. Now there are two of you.",
+      "resalta": "two"
+    },
+    {
+      "dice": "And if it's not a phone? If a person falls? You still don't jump.",
+      "resalta": "person"
+    },
+    {
+      "dice": "You shout for the staff. You call nine one one. And you wave your flashlight, side to side, so the driver sees you.",
+      "resalta": "flashlight"
+    },
+    {
+      "dice": "Then you hear it. A click. The pole comes up. And your phone is back.",
+      "resalta": "back"
+    },
+    {
+      "dice": "You can buy another phone. Nobody can buy another you.",
+      "resalta": "you"
+    },
+    {
+      "dice": "Step back. Point. Wait.",
+      "resalta": "Wait"
+    },
+    {
+      "dice": "Send this to the friend who waits for the train looking at a screen.",
+      "resalta": "screen"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+// «You shout for the staff. You call nine one one. And you wave your flashlight, side to side, so the driver sees you.» Iris grita, llama al 911 y mueve la linterna; el haz barre el túnel.
+import * as p from "#pincel";
+import { estilo as e } from "#estilo";
+import { voz } from "#voz";
+import { gente, entra, movil, andana, tunel, sombra, texto, letrero, IRIS } from "../comun.js";
+const f = voz.frase(13);
+export const empieza = "you@13", CRIDA = f.en("shout"), NOU = f.en("nine"), LLUM = f.en("flashlight"), COSTAT = f.en("side"), VEU = f.en("sees");
+export function pinta(c, t) {
+  const w = Math.sin(t * 6), FIN = f.hasta, zoom = p.recorrido([[f.desde, 1.0], [NOU - 0.2, 1.06], [f.en('and') - 0.05, 1.0], [LLUM, 1.04], [FIN + 0.4, 1.1]])(t);
+  p.pantalla(c, { x: 540, y: 1200, zoom }, () => {
+    const m = t > f.en("and") - 0.05, n = t > f.en("you", 2) - 0.05; if (!n) { andana(c); sombra(c, 540, 2036, 190); gente(c, IRIS, { x: 540, suelo: 2030, alto: 1040, pose: "boca", cara: "grito", mira: 0.6, t }); for (let i = 0; i < 3; i++) { const q = (t * 1.6 + i / 3) % 1; c.strokeStyle = "rgba(255,59,78," + (1 - q) + ")"; c.lineWidth = 16; c.lineCap = "round"; for (const s of [0, Math.PI]) { c.beginPath(); c.arc(540, 1400, 330 + 200 * q, s - 0.4, s + 0.4); c.stroke(); } } letrero(c, 540, 850, "HELP!", 160, { fondo: "#ff3b4e", color: "#fff", k: entra(t, CRIDA - 0.1), ang: 0.04 * Math.sin(t * 8) }); return; } if (!m) { andana(c); movil(c, 540, 1500 + 8 * w, 1.6, t, { ang: 0.03 * w, dentro: (c) => { c.fillStyle = "#1f8f5a"; c.fillRect(-140, -250, 280, 500); texto(c, 0, -90, "911", 130, { color: "#fff" }); for (let i = 0; i < 3; i++) { c.fillStyle = "rgba(255,255,255," + (0.35 + 0.65 * (Math.floor(t * 4) % 3 === i ? 1 : 0)) + ")"; p.circulo(c, -50 + i * 50, 40, 15); c.fill(); } e.bola(c, 0, 160, 48, "#ff3b4e"); } }); return; } tunel(c, t, 0.35, 540, 1200); const a = 0.55 * Math.sin((t - LLUM) * 5), hx = 810 + 60 * Math.sin((t - LLUM) * 5); c.save(); c.translate(hx, 1470); c.rotate(a * 0.7); c.fillStyle = "rgba(255,246,190,0.4)"; c.beginPath(); c.moveTo(-20, 0); c.lineTo(-330, -900); c.lineTo(330, -900); c.lineTo(20, 0); c.closePath(); c.fill(); c.restore(); gente(c, IRIS, { x: 540, suelo: 2260, alto: 1000, pose: "quieto", cara: "preocupado", mira: Math.sin((t - LLUM) * 5), miraY: -0.5, t, manoD: [hx, 1530] }); movil(c, hx + 6, 1470, 0.36, t, { ang: a * 0.6, dentro: (c) => { c.fillStyle = "#fffbe0"; c.fillRect(-140, -250, 280, 500); } }); letrero(c, 540, 850, t > COSTAT - 0.1 ? "side to side" : "FLASHLIGHT", 126, { fondo: "#ffd23f", k: entra(t, t > COSTAT - 0.1 ? COSTAT - 0.08 : LLUM - 0.15), ang: -0.03 });
+  });
+}

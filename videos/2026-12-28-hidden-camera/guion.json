@@ -1,0 +1,68 @@
+{
+  "titulo": "Your phone can find a hidden camera in your Airbnb",
+  "idioma": "en",
+  "estilo": "viva",
+  "subtitulos": "arriba",
+  "portada": {
+    "titular": "Found it"
+  },
+  "voz": {
+    "idioma": "en"
+  },
+  "frases": [
+    {
+      "dice": "Your phone can find a hidden camera in your Airbnb. And you don't need an app.",
+      "resalta": "hidden",
+      "gancho": true
+    },
+    {
+      "dice": "Before you unpack, close the curtains, and turn off the lights.",
+      "resalta": "lights",
+      "gancho": true
+    },
+    {
+      "dice": "Now turn on your flashlight. Hold the phone right next to your eyes. And sweep the room, slowly.",
+      "resalta": "flashlight"
+    },
+    {
+      "dice": "Wood doesn't shine back. A wall doesn't shine back. A lens does.",
+      "resalta": "lens"
+    },
+    {
+      "dice": "You're looking for one tiny dot, looking at you.",
+      "resalta": "dot"
+    },
+    {
+      "dice": "Check whatever points at the bed, or the shower. The clock. The smoke detector. The charger nobody asked for.",
+      "resalta": "charger"
+    },
+    {
+      "dice": "And go slow. In one study, people using just their eyes found less than half of them.",
+      "resalta": "half"
+    },
+    {
+      "dice": "Second trick. Look at the dark room through your camera. Some hidden cameras use a light you can't see. Your phone can.",
+      "resalta": "phone"
+    },
+    {
+      "dice": "So if you see a little purple glow, it's not a ghost.",
+      "resalta": "ghost"
+    },
+    {
+      "dice": "You found one? Don't break it. Take a photo. Throw a towel over it. And get out.",
+      "resalta": "photo"
+    },
+    {
+      "dice": "Then call the police, and report the listing. Cameras inside aren't allowed. Not even if the host told you about it.",
+      "resalta": "inside"
+    },
+    {
+      "dice": "And if you find nothing? Perfect. Now you can sing in the shower. Nobody's recording.",
+      "resalta": "nothing"
+    },
+    {
+      "dice": "Send this to whoever you're traveling with. Before they unpack.",
+      "resalta": "unpack"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+// «And if you find nothing? Perfect. Now you can sing in the shower. Nobody's recording.» Nora canta en la ducha con el bote de champú de micrófono.
+import * as p from "#pincel";
+import { estilo as e } from "#estilo";
+import { voz } from "#voz";
+import { gente, tira, entra, pis, fosc, letrero, NORA } from "../comun.js";
+const f = voz.frase(12);
+export const empieza = "and@12", RES = f.en("nothing"), CANTA = f.en("sing"), GRAVA = f.en("recording");
+export function pinta(c, t) {
+  const w = Math.sin(t * 6), FIN = f.hasta, zoom = p.recorrido([[f.desde, 1.0], [CANTA, 1.05], [FIN + 0.4, 1.1]])(t);
+  p.pantalla(c, { x: 540, y: 1200, zoom }, () => {
+    if (t < CANTA - 0.5) { pis(c, t); fosc(c, p.mezcla(250, 850, p.rango(t, f.desde, CANTA - 0.5)), 1450, 300, 0.7); letrero(c, 540, 850, t > f.en("perfect") - 0.1 ? "PERFECT" : "nothing?", 144, { fondo: t > f.en("perfect") - 0.1 ? "#8fe05c" : "#fff", k: entra(t, t > f.en("perfect") - 0.1 ? f.en("perfect") - 0.05 : RES - 0.15), ang: -0.03 }); return; } c.fillStyle = "#bfe9f5"; c.fillRect(-900, -900, 2900, 3800); c.strokeStyle = "#a5dbec"; c.lineWidth = 6; c.beginPath(); for (let i = -3; i < 12; i++) { c.moveTo(i * 130, 300); c.lineTo(i * 130, 2300); c.moveTo(-300, 400 + i * 160); c.lineTo(1400, 400 + i * 160); } c.stroke(); tira(c, [900, 700, 900, 1000], 26, "#c9cfe0"); e.objeto(c, (c) => e.pieza(c, (g) => p.poligonoRedondo(g, [[800, 1000], [960, 1000], [1000, 1070], [740, 1070]], 14), "#c9cfe0")); c.strokeStyle = "rgba(90,170,230,0.75)"; c.lineWidth = 9; c.lineCap = "round"; for (let i = 0; i < 22; i++) { const q = (t * 1.9 + i * 0.37) % 1, x = 760 + (i % 11) * 22 - 160 * q, y = 1090 + 900 * q; c.beginPath(); c.moveTo(x, y); c.lineTo(x - 10, y + 60); c.stroke(); } const v = Math.sin(t * 7); gente(c, NORA, { x: 480, suelo: 2130, alto: 1100, pose: "quieto", cara: "grito", mira: 0.3 * v, giro: 0.06 * v, t, manoD: [650, 1610] }); e.objeto(c, (c) => { e.caja(c, 612, 1470, 90, 150, 24, "#ff8f6b"); e.caja(c, 632, 1430, 50, 50, 10, "#fff"); }); for (const [x, y, R] of [[330, 1160, 50], [400, 1090, 62], [490, 1066, 68], [580, 1100, 58], [640, 1170, 46]]) e.bola(c, x + 14 * v, y + 40, R, "#fff"); for (let i = 0; i < 4; i++) { const q = (t * 0.6 + i / 4) % 1; c.save(); c.globalAlpha = 1 - q; c.translate(170 + (i % 2) * 60 - 60 * q, 1500 - 420 * q); c.rotate(0.2 * Math.sin(t * 5 + i)); e.caja(c, 14, -92, 12, 92, 4, "#7a5cff", { grosor: 4 }); e.bola(c, 0, 0, 24, "#7a5cff"); c.restore(); } letrero(c, 540, 850, t > GRAVA - 0.4 ? "nobody's recording" : "LA LA LAAA", t > GRAVA - 0.4 ? 98 : 124, { fondo: t > GRAVA - 0.4 ? "#8fe05c" : "#ffd23f", k: entra(t, t > GRAVA - 0.4 ? GRAVA - 0.3 : CANTA - 0.1), ang: 0.03 });
+  });
+}
