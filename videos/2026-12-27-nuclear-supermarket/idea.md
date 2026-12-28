@@ -1,6 +1,6 @@
 # Nuclear alert at the supermarket? Never run to your car
 
-Hecho el 2026-12-27.
+Hecho el 2026-12-28.
 
 ## En una frase
 Si suena una alerta nuclear en el supermercado, el coche no protege: al centro del edificio, un día dentro y una radio de pilas para saber cuándo salir.

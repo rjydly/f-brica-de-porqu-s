@@ -16,20 +16,20 @@
       "gancho": true
     },
     {
-      "dice": "I know. It has doors, a roof and your favorite songs.",
-      "resalta": "songs",
+      "dice": "You may only have minutes. And almost everyone forgets one thing. It's on a shelf in here.",
+      "resalta": "one",
       "gancho": true
     },
     {
-      "dice": "But a car is thin metal and glass. Against radiation, it's basically a raincoat.",
-      "resalta": "raincoat"
+      "dice": "A car is just thin metal and glass. Radiation goes right through it.",
+      "resalta": "through"
     },
     {
       "dice": "And three hundred people just had the same idea. One exit.",
       "resalta": "exit"
     },
     {
-      "dice": "So turn around. Go back in. And stay away from the windows.",
+      "dice": "So you turn around. You go back in. Away from the windows.",
       "resalta": "windows"
     },
     {
@@ -53,32 +53,32 @@
       "resalta": "ten"
     },
     {
-      "dice": "So you stay inside for a whole day. In a supermarket.",
-      "resalta": "supermarket"
+      "dice": "So you wait. One hour. Ten. Twenty-four.",
+      "resalta": "Twenty-four"
     },
     {
-      "dice": "Honestly? You won. Cans, boxes, bottles. All safe. Just wipe them first.",
+      "dice": "There's food in here. Cans, boxes, bottles. If it's sealed, it's safe. Just wipe it first.",
       "resalta": "safe"
     },
     {
-      "dice": "And your mom? She's inside too. Don't go get her. She'd say the same.",
+      "dice": "Then you think about your mom. Don't go get her. She's inside too. And that keeps you both safe.",
       "resalta": "mom"
     },
     {
-      "dice": "But your phone might die. And one thing in here knows when you can leave.",
-      "resalta": "one"
+      "dice": "Then your phone dies. No calls. No news. So how do you know when to leave?",
+      "resalta": "dies"
     },
     {
-      "dice": "Aisle nine. A radio. With batteries.",
+      "dice": "That's the thing everyone forgets. Aisle nine. A radio. With batteries.",
       "resalta": "radio"
     },
     {
-      "dice": "When it says it's safe, you go home. And yes. There's still a line at the checkout.",
-      "resalta": "line"
+      "dice": "When it says it's safe, you walk out. You didn't run. And that's why you both get to go home.",
+      "resalta": "home"
     },
     {
-      "dice": "Send this to the friend who always forgets where they parked.",
-      "resalta": "parked"
+      "dice": "Send this to the friend who would run straight for the car.",
+      "resalta": "run"
     }
   ]
 }
