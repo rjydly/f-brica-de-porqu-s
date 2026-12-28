@@ -1,0 +1,92 @@
+[
+  {
+    "archivo": "01-hey.js",
+    "empieza": 0,
+    "frases": [
+      1
+    ],
+    "que": "Nora duda, el pulgar sobre un «hey» sin enviar; por la ventana se asoma un cohete con ganas de ayudar.",
+    "desde": 0,
+    "hasta": 2.3866666666666667
+  },
+  {
+    "archivo": "02-disc.js",
+    "empieza": "don't@2",
+    "frases": [
+      2
+    ],
+    "que": "El disco de oro gira orgulloso; saludos en idiomas brotan alrededor; contador hasta 55.",
+    "desde": 2.3866666666666667,
+    "hasta": 5.626666666666667
+  },
+  {
+    "archivo": "03-balena.js",
+    "empieza": "don't@3",
+    "frases": [
+      3
+    ],
+    "que": "La ballena canta con micro; entra una nube con rayo, tocando el tambor; y unos labios lanzan un beso.",
+    "desde": 5.626666666666667,
+    "hasta": 8.766666666666667
+  },
+  {
+    "archivo": "04-robot.js",
+    "empieza": "don't@4",
+    "frases": [
+      4
+    ],
+    "que": "Atan el disco al robot; un cohete lo lanza; pasa planetas a toda velocidad; velocímetro.",
+    "desde": 8.766666666666667,
+    "hasta": 13.326666666666666
+  },
+  {
+    "archivo": "05-nasa.js",
+    "empieza": "nasa@5",
+    "frases": [
+      5
+    ],
+    "que": "Un señor con corbata y gorro de papel levanta la mano; el calendario gira; al robot le crece la barba; la estrella ni mira.",
+    "desde": 13.326666666666666,
+    "hasta": 18.806666666666665
+  },
+  {
+    "archivo": "06-ningu.js",
+    "empieza": "nobody@6",
+    "frases": [
+      6
+    ],
+    "que": "El robot, sentado en un asteroide, mira un móvil: 0 mensajes; un grillo espacial canta.",
+    "desde": 18.806666666666665,
+    "hasta": 20.266666666666666
+  },
+  {
+    "archivo": "07-dia.js",
+    "empieza": "and@7",
+    "frases": [
+      7
+    ],
+    "que": "El «hey» con alas sale fresco; sudando, con ojeras, cruza estrellas; un reloj da la vuelta entera; la Tierra, al final.",
+    "desde": 20.266666666666666,
+    "hasta": 24.486666666666665
+  },
+  {
+    "archivo": "08-sofa.js",
+    "empieza": "yours@8",
+    "frases": [
+      8
+    ],
+    "que": "El «hey» cruza la pantalla en un parpadeo; Iris, en el sofá con patatas y manta, da un bote de alegría.",
+    "desde": 24.486666666666665,
+    "hasta": 27.886666666666667
+  },
+  {
+    "archivo": "09-envia.js",
+    "empieza": "send@9",
+    "frases": [
+      9
+    ],
+    "que": "Nora pulsa enviar; el «hey» sale volando feliz entre las dos; en la ventana, el robot aplaude.",
+    "desde": 27.886666666666667,
+    "hasta": 30.4
+  }
+]

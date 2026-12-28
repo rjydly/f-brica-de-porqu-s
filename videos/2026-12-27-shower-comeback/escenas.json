@@ -1,0 +1,152 @@
+[
+  {
+    "archivo": "01-dutxa.js",
+    "empieza": 0,
+    "frases": [
+      1
+    ],
+    "que": "Bruno, en la ducha, con gorro de espuma, señala con el dedo a un champú aterrorizado.",
+    "desde": 0,
+    "hasta": 3.146666666666667
+  },
+  {
+    "archivo": "02-xampu.js",
+    "empieza": "in@2",
+    "frases": [
+      2
+    ],
+    "que": "Primer plano del champú, con las manos arriba y sudando espuma; un dedo enorme lo señala.",
+    "desde": 3.146666666666667,
+    "hasta": 5.246666666666667
+  },
+  {
+    "archivo": "03-dinar.js",
+    "empieza": "at@3",
+    "frases": [
+      3
+    ],
+    "que": "En la comida, Iris suelta «you look tired»; Bruno contesta «you too. Thanks.». Pasa un grillo.",
+    "desde": 5.246666666666667,
+    "hasta": 10.326666666666666
+  },
+  {
+    "archivo": "04-foc.js",
+    "empieza": "you're@4",
+    "frases": [
+      4
+    ],
+    "que": "El cerebro corre en llamas de un lado a otro, con papeles volando.",
+    "desde": 10.326666666666666,
+    "hasta": 12.886666666666667
+  },
+  {
+    "archivo": "05-alarma.js",
+    "empieza": "when@5",
+    "frases": [
+      5
+    ],
+    "que": "Una mano aporrea el botón rojo de la alarma; la biblioteca de las palabras baja la persiana.",
+    "desde": 12.886666666666667,
+    "hasta": 17.986666666666665
+  },
+  {
+    "archivo": "06-ciencia.js",
+    "empieza": "scientists@6",
+    "frases": [
+      6
+    ],
+    "que": "Dos científicos con carpeta miran a Teo, que suda delante de un micrófono.",
+    "desde": 17.986666666666665,
+    "hasta": 21.826666666666664
+  },
+  {
+    "archivo": "07-volen.js",
+    "empieza": "fewer@7",
+    "frases": [
+      7
+    ],
+    "que": "Del cerebro se escapan volando las palabras con alas: LOVE, RAGE, OUCH.",
+    "desde": 21.826666666666664,
+    "hasta": 24.886666666666667
+  },
+  {
+    "archivo": "08-xarxa.js",
+    "empieza": "exactly@8",
+    "frases": [
+      8
+    ],
+    "que": "Bruno, con una red de cazar mariposas, da redadas al aire; dentro, nada.",
+    "desde": 24.886666666666667,
+    "hasta": 27.026666666666664
+  },
+  {
+    "archivo": "09-obre.js",
+    "empieza": "then@9",
+    "frases": [
+      9
+    ],
+    "que": "Vapor caliente; la persiana sube y un viejo bibliotecario se despereza entre los libros.",
+    "desde": 27.026666666666664,
+    "hasta": 32.18666666666667
+  },
+  {
+    "archivo": "10-passeig.js",
+    "empieza": "your@10",
+    "frases": [
+      10
+    ],
+    "que": "El cerebro pasea como un perro, con correa, y vuelve con la frase perfecta en la boca.",
+    "desde": 32.18666666666667,
+    "hasta": 35.766666666666666
+  },
+  {
+    "archivo": "11-ring.js",
+    "empieza": "and@11",
+    "frases": [
+      11
+    ],
+    "que": "En un ring con espuma, el champú cae noqueado y Bruno levanta los guantes; confeti.",
+    "desde": 35.766666666666666,
+    "hasta": 37.60666666666667
+  },
+  {
+    "archivo": "12-escala.js",
+    "empieza": "the@12",
+    "frases": [
+      12
+    ],
+    "que": "Arriba hay una fiesta; al pie de la escalera, un señor con peluca blanca se da una palmada en la frente.",
+    "desde": 37.60666666666667,
+    "hasta": 43.74666666666667
+  },
+  {
+    "archivo": "13-rellotge.js",
+    "empieza": "so@13",
+    "frases": [
+      13
+    ],
+    "que": "Bruno, muy tranquilo, enseña su reloj a Iris, que no entiende nada.",
+    "desde": 43.74666666666667,
+    "hasta": 46.80666666666667
+  },
+  {
+    "archivo": "14-marc.js",
+    "empieza": "and@14",
+    "frases": [
+      14
+    ],
+    "que": "Iris, en su ducha, discute con su acondicionador, que cruza los brazos y gana.",
+    "desde": 46.80666666666667,
+    "hasta": 52.80666666666667
+  },
+  {
+    "archivo": "15-missatge.js",
+    "empieza": "send@15",
+    "frases": [
+      15
+    ],
+    "que": "El móvil vibra a las 11:47 de la noche con el mensaje del amigo.",
+    "desde": 52.80666666666667,
+    "hasta": 56.02
+  }
+]

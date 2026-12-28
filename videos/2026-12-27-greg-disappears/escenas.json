@@ -1,0 +1,151 @@
+[
+  {
+    "archivo": "01-ull.js",
+    "empieza": 0,
+    "frases": [
+      1,
+      2
+    ],
+    "que": "Dos ojos gigantes: el izquierdo se cierra. Arriba, la estrella y Greg, que saluda.",
+    "desde": 0,
+    "hasta": 3.3066666666666666
+  },
+  {
+    "archivo": "02-greg.js",
+    "empieza": "greg@2",
+    "frases": [],
+    "que": "Greg, de cerca, con su cartel; no se entera de nada.",
+    "desde": 3.3066666666666666,
+    "hasta": 5.346666666666667
+  },
+  {
+    "archivo": "03-lluny.js",
+    "empieza": "hold@3",
+    "frases": [
+      3
+    ],
+    "que": "Iris estira el brazo con el móvil; luego la estrella, muy diva, pide atención.",
+    "desde": 5.346666666666667,
+    "hasta": 8.406666666666666
+  },
+  {
+    "archivo": "04-ignora.js",
+    "empieza": "greg@4",
+    "frases": [
+      4
+    ],
+    "que": "Greg salta y saluda para que lo mires; la estrella pone los ojos en blanco.",
+    "desde": 8.406666666666666,
+    "hasta": 11.006666666666666
+  },
+  {
+    "archivo": "05-prova.js",
+    "empieza": "now@5",
+    "frases": [
+      5
+    ],
+    "que": "LA PRUEBA: color liso, la estrella a la izquierda y Greg a la derecha, sin moverse de sitio.",
+    "desde": 11.006666666666666,
+    "hasta": 18.546666666666663
+  },
+  {
+    "archivo": "06-altre.js",
+    "empieza": "didn't@6",
+    "frases": [
+      6
+    ],
+    "que": "Se cierra el ojo que no es; flecha de rebobinar; ahora sí, el izquierdo.",
+    "desde": 18.546666666666663,
+    "hasta": 22.806666666666665
+  },
+  {
+    "archivo": "07-forat.js",
+    "empieza": "because@7",
+    "frases": [
+      7
+    ],
+    "que": "Greg, ofendido, no se ha movido; el ojo gigante enseña su agujero.",
+    "desde": 22.806666666666665,
+    "hasta": 26.006666666666664
+  },
+  {
+    "archivo": "08-cables.js",
+    "empieza": "all@8",
+    "frases": [
+      8
+    ],
+    "que": "El ojo por dentro: los cables de colores salen todos por un punto; ahí no hay nadie mirando.",
+    "desde": 26.006666666666664,
+    "hasta": 30.946666666666665
+  },
+  {
+    "archivo": "09-dos.js",
+    "empieza": "you@9",
+    "frases": [
+      9
+    ],
+    "que": "Los dos ojos, con sus agujeros, se miran: nadie se lo había dicho.",
+    "desde": 30.946666666666665,
+    "hasta": 33.92666666666667
+  },
+  {
+    "archivo": "10-cervell.js",
+    "empieza": "so@10",
+    "frases": [
+      10
+    ],
+    "que": "Un paisaje con dos agujeros negros; asoma el cerebro, pillado con el rodillo.",
+    "desde": 33.92666666666667,
+    "hasta": 37.86666666666667
+  },
+  {
+    "archivo": "11-pinta.js",
+    "empieza": "it@11",
+    "frases": [
+      11
+    ],
+    "que": "El cerebro mira el color de alrededor y pinta encima de Greg.",
+    "desde": 37.86666666666667,
+    "hasta": 41.52666666666667
+  },
+  {
+    "archivo": "12-linia.js",
+    "empieza": "want@12",
+    "frases": [
+      12
+    ],
+    "que": "SEGUNDA PRUEBA: la estrella y una línea rota; al acercar el móvil, el hueco se rellena.",
+    "desde": 41.52666666666667,
+    "hasta": 49.16666666666667
+  },
+  {
+    "archivo": "13-rei.js",
+    "empieza": "they@13",
+    "frases": [
+      13
+    ],
+    "que": "El rey guiña un ojo y al invitado, tan tranquilo, le desaparece la cabeza.",
+    "desde": 49.16666666666667,
+    "hasta": 54.46666666666667
+  },
+  {
+    "archivo": "14-pop.js",
+    "empieza": "and@14",
+    "frases": [
+      14
+    ],
+    "que": "El pulpo, muy chulo, se señala sus ojos perfectos: cero agujeros.",
+    "desde": 54.46666666666667,
+    "hasta": 58.38666666666667
+  },
+  {
+    "archivo": "15-comenta.js",
+    "empieza": "now@15",
+    "frases": [
+      15
+    ],
+    "que": "Los comentarios saltan; Greg se va, con su maleta, muy triste.",
+    "desde": 58.38666666666667,
+    "hasta": 62.38
+  }
+]

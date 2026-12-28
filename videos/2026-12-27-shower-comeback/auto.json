@@ -7,7 +7,13 @@
   "titulo": "Why do you always find the perfect comeback three hours later?",
   "hechos": [
     "tema",
-    "guion"
+    "guion",
+    "voz",
+    "plan",
+    "escenas",
+    "repaso",
+    "efectos",
+    "render"
   ],
   "intentos": 1,
   "notas": [],

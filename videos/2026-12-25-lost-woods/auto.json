@@ -6,7 +6,13 @@
   "titulo": "LOST IN THE WOODS? NEVER KEEP WALKING",
   "hechos": [
     "tema",
-    "guion"
+    "guion",
+    "voz",
+    "plan",
+    "escenas",
+    "repaso",
+    "efectos",
+    "render"
   ],
   "intentos": 1,
   "notas": [],

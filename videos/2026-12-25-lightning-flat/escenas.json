@@ -1,0 +1,162 @@
+[
+  {
+    "archivo": "01-boom.js",
+    "empieza": 0,
+    "frases": [
+      1
+    ],
+    "que": "Cae un rayo detrás de Lola, que da un bote y se tira al suelo en plancha: prohibido.",
+    "desde": 0,
+    "hasta": 2.966666666666667
+  },
+  {
+    "archivo": "02-sopa.js",
+    "empieza": "lightning@2",
+    "frases": [
+      2
+    ],
+    "que": "Corte del suelo: el rayo aterriza de un salto y se derrama en ondas amarillas que corren por la tierra.",
+    "desde": 2.966666666666667,
+    "hasta": 6.166666666666667
+  },
+  {
+    "archivo": "03-pan.js",
+    "empieza": "lie@3",
+    "frases": [
+      3
+    ],
+    "que": "Lola, tumbada sobre una rebanada, moja en la sopa eléctrica; el rayo, con servilleta, la espera con la cuchara.",
+    "desde": 6.166666666666667,
+    "hasta": 7.706666666666667
+  },
+  {
+    "archivo": "04-arbol.js",
+    "empieza": "and@4",
+    "frases": [
+      4
+    ],
+    "que": "Lola corre al árbol, que le dice que no; el rayo, con una lista, marca el número uno.",
+    "desde": 7.706666666666667,
+    "hasta": 12.046666666666667
+  },
+  {
+    "archivo": "05-cuclillas.js",
+    "empieza": "crouching@5",
+    "frases": [
+      5
+    ],
+    "que": "Lola en cuclillas, hecha una bolita y dando saltitos; una vaca y una gallina la miran sin entender nada.",
+    "desde": 12.046666666666667,
+    "hasta": 14.446666666666667
+  },
+  {
+    "archivo": "06-refugio.js",
+    "empieza": "so@6",
+    "frases": [
+      6
+    ],
+    "que": "Una casa musculosa y un coche con capa aterrizan como superhéroes; el rayo se echa atrás.",
+    "desde": 14.446666666666667,
+    "hasta": 17.566666666666666
+  },
+  {
+    "archivo": "07-voluntarios.js",
+    "empieza": "not@7",
+    "frases": [
+      7
+    ],
+    "que": "Los tres se presentan muy seguros; a cada uno le cae un rayo y se queda chamuscado.",
+    "desde": 17.566666666666666,
+    "hasta": 20.046666666666663
+  },
+  {
+    "archivo": "08-coche.js",
+    "empieza": "in@8",
+    "frases": [
+      8
+    ],
+    "que": "La ventanilla sube; el rayo recorre la carrocería por fuera, saluda y se va por la rueda; Lola, dentro, come patatas.",
+    "desde": 20.046666666666663,
+    "hasta": 23.846666666666664
+  },
+  {
+    "archivo": "09-fuera.js",
+    "empieza": "nothing@9",
+    "frases": [
+      9
+    ],
+    "que": "Tres planos: Lola baja la colina rodando, sale del lago pitando y suelta la valla.",
+    "desde": 23.846666666666664,
+    "hasta": 27.366666666666664
+  },
+  {
+    "archivo": "10-amigas.js",
+    "empieza": "with@10",
+    "frases": [
+      10
+    ],
+    "que": "Lola e Iris, abrazadas bajo la lluvia; se separan a cámara lenta con la mano estirada, como en una película.",
+    "desde": 27.366666666666664,
+    "hasta": 31.346666666666664
+  },
+  {
+    "archivo": "11-sol.js",
+    "empieza": "now@11",
+    "frases": [
+      11
+    ],
+    "que": "El termómetro sube y revienta; el Sol, con gafas, se achica, suda y se aparta.",
+    "desde": 31.346666666666664,
+    "hasta": 37.52666666666667
+  },
+  {
+    "archivo": "12-trueno.js",
+    "empieza": "that@12",
+    "frases": [
+      12
+    ],
+    "que": "Una bola de aire con cara se infla, tiembla y revienta: THUNDER.",
+    "desde": 37.52666666666667,
+    "hasta": 40.84666666666667
+  },
+  {
+    "archivo": "13-oido.js",
+    "empieza": "so@13",
+    "frases": [
+      13
+    ],
+    "que": "Lola, con la mano en la oreja enorme; por detrás asoma el rayo y le toca el hombro.",
+    "desde": 40.84666666666667,
+    "hasta": 42.52666666666667
+  },
+  {
+    "archivo": "14-treinta.js",
+    "empieza": "and@14",
+    "frases": [
+      14
+    ],
+    "que": "Lola, en el sofá, con una taza; el reloj da media vuelta; fuera, en la ventana, el rayo silba y disimula.",
+    "desde": 42.52666666666667,
+    "hasta": 45.86666666666667
+  },
+  {
+    "archivo": "15-fichas.js",
+    "empieza": "hear@15",
+    "frases": [
+      15
+    ],
+    "que": "Las cuatro tarjetas.",
+    "desde": 45.86666666666667,
+    "hasta": 48.56666666666667
+  },
+  {
+    "archivo": "16-barbacoa.js",
+    "empieza": "send@16",
+    "frases": [
+      16
+    ],
+    "que": "Bruno, con chanclas y delantal, hace una barbacoa bajo el diluvio; la salchicha nada y el rayo hace cola con un plato.",
+    "desde": 48.56666666666667,
+    "hasta": 51.58
+  }
+]

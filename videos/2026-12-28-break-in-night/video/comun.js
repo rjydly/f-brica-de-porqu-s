@@ -1,0 +1,47 @@
+// La habitación de noche, la escalera a oscuras, la puerta con pestillo, el gato y la silueta con linterna.
+import * as p from "#pincel";
+import { estilo as e } from "#estilo";
+export * from "./accion.js";
+import { texto, sombra, estallido, polvo, corazones, letrero, flecha } from "./accion.js";
+const TINTA = "#1f1b3d";
+export const { nora: NORA, teo: TEO, iris: IRIS, bruno: BRUNO, lola: LOLA, samir: SAMIR, abuelo: ABUELO } = p.GENTE;
+// Ojos y boca para cualquier objeto. boca: feliz, risa, o, raya, mal o null.
+export function ojos(c, x, y, s, t, { mira = 0, miraY = 0, boca = "feliz", cejas = 0, cierra = 0 } = {}) {
+  c.save(); c.lineCap = "round"; c.strokeStyle = TINTA;
+  for (const q of [-1, 1]) {
+    const X = x + q * 50 * s;
+    if (cierra) { c.lineWidth = 10 * s; c.beginPath(); c.arc(X, y - 6 * s, 24 * s, 0.3, 2.84); c.stroke(); } else { e.bola(c, X, y, 34 * s, "#fff", { grosor: 7 * s }); c.fillStyle = TINTA; p.circulo(c, X + 13 * s * mira, y + 13 * s * miraY, 15 * s); c.fill(); }
+    if (cejas) { c.strokeStyle = TINTA; c.lineWidth = 12 * s; c.beginPath(); c.moveTo(X + q * 34 * s, y - 52 * s - 12 * s * cejas); c.lineTo(X - q * 24 * s, y - 52 * s + 12 * s * cejas); c.stroke(); }
+  }
+  const Y = y + 52 * s; c.strokeStyle = TINTA; c.lineWidth = 10 * s; c.beginPath();
+  if (boca === "o") { p.ovalo(c, x, Y + 10 * s, 20 * s, 26 * s); c.fillStyle = "#7a1f3a"; c.fill(); c.stroke(); }
+  else if (boca === "risa") { c.moveTo(x - 50 * s, Y - 6 * s); c.quadraticCurveTo(x, Y + 80 * s, x + 50 * s, Y - 6 * s); c.closePath(); c.fillStyle = "#7a1f3a"; c.fill(); c.stroke(); }
+  else if (boca === "raya") { c.moveTo(x - 26 * s, Y); c.lineTo(x + 26 * s, Y); c.stroke(); }
+  else if (boca === "mal") { c.arc(x, Y + 26 * s, 26 * s, Math.PI + 0.3, -0.3); c.stroke(); }
+  else if (boca) { c.arc(x, Y - 6 * s, 28 * s, 0.2, 2.94); c.stroke(); }
+  c.restore();
+}
+export const gente = (c, quien, op) => { const r = {}; e.objeto(c, (c) => { Object.assign(r, p.persona(c, e, { quien, ...op })); }); return r; };
+// Una línea gorda con contorno: brazos, patas, cuerdas.
+export function tira(c, pts, w, col) { for (const [q, W] of [[TINTA, w + 20], [col, w]]) { c.strokeStyle = q; c.lineWidth = W; c.lineCap = c.lineJoin = "round"; c.beginPath(); c.moveTo(pts[0], pts[1]); if (pts.length > 4) c.quadraticCurveTo(pts[2], pts[3], pts[4], pts[5]); else c.lineTo(pts[2], pts[3]); c.stroke(); } }
+export const fondo = (c, a, b, y = 1700, s = "#0000") => { c.fillStyle = a; c.fillRect(-1600, -1200, 4800, 4400); c.fillStyle = b; for (let i = 0; i < 26; i++) c.fillRect(-1600 + i * 190, -1200, 95, 4400); if (s !== "#0000") { c.fillStyle = s; c.fillRect(-1600, y, 4800, 1800); } };
+export const rayos = (c, t, a, b, y = 1100) => { c.fillStyle = a; c.fillRect(-900, -900, 2900, 3700); c.save(); c.translate(540, y); c.rotate(t * 0.12); c.fillStyle = b; for (let i = 0; i < 12; i++) { c.beginPath(); c.moveTo(0, 0); c.arc(0, 0, 2300, i * 0.5236, i * 0.5236 + 0.26); c.closePath(); c.fill(); } c.restore(); };
+export function bocadillo(c, x, y, s, tam, k, { col = "#ffffff", ang = 0, lado = -1 } = {}) { if (k <= 0) return; c.save(); c.translate(x, y); c.rotate(ang); c.scale(k, k); c.font = e.letra("fuerte", tam); const w = c.measureText(s).width + tam * 1.1, h = tam * 1.7; e.objeto(c, (c) => { e.pieza(c, (g) => { g.beginPath(); g.roundRect(-w / 2, -h / 2, w, h, h * 0.42); }, col); }); c.fillStyle = col; c.strokeStyle = TINTA; c.lineWidth = 9; c.beginPath(); c.moveTo(lado * (w / 2 - 80), h / 2 - 6); c.lineTo(lado * (w / 2 - 10), h / 2 + 46); c.lineTo(lado * (w / 2 - 34), h / 2 - 30); c.stroke(); c.fill(); c.font = e.letra("fuerte", tam); c.textAlign = "center"; c.textBaseline = "middle"; c.fillStyle = TINTA; c.fillText(s, 0, tam * 0.05); c.restore(); }
+export const entra = (t, T, d = 0.18) => (t > T ? p.rebota(p.rango(t, T, T + d)) : 0);
+export function movil(c, x, y, s, t, { ang = 0, dentro = null } = {}) { c.save(); c.translate(x, y); c.rotate(ang); c.scale(s, s); e.objeto(c, (c) => { e.caja(c, -150, -270, 300, 540, 40, "#2b2a45"); e.caja(c, -128, -240, 256, 480, 20, "#eaf6ff"); }); if (dentro) { c.save(); c.beginPath(); c.rect(-126, -238, 252, 476); c.clip(); dentro(c); c.restore(); } c.restore(); }
+export const TEOP = { ...TEO, ropa: "#7fa8ff", franja: "#ffffff" };
+export const MARE = { ...NORA, colorPelo: "#cfc9dc", gafas: true, ropa: "#ff7fb0", franja: "#fff" };
+export const NIT = "#2c2b5e";
+// La habitación de noche: ventana con luna, mesita y suelo.
+export function habitacio(c, { x = 0, blau = 0 } = {}) { c.fillStyle = "#3b3b78"; c.fillRect(-900, -900, 2900, 3800); c.fillStyle = "#36366f"; for (let i = 0; i < 26; i++) c.fillRect(-900 + i * 120 - x, -900, 60, 2750); c.fillStyle = "#2a2857"; c.fillRect(-900, 1850, 2900, 1200); c.fillStyle = "#4a4a8c"; c.fillRect(-900, 1826, 2900, 26); e.objeto(c, (c) => { e.caja(c, 690 - x, 940, 330, 420, 16, "#8f93c9"); e.caja(c, 720 - x, 970, 270, 360, 8, blau ? "#3f63c8" : "#1b1c44"); }); if (!blau) { c.fillStyle = "#fff3c4"; p.circulo(c, 900 - x, 1070, 44); c.fill(); c.fillStyle = "#1b1c44"; p.circulo(c, 880 - x, 1058, 40); c.fill(); } c.fillStyle = "#8f93c9"; c.fillRect(848 - x, 970, 14, 360); c.fillRect(720 - x, 1140, 270, 14); }
+// La cama de frente con manta: quien está dentro se dibuja antes.
+export function llit(c, x, y, dins) { c.save(); c.translate(x, y); e.objeto(c, (c) => { e.caja(c, -380, -560, 760, 560, 60, "#8a5a44"); e.caja(c, -300, -420, 600, 260, 70, "#dfe4ff"); }); dins?.(); e.objeto(c, (c) => { e.caja(c, -400, -230, 800, 300, 60, "#5a6be0"); e.caja(c, -400, -230, 800, 80, 40, "#8f9cff"); }); c.restore(); }
+export function gat(c, x, y, s, t, { dorm = 1 } = {}) { const b = 1 + 0.03 * Math.sin(t * 3); c.save(); c.translate(x, y); c.scale(s, s * b); tira(c, [150, -40, 250, -60 + 14 * Math.sin(t * 2), 190, -130], 34, "#ff9f43"); e.objeto(c, (c) => { e.pieza(c, (g) => p.ovalo(g, 20, -80, 190, 90), "#ff9f43"); e.pieza(c, (g) => p.poligonoRedondo(g, [[-210, -170], [-190, -260], [-140, -200]], 8), "#ff9f43"); e.pieza(c, (g) => p.poligonoRedondo(g, [[-70, -200], [-30, -260], [-10, -170]], 8), "#ff9f43"); e.bola(c, -110, -120, 105, "#ffb266"); }); ojos(c, -110, -130, 0.8, t, { boca: dorm ? "raya" : "o", cierra: dorm }); c.restore(); }
+export function silueta(c, x, suelo, alto, col = "#0f0e26") { c.save(); c.translate(x, suelo); c.scale(alto / 1000, alto / 1000); c.fillStyle = col; p.circulo(c, 0, -760, 170); c.fill(); c.beginPath(); c.roundRect(-190, -600, 380, 390, 110); c.fill(); for (const q of [-1, 1]) { c.beginPath(); c.roundRect(q * 86 - 60, -260, 120, 260, 40); c.fill(); c.beginPath(); c.roundRect(q * 220 - 46, -570, 92, 330, 46); c.fill(); } c.restore(); }
+export function feix(c, x, y, ang, L, a = 0.3, obre = 0.24) { c.save(); c.translate(x, y); c.rotate(ang); for (const k of [1, 0.6]) { c.fillStyle = "rgba(255,244,180," + a * (k === 1 ? 0.6 : 0.7) + ")"; c.beginPath(); c.moveTo(0, -14); c.lineTo(L, -L * obre * k); c.lineTo(L, L * obre * k); c.lineTo(0, 14); c.closePath(); c.fill(); } c.restore(); }
+// La escalera vista de lado: arriba a la derecha, abajo a la izquierda, a oscuras.
+export function escala(c) { c.fillStyle = "#24234f"; c.fillRect(-900, -900, 2900, 3800); c.fillStyle = "#1a1940"; c.fillRect(-900, 1980, 2900, 1200); for (let i = 0; i < 7; i++) { const x = 760 - i * 110, y = 1360 + i * 92; c.fillStyle = ["#6a5fa8", "#5f559b", "#554c8e", "#4a4280", "#403972", "#363064", "#2c2756"][i]; c.fillRect(x, y, 1700, 1400); c.fillStyle = "rgba(255,255,255,0.12)"; c.fillRect(x, y, 116, 16); } c.strokeStyle = "#8a7cc8"; c.lineWidth = 22; c.lineCap = "round"; c.beginPath(); c.moveTo(1200, 1010); c.lineTo(780, 1010); c.lineTo(110, 1570); c.stroke(); c.lineWidth = 12; for (let i = 0; i < 6; i++) { c.beginPath(); c.moveTo(800 - i * 112, 1000 + i * 94); c.lineTo(800 - i * 112, 1362 + i * 92); c.stroke(); } }
+// Una puerta cerrada, de frente. clau: 0 abierto, 1 echado. llum: luz por debajo (0..1).
+export function porta(c, x, y, { clau = 1, llum = 0 } = {}) { c.save(); c.translate(x, y); if (llum) { c.fillStyle = "rgba(255,236,150," + 0.35 * llum + ")"; c.beginPath(); c.moveTo(-290, 0); c.lineTo(290, 0); c.lineTo(470, 320); c.lineTo(-470, 320); c.closePath(); c.fill(); } e.objeto(c, (c) => { e.caja(c, -330, -1010, 660, 1010, 14, "#6d6fb0"); e.caja(c, -290, -970, 580, 960, 10, "#b98a62"); e.caja(c, -220, -890, 440, 340, 14, "#a87a54"); e.caja(c, -220, -440, 440, 340, 14, "#a87a54"); }); if (llum) { c.fillStyle = "rgba(255,240,170," + llum + ")"; c.fillRect(-286, -16, 572, 22); } e.objeto(c, (c) => { e.bola(c, 228, -495, 34, "#ffd23f"); e.caja(c, 196, -640, 90, 60, 12, "#8d95b3"); }); c.save(); c.translate(p.mezcla(240, 290, clau), -610); e.objeto(c, (c) => e.caja(c, -44, -14, 100, 28, 10, "#ffd23f")); c.restore(); c.restore(); }
+export function mobil911(c) { c.fillStyle = "#1f8f5a"; c.fillRect(-140, -250, 280, 500); texto(c, 0, -90, "911", 130, { color: "#fff" }); e.bola(c, 0, 140, 50, "#ff3b4e"); }
+export function casa(c, x, y, s, llum) { c.save(); c.translate(x, y); c.scale(s, s); e.objeto(c, (c) => { e.caja(c, -240, -330, 480, 330, 10, llum ? "#f0c98f" : "#5f5c9a"); e.pieza(c, (g) => p.poligonoRedondo(g, [[-300, -320], [0, -570], [300, -320]], 16), llum ? "#e2604a" : "#46437f"); e.caja(c, -50, -190, 100, 190, 8, llum ? "#8a5a34" : "#38356c"); for (const q of [-150, 150]) e.caja(c, q - 50, -240, 100, 100, 8, llum ? "#fff1a8" : "#262453"); }); c.restore(); }

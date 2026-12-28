@@ -1,0 +1,88 @@
+{
+  "titulo": "NOISE DOWNSTAIRS AT NIGHT? NEVER GO LOOK",
+  "idioma": "en",
+  "estilo": "viva",
+  "subtitulos": "arriba",
+  "portada": {
+    "titular": "Don't go down"
+  },
+  "voz": {
+    "idioma": "en"
+  },
+  "frases": [
+    {
+      "dice": "You're home alone. Glass breaks downstairs. Never go look.",
+      "resalta": "Never",
+      "gancho": true
+    },
+    {
+      "dice": "Everyone wants to check. Maybe it's just the cat. But almost everyone forgets one sound.",
+      "resalta": "sound",
+      "gancho": true
+    },
+    {
+      "dice": "You don't know who's down there. Or how many.",
+      "resalta": "many"
+    },
+    {
+      "dice": "And the stairs creak. One step, and they know about you too.",
+      "resalta": "creak"
+    },
+    {
+      "dice": "So, first question. Can you get out? If the way is clear, go. Run to a neighbor.",
+      "resalta": "out"
+    },
+    {
+      "dice": "No way out? Then pick a room with a lock. Close the door. Lock it.",
+      "resalta": "lock"
+    },
+    {
+      "dice": "Quietly, push something heavy against it.",
+      "resalta": "heavy"
+    },
+    {
+      "dice": "Now call nine one one. And whisper your address first.",
+      "resalta": "address"
+    },
+    {
+      "dice": "Because if the call drops, they still know where to go.",
+      "resalta": "where"
+    },
+    {
+      "dice": "You can't talk? In many places, you can text nine one one.",
+      "resalta": "text"
+    },
+    {
+      "dice": "Then you hear steps. On the stairs. Slow.",
+      "resalta": "steps"
+    },
+    {
+      "dice": "And your phone lights up. It's your mom. That's the sound everyone forgets.",
+      "resalta": "phone"
+    },
+    {
+      "dice": "But it doesn't ring. Because you put it on silent, the second you locked that door.",
+      "resalta": "silent"
+    },
+    {
+      "dice": "The steps stop. It goes quiet. Don't open. Quiet doesn't mean gone.",
+      "resalta": "Quiet"
+    },
+    {
+      "dice": "You stay on the line. You don't move. One minute. Five. Ten.",
+      "resalta": "Ten"
+    },
+    {
+      "dice": "Then, blue lights on the ceiling. And a voice on the phone. It's safe. You can come out now.",
+      "resalta": "safe"
+    },
+    {
+      "dice": "They took the TV. They didn't take you.",
+      "resalta": "you"
+    },
+    {
+      "dice": "Send this to the friend who would go down there with a baseball bat.",
+      "resalta": "bat"
+    }
+  ]
+}

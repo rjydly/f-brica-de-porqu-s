@@ -1,0 +1,142 @@
+[
+  {
+    "archivo": "01-patata.js",
+    "empieza": 0,
+    "frases": [
+      1
+    ],
+    "que": "Iris posa ante un espejo que brilla; flash; cae la foto: una patata con moño.",
+    "desde": 0,
+    "hasta": 4.006666666666667
+  },
+  {
+    "archivo": "02-culpable.js",
+    "empieza": "it's@2",
+    "frases": [
+      2
+    ],
+    "que": "Iris se señala; se encoge; el foco cae sobre el espejo, que silba y mira para otro lado.",
+    "desde": 4.006666666666667,
+    "hasta": 8.126666666666667
+  },
+  {
+    "archivo": "03-vida.js",
+    "empieza": "your@3",
+    "frases": [
+      3
+    ],
+    "que": "Un pasillo de espejos: Iris bebé, niña y mayor; el contador de mañanas se dispara.",
+    "desde": 8.126666666666667,
+    "hasta": 12.946666666666667
+  },
+  {
+    "archivo": "04-regla.js",
+    "empieza": "and@4",
+    "frases": [
+      4
+    ],
+    "que": "Por una cinta pasan la misma taza, el mismo zapato, el mismo calcetín; el cerebro abraza cada cosa.",
+    "desde": 12.946666666666667,
+    "hasta": 17.186666666666664
+  },
+  {
+    "archivo": "05-canciones.js",
+    "empieza": "it@5",
+    "frases": [
+      5
+    ],
+    "que": "Una radio que baila, un vecino en bata que saluda y una nariz con patas: el cerebro, cada vez más enamorado.",
+    "desde": 17.186666666666664,
+    "hasta": 20.586666666666666
+  },
+  {
+    "archivo": "06-portero.js",
+    "empieza": "then@6",
+    "frases": [
+      6
+    ],
+    "que": "El cerebro, de portero de discoteca, con cordón; llega la foto de Iris, gira como un espejo; «WHO?».",
+    "desde": 20.586666666666666,
+    "hasta": 25.506666666666664
+  },
+  {
+    "archivo": "07-prueba.js",
+    "empieza": "in@7",
+    "frases": [
+      7
+    ],
+    "que": "Laboratorio de los setenta: Iris ante dos retratos, la foto y el espejo; escoge el del espejo.",
+    "desde": 25.506666666666664,
+    "hasta": 29.026666666666664
+  },
+  {
+    "archivo": "08-amigos.js",
+    "empieza": "and@8",
+    "frases": [
+      8
+    ],
+    "que": "Tres amigos ante los mismos dos retratos; a la de tres, todos señalan la foto; Iris, boquiabierta.",
+    "desde": 29.026666666666664,
+    "hasta": 32.266666666666666
+  },
+  {
+    "archivo": "09-camisetas.js",
+    "empieza": "so@9",
+    "frases": [
+      9
+    ],
+    "que": "Iris se tapa la cara; pasan los amigos con la foto en pancartas, globos y camisetas, de fiesta.",
+    "desde": 32.266666666666666,
+    "hasta": 35.06666666666667
+  },
+  {
+    "archivo": "10-selfi.js",
+    "empieza": "and@10",
+    "frases": [
+      10
+    ],
+    "que": "Iris estira el brazo; en la pantalla del móvil la nariz se hincha y se sale del marco: +30%.",
+    "desde": 35.06666666666667,
+    "hasta": 38.92666666666667
+  },
+  {
+    "archivo": "11-geometria.js",
+    "empieza": "it's@11",
+    "frases": [
+      11
+    ],
+    "que": "Foto de grupo: ojos y orejas detrás, y la nariz en primera fila, enorme, saludando.",
+    "desde": 38.92666666666667,
+    "hasta": 42.80666666666667
+  },
+  {
+    "archivo": "12-lejos.js",
+    "empieza": "so@12",
+    "frases": [
+      12
+    ],
+    "que": "Iris con un palo larguísimo; una regla dice 5 ft; el abuelo hace la foto: sale su pulgar.",
+    "desde": 42.80666666666667,
+    "hasta": 47.46666666666667
+  },
+  {
+    "archivo": "13-careta.js",
+    "empieza": "and@13",
+    "frases": [
+      13
+    ],
+    "que": "La patata de la foto se quita la careta: es Iris riéndose; los amigos la abrazan.",
+    "desde": 47.46666666666667,
+    "hasta": 51.48666666666667
+  },
+  {
+    "archivo": "14-borra.js",
+    "empieza": "send@14",
+    "frases": [
+      14
+    ],
+    "que": "Lola huye con el móvil en alto; Iris, detrás, con los brazos por delante: «DELETE IT!».",
+    "desde": 51.48666666666667,
+    "hasta": 54.5
+  }
+]

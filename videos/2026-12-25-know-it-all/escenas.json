@@ -1,0 +1,142 @@
+[
+  {
+    "archivo": "01-pedestal.js",
+    "empieza": 0,
+    "frases": [
+      1
+    ],
+    "que": "Bruno, con gafas, en lo alto de una torre de libros, da lecciones; Lola, abajo, levanta un dedo: «?».",
+    "desde": 0,
+    "hasta": 3.7866666666666666
+  },
+  {
+    "archivo": "02-saco.js",
+    "empieza": "don't@2",
+    "frases": [
+      2
+    ],
+    "que": "Bruno boxea contra un saco con forma de bocadillo; al lado, él mismo con cuatro años, igual.",
+    "desde": 3.7866666666666666,
+    "hasta": 6.426666666666667
+  },
+  {
+    "archivo": "03-wrong.js",
+    "empieza": "and@3",
+    "frases": [
+      3
+    ],
+    "que": "Lola le lanza las letras W R O N G; Bruno, con babero, se las come una a una.",
+    "desde": 6.426666666666667,
+    "hasta": 9.466666666666667
+  },
+  {
+    "archivo": "04-pregunta.js",
+    "empieza": "just@4",
+    "frases": [
+      4
+    ],
+    "que": "Lola, dulcísima, parpadea; la pregunta sale con patitas y va andando hasta Bruno.",
+    "desde": 9.466666666666667,
+    "hasta": 14.006666666666666
+  },
+  {
+    "archivo": "05-escalones.js",
+    "empieza": "not@5",
+    "frases": [
+      5
+    ],
+    "que": "Ante Bruno se despliega una escalera sin fin, un peldaño tras otro; Lola se sienta con palomitas.",
+    "desde": 14.006666666666666,
+    "hasta": 19.246666666666666
+  },
+  {
+    "archivo": "06-cara.js",
+    "empieza": "now@6",
+    "frases": [
+      6
+    ],
+    "que": "Primer plano de Bruno: sonrisa; humo por las orejas y gafas empañadas; sudor y sonrisa torcida.",
+    "desde": 19.246666666666666,
+    "hasta": 26.506666666666664
+  },
+  {
+    "archivo": "07-cremallera.js",
+    "empieza": "at@7",
+    "frases": [
+      7
+    ],
+    "que": "Una cremallera gigante con cara; Teo dice que claro; la cremallera se cruza de brazos y espera.",
+    "desde": 26.506666666666664,
+    "hasta": 32.48666666666667
+  },
+  {
+    "archivo": "08-termo.js",
+    "empieza": "and@8",
+    "frases": [
+      8
+    ],
+    "que": "Teo dibuja garabatos en una pizarra; el medidor «I KNOW THIS» cae del verde al rojo.",
+    "desde": 32.48666666666667,
+    "hasta": 35.78666666666667
+  },
+  {
+    "archivo": "09-desfile.js",
+    "empieza": "zippers@9",
+    "frases": [
+      9
+    ],
+    "que": "La cremallera, el váter y el candado salen de uno en uno al escenario, y luego se ríen los tres de nosotros.",
+    "desde": 35.78666666666667,
+    "hasta": 40.74666666666667
+  },
+  {
+    "archivo": "10-etiquetas.js",
+    "empieza": "because@10",
+    "frases": [
+      10
+    ],
+    "que": "Dos cajones, SEEN y UNDERSTOOD; llega el váter y el cerebro, feliz, lo tira al que no es.",
+    "desde": 40.74666666666667,
+    "hasta": 44.78666666666667
+  },
+  {
+    "archivo": "11-nieve.js",
+    "empieza": "and@11",
+    "frases": [
+      11
+    ],
+    "que": "Un copo minúsculo con cara baja muy despacio; Teo, temblando, retrocede: «What ARE you?».",
+    "desde": 44.78666666666667,
+    "hasta": 50.82666666666667
+  },
+  {
+    "archivo": "12-abajo.js",
+    "empieza": "one@12",
+    "frases": [
+      12
+    ],
+    "que": "La cremallera se abre por en medio de la torre de libros; los libros se separan y Bruno cae al suelo, las gafas torcidas.",
+    "desde": 50.82666666666667,
+    "hasta": 53.626666666666665
+  },
+  {
+    "archivo": "13-tu.js",
+    "empieza": "careful@13",
+    "frases": [
+      13
+    ],
+    "que": "Lola se vuelve a cámara y señala; se aparta y aparece el váter, enorme, levantando una ceja.",
+    "desde": 53.626666666666665,
+    "hasta": 58.66666666666667
+  },
+  {
+    "archivo": "14-experto.js",
+    "empieza": "exactly@14",
+    "frases": [
+      14
+    ],
+    "que": "El móvil le vibra a Bruno en el suelo entre libros: en la pantalla, su propia cara en el pedestal; Lola se va silbando.",
+    "desde": 58.66666666666667,
+    "hasta": 62.44
+  }
+]

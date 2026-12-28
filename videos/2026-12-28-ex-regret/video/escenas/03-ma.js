@@ -1,0 +1,13 @@
+// «Step one. Post a photo of your dinner, with somebody else's hand in it. Don't say whose. It's your cousin's.» La foto de la cena con una mano; se abre el plano y la mano es del primo, que solo quiere cenar.
+import * as p from "#pincel";
+import { estilo as e } from "#estilo";
+import { voz } from "#voz";
+import { gente, tira, fondo, entra, movil, COSI, sopar, texto, letrero, LOLA } from "../comun.js";
+const f = voz.frase(3);
+export const empieza = "step@3", FOTO = f.en("photo"), MA = f.en("hand"), NO = f.en("don't"), COSINA = f.en("cousin's");
+export function pinta(c, t) {
+  const w = Math.sin(t * 6), FIN = f.hasta, zoom = p.recorrido([[f.desde, 1.0], [MA, 1.05], [f.en("it's") - 0.05, 1.0], [FIN + 0.4, 1.1]])(t);
+  p.pantalla(c, { x: 540, y: 1200, zoom }, () => {
+    const n = t > f.en("it's") - 0.05; if (!n) { fondo(c, "#4a43a0", "#453e98"); const q = t > NO - 0.05; c.save(); c.translate(540, 1500 + 8 * w); c.rotate(-0.03 + 0.012 * w); e.objeto(c, (c) => { e.caja(c, -370, -470, 740, 940, 24, "#fff"); e.caja(c, -330, -430, 660, 700, 10, "#ffb27a"); }); c.save(); c.beginPath(); c.rect(-326, -426, 652, 692); c.clip(); c.fillStyle = "#8a4a34"; c.fillRect(-330, 40, 660, 300); sopar(c, -60, 90, 1.05); const h = p.llega(p.rango(t, MA - 0.45, MA)); if (h > 0) { const X = p.mezcla(520, 200, h); tira(c, [X + 260, 210, X + 20, 90], 92, COSI.ropa); e.objeto(c, (c) => { e.bola(c, X, 70, 66, "#e8a878"); }); for (let i = 0; i < 3; i++) tira(c, [X - 30, 40 + i * 34, X - 92, 34 + i * 30 + 5 * w], 30, "#e8a878"); } c.restore(); texto(c, 0, 370, q ? "with: ???" : "date night", 92, { color: "#1f1b3d" }); c.restore(); if (t > MA) { c.strokeStyle = "#ff3b4e"; c.lineWidth = 18; c.setLineDash([44, 26]); c.lineDashOffset = -t * 60; p.circulo(c, 735, 1570, 165 * entra(t, MA)); c.stroke(); c.setLineDash([]); } letrero(c, 540, 850, q ? "don't say WHOSE" : t > MA - 0.2 ? "whose HAND?" : "step 1: dinner", q ? 108 : 124, { fondo: q ? "#ff5c8a" : t > MA - 0.2 ? "#ffd23f" : "#fff", color: q ? "#fff" : undefined, k: entra(t, q ? NO : t > MA - 0.2 ? MA - 0.15 : f.desde + 0.1), ang: -0.03 }); return; } fondo(c, "#ffb27a", "#ffa96b"); gente(c, LOLA, { x: 270, suelo: 2090, alto: 940, pose: "quieto", cara: "listo", mira: 0.6, t, manoD: [430, 1660] }); movil(c, 455, 1610 + 5 * w, 0.4, t, { ang: 0.1 }); gente(c, COSI, { x: 790, suelo: 2090, alto: 940, pose: "quieto", cara: "duda", mira: -0.8, t, manoI: [655, 1800] }); c.fillStyle = "#8a4a34"; c.fillRect(-900, 1880, 2900, 1200); c.fillStyle = "#a55c42"; c.fillRect(-900, 1880, 2900, 24); sopar(c, 560, 1900, 0.95); letrero(c, 540, 850, "your COUSIN", 120, { fondo: "#8fe05c", k: entra(t, COSINA - 0.2), ang: 0.03 });
+  });
+}

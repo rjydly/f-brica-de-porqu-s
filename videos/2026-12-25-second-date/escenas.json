@@ -1,0 +1,142 @@
+[
+  {
+    "archivo": "01-polze.js",
+    "empieza": 0,
+    "frases": [
+      1
+    ],
+    "que": "Samir, soso, se va con Nora y corazones; Teo, con su rosa, recibe un pulgar arriba.",
+    "desde": 0,
+    "hasta": 3.666666666666667
+  },
+  {
+    "archivo": "02-tauro.js",
+    "empieza": "you@2",
+    "frases": [
+      2
+    ],
+    "que": "Teo, en el bar: gracioso, guapo... y cuenta lo del tiburón, que sale en persona detrás de él.",
+    "desde": 3.666666666666667,
+    "hasta": 7.1466666666666665
+  },
+  {
+    "archivo": "03-res.js",
+    "empieza": "he@3",
+    "frases": [
+      3
+    ],
+    "que": "Samir ante un vaso de agua: nada; el móvil de Nora echa humo de tanto mensaje.",
+    "desde": 7.1466666666666665,
+    "hasta": 10.846666666666668
+  },
+  {
+    "archivo": "04-zero.js",
+    "empieza": "so@4",
+    "frases": [
+      4
+    ],
+    "que": "Marcador de estadio: Samir 9, Teo 0.",
+    "desde": 10.846666666666668,
+    "hasta": 15.006666666666666
+  },
+  {
+    "archivo": "05-estudi.js",
+    "empieza": "in@5",
+    "frases": [
+      5
+    ],
+    "que": "Una sala de citas rápidas con campana; debajo de una mesa asoma un científico con gafas y libreta.",
+    "desde": 15.006666666666666,
+    "hasta": 17.826666666666664
+  },
+  {
+    "archivo": "06-pot.js",
+    "empieza": "they@6",
+    "frases": [
+      6
+    ],
+    "que": "El científico tira los «ha» a la papelera y mete signos de interrogación, vivos, en un tarro.",
+    "desde": 17.826666666666664,
+    "hasta": 20.786666666666665
+  },
+  {
+    "archivo": "07-banc.js",
+    "empieza": "but@7",
+    "frases": [
+      7
+    ],
+    "que": "Teo pregunta como un formulario; baja la ventanilla y es un empleado de banco que sella a Nora.",
+    "desde": 20.786666666666665,
+    "hasta": 25.686666666666664
+  },
+  {
+    "archivo": "08-gos.js",
+    "empieza": "the@8",
+    "frases": [
+      8
+    ],
+    "que": "Un signo de interrogación diminuto; Nora: «I have a dog»; Samir: «His name?»; el perro entra de un salto.",
+    "desde": 25.686666666666664,
+    "hasta": 30.186666666666664
+  },
+  {
+    "archivo": "09-fil.js",
+    "empieza": "that's@9",
+    "frases": [
+      9
+    ],
+    "que": "De la boca de Nora sale la palabra DOG atada a un hilo; Samir tira y salen: name?, age?, bites?",
+    "desde": 30.186666666666664,
+    "hasta": 32.74666666666667
+  },
+  {
+    "archivo": "10-orella.js",
+    "empieza": "it@10",
+    "frases": [
+      10
+    ],
+    "que": "Samir con una oreja gigante; alrededor, cabezas que hablan todas a la vez.",
+    "desde": 32.74666666666667,
+    "hasta": 35.36666666666667
+  },
+  {
+    "archivo": "11-cors.js",
+    "empieza": "the@11",
+    "frases": [
+      11
+    ],
+    "que": "Dos calendarios: uno se llena de corazones, el otro tiene una polilla; el público, sorprendido.",
+    "desde": 35.36666666666667,
+    "hasta": 39.98666666666667
+  },
+  {
+    "archivo": "12-dins.js",
+    "empieza": "because@12",
+    "frases": [
+      12
+    ],
+    "que": "Dentro de la cabeza de Teo: el tiburón, sentado con su maleta, mira el reloj y se levanta.",
+    "desde": 39.98666666666667,
+    "hasta": 43.88666666666667
+  },
+  {
+    "archivo": "13-casa.js",
+    "empieza": "so@13",
+    "frases": [
+      13
+    ],
+    "que": "El tiburón, en el sofá con mando y palomitas; Teo, agachado, rasca al perro; sale otro signo de interrogación.",
+    "desde": 43.88666666666667,
+    "hasta": 48.52666666666667
+  },
+  {
+    "archivo": "14-badall.js",
+    "empieza": "send@14",
+    "frases": [
+      14
+    ],
+    "que": "Bruno, otra vez con lo del tiburón en el sofá de amigos; el tiburón, al lado, bosteza y mira la hora.",
+    "desde": 48.52666666666667,
+    "hasta": 51.6
+  }
+]

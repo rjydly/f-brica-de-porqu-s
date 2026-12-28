@@ -1,0 +1,142 @@
+[
+  {
+    "archivo": "01-seva.js",
+    "empieza": 0,
+    "frases": [
+      1
+    ],
+    "que": "El mar se va como por un desagüe; quedan peces dando saltos; Iris corre hacia ellos: cruz.",
+    "desde": 0,
+    "hasta": 3.2666666666666666
+  },
+  {
+    "archivo": "02-gratis.js",
+    "empieza": "but@2",
+    "frases": [
+      2
+    ],
+    "que": "Tres bañistas llenan cubos de peces y conchas; un cartel de FREE; al fondo, una raya azul que crece.",
+    "desde": 3.2666666666666666,
+    "hasta": 7.046666666666667
+  },
+  {
+    "archivo": "03-carrerilla.js",
+    "empieza": "the@3",
+    "frases": [
+      3
+    ],
+    "que": "El mar, de cuerpo entero, retrocede de puntillas, se agacha y arranca contra la cámara.",
+    "desde": 7.046666666666667,
+    "hasta": 11.126666666666667
+  },
+  {
+    "archivo": "04-minutos.js",
+    "empieza": "it's@4",
+    "frases": [
+      4
+    ],
+    "que": "Iris y un cubo diminutos; detrás, la ola crece y tapa el cielo; un reloj de arena se vacía.",
+    "desde": 11.126666666666667,
+    "hasta": 14.046666666666667
+  },
+  {
+    "archivo": "05-senales.js",
+    "empieza": "there@5",
+    "frases": [
+      5
+    ],
+    "que": "Tres franjas: la casa que tiembla, un tren rugiendo que sale del agua y el mar bizco.",
+    "desde": 14.046666666666667,
+    "hasta": 19.046666666666663
+  },
+  {
+    "archivo": "06-sirena.js",
+    "empieza": "just@6",
+    "frases": [
+      6
+    ],
+    "que": "Un dedo; la sirena del poste, dormida con su gorro y una burbuja, y Iris, que ya se va.",
+    "desde": 19.046666666666663,
+    "hasta": 21.466666666666665
+  },
+  {
+    "archivo": "07-flamenco.js",
+    "empieza": "leave@7",
+    "frases": [
+      7
+    ],
+    "que": "Iris suelta la toalla, la nevera... se queda abrazada al flamenco; lo suelta; el flamenco llora.",
+    "desde": 21.466666666666665,
+    "hasta": 25.646666666666665
+  },
+  {
+    "archivo": "08-arriba.js",
+    "empieza": "run@8",
+    "frases": [
+      8
+    ],
+    "que": "Iris corre monte arriba; el cartel de 100 ft a un lado; al otro, una flecha de 1 mile tierra adentro.",
+    "desde": 25.646666666666665,
+    "hasta": 29.066666666666666
+  },
+  {
+    "archivo": "09-hermanas.js",
+    "empieza": "and@9",
+    "frases": [
+      9
+    ],
+    "que": "Tres olas en fila: la pequeña con lazo, la mediana, y la enorme que tapa todo.",
+    "desde": 29.066666666666666,
+    "hasta": 32.80666666666667
+  },
+  {
+    "archivo": "10-nena.js",
+    "empieza": "in@10",
+    "frases": [
+      10
+    ],
+    "que": "Una niña en la orilla mira la espuma con lupa; detrás, los mayores duermen al sol.",
+    "desde": 32.80666666666667,
+    "hasta": 36.56666666666667
+  },
+  {
+    "archivo": "11-clase.js",
+    "empieza": "she'd@11",
+    "frases": [
+      11
+    ],
+    "que": "La niña en el pupitre; en la pizarra, el mar que se retira y la ola; el profesor señala; el calendario retrocede dos semanas.",
+    "desde": 36.56666666666667,
+    "hasta": 39.626666666666665
+  },
+  {
+    "archivo": "12-cien.js",
+    "empieza": "she@12",
+    "frases": [
+      12
+    ],
+    "que": "El aviso salta de boca en boca, «RUN!»; en la azotea del hotel todos levantan a la niña.",
+    "desde": 39.626666666666665,
+    "hasta": 43.80666666666667
+  },
+  {
+    "archivo": "13-profe.js",
+    "empieza": "so@13",
+    "frases": [
+      13
+    ],
+    "que": "El profesor, con el globo terráqueo en brazos, llora de alegría; el globo le da una palmadita.",
+    "desde": 43.80666666666667,
+    "hasta": 46.78666666666667
+  },
+  {
+    "archivo": "14-torna.js",
+    "empieza": "send@14",
+    "frases": [
+      14
+    ],
+    "que": "En lo alto del monte, Bruno alarga los brazos hacia el flamenco, chiquitín en la playa; Lola lo agarra del jersey.",
+    "desde": 46.78666666666667,
+    "hasta": 49.52
+  }
+]

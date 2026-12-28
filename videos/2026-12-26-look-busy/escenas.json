@@ -1,0 +1,182 @@
+[
+  {
+    "archivo": "01-paper.js",
+    "empieza": 0,
+    "frases": [
+      1
+    ],
+    "que": "Teo cruza la oficina a toda velocidad con un papel en alto; los demás se apartan.",
+    "desde": 0,
+    "hasta": 3.086666666666667
+  },
+  {
+    "archivo": "02-escalo.js",
+    "empieza": "five@2",
+    "frases": [
+      2
+    ],
+    "que": "Cinco escalones: Teo sube contento; el quinto abre los ojos y enseña los dientes.",
+    "desde": 3.086666666666667,
+    "hasta": 6.346666666666667
+  },
+  {
+    "archivo": "03-rapid.js",
+    "empieza": "step@3",
+    "frases": [
+      3
+    ],
+    "que": "Paso 1: Teo camina muy deprisa con el papel; una mano que iba a pararlo se lo piensa mejor.",
+    "desde": 6.346666666666667,
+    "hasta": 11.046666666666667
+  },
+  {
+    "archivo": "04-menu.js",
+    "empieza": "it's@4",
+    "frases": [
+      4
+    ],
+    "que": "El papel, de cerca: es el menú de la pizzería. Pasa un compañero y saluda con respeto.",
+    "desde": 11.046666666666667,
+    "hasta": 13.646666666666667
+  },
+  {
+    "archivo": "05-sospir.js",
+    "empieza": "step@5",
+    "frases": [
+      5
+    ],
+    "que": "Paso 2: Teo suspira delante de la pantalla; la pantalla, culpable, se da la vuelta a los bolsillos vacíos.",
+    "desde": 13.646666666666667,
+    "hasta": 18.186666666666664
+  },
+  {
+    "archivo": "06-fulls.js",
+    "empieza": "step@6",
+    "frases": [
+      6
+    ],
+    "que": "Dos pantallas: una hoja de cálculo normal y, al lado, otra enorme y musculosa.",
+    "desde": 18.186666666666664,
+    "hasta": 22.986666666666665
+  },
+  {
+    "archivo": "07-nose.js",
+    "empieza": "nobody@7",
+    "frases": [
+      7
+    ],
+    "que": "Teo y la hoja de cálculo se miran y se encogen de hombros a la vez.",
+    "desde": 22.986666666666665,
+    "hasta": 25.306666666666665
+  },
+  {
+    "archivo": "08-passadis.js",
+    "empieza": "step@8",
+    "frases": [
+      8
+    ],
+    "que": "Paso 4: Teo, muy digno, con la mano en alto; se abre el plano y está plantado en mitad del pasillo.",
+    "desde": 25.306666666666665,
+    "hasta": 31.406666666666666
+  },
+  {
+    "archivo": "09-noted.js",
+    "empieza": "and@9",
+    "frases": [
+      9
+    ],
+    "que": "Paso 5: de noche, en la cama, Teo contesta con un solo dedo: Noted.",
+    "desde": 31.406666666666666,
+    "hasta": 36.56666666666667
+  },
+  {
+    "archivo": "10-cap.js",
+    "empieza": "and@10",
+    "frases": [
+      10
+    ],
+    "que": "Todo va sobre ruedas hasta que se abre la puerta: la silueta de la jefa, con los ojos encendidos.",
+    "desde": 36.56666666666667,
+    "hasta": 40.266666666666666
+  },
+  {
+    "archivo": "11-premi.js",
+    "empieza": "she@11",
+    "frases": [
+      11
+    ],
+    "que": "La jefa, emocionada, con lágrimas de cascada, entrega un regalo enorme.",
+    "desde": 40.266666666666666,
+    "hasta": 44.126666666666665
+  },
+  {
+    "archivo": "12-allau.js",
+    "empieza": "more@12",
+    "frases": [
+      12
+    ],
+    "que": "Teo abre el regalo: una avalancha de papeles lo tapa hasta los ojos.",
+    "desde": 44.126666666666665,
+    "hasta": 45.18666666666667
+  },
+  {
+    "archivo": "13-kevin.js",
+    "empieza": "all@13",
+    "frases": [
+      13
+    ],
+    "que": "Kevin, en una hamaca en la playa, con coco y gafas de sol; un papel pasa volando.",
+    "desde": 45.18666666666667,
+    "hasta": 48.30666666666667
+  },
+  {
+    "archivo": "14-tard.js",
+    "empieza": "so@14",
+    "frases": [
+      14
+    ],
+    "que": "Teo corre de verdad entre torres de papeles y suspira de verdad.",
+    "desde": 48.30666666666667,
+    "hasta": 52.64666666666667
+  },
+  {
+    "archivo": "15-escenari.js",
+    "empieza": "and@15",
+    "frases": [
+      15
+    ],
+    "que": "La hoja de cálculo, con pajarita, en un escenario enorme; Teo, blanco, delante de doscientas cabezas.",
+    "desde": 52.64666666666667,
+    "hasta": 59.04666666666667
+  },
+  {
+    "archivo": "16-ovacio.js",
+    "empieza": "they@16",
+    "frases": [
+      16
+    ],
+    "que": "Ovación: lluvia de rosas y confeti; a Teo le cae una corona.",
+    "desde": 59.04666666666667,
+    "hasta": 61.82666666666667
+  },
+  {
+    "archivo": "17-iris.js",
+    "empieza": "and@17",
+    "frases": [
+      17
+    ],
+    "que": "Al fondo pasa Iris, muy deprisa, con un menú de pizza; Teo, con corona, entrecierra los ojos.",
+    "desde": 61.82666666666667,
+    "hasta": 67.36666666666667
+  },
+  {
+    "archivo": "18-marc.js",
+    "empieza": "send@18",
+    "frases": [
+      18
+    ],
+    "que": "Bruno, inmóvil y con telarañas, sigue en mitad de algo; el calendario pasa meses desde MARCH.",
+    "desde": 67.36666666666667,
+    "hasta": 70.74
+  }
+]
