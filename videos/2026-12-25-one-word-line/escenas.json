@@ -1,0 +1,152 @@
+[
+  {
+    "archivo": "01-telon.js",
+    "empieza": 0,
+    "frases": [
+      1
+    ],
+    "que": "Teo, al final de una cola eterna, suelta la palabra (tapada con un pitido): la cola se abre como un telón.",
+    "desde": 0,
+    "hasta": 3.506666666666667
+  },
+  {
+    "archivo": "02-no.js",
+    "empieza": "not@2",
+    "frases": [
+      2
+    ],
+    "que": "Tres bocadillos que rebotan contra una cola que no se inmuta; con la pizza, casi: se giran todos.",
+    "desde": 3.506666666666667,
+    "hasta": 6.726666666666667
+  },
+  {
+    "archivo": "03-setenta.js",
+    "empieza": "in@3",
+    "frases": [
+      3
+    ],
+    "que": "Papel pintado de ondas, bola de discoteca, la fotocopiadora con cara y una cola con mala uva; Teo, de campana, se cuela.",
+    "desde": 6.726666666666667,
+    "hasta": 9.986666666666666
+  },
+  {
+    "archivo": "04-cinco.js",
+    "empieza": "first@4",
+    "frases": [
+      4
+    ],
+    "que": "Teo, de frente a la cola, abanica cinco hojas y pone ojitos.",
+    "desde": 9.986666666666666,
+    "hasta": 12.206666666666667
+  },
+  {
+    "archivo": "05-seis.js",
+    "empieza": "six@5",
+    "frases": [
+      5
+    ],
+    "que": "Diez fichas: seis pulgares arriba y cuatro abajo, uno detrás de otro.",
+    "desde": 12.206666666666667,
+    "hasta": 14.186666666666667
+  },
+  {
+    "archivo": "06-prisa.js",
+    "empieza": "then@6",
+    "frases": [
+      6
+    ],
+    "que": "Teo corre en el sitio con las hojas volando; corte a los votos: nueve verdes.",
+    "desde": 14.186666666666667,
+    "hasta": 18.666666666666664
+  },
+  {
+    "archivo": "07-raro.js",
+    "empieza": "okay@7",
+    "frases": [
+      7
+    ],
+    "que": "La fotocopiadora asiente; el fondo se tuerce, se le va un ojo y escupe papeles.",
+    "desde": 18.666666666666664,
+    "hasta": 21.106666666666666
+  },
+  {
+    "archivo": "08-copias.js",
+    "empieza": "can@8",
+    "frases": [
+      8
+    ],
+    "que": "Teo, muy serio, con la frase en un cartel; todos se quedan mirando, pasa una bola del desierto y un grillo canta.",
+    "desde": 21.106666666666666,
+    "hasta": 23.926666666666666
+  },
+  {
+    "archivo": "09-todos.js",
+    "empieza": "that's@9",
+    "frases": [
+      9
+    ],
+    "que": "La cola entera levanta sus papeles a la vez, indignada; Bruno, el que más.",
+    "desde": 23.926666666666666,
+    "hasta": 27.506666666666664
+  },
+  {
+    "archivo": "10-funciona.js",
+    "empieza": "and@10",
+    "frases": [
+      10
+    ],
+    "que": "Los pulgares suben igual: nueve; a la fotocopiadora le sale humo.",
+    "desde": 27.506666666666664,
+    "hasta": 30.186666666666664
+  },
+  {
+    "archivo": "11-portero.js",
+    "empieza": "the@11",
+    "frases": [
+      11
+    ],
+    "que": "BECAUSE cae como un rótulo; el cerebro, de portero de discoteca, ve el carné, levanta el cordón y pasa todo el mundo.",
+    "desde": 30.186666666666664,
+    "hasta": 34.92666666666667
+  },
+  {
+    "archivo": "12-veinte.js",
+    "empieza": "but@12",
+    "frases": [
+      12
+    ],
+    "que": "Teo aparece con una torre de papel que se tambalea; el portero se baja las gafas y cierra el cordón.",
+    "desde": 34.92666666666667,
+    "hasta": 38.30666666666667
+  },
+  {
+    "archivo": "13-puertas.js",
+    "empieza": "so@13",
+    "frases": [
+      13
+    ],
+    "que": "Dos puertas con cara: la pequeña se abre sola y saluda; la grande, con candado, pide papeles.",
+    "desde": 38.30666666666667,
+    "hasta": 41.96666666666667
+  },
+  {
+    "archivo": "14-patata.js",
+    "empieza": "try@14",
+    "frases": [
+      14
+    ],
+    "que": "En la hamburguesería, Iris le quita una patata a Samir, que asiente sin saber por qué; la patata, horrorizada.",
+    "desde": 41.96666666666667,
+    "hasta": 44.86666666666667
+  },
+  {
+    "archivo": "15-amiga.js",
+    "empieza": "send@15",
+    "frases": [
+      15
+    ],
+    "que": "Nora, encogida en un rincón, a medio levantar la mano; las letras de BECAUSE, con patas, la empujan hasta el foco y levanta el brazo del todo.",
+    "desde": 44.86666666666667,
+    "hasta": 48.32
+  }
+]
