@@ -1,0 +1,162 @@
+[
+  {
+    "archivo": "01-socorro.js",
+    "empieza": 0,
+    "frases": [
+      1
+    ],
+    "que": "Iris sale del agua a saltos con un tentáculo en la pierna; Bruno llega corriendo, encantado de ayudar: alto.",
+    "desde": 0,
+    "hasta": 3.106666666666667
+  },
+  {
+    "archivo": "02-heroe.js",
+    "empieza": "and@2",
+    "frases": [
+      2
+    ],
+    "que": "Bruno, con capa, foco y coro de ángeles, levanta un vaso de agua del tamaño de un cubo: lleva toda la vida bebiendo para esto.",
+    "desde": 3.106666666666667,
+    "hasta": 6.566666666666666
+  },
+  {
+    "archivo": "03-cargado.js",
+    "empieza": "here's@3",
+    "frases": [
+      3
+    ],
+    "que": "La pierna de cerca; la cámara se mete en el tentáculo, que resulta ser un cuartel lleno de arpones.",
+    "desde": 6.566666666666666,
+    "hasta": 9.666666666666666
+  },
+  {
+    "archivo": "04-arpones.js",
+    "empieza": "thousands@4",
+    "frases": [
+      4
+    ],
+    "que": "La fila pasa revista; el sargento cuenta; uno, impaciente, tiembla en el gatillo.",
+    "desde": 9.666666666666666,
+    "hasta": 13.186666666666667
+  },
+  {
+    "archivo": "05-carrera.js",
+    "empieza": "when@5",
+    "frases": [
+      5
+    ],
+    "que": "Parrilla de salida: un guepardo, una bala y un arpón. Suena la salida y el arpón ya está en la meta, tomando algo.",
+    "desde": 13.186666666666667,
+    "hasta": 16.006666666666664
+  },
+  {
+    "archivo": "06-gota.js",
+    "empieza": "fresh@6",
+    "frases": [
+      6
+    ],
+    "que": "Cae una gota a cámara lenta sobre el cuartel; al tocar, las alarmas en rojo; el bote amarillo se quita el bigote: es agua.",
+    "desde": 16.006666666666664,
+    "hasta": 19.226666666666667
+  },
+  {
+    "archivo": "07-gatillo.js",
+    "empieza": "so@7",
+    "frases": [
+      7
+    ],
+    "que": "Bruno sonríe con el pulgar arriba; detrás, todos los arpones salen a la vez; Iris lo mira.",
+    "desde": 19.226666666666667,
+    "hasta": 21.186666666666664
+  },
+  {
+    "archivo": "08-frotar.js",
+    "empieza": "don't@8",
+    "frases": [
+      8
+    ],
+    "que": "La toalla llega muy lanzada: cruz. El montón de arena, igual: cruz. Se van castigados a la esquina.",
+    "desde": 21.186666666666664,
+    "hasta": 24.246666666666666
+  },
+  {
+    "archivo": "09-mar.js",
+    "empieza": "do@9",
+    "frases": [
+      9
+    ],
+    "que": "El mar, con cara y muerto de vergüenza, le alcanza un cubo a Iris; ella lo mira muy mal, pero lo coge.",
+    "desde": 24.246666666666666,
+    "hasta": 28.086666666666666
+  },
+  {
+    "archivo": "10-pinzas.js",
+    "empieza": "pick@10",
+    "frases": [
+      10
+    ],
+    "que": "Unas pinzas gigantes bajan como una grúa y se llevan el tentáculo; un dedo se acerca: cruz.",
+    "desde": 28.086666666666666,
+    "hasta": 30.986666666666665
+  },
+  {
+    "archivo": "11-caliente.js",
+    "empieza": "then@11",
+    "frases": [
+      11
+    ],
+    "que": "Iris con el pie en un barreño humeante; una zanahoria se quiere meter y la echan; un reloj corre.",
+    "desde": 30.986666666666665,
+    "hasta": 35.38666666666667
+  },
+  {
+    "archivo": "12-muerta.js",
+    "empieza": "and@12",
+    "frases": [
+      12
+    ],
+    "que": "Velatorio: la medusa en la arena con flores y velas; Bruno se acerca con el dedo; ella abre un ojo y ¡zas!",
+    "desde": 35.38666666666667,
+    "hasta": 38.56666666666667
+  },
+  {
+    "archivo": "13-campeona.js",
+    "empieza": "no@13",
+    "frases": [
+      13
+    ],
+    "que": "Un ring: tres carteles caen uno a uno y la medusa, tirada, levanta el cinturón de campeona.",
+    "desde": 38.56666666666667,
+    "hasta": 42.06666666666667
+  },
+  {
+    "archivo": "14-urgencias.js",
+    "empieza": "trouble@14",
+    "frases": [
+      14
+    ],
+    "que": "Iris con las manos al cuello; el teléfono, serio, pasa por delante de todo; llega la ambulancia.",
+    "desde": 42.06666666666667,
+    "hasta": 45.80666666666667
+  },
+  {
+    "archivo": "15-fichas.js",
+    "empieza": "sea@15",
+    "frases": [
+      15
+    ],
+    "que": "Las cuatro tarjetas.",
+    "desde": 45.80666666666667,
+    "hasta": 48.906666666666666
+  },
+  {
+    "archivo": "16-ofrece.js",
+    "empieza": "send@16",
+    "frases": [
+      16
+    ],
+    "que": "Iris en casa: Bruno sale del armario, de detrás del sofá y del cuadro, siempre con la mano levantada; ella cierra los ojos.",
+    "desde": 48.906666666666666,
+    "hasta": 51.86
+  }
+]

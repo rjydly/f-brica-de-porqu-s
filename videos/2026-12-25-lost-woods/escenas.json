@@ -1,0 +1,142 @@
+[
+  {
+    "archivo": "01-perdut.js",
+    "empieza": 0,
+    "frases": [
+      1
+    ],
+    "que": "Bruno, con el mapa del revés, camina; los árboles se miran entre ellos y se ríen; prohibido andar.",
+    "desde": 0,
+    "hasta": 2.8666666666666667
+  },
+  {
+    "archivo": "02-turons.js",
+    "empieza": "I@2",
+    "frases": [
+      2
+    ],
+    "que": "Colinas en fila; el coche, soñado y con halo, salta siempre a la siguiente; Bruno sube y baja.",
+    "desde": 2.8666666666666667,
+    "hasta": 7.6466666666666665
+  },
+  {
+    "archivo": "03-cercle.js",
+    "empieza": "here's@3",
+    "frases": [
+      3
+    ],
+    "que": "Desde arriba: una nube tapa el sol; las huellas de Bruno, muy seguras, dibujan un círculo perfecto.",
+    "desde": 7.6466666666666665,
+    "hasta": 12.206666666666667
+  },
+  {
+    "archivo": "04-gps.js",
+    "empieza": "scientists@4",
+    "frases": [
+      4
+    ],
+    "que": "La pantalla del GPS se llena de garabatos; Samir, científico, mira y se rasca la barba.",
+    "desde": 12.206666666666667,
+    "hasta": 16.106666666666666
+  },
+  {
+    "archivo": "05-conegut.js",
+    "empieza": "so@5",
+    "frases": [
+      5
+    ],
+    "que": "El árbol saluda; Bruno lo mira y se acuerda; en la corteza, tres palitos marcados.",
+    "desde": 16.106666666666666,
+    "hasta": 18.846666666666664
+  },
+  {
+    "archivo": "06-panic.js",
+    "empieza": "so@6",
+    "frases": [
+      6
+    ],
+    "que": "Bruno frena, se sienta y bebe; el pánico, un bicho morado de pelos de punta, se zampa las galletas de la mochila.",
+    "desde": 18.846666666666664,
+    "hasta": 23.106666666666666
+  },
+  {
+    "archivo": "07-sms.js",
+    "empieza": "check@7",
+    "frases": [
+      7
+    ],
+    "que": "En la pantalla no hay barras; un sobrecito con alas se cuela entre las ramas; la llamada, un teléfono gordo, se queda atascada.",
+    "desde": 23.106666666666666,
+    "hasta": 27.806666666666665
+  },
+  {
+    "archivo": "08-bateria.js",
+    "empieza": "then@8",
+    "frases": [
+      8
+    ],
+    "que": "La batería, en camilla y con el termómetro en rojo; un gato de meme asoma por la pantalla y Bruno guarda el móvil.",
+    "desde": 27.806666666666665,
+    "hasta": 31.126666666666665
+  },
+  {
+    "archivo": "09-xiulet.js",
+    "empieza": "now@9",
+    "frases": [
+      9
+    ],
+    "que": "Bruno sopla tres veces, 1-2-3; con dos, un pájaro azul se posa a su lado, enamorado.",
+    "desde": 31.126666666666665,
+    "hasta": 35.92666666666667
+  },
+  {
+    "archivo": "10-molla.js",
+    "empieza": "look@10",
+    "frases": [
+      10
+    ],
+    "que": "Bruno abre una manta naranja; plano desde arriba: un mar de brócolis, la sombra del helicóptero y una miguita naranja que saluda.",
+    "desde": 35.92666666666667,
+    "hasta": 39.446666666666665
+  },
+  {
+    "archivo": "11-terra.js",
+    "empieza": "get@11",
+    "frases": [
+      11
+    ],
+    "que": "El suelo, con antifaz, le roba a Bruno unas llamitas de calor; con el colchón de hojas, se queda sin nada.",
+    "desde": 39.446666666666665,
+    "hasta": 43.96666666666667
+  },
+  {
+    "archivo": "12-abraca.js",
+    "empieza": "and@12",
+    "frases": [
+      12
+    ],
+    "que": "Bruno abraza al árbol; el árbol, emocionado, le devuelve el abrazo con las ramas; el de al lado, celoso.",
+    "desde": 43.96666666666667,
+    "hasta": 48.24666666666667
+  },
+  {
+    "archivo": "13-mapa.js",
+    "empieza": "because@13",
+    "frases": [
+      13
+    ],
+    "que": "Lola, de rescate, con el mapa: a cada paso se despliega otro trozo, hasta taparla entera.",
+    "desde": 48.24666666666667,
+    "hasta": 52.52666666666667
+  },
+  {
+    "archivo": "14-drecera.js",
+    "empieza": "send@14",
+    "frases": [
+      14
+    ],
+    "que": "Teo, segurísimo, señala un sendero; detrás, Nora y Samir, llenos de hojas; el cartel dice «6 h».",
+    "desde": 52.52666666666667,
+    "hasta": 55.94
+  }
+]
