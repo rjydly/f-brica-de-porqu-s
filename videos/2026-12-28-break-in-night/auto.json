@@ -6,7 +6,13 @@
   "titulo": "NOISE DOWNSTAIRS AT NIGHT? NEVER GO LOOK",
   "hechos": [
     "tema",
-    "guion"
+    "guion",
+    "voz",
+    "plan",
+    "escenas",
+    "repaso",
+    "efectos",
+    "render"
   ],
   "intentos": 1,
   "notas": [],

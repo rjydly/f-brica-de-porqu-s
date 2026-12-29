@@ -1,0 +1,132 @@
+[
+  {
+    "archivo": "01-entra.js",
+    "empieza": 0,
+    "frases": [
+      1
+    ],
+    "que": "Nora entra con la maleta; el reloj de la mesita tiene algo que brilla.",
+    "desde": 0,
+    "hasta": 4.306666666666667
+  },
+  {
+    "archivo": "02-fosc.js",
+    "empieza": "before@2",
+    "frases": [
+      2
+    ],
+    "que": "Nora corre las cortinas y apaga la luz.",
+    "desde": 4.306666666666667,
+    "hasta": 7.246666666666667
+  },
+  {
+    "archivo": "03-llanterna.js",
+    "empieza": "now@3",
+    "frases": [
+      3
+    ],
+    "que": "El móvil junto a los ojos; el círculo de luz barre la habitación.",
+    "desde": 7.246666666666667,
+    "hasta": 13.446666666666667
+  },
+  {
+    "archivo": "04-lent.js",
+    "empieza": "wood@4",
+    "frases": [
+      4
+    ],
+    "que": "La luz pasa por madera, pared y lente: solo la lente devuelve un destello.",
+    "desde": 13.446666666666667,
+    "hasta": 17.926666666666666
+  },
+  {
+    "archivo": "05-punt.js",
+    "empieza": "you're@5",
+    "frases": [
+      5
+    ],
+    "que": "En la oscuridad total, un punto brilla y te mira.",
+    "desde": 17.926666666666666,
+    "hasta": 20.306666666666665
+  },
+  {
+    "archivo": "06-llocs.js",
+    "empieza": "check@6",
+    "frases": [
+      6
+    ],
+    "que": "Reloj, detector de humo y cargador, iluminados uno a uno.",
+    "desde": 20.306666666666665,
+    "hasta": 26.566666666666666
+  },
+  {
+    "archivo": "07-estudi.js",
+    "empieza": "and@7",
+    "frases": [
+      7
+    ],
+    "que": "Diez cámaras: a simple vista solo se encuentran cuatro y pico.",
+    "desde": 26.566666666666666,
+    "hasta": 31.766666666666666
+  },
+  {
+    "archivo": "08-infraroig.js",
+    "empieza": "second@8",
+    "frases": [
+      8
+    ],
+    "que": "A ojo no se ve nada; en la pantalla del móvil aparece un punto violeta.",
+    "desde": 31.766666666666666,
+    "hasta": 38.406666666666666
+  },
+  {
+    "archivo": "09-fantasma.js",
+    "empieza": "so@9",
+    "frases": [
+      9
+    ],
+    "que": "Un fantasma, ofendido, junto al punto violeta.",
+    "desde": 38.406666666666666,
+    "hasta": 41.42666666666667
+  },
+  {
+    "archivo": "10-foto.js",
+    "empieza": "you@10",
+    "frases": [
+      10
+    ],
+    "que": "Nora hace la foto, tira una toalla encima y sale con la maleta.",
+    "desde": 41.42666666666667,
+    "hasta": 46.50666666666667
+  },
+  {
+    "archivo": "11-denuncia.js",
+    "empieza": "then@11",
+    "frases": [
+      11
+    ],
+    "que": "El móvil llama a la policía y envía la denuncia; la cámara, con prohibido.",
+    "desde": 46.50666666666667,
+    "hasta": 51.66666666666667
+  },
+  {
+    "archivo": "12-dutxa.js",
+    "empieza": "and@12",
+    "frases": [
+      12
+    ],
+    "que": "Nora canta en la ducha con el bote de champú de micrófono.",
+    "desde": 51.66666666666667,
+    "hasta": 56.42666666666667
+  },
+  {
+    "archivo": "13-amic.js",
+    "empieza": "send@13",
+    "frases": [
+      13
+    ],
+    "que": "Samir vacía la maleta por los aires; le llega el mensaje.",
+    "desde": 56.42666666666667,
+    "hasta": 60.68
+  }
+]
