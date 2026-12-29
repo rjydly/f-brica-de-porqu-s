@@ -1,0 +1,13 @@
+// «The little plants last a few weeks. The big trees can hang on for years. They saved some sugar.» Las plantitas se encogen; el árbol grande aguanta, con su hucha de azúcar.
+import * as p from "#pincel";
+import { estilo as e } from "#estilo";
+import { voz } from "#voz";
+import { ojos, tira, entra, estrelles, neva, texto, letrero } from "../comun.js";
+const f = voz.frase(7);
+export const empieza = "the@7", SETMANES = f.en("weeks"), GRANS = f.en("trees"), ANYS = f.en("years"), SUCRE = f.en("sugar");
+export function pinta(c, t) {
+  const w = Math.sin(t * 6), FIN = f.hasta, zoom = p.recorrido([[f.desde, 1.0], [SUCRE, 1.06], [FIN + 0.4, 1.1]])(t);
+  p.pantalla(c, { x: 540, y: 1200, zoom }, () => {
+    c.fillStyle = "#1d1c4a"; c.fillRect(-900, -900, 2900, 3800); estrelles(c, t, 0.8); c.fillStyle = "#e6ecff"; c.beginPath(); c.moveTo(-900, 2000); c.quadraticCurveTo(400, 1920, 2000, 2010); c.lineTo(2000, 2900); c.lineTo(-900, 2900); c.fill(); neva(c, t, 18); const m = p.rango(t, SETMANES - 0.4, SETMANES + 0.3), g = t > GRANS - 0.6 ? entra(t, GRANS - 0.6) : 0; if (g > 0) { c.save(); c.translate(600, 2060); c.scale(g, g); c.rotate(0.012 * w); e.objeto(c, (c) => { e.pieza(c, (h) => p.poligonoRedondo(h, [[-90, 0], [-62, -560], [62, -560], [90, 0]], 20), "#9a6a44"); for (const [x, y, R] of [[-210, -660, 170], [210, -660, 170], [0, -830, 190], [0, -620, 190]]) e.bola(c, x, y, R, "#3f9a5a"); }); ojos(c, 0, -330, 0.5, t, { boca: "risa", mira: t > SUCRE - 0.4 ? -0.8 : 0 }); c.restore(); } for (const [x, q] of [[130, 0], [340, 1], [950, 2]]) { const a = m * (q % 2 ? 1.4 : -1.4); c.save(); c.translate(x, 2070); c.rotate(a * 0.9); c.scale(2.1 - 0.5 * m, 2.6 - 1.2 * m); tira(c, [0, 0, 0, -120], 14, m > 0.5 ? "#a08a5a" : "#5fae4a"); e.objeto(c, (c) => { for (const z of [-1, 1]) e.pieza(c, (h) => p.ovalo(h, z * 34, -104, 40, 20, z * -0.5), m > 0.5 ? "#b89a5a" : "#8fe05c"); }); c.restore(); } if (t > SUCRE - 0.35) { const k = entra(t, SUCRE - 0.35); c.save(); c.translate(260, 1800 + 8 * w); c.scale(k, k); e.objeto(c, (c) => { e.pieza(c, (h) => p.poligonoRedondo(h, [[-120, 160], [-130, -60], [-70, -120], [70, -120], [130, -60], [120, 160]], 30), "#fff"); e.caja(c, -84, -150, 168, 46, 16, "#ff8fc0"); }); texto(c, 0, 62, "SUGAR", 72); c.restore(); } const i = t > SUCRE - 0.35 ? 3 : t > ANYS - 0.2 ? 2 : g > 0 ? 1 : 0; letrero(c, 540, i === 3 ? 875 : 850, ["little ones: weeks", "big trees:", "YEARS", "they SAVED"][i], [98, 130, 150, 118][i], { fondo: ["#fff", "#8fe05c", "#8fe05c", "#ffd23f"][i], k: entra(t, [SETMANES - 0.5, GRANS - 0.4, ANYS - 0.1, SUCRE - 0.3][i]), ang: i % 2 ? 0.03 : -0.03 });
+  });
+}

@@ -1,0 +1,13 @@
+// «Enjoy them. Because somebody does survive this. And it's not the billionaires.» Lola bebe con calma; tres siluetas en un podio: un interrogante y un multimillonario tachado.
+import * as p from "#pincel";
+import { estilo as e } from "#estilo";
+import { voz } from "#voz";
+import { gente, tira, fondo, entra, LOLA2, mar, solet, ulleres, silueta2, sombra, texto, letrero, prohibido, SAMIR } from "../comun.js";
+const f = voz.frase(2);
+export const empieza = "enjoy@2", QUI = f.en("somebody"), NO = f.en("not"), RICS = f.en("billionaires");
+export function pinta(c, t) {
+  const w = Math.sin(t * 6), FIN = f.hasta, zoom = p.recorrido([[f.desde, 1.0], [FIN + 0.4, 1.08]])(t);
+  p.pantalla(c, { x: 540, y: 1200, zoom }, () => {
+    const n = t > f.en("because") - 0.05; if (!n) { mar(c, t); solet(c, 840, 1130, 120, t); sombra(c, 430, 2110, 220); const r2 = gente(c, LOLA2, { x: 430, suelo: 2100, alto: 1000, pose: "quieto", cara: "feliz", mira: 0.5, giro: 0.03 * w, t, manoD: [650, 1640] }); ulleres(c, r2); c.save(); c.translate(655, 1600); c.rotate(0.06 * w); e.objeto(c, (c) => { tira(c, [20, -60, 70, -190], 14, "#ff5c5c"); e.pieza(c, (g) => p.poligonoRedondo(g, [[-70, -110], [70, -110], [46, 70], [-46, 70]], 14), "#ffb02e"); }); c.restore(); letrero(c, 540, 850, "ENJOY", 170, { fondo: "#8fe05c", k: entra(t, f.desde + 0.05), ang: -0.03 }); return; } fondo(c, "#4a43a0", "#453e98", 1980, "#38327f"); const b = t > NO - 0.1, X = b ? 720 : 540; if (!b) { const k = entra(t, f.en("because") - 0.15); c.save(); c.translate(540, 2050); c.scale(k, k); e.objeto(c, (c) => e.caja(c, -200, -150, 400, 150, 16, "#ffd23f")); silueta2(c, 0, -150, 760); texto(c, 0, -755, "?", 230, { color: "#ffd23f", ang: 0.08 * w }); c.restore(); } else { sombra(c, 540, 2076, 230); const r2 = gente(c, { ...SAMIR, ropa: "#2b2a45", franja: "#ffd23f" }, { x: 540, suelo: 2070, alto: 980, pose: "jarras", cara: t > RICS + 0.3 ? "enfado" : "listo", mira: 0.2, t }); const [hx, hy] = r2.cabeza, R = r2.radio; e.objeto(c, (c) => { e.caja(c, hx - R * 0.6, hy - R * 1.95, R * 1.2, R * 1.1, 12, "#2b2a45"); e.caja(c, hx - R, hy - R * 0.98, R * 2, R * 0.22, 10, "#2b2a45"); }); for (let i = 0; i < 9; i++) { const q = (t * 0.45 + i / 9) % 1; c.save(); c.translate((i * 0.618 % 1) * 1080, 960 + 1150 * q); c.rotate(q * 5 + i); e.caja(c, -46, -24, 92, 48, 8, "#8fe05c", { grosor: 5 }); c.restore(); } prohibido(c, 540, 1560, 360, entra(t, RICS - 0.05)); } letrero(c, 540, 850, b ? "NOT the billionaires" : "1 SURVIVES", b ? 88 : 140, { fondo: b ? "#ff3b4e" : "#ffd23f", color: b ? "#fff" : undefined, k: entra(t, b ? NO : QUI - 0.05), ang: 0.03 });
+  });
+}

@@ -1,0 +1,76 @@
+{
+  "titulo": "Why do you forget a name one second after you hear it?",
+  "idioma": "en",
+  "estilo": "viva",
+  "subtitulos": "arriba",
+  "portada": {
+    "titular": "Hi, uh... you"
+  },
+  "voz": {
+    "idioma": "en"
+  },
+  "frases": [
+    {
+      "dice": "Why do you forget someone's name one second after they say it?",
+      "resalta": "name",
+      "gancho": true
+    },
+    {
+      "dice": "Hi, I'm Daniel. Great. Gone.",
+      "resalta": "Gone",
+      "gancho": true
+    },
+    {
+      "dice": "You think you have a bad memory. You don't. You still know a whole song from 2009.",
+      "resalta": "song"
+    },
+    {
+      "dice": "The truth is worse. You never heard it.",
+      "resalta": "never"
+    },
+    {
+      "dice": "While he was saying his name, you were busy. Rehearsing yours.",
+      "resalta": "yours"
+    },
+    {
+      "dice": "Your own name. The one you've had your whole life.",
+      "resalta": "own"
+    },
+    {
+      "dice": "In one experiment, people sat in a circle and read words out loud, one by one. And the words they forgot most were the ones right before their turn.",
+      "resalta": "turn"
+    },
+    {
+      "dice": "And names have a second problem. They don't mean anything.",
+      "resalta": "mean"
+    },
+    {
+      "dice": "Say this man is a baker. You see the hat, the flour, the bread. Say his name is Baker. You see nothing.",
+      "resalta": "baker"
+    },
+    {
+      "dice": "It's the same word. And people remember the job better.",
+      "resalta": "same"
+    },
+    {
+      "dice": "So next time, don't practice your line. It's your name. You know that one.",
+      "resalta": "practice"
+    },
+    {
+      "dice": "Listen. Say it back. Hi, Daniel. And give him a hat in your head.",
+      "resalta": "back"
+    },
+    {
+      "dice": "And if it's too late? You've been calling him buddy for two years? Now you can't ask.",
+      "resalta": "buddy"
+    },
+    {
+      "dice": "But relax. He calls you buddy too.",
+      "resalta": "too"
+    },
+    {
+      "dice": "Send this to, you know. What's their name.",
+      "resalta": "their"
+    }
+  ]
+}

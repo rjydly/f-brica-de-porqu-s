@@ -1,0 +1,72 @@
+{
+  "titulo": "The sun just went out. You have eight minutes.",
+  "idioma": "en",
+  "estilo": "viva",
+  "subtitulos": "arriba",
+  "portada": {
+    "titular": "8 minutes left"
+  },
+  "voz": {
+    "idioma": "en"
+  },
+  "frases": [
+    {
+      "dice": "The sun just went out. And you won't notice for eight minutes.",
+      "resalta": "eight",
+      "gancho": true
+    },
+    {
+      "dice": "Enjoy them. Because somebody does survive this. And it's not the billionaires.",
+      "resalta": "survive",
+      "gancho": true
+    },
+    {
+      "dice": "Minute eight. Noon turns into midnight.",
+      "resalta": "midnight"
+    },
+    {
+      "dice": "The moon goes out too. It was only borrowing the light.",
+      "resalta": "borrowing"
+    },
+    {
+      "dice": "Day one. Every plant on Earth stops making food.",
+      "resalta": "plant"
+    },
+    {
+      "dice": "Week one. The average temperature on Earth drops below freezing. Even your beach.",
+      "resalta": "freezing"
+    },
+    {
+      "dice": "The little plants last a few weeks. The big trees can hang on for years. They saved some sugar.",
+      "resalta": "sugar"
+    },
+    {
+      "dice": "Then the sea freezes on top. And that ice works like a blanket. Down below, there's still water.",
+      "resalta": "blanket"
+    },
+    {
+      "dice": "So who makes it? Whoever lives on top of a different heater. The Earth has its own oven.",
+      "resalta": "oven"
+    },
+    {
+      "dice": "In Iceland, that oven heats almost nine out of ten homes.",
+      "resalta": "Iceland"
+    },
+    {
+      "dice": "So the last people on Earth would be Icelanders. In a hot tub.",
+      "resalta": "tub"
+    },
+    {
+      "dice": "The good news? The sun can't just switch off. It has about five billion years left.",
+      "resalta": "billion"
+    },
+    {
+      "dice": "But those eight minutes? You already know who you'd call.",
+      "resalta": "call"
+    },
+    {
+      "dice": "Send this to that person. You have time.",
+      "resalta": "that"
+    }
+  ]
+}

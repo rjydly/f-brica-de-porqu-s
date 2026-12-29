@@ -1,0 +1,88 @@
+{
+  "titulo": "SOMEONE FOLLOWING YOU? NEVER GO HOME",
+  "idioma": "en",
+  "estilo": "viva",
+  "subtitulos": "arriba",
+  "portada": {
+    "titular": "Not home"
+  },
+  "voz": {
+    "idioma": "en"
+  },
+  "frases": [
+    {
+      "dice": "Someone is following you. Never go home.",
+      "resalta": "Never",
+      "gancho": true
+    },
+    {
+      "dice": "Your door is four minutes away. It feels safe. But the safest place on this street isn't your house.",
+      "resalta": "safest",
+      "gancho": true
+    },
+    {
+      "dice": "First, make sure. Cross the street.",
+      "resalta": "Cross"
+    },
+    {
+      "dice": "The footsteps cross too.",
+      "resalta": "too"
+    },
+    {
+      "dice": "You cross back. So do they. Nobody does that by accident.",
+      "resalta": "back"
+    },
+    {
+      "dice": "So why not run home? Because then they know where you live. Tonight. And tomorrow.",
+      "resalta": "where"
+    },
+    {
+      "dice": "And at your door, you have to stop. And look for your keys. With your back to the street.",
+      "resalta": "keys"
+    },
+    {
+      "dice": "So you walk past your own house. You don't even look at it.",
+      "resalta": "past"
+    },
+    {
+      "dice": "Phone in your hand. Headphones out. Head up.",
+      "resalta": "up"
+    },
+    {
+      "dice": "You need two things. Light. And people.",
+      "resalta": "Light"
+    },
+    {
+      "dice": "And there it is. The pizza place on the corner. Open. Bright. With cameras.",
+      "resalta": "pizza"
+    },
+    {
+      "dice": "You walk in. And you say six words. Someone is following me. Please help.",
+      "resalta": "six"
+    },
+    {
+      "dice": "And everybody turns around. The cook. The delivery guy. A grandma with a slice.",
+      "resalta": "everybody"
+    },
+    {
+      "dice": "Outside, the footsteps stop. And they walk away.",
+      "resalta": "stop"
+    },
+    {
+      "dice": "You call nine one one. You say where you are. And what they looked like.",
+      "resalta": "where"
+    },
+    {
+      "dice": "And tonight you don't walk home. Your dad comes to get you. In his slippers.",
+      "resalta": "dad"
+    },
+    {
+      "dice": "Light. People. Then home.",
+      "resalta": "home"
+    },
+    {
+      "dice": "Send this to the friend who walks home with both headphones in.",
+      "resalta": "headphones"
+    }
+  ]
+}
