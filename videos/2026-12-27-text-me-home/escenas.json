@@ -1,0 +1,92 @@
+[
+  {
+    "archivo": "01-fanal.js",
+    "empieza": 0,
+    "frases": [
+      1
+    ],
+    "que": "Nora e Iris se despiden bajo una farola; crece el móvil con HOME.",
+    "desde": 0,
+    "hasta": 3.8066666666666666
+  },
+  {
+    "archivo": "02-porta.js",
+    "empieza": "and@2",
+    "frases": [
+      2
+    ],
+    "que": "La puerta tiembla y se abre de golpe: tres sabuesos con chaleco asoman el hocico.",
+    "desde": 3.8066666666666666,
+    "hasta": 5.786666666666667
+  },
+  {
+    "archivo": "03-nas.js",
+    "empieza": "two@3",
+    "frases": [
+      3
+    ],
+    "que": "El sabueso, de perfil, huele el suelo; el rastro, con su calendario de doce días.",
+    "desde": 5.786666666666667,
+    "hasta": 11.206666666666667
+  },
+  {
+    "archivo": "04-patates.js",
+    "empieza": "yours@4",
+    "frases": [
+      4
+    ],
+    "que": "Un rastro de patatas fritas lleva hasta tu puerta; el sabueso se relame.",
+    "desde": 11.206666666666667,
+    "hasta": 14.026666666666667
+  },
+  {
+    "archivo": "05-heli.js",
+    "empieza": "then@5",
+    "frases": [
+      5
+    ],
+    "que": "El helicóptero, con cara, cruza la noche a toda velocidad; luego enciende la cámara de calor.",
+    "desde": 14.026666666666667,
+    "hasta": 18.346666666666664
+  },
+  {
+    "archivo": "06-termica.js",
+    "empieza": "it@6",
+    "frases": [
+      6
+    ],
+    "que": "Vista térmica: tú, naranja y amarillo, bajo la manta, comiendo cereales.",
+    "desde": 18.346666666666664,
+    "hasta": 21.606666666666666
+  },
+  {
+    "archivo": "07-corda.js",
+    "empieza": "somebody@7",
+    "frases": [
+      7
+    ],
+    "que": "Una rescatadora con casco baja en cuerda junto al sofá, te quita el móvil y escribe HOME.",
+    "desde": 21.606666666666666,
+    "hasta": 25.586666666666666
+  },
+  {
+    "archivo": "08-k.js",
+    "empieza": "and@8",
+    "frases": [
+      8
+    ],
+    "que": "Iris, en la cama con ojeras, contesta una sola letra: K.",
+    "desde": 25.586666666666666,
+    "hasta": 28.886666666666667
+  },
+  {
+    "archivo": "09-roncs.js",
+    "empieza": "send@9",
+    "frases": [
+      9
+    ],
+    "que": "Bruno duerme como un tronco; a su lado, el móvil salta con 14 llamadas perdidas.",
+    "desde": 28.886666666666667,
+    "hasta": 32.18
+  }
+]

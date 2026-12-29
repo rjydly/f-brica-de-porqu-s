@@ -1,0 +1,132 @@
+[
+  {
+    "archivo": "01-pla.js",
+    "empieza": 0,
+    "frases": [
+      1
+    ],
+    "que": "Lola, con el móvil y una sonrisa malvada; en la pantalla, la foto de su ex partida en dos.",
+    "desde": 0,
+    "hasta": 3.2266666666666666
+  },
+  {
+    "archivo": "02-avia.js",
+    "empieza": "a@2",
+    "frases": [
+      2
+    ],
+    "que": "La abuela se asoma y saluda, encantada, con el móvil en la mano.",
+    "desde": 3.2266666666666666,
+    "hasta": 7.026666666666666
+  },
+  {
+    "archivo": "03-ma.js",
+    "empieza": "step@3",
+    "frases": [
+      3
+    ],
+    "que": "La foto de la cena con una mano; se abre el plano y la mano es del primo, que solo quiere cenar.",
+    "desde": 7.026666666666666,
+    "hasta": 12.986666666666666
+  },
+  {
+    "archivo": "04-gim.js",
+    "empieza": "step@4",
+    "frases": [
+      4
+    ],
+    "que": "Lola posa con la pesa; las fotos se amontonan: cuarenta.",
+    "desde": 12.986666666666666,
+    "hasta": 18.786666666666665
+  },
+  {
+    "archivo": "05-bus.js",
+    "empieza": "step@5",
+    "frases": [
+      5
+    ],
+    "que": "Lola se ríe sola en la parada, bajo la lluvia, junto a una señora que se aparta.",
+    "desde": 18.786666666666665,
+    "hasta": 24.986666666666665
+  },
+  {
+    "archivo": "06-compte.js",
+    "empieza": "step@6",
+    "frases": [
+      6
+    ],
+    "que": "En el móvil, la cuenta de la abuela mira las historias del ex.",
+    "desde": 24.986666666666665,
+    "hasta": 28.886666666666667
+  },
+  {
+    "archivo": "07-planta.js",
+    "empieza": "step@7",
+    "frases": [
+      7
+    ],
+    "que": "Lola sale de detrás de una planta; el ex, con su café, ya la ha visto cuatro veces.",
+    "desde": 28.886666666666667,
+    "hasta": 34.88666666666667
+  },
+  {
+    "archivo": "08-dues.js",
+    "empieza": "and@8",
+    "frases": [
+      8
+    ],
+    "que": "Dos de la madrugada: Lola en la cama, a oscuras, con la cara iluminada; pasa fotos de 2019.",
+    "desde": 34.88666666666667,
+    "hasta": 42.16666666666667
+  },
+  {
+    "archivo": "09-polze.js",
+    "empieza": "and@9",
+    "frases": [
+      9
+    ],
+    "que": "Primerísimo plano: el pulgar resbala y cae sobre el corazón.",
+    "desde": 42.16666666666667,
+    "hasta": 43.84666666666667
+  },
+  {
+    "archivo": "10-cor.js",
+    "empieza": "a@10",
+    "frases": [
+      10
+    ],
+    "que": "El corazón late, enorme; la notificación: a la abuela le gusta tu foto de 2019.",
+    "desde": 43.84666666666667,
+    "hasta": 47.38666666666667
+  },
+  {
+    "archivo": "11-missatges.js",
+    "empieza": "and@11",
+    "frases": [
+      11
+    ],
+    "que": "Los mensajes del ex llegan uno a uno; Lola se hunde tras la almohada.",
+    "desde": 47.38666666666667,
+    "hasta": 54.02666666666667
+  },
+  {
+    "archivo": "12-dinar.js",
+    "empieza": "so@12",
+    "frases": [
+      12
+    ],
+    "que": "La abuela y el ex comen juntos, encantados; Lola mira por la ventana.",
+    "desde": 54.02666666666667,
+    "hasta": 60.20666666666667
+  },
+  {
+    "archivo": "13-iris.js",
+    "empieza": "send@13",
+    "frases": [
+      13
+    ],
+    "que": "Iris esconde el móvil detrás de la espalda; la abuela, detrás, la mira.",
+    "desde": 60.20666666666667,
+    "hasta": 63.16
+  }
+]

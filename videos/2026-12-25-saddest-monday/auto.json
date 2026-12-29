@@ -7,7 +7,13 @@
   "titulo": "January 18 is the saddest day of the year. Says who?",
   "hechos": [
     "tema",
-    "guion"
+    "guion",
+    "voz",
+    "plan",
+    "escenas",
+    "repaso",
+    "efectos",
+    "render"
   ],
   "intentos": 1,
   "notas": [],

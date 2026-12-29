@@ -1,0 +1,172 @@
+[
+  {
+    "archivo": "01-mai.js",
+    "empieza": 0,
+    "frases": [
+      1
+    ],
+    "que": "Teo, con el pelo de punta, enganchado a la tostadora; Lola corre a cogerlo y sale la prohibición.",
+    "desde": 0,
+    "hasta": 2.7666666666666666
+  },
+  {
+    "archivo": "02-gana.js",
+    "empieza": "i@2",
+    "frases": [
+      2
+    ],
+    "que": "La corriente, con servilleta y cubiertos, espera en una mesa puesta para dos.",
+    "desde": 2.7666666666666666,
+    "hasta": 6.406666666666667
+  },
+  {
+    "archivo": "03-cable.js",
+    "empieza": "because@3",
+    "frases": [
+      3
+    ],
+    "que": "Teo y Lola se cogen de la mano y, ¡zas!, son un único cable largo con dos caras.",
+    "desde": 6.406666666666667,
+    "hasta": 9.666666666666666
+  },
+  {
+    "archivo": "04-ma.js",
+    "empieza": "and@4",
+    "frases": [
+      4
+    ],
+    "que": "La mano de Teo, con cara, intenta abrir los dedos del cable y no puede.",
+    "desde": 9.666666666666666,
+    "hasta": 12.126666666666667
+  },
+  {
+    "archivo": "05-ordres.js",
+    "empieza": "your@5",
+    "frases": [
+      5
+    ],
+    "que": "El cerebro susurra por teléfono; el enchufe grita por un megáfono y lo despeina todo.",
+    "desde": 12.126666666666667,
+    "hasta": 15.926666666666668
+  },
+  {
+    "archivo": "06-pols.js",
+    "empieza": "the@6",
+    "frases": [
+      6
+    ],
+    "que": "Pulso: el músculo que cierra, enorme, tumba al que abre; luego la mano, bien cerrada.",
+    "desde": 15.926666666666668,
+    "hasta": 20.046666666666663
+  },
+  {
+    "archivo": "07-amp.js",
+    "empieza": "sixteen@7",
+    "frases": [
+      7
+    ],
+    "que": "Una chispita diminuta con pesas de 0.016 A; la tostadora forzuda levanta 7.5 A.",
+    "desde": 20.046666666666663,
+    "hasta": 24.366666666666664
+  },
+  {
+    "archivo": "08-mans.js",
+    "empieza": "so@8",
+    "frases": [
+      8
+    ],
+    "que": "Lola levanta las manos y sigue con los ojos el cable hasta el enchufe, que ya sospecha.",
+    "desde": 24.366666666666664,
+    "hasta": 26.346666666666664
+  },
+  {
+    "archivo": "09-palanca.js",
+    "empieza": "pull@9",
+    "frases": [
+      9
+    ],
+    "que": "El enchufe pierde la clavija; el cuadro eléctrico se apaga de un palancazo; la tostadora «apagada» sigue sonriendo.",
+    "desde": 26.346666666666664,
+    "hasta": 31.166666666666664
+  },
+  {
+    "archivo": "10-escombra.js",
+    "empieza": "can't@10",
+    "frases": [
+      10
+    ],
+    "que": "Lola, subida a un libro gordo, aparta con la escoba el cable, que gruñe; al lado, una silla de madera saluda.",
+    "desde": 31.166666666666664,
+    "hasta": 37.54666666666667
+  },
+  {
+    "archivo": "11-heroi.js",
+    "empieza": "that@11",
+    "frases": [
+      11
+    ],
+    "que": "La escoba, con capa al viento y rayos de sol detrás: su gran momento.",
+    "desde": 37.54666666666667,
+    "hasta": 40.00666666666667
+  },
+  {
+    "archivo": "12-pell.js",
+    "empieza": "is@12",
+    "frases": [
+      12
+    ],
+    "que": "Charco con chispas y prohibido; luego dos puertas de piel: la seca, casi cerrada; la mojada, de par en par y una avalancha de rayitos.",
+    "desde": 40.00666666666667,
+    "hasta": 44.92666666666667
+  },
+  {
+    "archivo": "13-ara.js",
+    "empieza": "power's@13",
+    "frases": [
+      13
+    ],
+    "que": "Todo a oscuras y en calma: Lola sostiene a Teo, despeinado y mareado, y llama al 911.",
+    "desde": 44.92666666666667,
+    "hasta": 47.906666666666666
+  },
+  {
+    "archivo": "14-pit.js",
+    "empieza": "not@14",
+    "frases": [
+      14
+    ],
+    "que": "Sobre un muñeco de prácticas, Lola empuja con los brazos rectos, fuerte y rápido, al ritmo.",
+    "desde": 47.906666666666666,
+    "hasta": 52.42666666666667
+  },
+  {
+    "archivo": "15-serp.js",
+    "empieza": "and@15",
+    "frases": [
+      15
+    ],
+    "que": "Un cable de la calle, serpiente gigante que echa chispas; la escoba se va de puntillas.",
+    "desde": 52.42666666666667,
+    "hasta": 57.04666666666667
+  },
+  {
+    "archivo": "16-innocent.js",
+    "empieza": "and@16",
+    "frases": [
+      16
+    ],
+    "que": "La tostadora silba mirando al techo; saltan dos tostadas.",
+    "desde": 57.04666666666667,
+    "hasta": 60.56666666666667
+  },
+  {
+    "archivo": "17-cavaller.js",
+    "empieza": "send@17",
+    "frases": [
+      17
+    ],
+    "que": "Iris, de pie, entrega la escoba como una espada; Bruno, de rodillas, la recibe emocionado.",
+    "desde": 60.56666666666667,
+    "hasta": 63.14
+  }
+]

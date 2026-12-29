@@ -1,0 +1,122 @@
+[
+  {
+    "archivo": "01-dilluns.js",
+    "empieza": 0,
+    "frases": [
+      1
+    ],
+    "que": "El lunes, azul y enorme, se sienta encima de Samir en la cama; caen letras de fórmula.",
+    "desde": 0,
+    "hasta": 3.646666666666667
+  },
+  {
+    "archivo": "02-corcho.js",
+    "empieza": "it's@2",
+    "frases": [
+      2
+    ],
+    "que": "Corcho de detective con fotos e hilos rojos; una lupa busca; interrogante.",
+    "desde": 3.646666666666667,
+    "hasta": 7.286666666666667
+  },
+  {
+    "archivo": "03-batedora.js",
+    "empieza": "the@3",
+    "frases": [
+      3
+    ],
+    "que": "Una batidora con cara; caen la nube, la factura y el árbol pelado; el vaso se vuelve gris.",
+    "desde": 7.286666666666667,
+    "hasta": 10.386666666666667
+  },
+  {
+    "archivo": "04-tomba.js",
+    "empieza": "and@4",
+    "frases": [
+      4
+    ],
+    "que": "Cementerio diminuto: tumbas de la zapatilla, la ensalada y la guitarra; un fantasma de zapatilla sube.",
+    "desde": 10.386666666666667,
+    "hasta": 12.566666666666666
+  },
+  {
+    "archivo": "05-pissarra.js",
+    "empieza": "you@5",
+    "frases": [
+      5
+    ],
+    "que": "Pizarra con la fórmula escribiéndose; un pato con bata y puntero asiente, muy serio.",
+    "desde": 12.566666666666666,
+    "hasta": 17.166666666666664
+  },
+  {
+    "archivo": "06-calcul.js",
+    "empieza": "but@6",
+    "frases": [
+      6
+    ],
+    "que": "La calculadora lo intenta, saca humo y se desmaya; Nora, con bloc, niega.",
+    "desde": 17.166666666666664,
+    "hasta": 20.226666666666667
+  },
+  {
+    "archivo": "07-sospitosos.js",
+    "empieza": "so@7",
+    "frases": [
+      7
+    ],
+    "que": "Rueda de reconocimiento: nube, factura, lunes y una maleta con gafas de sol; el foco pasa y se queda en la maleta.",
+    "desde": 20.226666666666667,
+    "hasta": 23.946666666666665
+  },
+  {
+    "archivo": "08-agencia.js",
+    "empieza": "it@8",
+    "frases": [
+      8
+    ],
+    "que": "La maleta, bajo el foco del interrogatorio, suda; cae la nota de prensa de 2005 en la mesa; se le caen las gafas.",
+    "desde": 23.946666666666665,
+    "hasta": 27.966666666666665
+  },
+  {
+    "archivo": "09-platja.js",
+    "empieza": "you're@9",
+    "frases": [
+      9
+    ],
+    "que": "La maleta, vendedora, tira de un telón gris con lluvia y detrás hay una playa con palmera; Samir, con la boca abierta.",
+    "desde": 27.966666666666665,
+    "hasta": 31.106666666666666
+  },
+  {
+    "archivo": "10-perdo.js",
+    "empieza": "years@10",
+    "frases": [
+      10
+    ],
+    "que": "Un señor en una hamaca, con un coco, levanta un cartel de «sorry»; la maleta le abanica.",
+    "desde": 31.106666666666666,
+    "hasta": 35.24666666666667
+  },
+  {
+    "archivo": "11-innocent.js",
+    "empieza": "so@11",
+    "frases": [
+      11
+    ],
+    "que": "Al lunes le quitan las esposas y llora de alegría entre confeti; el despertador, con tres quejas en la mano, lo mira fatal.",
+    "desde": 35.24666666666667,
+    "hasta": 38.406666666666666
+  },
+  {
+    "archivo": "12-dijous.js",
+    "empieza": "send@12",
+    "frases": [
+      12
+    ],
+    "que": "Teo, despeinado, señala al lunes; detrás, el calendario de pared dice jueves; el lunes enseña las manos.",
+    "desde": 38.406666666666666,
+    "hasta": 42.12
+  }
+]
