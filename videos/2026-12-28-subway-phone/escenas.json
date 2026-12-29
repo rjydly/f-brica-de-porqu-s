@@ -1,0 +1,172 @@
+[
+  {
+    "archivo": "01-cau.js",
+    "empieza": 0,
+    "frases": [
+      1
+    ],
+    "que": "El móvil resbala de la mano de Iris y cae a la vía; luego, el prohibido.",
+    "desde": 0,
+    "hasta": 3.4266666666666667
+  },
+  {
+    "archivo": "02-brilla.js",
+    "empieza": "it's@2",
+    "frases": [
+      2
+    ],
+    "que": "El móvil brilla entre los raíles; después, una silueta con un interrogante.",
+    "desde": 3.4266666666666667,
+    "hasta": 7.6066666666666665
+  },
+  {
+    "archivo": "03-facil.js",
+    "empieza": "it@3",
+    "frases": [
+      3
+    ],
+    "que": "Iris imagina el salto: una línea de puntos baja y sube.",
+    "desde": 7.6066666666666665,
+    "hasta": 10.426666666666668
+  },
+  {
+    "archivo": "04-volts.js",
+    "empieza": "but@4",
+    "frases": [
+      4
+    ],
+    "que": "Los raíles, de cerca: uno chispea; luego, un interrogante en cada uno.",
+    "desde": 10.426666666666668,
+    "hasta": 15.166666666666666
+  },
+  {
+    "archivo": "05-panell.js",
+    "empieza": "the@5",
+    "frases": [
+      5
+    ],
+    "que": "El panel del andén dice 3 minutos y, de golpe, 1.",
+    "desde": 15.166666666666666,
+    "hasta": 17.366666666666664
+  },
+  {
+    "archivo": "06-fars.js",
+    "empieza": "the@6",
+    "frases": [
+      6
+    ],
+    "que": "En el túnel, dos faros se acercan.",
+    "desde": 17.366666666666664,
+    "hasta": 20.486666666666665
+  },
+  {
+    "archivo": "07-enrere.js",
+    "empieza": "so@7",
+    "frases": [
+      7
+    ],
+    "que": "Iris da pasos atrás, hasta detrás de la línea amarilla.",
+    "desde": 20.486666666666665,
+    "hasta": 23.006666666666664
+  },
+  {
+    "archivo": "08-assenyala.js",
+    "empieza": "you@8",
+    "frases": [
+      8
+    ],
+    "que": "Iris encuentra a un empleado con chaleco y le señala el móvil.",
+    "desde": 23.006666666666664,
+    "hasta": 25.886666666666667
+  },
+  {
+    "archivo": "09-pinca.js",
+    "empieza": "they@9",
+    "frases": [
+      9
+    ],
+    "que": "El empleado baja una pinza larga hasta el móvil y lo agarra.",
+    "desde": 25.886666666666667,
+    "hasta": 28.926666666666666
+  },
+  {
+    "archivo": "10-desconegut.js",
+    "empieza": "and@10",
+    "frases": [
+      10
+    ],
+    "que": "La silueta se ilumina: es Samir, que lo ha visto todo desde al lado.",
+    "desde": 28.926666666666666,
+    "hasta": 32.68666666666667
+  },
+  {
+    "archivo": "11-dos.js",
+    "empieza": "because@11",
+    "frases": [
+      11
+    ],
+    "que": "Una silueta en la vía; salta la segunda; al fondo, los faros.",
+    "desde": 32.68666666666667,
+    "hasta": 36.68666666666667
+  },
+  {
+    "archivo": "12-barret.js",
+    "empieza": "and@12",
+    "frases": [
+      12
+    ],
+    "que": "Un sombrero cae a la vía; Samir quiere saltar e Iris lo frena con el brazo.",
+    "desde": 36.68666666666667,
+    "hasta": 40.946666666666665
+  },
+  {
+    "archivo": "13-llanterna.js",
+    "empieza": "you@13",
+    "frases": [
+      13
+    ],
+    "que": "Iris grita, llama al 911 y mueve la linterna; el haz barre el túnel.",
+    "desde": 40.946666666666665,
+    "hasta": 46.68666666666667
+  },
+  {
+    "archivo": "14-puja.js",
+    "empieza": "then@14",
+    "frases": [
+      14
+    ],
+    "que": "La pinza sube con el móvil agarrado e Iris lo recupera.",
+    "desde": 46.68666666666667,
+    "hasta": 51.10666666666667
+  },
+  {
+    "archivo": "15-passa.js",
+    "empieza": "you@15",
+    "frases": [
+      15
+    ],
+    "que": "El tren pasa por detrás de Iris y Samir, a salvo en el andén.",
+    "desde": 51.10666666666667,
+    "hasta": 54.78666666666667
+  },
+  {
+    "archivo": "16-tres.js",
+    "empieza": "step@16",
+    "frases": [
+      16
+    ],
+    "que": "Tres fichas: atrás, señala, espera.",
+    "desde": 54.78666666666667,
+    "hasta": 56.52666666666667
+  },
+  {
+    "archivo": "17-amic.js",
+    "empieza": "send@17",
+    "frases": [
+      17
+    ],
+    "que": "Teo camina mirando el móvil hacia la línea; Iris le tira de la mochila.",
+    "desde": 56.52666666666667,
+    "hasta": 60.38
+  }
+]

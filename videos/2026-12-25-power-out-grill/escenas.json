@@ -1,0 +1,142 @@
+[
+  {
+    "archivo": "01-apagada.js",
+    "empieza": 0,
+    "frases": [
+      1
+    ],
+    "que": "Se va la luz; Lola, con manta, empuja la barbacoa encendida al salón; prohibido.",
+    "desde": 0,
+    "hasta": 3.3466666666666667
+  },
+  {
+    "archivo": "02-gana.js",
+    "empieza": "i@2",
+    "frases": [
+      2
+    ],
+    "que": "Aliento helado, barriga con cara que ruge, y la barbacoa que guiña el ojo.",
+    "desde": 3.3466666666666667,
+    "hasta": 6.866666666666667
+  },
+  {
+    "archivo": "03-invisible.js",
+    "empieza": "but@3",
+    "frases": [
+      3
+    ],
+    "que": "El humo, con cara, levanta las manos; detrás aparece el gas, transparente.",
+    "desde": 6.866666666666667,
+    "hasta": 10.866666666666667
+  },
+  {
+    "archivo": "04-hola.js",
+    "empieza": "burning@4",
+    "frases": [
+      4
+    ],
+    "que": "El gas sale del carbón y se presenta; tacha color, tacha olor; pasa de largo sin saludar a Lola.",
+    "desde": 10.866666666666667,
+    "hasta": 16.626666666666665
+  },
+  {
+    "archivo": "05-bus.js",
+    "empieza": "your@5",
+    "frases": [
+      5
+    ],
+    "que": "El bus rojo con cuatro oxígenos; el gas los echa uno a uno y se abrocha.",
+    "desde": 16.626666666666665,
+    "hasta": 23.186666666666664
+  },
+  {
+    "archivo": "06-parada.js",
+    "empieza": "so@6",
+    "frases": [
+      6
+    ],
+    "que": "El oxígeno, con sombrero y maletín, ve pasar buses llenos; se le vuela el sombrero.",
+    "desde": 23.186666666666664,
+    "hasta": 27.066666666666666
+  },
+  {
+    "archivo": "07-migdiada.js",
+    "empieza": "you@7",
+    "frases": [
+      7
+    ],
+    "que": "Lola se toca la cabeza; da vueltas; bosteza y se echa en el sofá.",
+    "desde": 27.066666666666666,
+    "hasta": 31.846666666666664
+  },
+  {
+    "archivo": "08-trampa.js",
+    "empieza": "that's@8",
+    "frases": [
+      8
+    ],
+    "que": "El gas la arropa, se frota las manos y se hace más grande; la alarma, que no hay, sería un hueco en la pared.",
+    "desde": 31.846666666666664,
+    "hasta": 35.46666666666667
+  },
+  {
+    "archivo": "09-finestra.js",
+    "empieza": "you'll@9",
+    "frases": [
+      9
+    ],
+    "que": "Lola abre la ventana; el gas, enorme, asoma el dedo por ella y se queda dentro tan ancho.",
+    "desde": 35.46666666666667,
+    "hasta": 37.64666666666667
+  },
+  {
+    "archivo": "10-sofas.js",
+    "empieza": "the@10",
+    "frases": [
+      10
+    ],
+    "que": "Jardín nevado: la casa echa a la barbacoa y al generador; tres sofás en fila miden la distancia.",
+    "desde": 37.64666666666667,
+    "hasta": 43.54666666666667
+  },
+  {
+    "archivo": "11-forn.js",
+    "empieza": "and@11",
+    "frases": [
+      11
+    ],
+    "que": "El horno, con gorro de cocinero, ofrece una pizza orgulloso y se niega a hacer de chimenea.",
+    "desde": 43.54666666666667,
+    "hasta": 48.586666666666666
+  },
+  {
+    "archivo": "12-fora.js",
+    "empieza": "is@12",
+    "frases": [
+      12
+    ],
+    "que": "La familia con la mano en la cabeza, y el perro también; salen corriendo; Lola llama.",
+    "desde": 48.586666666666666,
+    "hasta": 53.30666666666667
+  },
+  {
+    "archivo": "13-alarma.js",
+    "empieza": "get@13",
+    "frases": [
+      13
+    ],
+    "que": "La alarma aterriza con capa; enseña la pila; el gas huye.",
+    "desde": 53.30666666666667,
+    "hasta": 57.98666666666667
+  },
+  {
+    "archivo": "14-graelles.js",
+    "empieza": "send@14",
+    "frases": [
+      14
+    ],
+    "que": "Bruno, con delantal y espátula, entre barbacoas que saludan; una sola silla, triste.",
+    "desde": 57.98666666666667,
+    "hasta": 60.9
+  }
+]

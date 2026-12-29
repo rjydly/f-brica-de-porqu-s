@@ -1,0 +1,142 @@
+[
+  {
+    "archivo": "01-gall.js",
+    "empieza": 0,
+    "frases": [
+      1
+    ],
+    "que": "Teo ronca con antifaz; el gallo, con carpeta, lo mira muy de cerca y canta.",
+    "desde": 0,
+    "hasta": 2.986666666666667
+  },
+  {
+    "archivo": "02-lluny.js",
+    "empieza": "step@2",
+    "frases": [
+      2
+    ],
+    "que": "Teo lleva el despertador de puntillas hasta la cocina; el despertador, encantado.",
+    "desde": 2.986666666666667,
+    "hasta": 6.866666666666667
+  },
+  {
+    "archivo": "03-cuina.js",
+    "empieza": "i@3",
+    "frases": [
+      3
+    ],
+    "que": "Suena; Teo cruza la cocina como un zombi, lo apaga y se queda dormido abrazado a la nevera.",
+    "desde": 6.866666666666667,
+    "hasta": 9.646666666666667
+  },
+  {
+    "archivo": "04-bufeta.js",
+    "empieza": "step@4",
+    "frases": [
+      4
+    ],
+    "que": "Teo bebe un vaso enorme; la vejiga, con silbato y cara de sargento, se llena y marca el paso.",
+    "desde": 9.646666666666667,
+    "hasta": 14.206666666666667
+  },
+  {
+    "archivo": "05-sostre.js",
+    "empieza": "step@5",
+    "frases": [
+      5
+    ],
+    "que": "El techo, con cara, mira a Teo; Teo mira al techo; el reloj corre de las nueve a la una.",
+    "desde": 14.206666666666667,
+    "hasta": 17.506666666666664
+  },
+  {
+    "archivo": "06-correr.js",
+    "empieza": "step@6",
+    "frases": [
+      6
+    ],
+    "que": "Calle a oscuras; Teo «corre»; se enciende una linterna: está sentado en un banco con un dónut.",
+    "desde": 17.506666666666664,
+    "hasta": 22.626666666666665
+  },
+  {
+    "archivo": "07-megafon.js",
+    "empieza": "step@7",
+    "frases": [
+      7
+    ],
+    "que": "Teo, con megáfono, en el ascensor; los vecinos, aplastados contra la pared.",
+    "desde": 22.626666666666665,
+    "hasta": 26.926666666666666
+  },
+  {
+    "archivo": "08-dues.js",
+    "empieza": "and@8",
+    "frases": [
+      8
+    ],
+    "que": "Teo, radiante, con café y sol que aplaude; a las dos, el sol se queda mirando y a Teo se le cae un párpado.",
+    "desde": 26.926666666666666,
+    "hasta": 31.266666666666666
+  },
+  {
+    "archivo": "09-camera.js",
+    "empieza": "in@9",
+    "frases": [
+      9
+    ],
+    "que": "Videollamada de cuatro: tres caras pasmadas y Teo, frente contra el teclado, con burbuja de sueño.",
+    "desde": 31.266666666666666,
+    "hasta": 33.946666666666665
+  },
+  {
+    "archivo": "10-sis.js",
+    "empieza": "you@10",
+    "frases": [
+      10
+    ],
+    "que": "Teo se incorpora con teclas marcadas en la cara; el gallo mira el reloj y se encoge de alas.",
+    "desde": 33.946666666666665,
+    "hasta": 37.98666666666667
+  },
+  {
+    "archivo": "11-bondia.js",
+    "empieza": "so@11",
+    "frases": [
+      11
+    ],
+    "que": "Café de un trago; corre por la calle al atardecer saludando a farola, gato y vecino.",
+    "desde": 37.98666666666667,
+    "hasta": 41.446666666666665
+  },
+  {
+    "archivo": "12-sopar.js",
+    "empieza": "it's@12",
+    "frases": [
+      12
+    ],
+    "que": "Una familia a la mesa, con la cuchara a medio camino, mira por la ventana: Teo saluda desde fuera, corriendo en el sitio.",
+    "desde": 41.446666666666665,
+    "hasta": 42.766666666666666
+  },
+  {
+    "archivo": "13-medalla.js",
+    "empieza": "congratulations@13",
+    "frases": [
+      13
+    ],
+    "que": "Podio y confeti; el gallo le pone la medalla; luego mira el reloj, y a la medalla se le cae la cara.",
+    "desde": 42.766666666666666,
+    "hasta": 47.126666666666665
+  },
+  {
+    "archivo": "14-migdia.js",
+    "empieza": "send@14",
+    "frases": [
+      14
+    ],
+    "que": "Lola abre la puerta en pijama, con el pelo aplastado; el sol, arriba del todo, mira su reloj.",
+    "desde": 47.126666666666665,
+    "hasta": 50
+  }
+]

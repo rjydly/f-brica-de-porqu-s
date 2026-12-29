@@ -1,0 +1,142 @@
+[
+  {
+    "archivo": "01-carrega.js",
+    "empieza": 0,
+    "frases": [
+      1
+    ],
+    "que": "El alce, enorme, embiste entre la nieve; Iris, clavada con la nieve hasta los tobillos; cruz.",
+    "desde": 0,
+    "hasta": 3.126666666666667
+  },
+  {
+    "archivo": "02-corre.js",
+    "empieza": "with@2",
+    "frases": [
+      2
+    ],
+    "que": "Tres cartas; oso NO, perro NO; el alce, y Iris sale disparada.",
+    "desde": 3.126666666666667,
+    "hasta": 7.406666666666667
+  },
+  {
+    "archivo": "03-piano.js",
+    "empieza": "he's@3",
+    "frases": [
+      3
+    ],
+    "que": "Balancín: a un lado el piano, al otro el alce; quedan a la par; el alce mira el piano y bufa.",
+    "desde": 7.406666666666667,
+    "hasta": 11.626666666666667
+  },
+  {
+    "archivo": "04-cine.js",
+    "empieza": "in@4",
+    "frases": [
+      4
+    ],
+    "que": "Podio: el alce, primero; luego una alfombra roja solo para el oso, con gafas de sol; el alce, detrás de la valla.",
+    "desde": 11.626666666666667,
+    "hasta": 15.626666666666667
+  },
+  {
+    "archivo": "05-amanida.js",
+    "empieza": "but@5",
+    "frases": [
+      5
+    ],
+    "que": "El alce, con servilleta, en una mesa; le traen a Iris; niega; le traen ensalada; señala la salida.",
+    "desde": 15.626666666666667,
+    "hasta": 20.566666666666666
+  },
+  {
+    "archivo": "06-mare.js",
+    "empieza": "and@6",
+    "frases": [
+      6
+    ],
+    "que": "Primer plano: orejas atrás, lomo erizado; al lado, la madre con el mismo pelo y la zapatilla.",
+    "desde": 20.566666666666666,
+    "hasta": 24.466666666666665
+  },
+  {
+    "archivo": "07-arbre.js",
+    "empieza": "if@7",
+    "frases": [
+      7
+    ],
+    "que": "Iris se aleja de puntillas; el alce carga; ella derrapa detrás de un árbol que sonríe; el alce se queda bizco.",
+    "desde": 24.466666666666665,
+    "hasta": 28.246666666666666
+  },
+  {
+    "archivo": "08-nadal.js",
+    "empieza": "a@8",
+    "frases": [
+      8
+    ],
+    "que": "Iris, detrás de un abeto de Navidad enano: se la ve entera; el alce la mira, y una bola cae.",
+    "desde": 28.246666666666666,
+    "hasta": 30.246666666666666
+  },
+  {
+    "archivo": "09-cotxe.js",
+    "empieza": "no@9",
+    "frases": [
+      9
+    ],
+    "que": "Iris detrás de un coche, de una roca y de la nevera; el alce choca de frente.",
+    "desde": 30.246666666666666,
+    "hasta": 33.66666666666667
+  },
+  {
+    "archivo": "10-farol.js",
+    "empieza": "most@10",
+    "frases": [
+      10
+    ],
+    "que": "El alce galopa, frena a un palmo, la mira; Iris, de golpe, con el pelo blanco y bastón.",
+    "desde": 33.66666666666667,
+    "hasta": 38.586666666666666
+  },
+  {
+    "archivo": "11-bola.js",
+    "empieza": "if@11",
+    "frases": [
+      11
+    ],
+    "que": "Iris vuela, cae y se cierra en una bola; el alce da coces a los lados.",
+    "desde": 38.586666666666666,
+    "hasta": 44.24666666666667
+  },
+  {
+    "archivo": "12-vigila.js",
+    "empieza": "and@12",
+    "frases": [
+      12
+    ],
+    "que": "La bola abre un ojo; detrás de un matorral, el alce con prismáticos.",
+    "desde": 44.24666666666667,
+    "hasta": 47.06666666666667
+  },
+  {
+    "archivo": "13-fitxes.js",
+    "empieza": "walk@13",
+    "frases": [
+      13
+    ],
+    "que": "Las cuatro tarjetas.",
+    "desde": 47.06666666666667,
+    "hasta": 49.70666666666667
+  },
+  {
+    "archivo": "14-selfie.js",
+    "empieza": "send@14",
+    "frases": [
+      14
+    ],
+    "que": "Teo sonríe al móvil con el palo; el alce, detrás, entra en cuadro con la lengua fuera y resopla: el pelo de Teo vuela.",
+    "desde": 49.70666666666667,
+    "hasta": 52.52
+  }
+]

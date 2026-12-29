@@ -1,0 +1,88 @@
+{
+  "titulo": "CAR STUCK ON THE TRACKS? NEVER RUN FROM THE TRAIN",
+  "idioma": "en",
+  "estilo": "viva",
+  "subtitulos": "arriba",
+  "portada": {
+    "titular": "Wrong way"
+  },
+  "voz": {
+    "idioma": "en"
+  },
+  "frases": [
+    {
+      "dice": "Your car just died on the train tracks. And a train is coming. Never run away from it.",
+      "resalta": "Never",
+      "gancho": true
+    },
+    {
+      "dice": "Almost everyone runs the wrong way. And almost everyone misses a small blue sign.",
+      "resalta": "blue",
+      "gancho": true
+    },
+    {
+      "dice": "You turn the key. Nothing. You try again. Nothing. Don't try a third time.",
+      "resalta": "third"
+    },
+    {
+      "dice": "Everybody out. Leave the bags. Leave the birthday cake.",
+      "resalta": "out"
+    },
+    {
+      "dice": "You grab your little brother's hand.",
+      "resalta": "brother's"
+    },
+    {
+      "dice": "The train driver has seen you. The brakes are already on. It's not enough.",
+      "resalta": "brakes"
+    },
+    {
+      "dice": "A freight train at fifty-five miles an hour can take a mile to stop. Or more.",
+      "resalta": "mile"
+    },
+    {
+      "dice": "So your legs say, run the other way. And that's the mistake.",
+      "resalta": "mistake"
+    },
+    {
+      "dice": "Because the train is going to hit the car. And the car is going to fly forward. In pieces. Right where you were running.",
+      "resalta": "forward"
+    },
+    {
+      "dice": "So you get off the tracks. And you run toward the train. At an angle.",
+      "resalta": "toward"
+    },
+    {
+      "dice": "It feels insane. Keep going.",
+      "resalta": "insane"
+    },
+    {
+      "dice": "The horn. The wind. Don't look back.",
+      "resalta": "horn"
+    },
+    {
+      "dice": "Boom. Then silence.",
+      "resalta": "Boom"
+    },
+    {
+      "dice": "The car is way down there. You're up here. Both of you.",
+      "resalta": "Both"
+    },
+    {
+      "dice": "And if there's no train yet? Get out anyway. And look for the blue sign. It has a phone number. And it tells them exactly where you are.",
+      "resalta": "blue"
+    },
+    {
+      "dice": "You call, and they can warn the trains.",
+      "resalta": "warn"
+    },
+    {
+      "dice": "You can buy another car. Not another brother. Even if he's still asking about the cake.",
+      "resalta": "another"
+    },
+    {
+      "dice": "Send this to the friend whose car always starts on the third try.",
+      "resalta": "third"
+    }
+  ]
+}
