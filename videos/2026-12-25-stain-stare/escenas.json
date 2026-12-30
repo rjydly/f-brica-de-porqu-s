@@ -1,0 +1,152 @@
+[
+  {
+    "archivo": "01-todos.js",
+    "empieza": 0,
+    "frases": [
+      1
+    ],
+    "que": "Bruno entra andando con la mancha, que saluda; alrededor, ojos gigantes que lo siguen.",
+    "desde": 0,
+    "hasta": 2.626666666666667
+  },
+  {
+    "archivo": "02-planta.js",
+    "empieza": "you@2",
+    "frases": [
+      2
+    ],
+    "que": "Se giran la impresora, el jefe (con su espinaca en los dientes) y, muy despacio, la planta abre los ojos.",
+    "desde": 2.626666666666667,
+    "hasta": 6.546666666666667
+  },
+  {
+    "archivo": "03-trucos.js",
+    "empieza": "so@3",
+    "frases": [
+      3
+    ],
+    "que": "Tres golpes: el brazo cruzado, la bolsa enorme y el cangrejo contra la pared; la mancha asoma siempre.",
+    "desde": 6.546666666666667,
+    "hasta": 9.966666666666667
+  },
+  {
+    "archivo": "04-camiseta.js",
+    "empieza": "scientists@4",
+    "frases": [
+      4
+    ],
+    "que": "La científica le encaja a Teo la camiseta con la cara gigante cantando; él se muere de vergüenza.",
+    "desde": 9.966666666666667,
+    "hasta": 13.446666666666667
+  },
+  {
+    "archivo": "05-sala.js",
+    "empieza": "and@5",
+    "frases": [
+      5
+    ],
+    "que": "Una puerta se abre de golpe; al otro lado, treinta cabezas; Teo traga saliva y lo empujan dentro.",
+    "desde": 13.446666666666667,
+    "hasta": 15.386666666666667
+  },
+  {
+    "archivo": "06-mitad.js",
+    "empieza": "how@6",
+    "frases": [
+      6
+    ],
+    "que": "Doce cabezas de frente; Teo piensa y, una a una, la mitad se pone roja con un ojo encima.",
+    "desde": 15.386666666666667,
+    "hasta": 18.346666666666664
+  },
+  {
+    "archivo": "07-cuarto.js",
+    "empieza": "the@7",
+    "frases": [
+      7
+    ],
+    "que": "Tic, tic, tic: se van apagando; quedan tres de doce. Teo respira.",
+    "desde": 18.346666666666664,
+    "hasta": 20.366666666666664
+  },
+  {
+    "archivo": "08-ketchup.js",
+    "empieza": "and@8",
+    "frases": [
+      8
+    ],
+    "que": "Cara a cara: la carota enorme mira hacia abajo a la mancha, que se encoge hasta ser una gotita.",
+    "desde": 20.366666666666664,
+    "hasta": 23.906666666666666
+  },
+  {
+    "archivo": "09-foco.js",
+    "empieza": "because@9",
+    "frases": [
+      9
+    ],
+    "que": "El foco con patas persigue a Bruno por la oficina a oscuras; corre, se para, corre: siempre encima.",
+    "desde": 23.906666666666666,
+    "hasta": 27.146666666666665
+  },
+  {
+    "archivo": "10-cadauno.js",
+    "empieza": "but@10",
+    "frases": [
+      10
+    ],
+    "que": "Clac, clac, clac: se enciende un foco sobre cada persona; todos miran solo su propio charco de luz.",
+    "desde": 27.146666666666665,
+    "hasta": 30.266666666666666
+  },
+  {
+    "archivo": "11-pelo.js",
+    "empieza": "he@11",
+    "frases": [
+      11
+    ],
+    "que": "Samir se tapa un trasquilón; Lola revive en bucle un «You too!» de 2019.",
+    "desde": 30.266666666666666,
+    "hasta": 34.42666666666667
+  },
+  {
+    "archivo": "12-espinaca.js",
+    "empieza": "and@12",
+    "frases": [
+      12
+    ],
+    "que": "Zoom a los dientes del jefe; rebobinado a la escena de antes: la espinaca ya estaba allí.",
+    "desde": 34.42666666666667,
+    "hasta": 38.946666666666665
+  },
+  {
+    "archivo": "13-tropiezo.js",
+    "empieza": "so@13",
+    "frases": [
+      13
+    ],
+    "que": "Tres golpes: el tropezón, el café por los aires y el «you too» al camarero.",
+    "desde": 38.946666666666665,
+    "hasta": 42.06666666666667
+  },
+  {
+    "archivo": "14-relajate.js",
+    "empieza": "relax@14",
+    "frases": [
+      14
+    ],
+    "que": "Bruno pasea con la mancha con gafas de sol; los demás pasan mirando su propia mancha.",
+    "desde": 42.06666666666667,
+    "hasta": 45.84666666666667
+  },
+  {
+    "archivo": "15-fiesta.js",
+    "empieza": "send@15",
+    "frases": [
+      15
+    ],
+    "que": "Iris, en la cama a las 3:07, mira al techo; la mancha le trae un vaso de leche.",
+    "desde": 45.84666666666667,
+    "hasta": 49.08
+  }
+]

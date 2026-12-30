@@ -1,0 +1,92 @@
+{
+  "titulo": "LOCKED IN A CAR TRUNK? LOOK FOR THIS LIGHT",
+  "idioma": "en",
+  "estilo": "viva",
+  "subtitulos": "arriba",
+  "portada": {
+    "titular": "Look for it"
+  },
+  "voz": {
+    "idioma": "en"
+  },
+  "frases": [
+    {
+      "dice": "You're locked in a car trunk. Stop kicking.",
+      "resalta": "Stop",
+      "gancho": true
+    },
+    {
+      "dice": "It was hide and seek. The best hiding spot of your life. And then, click.",
+      "resalta": "click",
+      "gancho": true
+    },
+    {
+      "dice": "Total dark. No phone. And nobody knows where you are. Which is the whole point of hide and seek.",
+      "resalta": "nobody"
+    },
+    {
+      "dice": "Almost everyone kicks and screams. And almost everyone misses one small light.",
+      "resalta": "light"
+    },
+    {
+      "dice": "First, breathe. A trunk isn't airtight. You have air.",
+      "resalta": "breathe"
+    },
+    {
+      "dice": "Now stop. And give your eyes a few seconds.",
+      "resalta": "eyes"
+    },
+    {
+      "dice": "There. By the lock. Something is glowing.",
+      "resalta": "glowing"
+    },
+    {
+      "dice": "It's a handle. With a tiny drawing. A person jumping out of a trunk.",
+      "resalta": "handle"
+    },
+    {
+      "dice": "In nineteen ninety-five, a mom got locked in her own trunk. With her husband. There was no handle.",
+      "resalta": "mom"
+    },
+    {
+      "dice": "They got out. And she didn't stop until every new American car with a trunk had one.",
+      "resalta": "every"
+    },
+    {
+      "dice": "So if your car is from two thousand two or later, look for the glow.",
+      "resalta": "glow"
+    },
+    {
+      "dice": "Older car? Push the back seat. Hard. Behind it, there's a car.",
+      "resalta": "seat"
+    },
+    {
+      "dice": "But you found the handle. So you pull.",
+      "resalta": "pull"
+    },
+    {
+      "dice": "Pop. Light. Air. A very confused neighbor.",
+      "resalta": "Pop"
+    },
+    {
+      "dice": "And your little brother. With your ice cream. Found you.",
+      "resalta": "brother"
+    },
+    {
+      "dice": "You lost. And you've never been so happy to lose.",
+      "resalta": "lost"
+    },
+    {
+      "dice": "And tonight, you lock the car. Because he already picked his next spot.",
+      "resalta": "lock"
+    },
+    {
+      "dice": "Breathe. Find the glow. Pull.",
+      "resalta": "Pull"
+    },
+    {
+      "dice": "Send this to the friend who takes hide and seek way too seriously.",
+      "resalta": "seriously"
+    }
+  ]
+}

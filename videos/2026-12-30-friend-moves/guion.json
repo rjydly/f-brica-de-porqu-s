@@ -1,0 +1,72 @@
+{
+  "titulo": "How to never help a friend move again, in five steps",
+  "idioma": "en",
+  "estilo": "viva",
+  "subtitulos": "arriba",
+  "portada": {
+    "titular": "Which side?"
+  },
+  "voz": {
+    "idioma": "en"
+  },
+  "frases": [
+    {
+      "dice": "How to never help a friend move again, in five steps.",
+      "resalta": "never",
+      "gancho": true
+    },
+    {
+      "dice": "A joke tutorial. Please help your friends. Now, step one.",
+      "resalta": "joke",
+      "gancho": true
+    },
+    {
+      "dice": "Read the message. But don't open it. If you open it, you own a sofa.",
+      "resalta": "open"
+    },
+    {
+      "dice": "Step two. You have a bad back. Since this morning. Left side. Remember the side.",
+      "resalta": "Left"
+    },
+    {
+      "dice": "Step three. If they catch you, arrive late. With coffee for everybody. Nobody yells at coffee.",
+      "resalta": "coffee"
+    },
+    {
+      "dice": "Step four. Carry the lamp. One lamp. Up and down, all day.",
+      "resalta": "lamp"
+    },
+    {
+      "dice": "Step five. On the stairs, just point, and say, careful. You're the manager now.",
+      "resalta": "careful"
+    },
+    {
+      "dice": "And it works. The truck is empty. You carried one lamp. You're a genius.",
+      "resalta": "genius"
+    },
+    {
+      "dice": "Then your friend hugs you. To say thank you. And you say, ouch. My back.",
+      "resalta": "ouch"
+    },
+    {
+      "dice": "The right side.",
+      "resalta": "right"
+    },
+    {
+      "dice": "And everybody turns around. They look at your back. They look at the lamp.",
+      "resalta": "everybody"
+    },
+    {
+      "dice": "And there was one more thing in the truck. Way in the back. A piano.",
+      "resalta": "piano"
+    },
+    {
+      "dice": "Third floor. No elevator. And your friend is on the stairs, with your coffee, pointing. Careful.",
+      "resalta": "elevator"
+    },
+    {
+      "dice": "Send this to the friend who always carries the lamp.",
+      "resalta": "lamp"
+    }
+  ]
+}

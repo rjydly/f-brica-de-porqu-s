@@ -1,0 +1,142 @@
+[
+  {
+    "archivo": "01-bombeta.js",
+    "empieza": 0,
+    "frases": [
+      1
+    ],
+    "que": "Lola toma el sol; el Sol se apaga como una bombilla, pero la playa sigue iluminada.",
+    "desde": 0,
+    "hasta": 3.106666666666667
+  },
+  {
+    "archivo": "02-qui.js",
+    "empieza": "enjoy@2",
+    "frases": [
+      2
+    ],
+    "que": "Lola bebe con calma; tres siluetas en un podio: un interrogante y un multimillonario tachado.",
+    "desde": 3.106666666666667,
+    "hasta": 7.346666666666667
+  },
+  {
+    "archivo": "03-mitjanit.js",
+    "empieza": "minute@3",
+    "frases": [
+      3
+    ],
+    "que": "El reloj llega a las 8; el mediodía se vuelve medianoche de golpe.",
+    "desde": 7.346666666666667,
+    "hasta": 9.606666666666667
+  },
+  {
+    "archivo": "04-lluna.js",
+    "empieza": "the@4",
+    "frases": [
+      4
+    ],
+    "que": "La Luna, pillada, se apaga: la luz era prestada.",
+    "desde": 9.606666666666667,
+    "hasta": 12.546666666666667
+  },
+  {
+    "archivo": "05-planta.js",
+    "empieza": "day@5",
+    "frases": [
+      5
+    ],
+    "que": "Girasoles que buscan el Sol, dan la vuelta y se rinden.",
+    "desde": 12.546666666666667,
+    "hasta": 15.766666666666667
+  },
+  {
+    "archivo": "06-gel.js",
+    "empieza": "week@6",
+    "frases": [
+      6
+    ],
+    "que": "El termómetro cae; la playa se cubre de nieve y Lola tiembla bajo la sombrilla.",
+    "desde": 15.766666666666667,
+    "hasta": 19.686666666666664
+  },
+  {
+    "archivo": "07-arbre.js",
+    "empieza": "the@7",
+    "frases": [
+      7
+    ],
+    "que": "Las plantitas se encogen; el árbol grande aguanta, con su hucha de azúcar.",
+    "desde": 19.686666666666664,
+    "hasta": 24.846666666666664
+  },
+  {
+    "archivo": "08-manta.js",
+    "empieza": "then@8",
+    "frases": [
+      8
+    ],
+    "que": "Corte del mar: el hielo arriba, con costuras de manta; los peces abajo, tan tranquilos.",
+    "desde": 24.846666666666664,
+    "hasta": 30.106666666666666
+  },
+  {
+    "archivo": "09-forn.js",
+    "empieza": "so@9",
+    "frases": [
+      9
+    ],
+    "que": "La Tierra se abre: dentro hay un horno encendido.",
+    "desde": 30.106666666666666,
+    "hasta": 35.28666666666667
+  },
+  {
+    "archivo": "10-islandia.js",
+    "empieza": "in@10",
+    "frases": [
+      10
+    ],
+    "que": "Diez casas en la nieve; nueve se encienden, una no.",
+    "desde": 35.28666666666667,
+    "hasta": 38.126666666666665
+  },
+  {
+    "archivo": "11-banyera.js",
+    "empieza": "so@11",
+    "frases": [
+      11
+    ],
+    "que": "Los dos últimos humanos, en una bañera caliente bajo las estrellas, brindan.",
+    "desde": 38.126666666666665,
+    "hasta": 41.48666666666667
+  },
+  {
+    "archivo": "12-torna.js",
+    "empieza": "the@12",
+    "frases": [
+      12
+    ],
+    "que": "El Sol vuelve a encenderse, ofendido.",
+    "desde": 41.48666666666667,
+    "hasta": 46.18666666666667
+  },
+  {
+    "archivo": "13-truca.js",
+    "empieza": "but@13",
+    "frases": [
+      13
+    ],
+    "que": "Lola, en la playa, marca un número a toda prisa.",
+    "desde": 46.18666666666667,
+    "hasta": 48.946666666666665
+  },
+  {
+    "archivo": "14-temps.js",
+    "empieza": "send@14",
+    "frases": [
+      14
+    ],
+    "que": "Lola y Teo, con los móviles, se abrazan de lejos mientras amanece.",
+    "desde": 48.946666666666665,
+    "hasta": 51.48
+  }
+]

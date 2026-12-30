@@ -6,7 +6,13 @@
   "titulo": "CAR STUCK ON THE TRACKS? NEVER RUN FROM THE TRAIN",
   "hechos": [
     "tema",
-    "guion"
+    "guion",
+    "voz",
+    "plan",
+    "escenas",
+    "repaso",
+    "efectos",
+    "render"
   ],
   "intentos": 1,
   "notas": [],
