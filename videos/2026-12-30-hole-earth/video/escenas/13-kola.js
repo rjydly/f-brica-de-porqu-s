@@ -1,0 +1,13 @@
+// «The good news? The deepest hole we've ever drilled is seven and a half miles. The trip is almost eight thousand.» La Tierra entera y un pinchacito de nada en la superficie.
+import * as p from "#pincel";
+import { estilo as e } from "#estilo";
+import { voz } from "#voz";
+import { gente, tira, fondo, entra, espai, tall, sombra, letrero, flecha, SAMIR } from "../comun.js";
+const f = voz.frase(13);
+export const empieza = "the@13", BONA = f.en("good"), FONS = f.en("deepest"), SET = f.en("seven"), VUIT = f.en("eight");
+export function pinta(c, t) {
+  const w = Math.sin(t * 6), FIN = f.hasta, zoom = p.recorrido([[f.desde, 1.0], [FIN + 0.4, 1.06]])(t);
+  p.pantalla(c, { x: 540, y: 1200, zoom }, () => {
+    espai(c, t); const n = t > SET - 0.4; if (!n) { fondo(c, "#8fd3ff", "#84caf8", 1500, "#c98a5a"); c.fillStyle = "#a8683f"; c.fillRect(-900, 1760, 2900, 900); e.objeto(c, (c) => { for (const q of [-1, 1]) tira(c, [540 + q * 170, 1500, 540, 1040], 26, "#ff5c5c"); tira(c, [440, 1270, 640, 1270], 20, "#ff5c5c"); tira(c, [480, 1160, 600, 1160], 20, "#ff5c5c"); }); const u = p.rango(t, f.desde, SET - 0.4); c.fillStyle = "#17132e"; c.fillRect(512, 1500, 56, 620 * u); tira(c, [540, 1080, 540, 1500 + 600 * u], 22, "#c9cfe0"); e.objeto(c, (c) => e.pieza(c, (g) => p.poligonoRedondo(g, [[500, 1500 + 590 * u], [580, 1500 + 590 * u], [540 + 14 * Math.sin(t * 30), 1580 + 590 * u]], 8), "#ffd23f")); for (let i = 0; i < 5; i++) { const q = (t * 1.6 + i / 5) % 1; c.fillStyle = "#c98a5a"; p.circulo(c, 540 + (i - 2) * 80 * q, 1490 - 130 * 4 * q * (1 - q) / 1, 16 * (1 - q)); c.fill(); } sombra(c, 900, 1506, 90); gente(c, { ...SAMIR, gorro: "casco", colorGorro: "#ffd23f" }, { x: 900, suelo: 1500, alto: 430, pose: "senala", cara: "contento", mira: -0.8, t }); letrero(c, 540, 850, "our DEEPEST hole", 108, { fondo: "#8fe05c", k: entra(t, FONS - 0.15), ang: -0.03 }); return; } tall(c, 540, 1620, 420, t); c.fillStyle = "#ffd23f"; c.fillRect(516, 1192, 48, 12); if (t < VUIT - 0.4) { flecha(c, 800, 1100, 190, 2.75, "#ffd23f", { ancho: 60, k: entra(t, SET - 0.2) }); } else { const k = p.llega(p.rango(t, VUIT - 0.4, VUIT)); c.strokeStyle = "#ff3b4e"; c.lineWidth = 18; c.lineCap = "round"; c.beginPath(); c.moveTo(1000, 1200); c.lineTo(1000, 1200 + 840 * k); c.moveTo(970, 1200); c.lineTo(1030, 1200); c.moveTo(970, 1200 + 840 * k); c.lineTo(1030, 1200 + 840 * k); c.stroke(); } const m = t > VUIT - 0.3; letrero(c, 540, 850, m ? "8,000 miles to go" : "7.5 miles", m ? 100 : 156, { fondo: m ? "#ff3b4e" : "#ffd23f", color: m ? "#fff" : undefined, k: entra(t, m ? VUIT - 0.2 : SET - 0.1), ang: 0.03 });
+  });
+}

@@ -1,0 +1,76 @@
+{
+  "titulo": "What if you jumped into a hole through the Earth?",
+  "idioma": "en",
+  "estilo": "viva",
+  "subtitulos": "arriba",
+  "portada": {
+    "titular": "38 minutes"
+  },
+  "voz": {
+    "idioma": "en"
+  },
+  "frases": [
+    {
+      "dice": "You jump into a hole that goes all the way through the Earth. In thirty-eight minutes, you're on the other side.",
+      "resalta": "thirty-eight",
+      "gancho": true
+    },
+    {
+      "dice": "First, bad news. It's not China. From almost anywhere in the US, it's the Indian Ocean.",
+      "resalta": "Indian",
+      "gancho": true
+    },
+    {
+      "dice": "So you bring a swimsuit. And you jump.",
+      "resalta": "swimsuit"
+    },
+    {
+      "dice": "Minute one. You scream. Minute two. You get bored of screaming.",
+      "resalta": "bored"
+    },
+    {
+      "dice": "Minute nineteen. The center of the Earth. You're going eighteen thousand miles an hour.",
+      "resalta": "center"
+    },
+    {
+      "dice": "And you weigh nothing. Because from here, every direction is up.",
+      "resalta": "nothing"
+    },
+    {
+      "dice": "It's also about as hot as the surface of the sun. We're ignoring that.",
+      "resalta": "hot"
+    },
+    {
+      "dice": "Then you start to slow down. Because now the Earth is pulling you back.",
+      "resalta": "back"
+    },
+    {
+      "dice": "Minute thirty-eight. You come out the other side. You stop. And you have one second to grab the edge.",
+      "resalta": "grab"
+    },
+    {
+      "dice": "You waved.",
+      "resalta": "waved"
+    },
+    {
+      "dice": "So you go back. Thirty-eight minutes. Your mom is there. She has a sandwich. You wave again.",
+      "resalta": "mom"
+    },
+    {
+      "dice": "And that's your life now. You're a yo-yo. In a swimsuit.",
+      "resalta": "yo-yo"
+    },
+    {
+      "dice": "The good news? The deepest hole we've ever drilled is seven and a half miles. The trip is almost eight thousand.",
+      "resalta": "deepest"
+    },
+    {
+      "dice": "So there's no hole. Yet. But when there is one, don't wave.",
+      "resalta": "wave"
+    },
+    {
+      "dice": "Send this to the friend who would jump first, and ask later.",
+      "resalta": "jump"
+    }
+  ]
+}

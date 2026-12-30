@@ -1,0 +1,92 @@
+{
+  "titulo": "CROWD GETTING TOO TIGHT? NEVER PUSH BACK",
+  "idioma": "en",
+  "estilo": "viva",
+  "subtitulos": "arriba",
+  "portada": {
+    "titular": "Don't push"
+  },
+  "voz": {
+    "idioma": "en"
+  },
+  "frases": [
+    {
+      "dice": "The crowd just got too tight. Never push back.",
+      "resalta": "Never",
+      "gancho": true
+    },
+    {
+      "dice": "It's the last song. Your best friend is holding your hand. And almost everyone here misses the first sign.",
+      "resalta": "sign",
+      "gancho": true
+    },
+    {
+      "dice": "Somebody is touching you on all four sides. That's the sign. That's when you leave.",
+      "resalta": "four"
+    },
+    {
+      "dice": "But you stay for the chorus.",
+      "resalta": "chorus"
+    },
+    {
+      "dice": "Now there are six people in a space the size of a shower.",
+      "resalta": "six"
+    },
+    {
+      "dice": "And a crowd this tight stops acting like people. It acts like water. A wave comes.",
+      "resalta": "water"
+    },
+    {
+      "dice": "You want to push back. But you can't push a wave. You only get tired.",
+      "resalta": "tired"
+    },
+    {
+      "dice": "So you go with it. Feet on the floor. Head up.",
+      "resalta": "Feet"
+    },
+    {
+      "dice": "Hands up, in front of your chest. Like a boxer. That's the space your lungs need.",
+      "resalta": "boxer"
+    },
+    {
+      "dice": "Don't scream. Save your air.",
+      "resalta": "air"
+    },
+    {
+      "dice": "Your phone falls. Leave it. The floor is the one place you don't go.",
+      "resalta": "Leave"
+    },
+    {
+      "dice": "Now wait. After every wave, there's a pause. One second. Maybe two.",
+      "resalta": "pause"
+    },
+    {
+      "dice": "That's your door. One step. Diagonal. Toward the edge.",
+      "resalta": "Diagonal"
+    },
+    {
+      "dice": "Another wave. You ride it. Another pause. Another step.",
+      "resalta": "step"
+    },
+    {
+      "dice": "And stay away from the fence. And the walls. A wall doesn't move.",
+      "resalta": "fence"
+    },
+    {
+      "dice": "And then, air. Cold air. And your friend, still holding your hand.",
+      "resalta": "Cold"
+    },
+    {
+      "dice": "Your phone is gone. The song is over. And you're both out.",
+      "resalta": "both"
+    },
+    {
+      "dice": "Boxer. Wait. Diagonal.",
+      "resalta": "Boxer"
+    },
+    {
+      "dice": "Send this to the friend who always says, let's get closer.",
+      "resalta": "closer"
+    }
+  ]
+}
