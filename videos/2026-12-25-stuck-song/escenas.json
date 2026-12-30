@@ -1,0 +1,142 @@
+[
+  {
+    "archivo": "01-xiclet.js",
+    "empieza": 0,
+    "frases": [
+      1
+    ],
+    "que": "La nota salta en la cabeza de Teo; cae el chicle con capa y ella se queda helada.",
+    "desde": 0,
+    "hasta": 3.8066666666666666
+  },
+  {
+    "archivo": "02-anunci.js",
+    "empieza": "it's@2",
+    "frases": [
+      2
+    ],
+    "que": "Teo, en la cama, ojeras; dentro, el cerebro DJ con una caja de cereales bailando.",
+    "desde": 3.8066666666666666,
+    "hasta": 8.486666666666666
+  },
+  {
+    "archivo": "03-ratllat.js",
+    "empieza": "you@3",
+    "frases": [
+      3
+    ],
+    "que": "El disco con cara gira; la aguja salta siempre al mismo surco: la misma línea, otra vez.",
+    "desde": 8.486666666666666,
+    "hasta": 13.106666666666667
+  },
+  {
+    "archivo": "04-cuc.js",
+    "empieza": "it's@4",
+    "frases": [
+      4
+    ],
+    "que": "El gusano, con auriculares, sale de la oreja gigante de Teo, bosteza y se duerme; la nota, no.",
+    "desde": 13.106666666666667,
+    "hasta": 18.426666666666666
+  },
+  {
+    "archivo": "05-karaoke.js",
+    "empieza": "here's@5",
+    "frases": [
+      5
+    ],
+    "que": "Teo, en una reunión, cara de póker y boca cerrada; por la cabeza abierta, el cerebro se desgañita en un karaoke.",
+    "desde": 18.426666666666666,
+    "hasta": 22.526666666666664
+  },
+  {
+    "archivo": "06-banda.js",
+    "empieza": "your@6",
+    "frases": [
+      6
+    ],
+    "que": "Primer plano de la boca cerrada; telón: lengua, mandíbula y labios, tocando.",
+    "desde": 22.526666666666664,
+    "hasta": 26.086666666666666
+  },
+  {
+    "archivo": "07-mastega.js",
+    "empieza": "so@7",
+    "frases": [
+      7
+    ],
+    "que": "El chicle cae sobre el escenario; los músicos se quedan pegados; Teo masca, encantado.",
+    "desde": 26.086666666666666,
+    "hasta": 28.406666666666666
+  },
+  {
+    "archivo": "08-lab.js",
+    "empieza": "in@8",
+    "frases": [
+      8
+    ],
+    "que": "Laboratorio: tres voluntarios con auriculares mascan a la vez; Samir, con libreta; el contador llega a 98.",
+    "desde": 28.406666666666666,
+    "hasta": 33.766666666666666
+  },
+  {
+    "archivo": "09-terc.js",
+    "empieza": "the@9",
+    "frases": [
+      9
+    ],
+    "que": "La barra de volumen, con la nota encima; el chicle le pega un mordisco de un tercio.",
+    "desde": 33.766666666666666,
+    "hasta": 36.266666666666666
+  },
+  {
+    "archivo": "10-bateria.js",
+    "empieza": "tapping@10",
+    "frases": [
+      10
+    ],
+    "que": "Samir, batería: toca con toda el alma; la nota, tan tranquila, baila encima del bombo; se le caen las baquetas.",
+    "desde": 36.266666666666666,
+    "hasta": 39.46666666666667
+  },
+  {
+    "archivo": "11-final.js",
+    "empieza": "no@11",
+    "frases": [
+      11
+    ],
+    "que": "El cerebro, temblando ante un puzle con un hueco; pone la última pieza y se derrite de gusto.",
+    "desde": 39.46666666666667,
+    "hasta": 43.98666666666667
+  },
+  {
+    "archivo": "12-altra.js",
+    "empieza": "or@12",
+    "frases": [
+      12
+    ],
+    "que": "Una nota azul, enorme, aplasta a la rosa... y saca la maleta: se queda a vivir en la cabeza de Teo.",
+    "desde": 43.98666666666667,
+    "hasta": 47.50666666666667
+  },
+  {
+    "archivo": "13-bus.js",
+    "empieza": "and@13",
+    "frases": [
+      13
+    ],
+    "que": "En el autobús, Teo canta bajito; la nota salta de cabeza en cabeza y todos empiezan a mover la cabeza.",
+    "desde": 47.50666666666667,
+    "hasta": 51.06666666666667
+  },
+  {
+    "archivo": "14-tararea.js",
+    "empieza": "send@14",
+    "frases": [
+      14
+    ],
+    "que": "Bruno tararea en el sofá, feliz; le empiezan a llover chicles, y uno le hace de sombrero.",
+    "desde": 51.06666666666667,
+    "hasta": 53.56
+  }
+]

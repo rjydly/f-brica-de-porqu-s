@@ -1,0 +1,182 @@
+[
+  {
+    "archivo": "01-parat.js",
+    "empieza": 0,
+    "frases": [
+      1
+    ],
+    "que": "El coche se para en mitad de la vía; las barreras bajan; un faro crece al fondo.",
+    "desde": 0,
+    "hasta": 4.366666666666667
+  },
+  {
+    "archivo": "02-blau.js",
+    "empieza": "almost@2",
+    "frases": [
+      2
+    ],
+    "que": "Siluetas que corren todas hacia el mismo lado, mal; luego, un cartel azul vacío con un interrogante.",
+    "desde": 4.366666666666667,
+    "hasta": 8.486666666666666
+  },
+  {
+    "archivo": "03-clau.js",
+    "empieza": "you@3",
+    "frases": [
+      3
+    ],
+    "que": "La llave gira una vez, dos; a la tercera, prohibido.",
+    "desde": 8.486666666666666,
+    "hasta": 13.106666666666667
+  },
+  {
+    "archivo": "04-fora.js",
+    "empieza": "everybody@4",
+    "frases": [
+      4
+    ],
+    "que": "Las puertas se abren; los hermanos salen; el pastel de cumpleaños se queda dentro.",
+    "desde": 13.106666666666667,
+    "hasta": 16.026666666666664
+  },
+  {
+    "archivo": "05-ma.js",
+    "empieza": "you@5",
+    "frases": [
+      5
+    ],
+    "que": "Teo coge de la mano a su hermano pequeño.",
+    "desde": 16.026666666666664,
+    "hasta": 17.446666666666665
+  },
+  {
+    "archivo": "06-frens.js",
+    "empieza": "the@6",
+    "frases": [
+      6
+    ],
+    "que": "En la cabina, el maquinista tira del freno; saltan chispas de las ruedas.",
+    "desde": 17.446666666666665,
+    "hasta": 21.906666666666666
+  },
+  {
+    "archivo": "07-milla.js",
+    "empieza": "a@7",
+    "frases": [
+      7
+    ],
+    "que": "La distancia de frenado: una milla, campo de fútbol tras campo de fútbol.",
+    "desde": 21.906666666666666,
+    "hasta": 25.766666666666666
+  },
+  {
+    "archivo": "08-error.js",
+    "empieza": "so@8",
+    "frases": [
+      8
+    ],
+    "que": "Desde arriba: los dos corren vía abajo, en la misma dirección que el tren; tachado.",
+    "desde": 25.766666666666666,
+    "hasta": 28.586666666666666
+  },
+  {
+    "archivo": "09-vola.js",
+    "empieza": "because@9",
+    "frases": [
+      9
+    ],
+    "que": "El tren golpea el coche vacío, que sale disparado hacia delante, en trozos, justo por donde corrían.",
+    "desde": 28.586666666666666,
+    "hasta": 34.126666666666665
+  },
+  {
+    "archivo": "10-cap.js",
+    "empieza": "so@10",
+    "frases": [
+      10
+    ],
+    "que": "Desde arriba: la flecha verde sale de la vía y va en diagonal, hacia el tren.",
+    "desde": 34.126666666666665,
+    "hasta": 37.586666666666666
+  },
+  {
+    "archivo": "11-boig.js",
+    "empieza": "it@11",
+    "frases": [
+      11
+    ],
+    "que": "Los dos corren por el campo; el tren viene de cara, por el fondo.",
+    "desde": 37.586666666666666,
+    "hasta": 39.52666666666667
+  },
+  {
+    "archivo": "12-passa.js",
+    "empieza": "the@12",
+    "frases": [
+      12
+    ],
+    "que": "El tren pasa enorme a su lado, con el bocinazo y el viento.",
+    "desde": 39.52666666666667,
+    "hasta": 41.54666666666667
+  },
+  {
+    "archivo": "13-boom.js",
+    "empieza": "boom@13",
+    "frases": [
+      13
+    ],
+    "que": "Una nube de polvo al fondo; una rueda pasa rodando, sola.",
+    "desde": 41.54666666666667,
+    "hasta": 43.42666666666667
+  },
+  {
+    "archivo": "14-junts.js",
+    "empieza": "the@14",
+    "frases": [
+      14
+    ],
+    "que": "El coche, hecho un acordeón, a lo lejos; los hermanos se abrazan.",
+    "desde": 43.42666666666667,
+    "hasta": 46.80666666666667
+  },
+  {
+    "archivo": "15-senyal.js",
+    "empieza": "and@15",
+    "frases": [
+      15
+    ],
+    "que": "Teo encuentra el cartel azul en el poste del cruce.",
+    "desde": 46.80666666666667,
+    "hasta": 53.14666666666667
+  },
+  {
+    "archivo": "16-avisa.js",
+    "empieza": "you@16",
+    "frases": [
+      16
+    ],
+    "que": "El teléfono avisa; el tren frena y se queda parado, lejos del coche.",
+    "desde": 53.14666666666667,
+    "hasta": 55.06666666666667
+  },
+  {
+    "archivo": "17-germa.js",
+    "empieza": "you@17",
+    "frases": [
+      17
+    ],
+    "que": "El pequeño tira de la manga de Teo y piensa en el pastel.",
+    "desde": 55.06666666666667,
+    "hasta": 60.14666666666667
+  },
+  {
+    "archivo": "18-tercer.js",
+    "empieza": "send@18",
+    "frases": [
+      18
+    ],
+    "que": "Samir, en un coche viejo que tose, le da palmaditas al volante.",
+    "desde": 60.14666666666667,
+    "hasta": 63.92
+  }
+]

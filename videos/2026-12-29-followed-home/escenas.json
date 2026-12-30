@@ -1,0 +1,182 @@
+[
+  {
+    "archivo": "01-passos.js",
+    "empieza": 0,
+    "frases": [
+      1
+    ],
+    "que": "Nora camina de noche; detrás, una silueta bajo la farola; al fondo, su casa, prohibida.",
+    "desde": 0,
+    "hasta": 3.046666666666667
+  },
+  {
+    "archivo": "02-segur.js",
+    "empieza": "your@2",
+    "frases": [
+      2
+    ],
+    "que": "La casa al fondo de la calle parece segura; luego, un interrogante en la esquina iluminada.",
+    "desde": 3.046666666666667,
+    "hasta": 8.386666666666667
+  },
+  {
+    "archivo": "03-creua.js",
+    "empieza": "first@3",
+    "frases": [
+      3
+    ],
+    "que": "Desde arriba: Nora cruza la calle por el paso de peatones.",
+    "desde": 8.386666666666667,
+    "hasta": 10.806666666666667
+  },
+  {
+    "archivo": "04-tambe.js",
+    "empieza": "the@4",
+    "frases": [
+      4
+    ],
+    "que": "La silueta cruza por el mismo paso.",
+    "desde": 10.806666666666667,
+    "hasta": 12.346666666666668
+  },
+  {
+    "archivo": "05-torna.js",
+    "empieza": "you@5",
+    "frases": [
+      5
+    ],
+    "que": "Nora vuelve a cruzar y la silueta también: dos rastros idénticos.",
+    "desde": 12.346666666666668,
+    "hasta": 16.626666666666665
+  },
+  {
+    "archivo": "06-adreca.js",
+    "empieza": "so@6",
+    "frases": [
+      6
+    ],
+    "que": "La casa con un cartel de neón que dice dónde vives; pasa la noche, vuelve el sol, y la silueta sigue ahí.",
+    "desde": 16.626666666666665,
+    "hasta": 21.546666666666663
+  },
+  {
+    "archivo": "07-claus.js",
+    "empieza": "and@7",
+    "frases": [
+      7
+    ],
+    "que": "Delante de la puerta, Nora rebusca las llaves en el bolso; la sombra crece en la pared.",
+    "desde": 21.546666666666663,
+    "hasta": 26.766666666666666
+  },
+  {
+    "archivo": "08-passa.js",
+    "empieza": "so@8",
+    "frases": [
+      8
+    ],
+    "que": "Nora pasa de largo por delante de su casa, silbando.",
+    "desde": 26.766666666666666,
+    "hasta": 29.506666666666664
+  },
+  {
+    "archivo": "09-cap.js",
+    "empieza": "phone@9",
+    "frases": [
+      9
+    ],
+    "que": "El móvil en la mano, los auriculares fuera, la cabeza alta.",
+    "desde": 29.506666666666664,
+    "hasta": 32.02666666666667
+  },
+  {
+    "archivo": "10-dues.js",
+    "empieza": "you@10",
+    "frases": [
+      10
+    ],
+    "que": "Una bombilla se enciende; aparece un grupo de gente.",
+    "desde": 32.02666666666667,
+    "hasta": 35.06666666666667
+  },
+  {
+    "archivo": "11-pizza.js",
+    "empieza": "and@11",
+    "frases": [
+      11
+    ],
+    "que": "La pizzería de la esquina, abierta y llena de luz; Nora corre hacia ella.",
+    "desde": 35.06666666666667,
+    "hasta": 39.20666666666667
+  },
+  {
+    "archivo": "12-sis.js",
+    "empieza": "you@12",
+    "frases": [
+      12
+    ],
+    "que": "Nora habla con el pizzero; las seis palabras se van contando.",
+    "desde": 39.20666666666667,
+    "hasta": 43.126666666666665
+  },
+  {
+    "archivo": "13-tots.js",
+    "empieza": "and@13",
+    "frases": [
+      13
+    ],
+    "que": "El pizzero, el repartidor y la abuela se giran, muy serios, hacia la ventana.",
+    "desde": 43.126666666666665,
+    "hasta": 47.82666666666667
+  },
+  {
+    "archivo": "14-marxa.js",
+    "empieza": "outside@14",
+    "frases": [
+      14
+    ],
+    "que": "Por la ventana: la silueta se para, da media vuelta y se va.",
+    "desde": 47.82666666666667,
+    "hasta": 51.60666666666667
+  },
+  {
+    "archivo": "15-truca.js",
+    "empieza": "you@15",
+    "frases": [
+      15
+    ],
+    "que": "Nora llama; una ficha con dónde está y cómo era la persona.",
+    "desde": 51.60666666666667,
+    "hasta": 54.64666666666667
+  },
+  {
+    "archivo": "16-pare.js",
+    "empieza": "and@16",
+    "frases": [
+      16
+    ],
+    "que": "El padre llega en zapatillas de conejo y la abraza.",
+    "desde": 54.64666666666667,
+    "hasta": 59.626666666666665
+  },
+  {
+    "archivo": "17-tres.js",
+    "empieza": "light@17",
+    "frases": [
+      17
+    ],
+    "que": "Tres fichas: luz, gente y, después, casa.",
+    "desde": 59.626666666666665,
+    "hasta": 62.30666666666667
+  },
+  {
+    "archivo": "18-bruno.js",
+    "empieza": "send@18",
+    "frases": [
+      18
+    ],
+    "que": "Bruno camina con los cascos puestos, bailando, sin enterarse de que lo sigue un pato.",
+    "desde": 62.30666666666667,
+    "hasta": 65.6
+  }
+]

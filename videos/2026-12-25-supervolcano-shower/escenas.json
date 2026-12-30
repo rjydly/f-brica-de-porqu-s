@@ -1,0 +1,142 @@
+[
+  {
+    "archivo": "01-dutxa.js",
+    "empieza": 0,
+    "frases": [
+      1
+    ],
+    "que": "Teo canta en la ducha; por la ventana, el volcán sonríe, se hincha… y estalla.",
+    "desde": 0,
+    "hasta": 4.006666666666667
+  },
+  {
+    "archivo": "02-xampu.js",
+    "empieza": "minute@2",
+    "frases": [
+      2
+    ],
+    "que": "Primer plano: espuma en los ojos; detrás, por la ventana, una nube que crece.",
+    "desde": 4.006666666666667,
+    "hasta": 8.506666666666666
+  },
+  {
+    "archivo": "03-dentista.js",
+    "empieza": "hour@3",
+    "frases": [
+      3
+    ],
+    "que": "El móvil tiembla y se llena; de entre los avisos sale una muela con cara: «you ok? floss.»",
+    "desde": 8.506666666666666,
+    "hasta": 12.326666666666666
+  },
+  {
+    "archivo": "04-pregunta.js",
+    "empieza": "is@4",
+    "frases": [
+      4
+    ],
+    "que": "La pregunta, un cartel con cara, corre angustiada; Teo, en toalla, la cuelga en un perchero: «wait here».",
+    "desde": 12.326666666666666,
+    "hasta": 15.106666666666667
+  },
+  {
+    "archivo": "05-alta.js",
+    "empieza": "day@5",
+    "frases": [
+      5
+    ],
+    "que": "Una regla; la ceniza sube y le pasa la cabeza; solo queda la mano de Teo saludando.",
+    "desde": 15.106666666666667,
+    "hasta": 18.486666666666665
+  },
+  {
+    "archivo": "06-nens.js",
+    "empieza": "day@6",
+    "frases": [
+      6
+    ],
+    "que": "Calle gris; dos niños con trineo salen contentos; Teo los frena.",
+    "desde": 18.486666666666665,
+    "hasta": 23.606666666666666
+  },
+  {
+    "archivo": "07-vidre.js",
+    "empieza": "it@7",
+    "frases": [
+      7
+    ],
+    "que": "Lupa: un copo dulce y un grano con pinchos y cara de malo; sale el sol: el copo se derrite; el grano, con gafas de sol.",
+    "desde": 23.606666666666666,
+    "hasta": 28.266666666666666
+  },
+  {
+    "archivo": "08-teulada.js",
+    "empieza": "cars@8",
+    "frases": [
+      8
+    ],
+    "que": "El coche tose; el avión, con manta, en tierra; la casa, con cara, aguanta un montón mojado… y cruje.",
+    "desde": 28.266666666666666,
+    "hasta": 32.52666666666667
+  },
+  {
+    "archivo": "09-mascares.js",
+    "empieza": "so@9",
+    "frases": [
+      9
+    ],
+    "que": "Teo cierra la ventana; abre un cajón: salen decenas de mascarillas.",
+    "desde": 32.52666666666667,
+    "hasta": 38.586666666666666
+  },
+  {
+    "archivo": "10-mongetes.js",
+    "empieza": "week@10",
+    "frases": [
+      10
+    ],
+    "que": "Armario casi vacío: una lata con telarañas, al fondo, ve la luz y se emociona.",
+    "desde": 38.586666666666666,
+    "hasta": 42.74666666666667
+  },
+  {
+    "archivo": "11-junts.js",
+    "empieza": "so@11",
+    "frases": [
+      11
+    ],
+    "que": "La pregunta vuelve del perchero; NO; calendario que pasa hojas; vecinos a la mesa con una vela y la lata.",
+    "desde": 42.74666666666667,
+    "hasta": 48.92666666666667
+  },
+  {
+    "archivo": "12-loteria.js",
+    "empieza": "and@12",
+    "frases": [
+      12
+    ],
+    "que": "Bombo de lotería lleno de bolas, una roja; luego, el volcán llama a la puerta y tiembla todo.",
+    "desde": 48.92666666666667,
+    "hasta": 54.406666666666666
+  },
+  {
+    "archivo": "13-ronca.js",
+    "empieza": "right@13",
+    "frases": [
+      13
+    ],
+    "que": "De noche, el volcán, con gorro, ronca bolitas de humo; un guardabosques de puntillas.",
+    "desde": 54.406666666666666,
+    "hasta": 56.78666666666667
+  },
+  {
+    "archivo": "14-compartir.js",
+    "empieza": "send@14",
+    "frases": [
+      14
+    ],
+    "que": "Teo y Lola en el sofá, dos cucharas, una lata abierta; ella roba la última; corazones.",
+    "desde": 56.78666666666667,
+    "hasta": 60.04
+  }
+]

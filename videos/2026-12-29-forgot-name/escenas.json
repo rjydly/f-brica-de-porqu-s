@@ -1,0 +1,152 @@
+[
+  {
+    "archivo": "01-nom.js",
+    "empieza": 0,
+    "frases": [
+      1
+    ],
+    "que": "Samir se presenta; la etiqueta con su nombre echa a volar mientras Teo la mira irse.",
+    "desde": 0,
+    "hasta": 2.8466666666666667
+  },
+  {
+    "archivo": "02-fora.js",
+    "empieza": "hi@2",
+    "frases": [
+      2
+    ],
+    "que": "La etiqueta DANIEL delante de los ojos de Teo; puf.",
+    "desde": 2.8466666666666667,
+    "hasta": 5.386666666666667
+  },
+  {
+    "archivo": "03-canco.js",
+    "empieza": "you@3",
+    "frases": [
+      3
+    ],
+    "que": "Teo, en la ducha, canta entera una canción de 2009 con un cepillo.",
+    "desde": 5.386666666666667,
+    "hasta": 9.746666666666666
+  },
+  {
+    "archivo": "04-porta.js",
+    "empieza": "the@4",
+    "frases": [
+      4
+    ],
+    "que": "Las letras de DANIEL llegan volando a la oreja y chocan contra una puerta cerrada.",
+    "desde": 9.746666666666666,
+    "hasta": 12.526666666666667
+  },
+  {
+    "archivo": "05-assaja.js",
+    "empieza": "while@5",
+    "frases": [
+      5
+    ],
+    "que": "La cabeza de Teo por dentro: un Teo pequeñito ensaya su nombre ante un espejo.",
+    "desde": 12.526666666666667,
+    "hasta": 15.546666666666667
+  },
+  {
+    "archivo": "06-tota.js",
+    "empieza": "your@6",
+    "frases": [
+      6
+    ],
+    "que": "Teo de bebé, de niño y de mayor, siempre con la misma etiqueta.",
+    "desde": 15.546666666666667,
+    "hasta": 18.126666666666665
+  },
+  {
+    "archivo": "07-cercle.js",
+    "empieza": "in@7",
+    "frases": [
+      7
+    ],
+    "que": "Un círculo de sillas; el foco salta de uno a otro; lo que se lee justo antes del turno de Teo se borra.",
+    "desde": 18.126666666666665,
+    "hasta": 24.886666666666667
+  },
+  {
+    "archivo": "08-buit.js",
+    "empieza": "and@8",
+    "frases": [
+      8
+    ],
+    "que": "La etiqueta, vacía, se encoge de hombros.",
+    "desde": 24.886666666666667,
+    "hasta": 27.866666666666664
+  },
+  {
+    "archivo": "09-forner.js",
+    "empieza": "say@9",
+    "frases": [
+      9
+    ],
+    "que": "El mismo hombre: con gorro, harina y pan; luego, sin nada, con una etiqueta.",
+    "desde": 27.866666666666664,
+    "hasta": 33.24666666666667
+  },
+  {
+    "archivo": "10-mateixa.js",
+    "empieza": "it's@10",
+    "frases": [
+      10
+    ],
+    "que": "Dos marcadores: el oficio sube; el nombre se queda abajo.",
+    "desde": 33.24666666666667,
+    "hasta": 36.086666666666666
+  },
+  {
+    "archivo": "11-guio.js",
+    "empieza": "so@11",
+    "frases": [
+      11
+    ],
+    "que": "Teo guarda el guion donde pone «I'm Teo», tachado.",
+    "desde": 36.086666666666666,
+    "hasta": 39.98666666666667
+  },
+  {
+    "archivo": "12-torna.js",
+    "empieza": "listen@12",
+    "frases": [
+      12
+    ],
+    "que": "Teo escucha, repite el nombre; a Samir le cae un gorro de panadero imaginario.",
+    "desde": 39.98666666666667,
+    "hasta": 43.92666666666667
+  },
+  {
+    "archivo": "13-tard.js",
+    "empieza": "and@13",
+    "frases": [
+      13
+    ],
+    "que": "El calendario pasa volando: dos años de «hey, buddy».",
+    "desde": 43.92666666666667,
+    "hasta": 47.84666666666667
+  },
+  {
+    "archivo": "14-tambe.js",
+    "empieza": "but@14",
+    "frases": [
+      14
+    ],
+    "que": "Samir también sonríe con pánico: tampoco sabe cómo se llama Teo.",
+    "desde": 47.84666666666667,
+    "hasta": 50.50666666666667
+  },
+  {
+    "archivo": "15-contactes.js",
+    "empieza": "send@15",
+    "frases": [
+      15
+    ],
+    "que": "La lista de contactos de Teo: «gym guy», «Anna's friend», «buddy».",
+    "desde": 50.50666666666667,
+    "hasta": 53.28
+  }
+]

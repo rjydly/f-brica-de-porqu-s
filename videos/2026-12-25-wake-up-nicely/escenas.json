@@ -1,0 +1,102 @@
+[
+  {
+    "archivo": "01-cortina.js",
+    "empieza": 0,
+    "frases": [
+      1
+    ],
+    "que": "Iris abre un poco la cortina; el rayo cae en la nariz de Bruno, que sonríe dormido; ella le susurra.",
+    "desde": 0,
+    "hasta": 5.1866666666666665
+  },
+  {
+    "archivo": "02-krak.js",
+    "empieza": "and@2",
+    "frases": [
+      2
+    ],
+    "que": "Se abre la puerta: un volcán, con ojos de buena persona y un despertador en la mano; prohibido.",
+    "desde": 5.1866666666666665,
+    "hasta": 7.446666666666667
+  },
+  {
+    "archivo": "03-crit.js",
+    "empieza": "krakatoa@3",
+    "frases": [
+      3
+    ],
+    "que": "En el mar, el volcán coge aire, se hincha... y grita: anillos por toda la pantalla.",
+    "desde": 7.446666666666667,
+    "hasta": 12.426666666666668
+  },
+  {
+    "archivo": "04-timpans.js",
+    "empieza": "it@4",
+    "frases": [
+      4
+    ],
+    "que": "Un barco; dos marineros con las manos en la cabeza y humo en las orejas; hasta el pez se tapa.",
+    "desde": 12.426666666666668,
+    "hasta": 14.906666666666666
+  },
+  {
+    "archivo": "05-illa.js",
+    "empieza": "three@5",
+    "frases": [
+      5
+    ],
+    "que": "El jefe de policía, en una isla de nada, busca el barco con el catalejo; un cangrejo, también.",
+    "desde": 14.906666666666666,
+    "hasta": 19.346666666666664
+  },
+  {
+    "archivo": "06-tard.js",
+    "empieza": "the@6",
+    "frases": [
+      6
+    ],
+    "que": "La onda, con maleta y sudada, llega andando sobre el mar; el jefe mira el reloj.",
+    "desde": 19.346666666666664,
+    "hasta": 23.306666666666665
+  },
+  {
+    "archivo": "07-voltes.js",
+    "empieza": "then@7",
+    "frases": [
+      7
+    ],
+    "que": "La Tierra intenta dormir con antifaz de sueño; la onda le da vueltas, cada vez más mareada; contador.",
+    "desde": 23.306666666666665,
+    "hasta": 27.946666666666665
+  },
+  {
+    "archivo": "08-cafe.js",
+    "empieza": "so@8",
+    "frases": [
+      8
+    ],
+    "que": "Una, dos y tres: Iris acerca el café; el humo le llega a la nariz a Bruno, que abre un ojo.",
+    "desde": 27.946666666666665,
+    "hasta": 31.426666666666666
+  },
+  {
+    "archivo": "09-cinc.js",
+    "empieza": "and@9",
+    "frases": [
+      9
+    ],
+    "que": "Bruno saca una mano con cinco dedos; el volcán, desde la puerta, con gorro de dormir, pone cara de pena.",
+    "desde": 31.426666666666666,
+    "hasta": 35.626666666666665
+  },
+  {
+    "archivo": "10-aspira.js",
+    "empieza": "send@10",
+    "frases": [
+      10
+    ],
+    "que": "La aspiradora, con cara de volcán, entra rugiendo; Lola, tan contenta; Bruno salta en la cama.",
+    "desde": 35.626666666666665,
+    "hasta": 38.86
+  }
+]

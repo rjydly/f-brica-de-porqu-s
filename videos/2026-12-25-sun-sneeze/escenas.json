@@ -1,0 +1,152 @@
+[
+  {
+    "archivo": "01-achis.js",
+    "empieza": 0,
+    "frases": [
+      1
+    ],
+    "que": "El Sol coge aire, ¡achís!, y un moco brillante sale hacia la Tierra, que abre un paraguas.",
+    "desde": 0,
+    "hasta": 3.2666666666666666
+  },
+  {
+    "archivo": "02-boli.js",
+    "empieza": "not@2",
+    "frases": [
+      2
+    ],
+    "que": "Teo se pone la capa y vuela; se la arrancan y le cae en la mano un boli.",
+    "desde": 3.2666666666666666,
+    "hasta": 7.546666666666667
+  },
+  {
+    "archivo": "03-silba.js",
+    "empieza": "minute@3",
+    "frases": [
+      3
+    ],
+    "que": "El Sol silba y mira a otro lado; detrás de la espalda, un montón de pañuelos.",
+    "desde": 7.546666666666667,
+    "hasta": 12.146666666666667
+  },
+  {
+    "archivo": "04-aurora.js",
+    "empieza": "hour@4",
+    "frases": [
+      4
+    ],
+    "que": "El moco choca y el cielo se enciende sobre el súper; los carritos miran arriba con la boca abierta.",
+    "desde": 12.146666666666667,
+    "hasta": 17.786666666666665
+  },
+  {
+    "archivo": "05-apagon.js",
+    "empieza": "it's@5",
+    "frases": [
+      5
+    ],
+    "que": "Tres amigos graban la aurora con el móvil; clac, clac, clac: la ciudad se apaga por filas y quedan los ojos.",
+    "desde": 17.786666666666665,
+    "hasta": 21.946666666666665
+  },
+  {
+    "archivo": "06-quebec.js",
+    "empieza": "could@6",
+    "frases": [
+      6
+    ],
+    "que": "Una pared de bombillas con cara; el calendario salta a 1989; un cronómetro corre y se apagan en cadena.",
+    "desde": 21.946666666666665,
+    "hasta": 26.986666666666665
+  },
+  {
+    "archivo": "07-telegrafo.js",
+    "empieza": "and@7",
+    "frases": [
+      7
+    ],
+    "que": "El abuelo telegrafista desenchufa la pila, que se va de vacaciones; el telégrafo sigue soltando chispas.",
+    "desde": 26.986666666666665,
+    "hasta": 32.02666666666667
+  },
+  {
+    "archivo": "08-mineros.js",
+    "empieza": "gold@8",
+    "frases": [
+      8
+    ],
+    "que": "Dos mineros salen de la tienda, estiran, fríen huevos bajo la aurora; el gallo duda.",
+    "desde": 32.02666666666667,
+    "hasta": 35.70666666666667
+  },
+  {
+    "archivo": "09-nevera.js",
+    "empieza": "back@9",
+    "frases": [
+      9
+    ],
+    "que": "El wifi y el mapa se caen como cuadros; la nevera lista se quita el birrete y agacha la cabeza.",
+    "desde": 35.70666666666667,
+    "hasta": 41.36666666666667
+  },
+  {
+    "archivo": "10-portero.js",
+    "empieza": "you're@10",
+    "frases": [
+      10
+    ],
+    "que": "La atmósfera, un portero gordito con guantes, recibe el moco en la barriga y rebota; Teo, debajo, come una manzana.",
+    "desde": 41.36666666666667,
+    "hasta": 43.82666666666667
+  },
+  {
+    "archivo": "11-numero.js",
+    "empieza": "but@11",
+    "frases": [
+      11
+    ],
+    "que": "La batería, sudando; el teclado espera; en la cabeza de Teo, un grillo con sillita.",
+    "desde": 43.82666666666667,
+    "hasta": 48.586666666666666
+  },
+  {
+    "archivo": "12-papel.js",
+    "empieza": "that's@12",
+    "frases": [
+      12
+    ],
+    "que": "El papel baja del cielo como un tesoro, el boli escribe los tres números solo y el sello dice TODAY.",
+    "desde": 48.586666666666666,
+    "hasta": 52.96666666666667
+  },
+  {
+    "archivo": "13-contesta.js",
+    "empieza": "day@13",
+    "frases": [
+      13
+    ],
+    "que": "A un lado, Teo marca en un teléfono de cable; el cable cruza la pantalla y al otro lado el abuelo descuelga, en bata y antifaz.",
+    "desde": 52.96666666666667,
+    "hasta": 57.72666666666667
+  },
+  {
+    "archivo": "14-comido.js",
+    "empieza": "he@14",
+    "frases": [
+      14
+    ],
+    "que": "El abuelo roncando con auroras, sirenas y chispas en la ventana; despierta y del teléfono sale un plato humeante.",
+    "desde": 57.72666666666667,
+    "hasta": 60.70666666666667
+  },
+  {
+    "archivo": "15-memoria.js",
+    "empieza": "send@15",
+    "frases": [
+      15
+    ],
+    "que": "Dos móviles se dan la mano; del papel sale un corazón; uno se queda mirando a cámara, pillado.",
+    "desde": 60.70666666666667,
+    "hasta": 64.88
+  }
+]
