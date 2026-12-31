@@ -1,0 +1,1124 @@
+{
+  "firma": "5dc43853108b3947",
+  "motor": "gemini",
+  "modelo": "gemini-3.8-flash-tts",
+  "ajustes": {
+    "id": "",
+    "modelo": "eleven_v4",
+    "estabilidad": 0.35,
+    "parecido": 0.7,
+    "expresion": 0,
+    "velocidad": 1,
+    "idioma": "en",
+    "motor": "gemini",
+    "gemini": "Puck",
+    "tono": "don't make huge gaps between sentences. speaking rapidly but evenly, like a narrator of a fast-paced short video. pronounce every word fully and clearly, keep the same speed from start to finish, flow straight from one sentence into the next. natural storyteller with a dry sense of humor, varied intonation, not exaggerated"
+  },
+  "palabras": [
+    {
+      "dice": "You're",
+      "desde": 0,
+      "hasta": 0.18
+    },
+    {
+      "dice": "locked",
+      "desde": 0.18,
+      "hasta": 0.44
+    },
+    {
+      "dice": "in",
+      "desde": 0.44,
+      "hasta": 0.68
+    },
+    {
+      "dice": "a",
+      "desde": 0.68,
+      "hasta": 0.78
+    },
+    {
+      "dice": "car",
+      "desde": 0.78,
+      "hasta": 0.96
+    },
+    {
+      "dice": "trunk.",
+      "desde": 0.96,
+      "hasta": 1.24
+    },
+    {
+      "dice": "Stop",
+      "desde": 1.62,
+      "hasta": 1.94
+    },
+    {
+      "dice": "kicking.",
+      "desde": 1.94,
+      "hasta": 2.3
+    },
+    {
+      "dice": "It",
+      "desde": 2.96,
+      "hasta": 3.04
+    },
+    {
+      "dice": "was",
+      "desde": 3.04,
+      "hasta": 3.14
+    },
+    {
+      "dice": "hide",
+      "desde": 3.14,
+      "hasta": 3.34
+    },
+    {
+      "dice": "and",
+      "desde": 3.34,
+      "hasta": 3.44
+    },
+    {
+      "dice": "seek.",
+      "desde": 3.44,
+      "hasta": 3.68
+    },
+    {
+      "dice": "The",
+      "desde": 4.1,
+      "hasta": 4.18
+    },
+    {
+      "dice": "best",
+      "desde": 4.18,
+      "hasta": 4.5
+    },
+    {
+      "dice": "hiding",
+      "desde": 4.5,
+      "hasta": 4.84
+    },
+    {
+      "dice": "spot",
+      "desde": 4.84,
+      "hasta": 5.06
+    },
+    {
+      "dice": "of",
+      "desde": 5.06,
+      "hasta": 5.32
+    },
+    {
+      "dice": "your",
+      "desde": 5.32,
+      "hasta": 5.5
+    },
+    {
+      "dice": "life.",
+      "desde": 5.5,
+      "hasta": 6.06
+    },
+    {
+      "dice": "And",
+      "desde": 6.54,
+      "hasta": 6.74
+    },
+    {
+      "dice": "then,",
+      "desde": 6.74,
+      "hasta": 6.98
+    },
+    {
+      "dice": "click.",
+      "desde": 7.42,
+      "hasta": 7.76
+    },
+    {
+      "dice": "Total",
+      "desde": 8.56,
+      "hasta": 8.94
+    },
+    {
+      "dice": "dark.",
+      "desde": 8.94,
+      "hasta": 9.22
+    },
+    {
+      "dice": "No",
+      "desde": 9.84,
+      "hasta": 10.04
+    },
+    {
+      "dice": "phone.",
+      "desde": 10.04,
+      "hasta": 10.44
+    },
+    {
+      "dice": "And",
+      "desde": 10.76,
+      "hasta": 10.96
+    },
+    {
+      "dice": "nobody",
+      "desde": 10.96,
+      "hasta": 11.3
+    },
+    {
+      "dice": "knows",
+      "desde": 11.3,
+      "hasta": 11.48
+    },
+    {
+      "dice": "where",
+      "desde": 11.48,
+      "hasta": 11.68
+    },
+    {
+      "dice": "you",
+      "desde": 11.68,
+      "hasta": 11.82
+    },
+    {
+      "dice": "are.",
+      "desde": 11.82,
+      "hasta": 12.1
+    },
+    {
+      "dice": "Which",
+      "desde": 12.46,
+      "hasta": 12.7
+    },
+    {
+      "dice": "is",
+      "desde": 12.7,
+      "hasta": 12.82
+    },
+    {
+      "dice": "the",
+      "desde": 12.82,
+      "hasta": 12.94
+    },
+    {
+      "dice": "whole",
+      "desde": 12.94,
+      "hasta": 13.1
+    },
+    {
+      "dice": "point",
+      "desde": 13.1,
+      "hasta": 13.36
+    },
+    {
+      "dice": "of",
+      "desde": 13.36,
+      "hasta": 13.52
+    },
+    {
+      "dice": "hide",
+      "desde": 13.52,
+      "hasta": 13.66
+    },
+    {
+      "dice": "and",
+      "desde": 13.66,
+      "hasta": 13.76
+    },
+    {
+      "dice": "seek.",
+      "desde": 13.76,
+      "hasta": 13.98
+    },
+    {
+      "dice": "Almost",
+      "desde": 14.6,
+      "hasta": 14.92
+    },
+    {
+      "dice": "everyone",
+      "desde": 14.92,
+      "hasta": 15.26
+    },
+    {
+      "dice": "kicks",
+      "desde": 15.26,
+      "hasta": 15.6
+    },
+    {
+      "dice": "and",
+      "desde": 15.6,
+      "hasta": 15.86
+    },
+    {
+      "dice": "screams.",
+      "desde": 15.86,
+      "hasta": 16.2
+    },
+    {
+      "dice": "And",
+      "desde": 16.68,
+      "hasta": 16.86
+    },
+    {
+      "dice": "almost",
+      "desde": 16.86,
+      "hasta": 17.04
+    },
+    {
+      "dice": "everyone",
+      "desde": 17.04,
+      "hasta": 17.44
+    },
+    {
+      "dice": "misses",
+      "desde": 17.44,
+      "hasta": 17.94
+    },
+    {
+      "dice": "one",
+      "desde": 17.94,
+      "hasta": 18.38
+    },
+    {
+      "dice": "small",
+      "desde": 18.38,
+      "hasta": 18.82
+    },
+    {
+      "dice": "light.",
+      "desde": 18.82,
+      "hasta": 19.16
+    },
+    {
+      "dice": "First,",
+      "desde": 19.98,
+      "hasta": 20.42
+    },
+    {
+      "dice": "breathe.",
+      "desde": 20.76,
+      "hasta": 21.02
+    },
+    {
+      "dice": "A",
+      "desde": 21.66,
+      "hasta": 21.8
+    },
+    {
+      "dice": "trunk",
+      "desde": 21.8,
+      "hasta": 22.06
+    },
+    {
+      "dice": "isn't",
+      "desde": 22.06,
+      "hasta": 22.5
+    },
+    {
+      "dice": "airtight.",
+      "desde": 22.5,
+      "hasta": 22.84
+    },
+    {
+      "dice": "You",
+      "desde": 23.16,
+      "hasta": 23.36
+    },
+    {
+      "dice": "have",
+      "desde": 23.36,
+      "hasta": 23.62
+    },
+    {
+      "dice": "air.",
+      "desde": 23.62,
+      "hasta": 23.88
+    },
+    {
+      "dice": "Now",
+      "desde": 24.52,
+      "hasta": 24.96
+    },
+    {
+      "dice": "stop.",
+      "desde": 24.96,
+      "hasta": 25.38
+    },
+    {
+      "dice": "And",
+      "desde": 25.88,
+      "hasta": 26.12
+    },
+    {
+      "dice": "give",
+      "desde": 26.12,
+      "hasta": 26.22
+    },
+    {
+      "dice": "your",
+      "desde": 26.22,
+      "hasta": 26.36
+    },
+    {
+      "dice": "eyes",
+      "desde": 26.36,
+      "hasta": 26.56
+    },
+    {
+      "dice": "a",
+      "desde": 26.56,
+      "hasta": 26.74
+    },
+    {
+      "dice": "few",
+      "desde": 26.74,
+      "hasta": 26.86
+    },
+    {
+      "dice": "seconds.",
+      "desde": 26.86,
+      "hasta": 27.14
+    },
+    {
+      "dice": "There.",
+      "desde": 27.9,
+      "hasta": 28.34
+    },
+    {
+      "dice": "By",
+      "desde": 28.8,
+      "hasta": 29.04
+    },
+    {
+      "dice": "the",
+      "desde": 29.04,
+      "hasta": 29.2
+    },
+    {
+      "dice": "lock.",
+      "desde": 29.2,
+      "hasta": 29.44
+    },
+    {
+      "dice": "Something",
+      "desde": 29.88,
+      "hasta": 30.16
+    },
+    {
+      "dice": "is",
+      "desde": 30.16,
+      "hasta": 30.46
+    },
+    {
+      "dice": "glowing.",
+      "desde": 30.46,
+      "hasta": 30.82
+    },
+    {
+      "dice": "It's",
+      "desde": 31.48,
+      "hasta": 31.68
+    },
+    {
+      "dice": "a",
+      "desde": 31.68,
+      "hasta": 31.74
+    },
+    {
+      "dice": "handle.",
+      "desde": 31.74,
+      "hasta": 32.02
+    },
+    {
+      "dice": "With",
+      "desde": 32.4,
+      "hasta": 32.62
+    },
+    {
+      "dice": "a",
+      "desde": 32.62,
+      "hasta": 32.8
+    },
+    {
+      "dice": "tiny",
+      "desde": 32.8,
+      "hasta": 33.16
+    },
+    {
+      "dice": "drawing.",
+      "desde": 33.16,
+      "hasta": 33.58
+    },
+    {
+      "dice": "A",
+      "desde": 34.12,
+      "hasta": 34.22
+    },
+    {
+      "dice": "person",
+      "desde": 34.22,
+      "hasta": 34.46
+    },
+    {
+      "dice": "jumping",
+      "desde": 34.46,
+      "hasta": 34.74
+    },
+    {
+      "dice": "out",
+      "desde": 34.74,
+      "hasta": 34.92
+    },
+    {
+      "dice": "of",
+      "desde": 34.92,
+      "hasta": 35.04
+    },
+    {
+      "dice": "a",
+      "desde": 35.04,
+      "hasta": 35.08
+    },
+    {
+      "dice": "trunk.",
+      "desde": 35.08,
+      "hasta": 35.28
+    },
+    {
+      "dice": "In",
+      "desde": 35.98,
+      "hasta": 36.2
+    },
+    {
+      "dice": "nineteen",
+      "desde": 36.2,
+      "hasta": 36.409
+    },
+    {
+      "dice": "ninety-five,",
+      "desde": 36.409,
+      "hasta": 36.66
+    },
+    {
+      "dice": "a",
+      "desde": 37.12,
+      "hasta": 37.2
+    },
+    {
+      "dice": "mom",
+      "desde": 37.2,
+      "hasta": 37.38
+    },
+    {
+      "dice": "got",
+      "desde": 37.38,
+      "hasta": 37.58
+    },
+    {
+      "dice": "locked",
+      "desde": 37.58,
+      "hasta": 37.8
+    },
+    {
+      "dice": "in",
+      "desde": 37.8,
+      "hasta": 38
+    },
+    {
+      "dice": "her",
+      "desde": 38,
+      "hasta": 38.18
+    },
+    {
+      "dice": "own",
+      "desde": 38.18,
+      "hasta": 38.48
+    },
+    {
+      "dice": "trunk.",
+      "desde": 38.48,
+      "hasta": 38.84
+    },
+    {
+      "dice": "With",
+      "desde": 38.84,
+      "hasta": 39.06
+    },
+    {
+      "dice": "her",
+      "desde": 39.06,
+      "hasta": 39.2
+    },
+    {
+      "dice": "husband.",
+      "desde": 39.2,
+      "hasta": 39.48
+    },
+    {
+      "dice": "There",
+      "desde": 40.04,
+      "hasta": 40.24
+    },
+    {
+      "dice": "was",
+      "desde": 40.24,
+      "hasta": 40.4
+    },
+    {
+      "dice": "no",
+      "desde": 40.4,
+      "hasta": 40.56
+    },
+    {
+      "dice": "handle.",
+      "desde": 40.56,
+      "hasta": 40.84
+    },
+    {
+      "dice": "They",
+      "desde": 41.36,
+      "hasta": 41.54
+    },
+    {
+      "dice": "got",
+      "desde": 41.54,
+      "hasta": 41.68
+    },
+    {
+      "dice": "out.",
+      "desde": 41.68,
+      "hasta": 41.9
+    },
+    {
+      "dice": "And",
+      "desde": 42.14,
+      "hasta": 42.26
+    },
+    {
+      "dice": "she",
+      "desde": 42.26,
+      "hasta": 42.38
+    },
+    {
+      "dice": "didn't",
+      "desde": 42.38,
+      "hasta": 42.56
+    },
+    {
+      "dice": "stop",
+      "desde": 42.56,
+      "hasta": 42.78
+    },
+    {
+      "dice": "until",
+      "desde": 42.78,
+      "hasta": 42.96
+    },
+    {
+      "dice": "every",
+      "desde": 42.96,
+      "hasta": 43.42
+    },
+    {
+      "dice": "new",
+      "desde": 43.42,
+      "hasta": 43.64
+    },
+    {
+      "dice": "American",
+      "desde": 43.64,
+      "hasta": 43.82
+    },
+    {
+      "dice": "car",
+      "desde": 43.82,
+      "hasta": 44.28
+    },
+    {
+      "dice": "with",
+      "desde": 44.28,
+      "hasta": 44.46
+    },
+    {
+      "dice": "a",
+      "desde": 44.46,
+      "hasta": 44.56
+    },
+    {
+      "dice": "trunk",
+      "desde": 44.56,
+      "hasta": 44.88
+    },
+    {
+      "dice": "had",
+      "desde": 44.88,
+      "hasta": 45.18
+    },
+    {
+      "dice": "one.",
+      "desde": 45.18,
+      "hasta": 45.38
+    },
+    {
+      "dice": "So",
+      "desde": 45.98,
+      "hasta": 46.32
+    },
+    {
+      "dice": "if",
+      "desde": 46.32,
+      "hasta": 46.5
+    },
+    {
+      "dice": "your",
+      "desde": 46.5,
+      "hasta": 46.6
+    },
+    {
+      "dice": "car",
+      "desde": 46.6,
+      "hasta": 46.8
+    },
+    {
+      "dice": "is",
+      "desde": 46.8,
+      "hasta": 46.92
+    },
+    {
+      "dice": "from",
+      "desde": 46.92,
+      "hasta": 47.06
+    },
+    {
+      "dice": "two",
+      "desde": 47.06,
+      "hasta": 47.185
+    },
+    {
+      "dice": "thousand",
+      "desde": 47.185,
+      "hasta": 47.435
+    },
+    {
+      "dice": "two",
+      "desde": 47.435,
+      "hasta": 47.56
+    },
+    {
+      "dice": "or",
+      "desde": 47.56,
+      "hasta": 47.74
+    },
+    {
+      "dice": "later,",
+      "desde": 47.74,
+      "hasta": 47.94
+    },
+    {
+      "dice": "look",
+      "desde": 48.38,
+      "hasta": 48.56
+    },
+    {
+      "dice": "for",
+      "desde": 48.56,
+      "hasta": 48.7
+    },
+    {
+      "dice": "the",
+      "desde": 48.7,
+      "hasta": 48.8
+    },
+    {
+      "dice": "glow.",
+      "desde": 48.8,
+      "hasta": 49.04
+    },
+    {
+      "dice": "Older",
+      "desde": 49.54,
+      "hasta": 50.02
+    },
+    {
+      "dice": "car?",
+      "desde": 50.02,
+      "hasta": 50.3
+    },
+    {
+      "dice": "Push",
+      "desde": 50.84,
+      "hasta": 51.18
+    },
+    {
+      "dice": "the",
+      "desde": 51.18,
+      "hasta": 51.38
+    },
+    {
+      "dice": "back",
+      "desde": 51.38,
+      "hasta": 51.56
+    },
+    {
+      "dice": "seat.",
+      "desde": 51.56,
+      "hasta": 51.8
+    },
+    {
+      "dice": "Hard.",
+      "desde": 52.26,
+      "hasta": 52.54
+    },
+    {
+      "dice": "Behind",
+      "desde": 52.96,
+      "hasta": 53.3
+    },
+    {
+      "dice": "it,",
+      "desde": 53.3,
+      "hasta": 53.5
+    },
+    {
+      "dice": "there's",
+      "desde": 53.7,
+      "hasta": 53.82
+    },
+    {
+      "dice": "a",
+      "desde": 53.82,
+      "hasta": 53.9
+    },
+    {
+      "dice": "car.",
+      "desde": 53.9,
+      "hasta": 54.08
+    },
+    {
+      "dice": "But",
+      "desde": 54.84,
+      "hasta": 55.2
+    },
+    {
+      "dice": "you",
+      "desde": 55.2,
+      "hasta": 55.72
+    },
+    {
+      "dice": "found",
+      "desde": 55.72,
+      "hasta": 55.92
+    },
+    {
+      "dice": "the",
+      "desde": 55.92,
+      "hasta": 56.06
+    },
+    {
+      "dice": "handle.",
+      "desde": 56.06,
+      "hasta": 56.32
+    },
+    {
+      "dice": "So",
+      "desde": 56.68,
+      "hasta": 56.78
+    },
+    {
+      "dice": "you",
+      "desde": 56.78,
+      "hasta": 56.9
+    },
+    {
+      "dice": "pull.",
+      "desde": 56.9,
+      "hasta": 57.1
+    },
+    {
+      "dice": "Pop.",
+      "desde": 57.78,
+      "hasta": 58.1
+    },
+    {
+      "dice": "Light.",
+      "desde": 58.74,
+      "hasta": 59
+    },
+    {
+      "dice": "Air.",
+      "desde": 59.6,
+      "hasta": 59.84
+    },
+    {
+      "dice": "A",
+      "desde": 60.44,
+      "hasta": 60.58
+    },
+    {
+      "dice": "very",
+      "desde": 60.58,
+      "hasta": 60.88
+    },
+    {
+      "dice": "confused",
+      "desde": 60.88,
+      "hasta": 61.26
+    },
+    {
+      "dice": "neighbor.",
+      "desde": 61.26,
+      "hasta": 61.54
+    },
+    {
+      "dice": "And",
+      "desde": 62,
+      "hasta": 62.32
+    },
+    {
+      "dice": "your",
+      "desde": 62.32,
+      "hasta": 62.54
+    },
+    {
+      "dice": "little",
+      "desde": 62.54,
+      "hasta": 62.8
+    },
+    {
+      "dice": "brother.",
+      "desde": 62.8,
+      "hasta": 63.1
+    },
+    {
+      "dice": "With",
+      "desde": 63.32,
+      "hasta": 63.52
+    },
+    {
+      "dice": "your",
+      "desde": 63.52,
+      "hasta": 63.68
+    },
+    {
+      "dice": "ice",
+      "desde": 63.68,
+      "hasta": 63.94
+    },
+    {
+      "dice": "cream.",
+      "desde": 63.94,
+      "hasta": 64.22
+    },
+    {
+      "dice": "Found",
+      "desde": 64.9,
+      "hasta": 65.12
+    },
+    {
+      "dice": "you.",
+      "desde": 65.12,
+      "hasta": 65.3
+    },
+    {
+      "dice": "You",
+      "desde": 65.7,
+      "hasta": 65.82
+    },
+    {
+      "dice": "lost.",
+      "desde": 65.82,
+      "hasta": 66.06
+    },
+    {
+      "dice": "And",
+      "desde": 66.46,
+      "hasta": 66.62
+    },
+    {
+      "dice": "you've",
+      "desde": 66.62,
+      "hasta": 66.76
+    },
+    {
+      "dice": "never",
+      "desde": 66.76,
+      "hasta": 66.9
+    },
+    {
+      "dice": "been",
+      "desde": 66.9,
+      "hasta": 67.08
+    },
+    {
+      "dice": "so",
+      "desde": 67.08,
+      "hasta": 67.26
+    },
+    {
+      "dice": "happy",
+      "desde": 67.26,
+      "hasta": 67.6
+    },
+    {
+      "dice": "to",
+      "desde": 67.6,
+      "hasta": 67.74
+    },
+    {
+      "dice": "lose.",
+      "desde": 67.74,
+      "hasta": 67.94
+    },
+    {
+      "dice": "And",
+      "desde": 68.66,
+      "hasta": 68.82
+    },
+    {
+      "dice": "tonight,",
+      "desde": 68.82,
+      "hasta": 69.06
+    },
+    {
+      "dice": "you",
+      "desde": 69.46,
+      "hasta": 69.6
+    },
+    {
+      "dice": "lock",
+      "desde": 69.6,
+      "hasta": 69.78
+    },
+    {
+      "dice": "the",
+      "desde": 69.78,
+      "hasta": 69.9
+    },
+    {
+      "dice": "car.",
+      "desde": 69.9,
+      "hasta": 70.08
+    },
+    {
+      "dice": "Because",
+      "desde": 70.44,
+      "hasta": 70.76
+    },
+    {
+      "dice": "he",
+      "desde": 70.76,
+      "hasta": 71.08
+    },
+    {
+      "dice": "already",
+      "desde": 71.08,
+      "hasta": 71.24
+    },
+    {
+      "dice": "picked",
+      "desde": 71.24,
+      "hasta": 71.46
+    },
+    {
+      "dice": "his",
+      "desde": 71.46,
+      "hasta": 71.64
+    },
+    {
+      "dice": "next",
+      "desde": 71.64,
+      "hasta": 71.82
+    },
+    {
+      "dice": "spot.",
+      "desde": 71.82,
+      "hasta": 72.14
+    },
+    {
+      "dice": "Breathe.",
+      "desde": 72.94,
+      "hasta": 73.2
+    },
+    {
+      "dice": "Find",
+      "desde": 73.8,
+      "hasta": 74.04
+    },
+    {
+      "dice": "the",
+      "desde": 74.04,
+      "hasta": 74.18
+    },
+    {
+      "dice": "glow.",
+      "desde": 74.18,
+      "hasta": 74.32
+    },
+    {
+      "dice": "Pull.",
+      "desde": 75.08,
+      "hasta": 75.32
+    },
+    {
+      "dice": "Send",
+      "desde": 76.04,
+      "hasta": 76.4
+    },
+    {
+      "dice": "this",
+      "desde": 76.4,
+      "hasta": 76.58
+    },
+    {
+      "dice": "to",
+      "desde": 76.58,
+      "hasta": 76.68
+    },
+    {
+      "dice": "the",
+      "desde": 76.68,
+      "hasta": 76.76
+    },
+    {
+      "dice": "friend",
+      "desde": 76.76,
+      "hasta": 76.92
+    },
+    {
+      "dice": "who",
+      "desde": 76.92,
+      "hasta": 77.04
+    },
+    {
+      "dice": "takes",
+      "desde": 77.04,
+      "hasta": 77.2
+    },
+    {
+      "dice": "hide",
+      "desde": 77.2,
+      "hasta": 77.42
+    },
+    {
+      "dice": "and",
+      "desde": 77.42,
+      "hasta": 77.54
+    },
+    {
+      "dice": "seek",
+      "desde": 77.54,
+      "hasta": 77.78
+    },
+    {
+      "dice": "way",
+      "desde": 77.78,
+      "hasta": 78
+    },
+    {
+      "dice": "too",
+      "desde": 78,
+      "hasta": 78.18
+    },
+    {
+      "dice": "seriously.",
+      "desde": 78.18,
+      "hasta": 78.5
+    }
+  ]
+}
