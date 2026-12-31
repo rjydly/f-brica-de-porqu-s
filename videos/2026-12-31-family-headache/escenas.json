@@ -1,0 +1,192 @@
+[
+  {
+    "archivo": "01-sofa.js",
+    "empieza": 0,
+    "frases": [
+      1
+    ],
+    "que": "Los tres en el sofá, bajo la manta, con la mano en la cabeza.",
+    "desde": 0,
+    "hasta": 3.166666666666667
+  },
+  {
+    "archivo": "02-grip.js",
+    "empieza": "it's@2",
+    "frases": [
+      2
+    ],
+    "que": "Noche de nieve en la ventana; Teo con pañuelo piensa que es gripe.",
+    "desde": 3.166666666666667,
+    "hasta": 8.106666666666667
+  },
+  {
+    "archivo": "03-febre.js",
+    "empieza": "but@3",
+    "frases": [
+      3
+    ],
+    "que": "El termómetro marca normal; aparece el interrogante.",
+    "desde": 8.106666666666667,
+    "hasta": 12.786666666666667
+  },
+  {
+    "archivo": "04-alhora.js",
+    "empieza": "why@4",
+    "frases": [
+      4
+    ],
+    "que": "Tres relojes sobre tres cabezas, la misma hora.",
+    "desde": 12.786666666666667,
+    "hasta": 16.106666666666666
+  },
+  {
+    "archivo": "05-gas.js",
+    "empieza": "there's@5",
+    "frases": [
+      5
+    ],
+    "que": "Algo se arrastra por el salón vacío; ni se ve ni se huele.",
+    "desde": 16.106666666666666,
+    "hasta": 19.766666666666666
+  },
+  {
+    "archivo": "06-crema.js",
+    "empieza": "carbon@6",
+    "frases": [
+      6
+    ],
+    "que": "Estufa, chimenea y coche en el garaje: los tres sueltan el gas.",
+    "desde": 19.766666666666666,
+    "hasta": 25.326666666666664
+  },
+  {
+    "archivo": "07-mareig.js",
+    "empieza": "first@7",
+    "frases": [
+      7
+    ],
+    "que": "La habitación da vueltas; dos puertas, y Teo elige la mala.",
+    "desde": 25.326666666666664,
+    "hasta": 30.106666666666666
+  },
+  {
+    "archivo": "08-llit.js",
+    "empieza": "so@8",
+    "frases": [
+      8
+    ],
+    "que": "La cama, iluminada, tiende las sábanas a Teo; stop.",
+    "desde": 30.106666666666666,
+    "hasta": 33.42666666666667
+  },
+  {
+    "archivo": "09-desperta.js",
+    "empieza": "get@9",
+    "frases": [
+      9
+    ],
+    "que": "Teo se levanta y despierta uno a uno: padre, hermano y perro.",
+    "desde": 33.42666666666667,
+    "hasta": 36.60666666666667
+  },
+  {
+    "archivo": "10-res.js",
+    "empieza": "don't@10",
+    "frases": [
+      10
+    ],
+    "que": "Linterna, abrigo y maleta: los tres, tachados.",
+    "desde": 36.60666666666667,
+    "hasta": 39.20666666666667
+  },
+  {
+    "archivo": "11-fora.js",
+    "empieza": "out@11",
+    "frases": [
+      11
+    ],
+    "que": "Los tres y el perro salen por la puerta a la nieve, en pijama.",
+    "desde": 39.20666666666667,
+    "hasta": 42.406666666666666
+  },
+  {
+    "archivo": "12-compta.js",
+    "empieza": "now@12",
+    "frases": [
+      12
+    ],
+    "que": "Teo cuenta: uno, dos, tres... y el perro.",
+    "desde": 42.406666666666666,
+    "hasta": 46.32666666666667
+  },
+  {
+    "archivo": "13-truca.js",
+    "empieza": "and@13",
+    "frases": [
+      13
+    ],
+    "que": "Teo llama desde la calle; el pequeño mira la puerta; que no.",
+    "desde": 46.32666666666667,
+    "hasta": 51.54666666666667
+  },
+  {
+    "archivo": "14-aparell.js",
+    "empieza": "the@14",
+    "frases": [
+      14
+    ],
+    "que": "El bombero entra con un aparato; la pantalla se pone roja y pita.",
+    "desde": 51.54666666666667,
+    "hasta": 55.10666666666667
+  },
+  {
+    "archivo": "15-be.js",
+    "empieza": "he@15",
+    "frases": [
+      15
+    ],
+    "que": "El bombero sale, se agacha ante los cuatro y asiente.",
+    "desde": 55.10666666666667,
+    "hasta": 59.906666666666666
+  },
+  {
+    "archivo": "16-avia.js",
+    "empieza": "that@16",
+    "frases": [
+      16
+    ],
+    "que": "Todos en casa de la abuela; el padre acuna al perro como a un bebé.",
+    "desde": 59.906666666666666,
+    "hasta": 64.28666666666666
+  },
+  {
+    "archivo": "17-alarma.js",
+    "empieza": "and@17",
+    "frases": [
+      17
+    ],
+    "que": "La alarma en la pared: cuatro pitidos y una pausa.",
+    "desde": 64.28666666666666,
+    "hasta": 70.02666666666667
+  },
+  {
+    "archivo": "18-tres.js",
+    "empieza": "everybody@18",
+    "frases": [
+      18
+    ],
+    "que": "Tres fichas: todos, fuera, cuenta.",
+    "desde": 70.02666666666667,
+    "hasta": 72.56666666666666
+  },
+  {
+    "archivo": "19-estufa.js",
+    "empieza": "send@19",
+    "frases": [
+      19
+    ],
+    "que": "Samir duerme abrazado a una estufa.",
+    "desde": 72.56666666666666,
+    "hasta": 75.34
+  }
+]

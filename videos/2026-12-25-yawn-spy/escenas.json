@@ -1,0 +1,152 @@
+[
+  {
+    "archivo": "01-ojos.js",
+    "empieza": 0,
+    "frases": [
+      1
+    ],
+    "que": "Nora en el bus; ojos en el periódico, en un bolso, en la gorra; su boca se pone un foco.",
+    "desde": 0,
+    "hasta": 4.446666666666667
+  },
+  {
+    "archivo": "02-nuca.js",
+    "empieza": "you're@2",
+    "frases": [
+      2
+    ],
+    "que": "A Nora se le eriza el pelo; detrás, el periódico sube poco a poco con sus dos agujeros.",
+    "desde": 4.446666666666667,
+    "hasta": 7.6066666666666665
+  },
+  {
+    "archivo": "03-gira.js",
+    "empieza": "don't@3",
+    "frases": [
+      3
+    ],
+    "que": "Nora empieza a girarse: ¡no!; en un redoble, gabardina, sombrero y lupa.",
+    "desde": 7.6066666666666665,
+    "hasta": 10.126666666666667
+  },
+  {
+    "archivo": "04-hipo.js",
+    "empieza": "look@4",
+    "frases": [
+      4
+    ],
+    "que": "Nora mira al techo y abre la boca; la cámara se aparta y a su lado hay un hipopótamo haciendo lo mismo.",
+    "desde": 10.126666666666667,
+    "hasta": 15.066666666666666
+  },
+  {
+    "archivo": "05-espera.js",
+    "empieza": "now@5",
+    "frases": [
+      5
+    ],
+    "que": "La cámara recorre a los pasajeros uno a uno: el abuelo, Lola, el perro, el del periódico; gotas de sudor.",
+    "desde": 15.066666666666666,
+    "hasta": 17.406666666666666
+  },
+  {
+    "archivo": "06-pillado.js",
+    "empieza": "there@6",
+    "frases": [
+      6
+    ],
+    "que": "El periódico baja solo: detrás, el de la gorra con la boca abierta de par en par; foco, y las letras GOT HIM.",
+    "desde": 17.406666666666666,
+    "hasta": 19.866666666666664
+  },
+  {
+    "archivo": "07-contagio.js",
+    "empieza": "because@7",
+    "frases": [
+      7
+    ],
+    "que": "Los bostezos, bocas con patas, saltan de cabeza en cabeza por una cuadrícula de diez caras: caen cinco.",
+    "desde": 19.866666666666664,
+    "hasta": 24.026666666666664
+  },
+  {
+    "archivo": "08-copia.js",
+    "empieza": "you@8",
+    "frases": [
+      8
+    ],
+    "que": "La cabeza de Teo sale de una fotocopiadora con la misma boca abierta; él intenta cerrársela con las manos.",
+    "desde": 24.026666666666664,
+    "hasta": 27.086666666666666
+  },
+  {
+    "archivo": "09-perros.js",
+    "empieza": "it@9",
+    "frases": [
+      9
+    ],
+    "que": "Una fila de perros bosteza como fichas de dominó mientras el marcador sube a 21/29.",
+    "desde": 27.086666666666666,
+    "hasta": 32.32666666666667
+  },
+  {
+    "archivo": "10-tambien.js",
+    "empieza": "so@10",
+    "frases": [
+      10
+    ],
+    "que": "En el bus, el perro con gafas de sol lee el periódico del revés; se le escapa un bostezo y se tapa.",
+    "desde": 32.32666666666667,
+    "hasta": 34.48666666666667
+  },
+  {
+    "archivo": "11-libreta.js",
+    "empieza": "and@11",
+    "frases": [
+      11
+    ],
+    "que": "Un científico con bata detrás de una planta; el calendario vuela hoja a hoja; la libreta se llena de rayitas.",
+    "desde": 34.48666666666667,
+    "hasta": 38.88666666666667
+  },
+  {
+    "archivo": "12-familia.js",
+    "empieza": "strangers@12",
+    "frases": [
+      12
+    ],
+    "que": "Tres filas: el desconocido ni caso; el amigo, media boca; la familia entera, abuelo y perro incluidos, de par en par.",
+    "desde": 38.88666666666667,
+    "hasta": 42.56666666666667
+  },
+  {
+    "archivo": "13-crush.js",
+    "empieza": "so@13",
+    "frases": [
+      13
+    ],
+    "que": "Nora bosteza delante de Teo, con corazones; él, fresco como una lechuga, haciendo pesas y brillando.",
+    "desde": 42.56666666666667,
+    "hasta": 46.92666666666667
+  },
+  {
+    "archivo": "14-tu.js",
+    "empieza": "and@14",
+    "frases": [
+      14
+    ],
+    "que": "Nora se acerca a la cámara señalando; el bostezo con patas trepa por el cristal; le tiembla la boca.",
+    "desde": 46.92666666666667,
+    "hasta": 51.92666666666667
+  },
+  {
+    "archivo": "15-todos.js",
+    "empieza": "too@15",
+    "frases": [
+      15
+    ],
+    "que": "Bostezan todos: Nora, el del periódico, el hipopótamo, el perro y la luna; al final, unos ojos en la oscuridad.",
+    "desde": 51.92666666666667,
+    "hasta": 55.62
+  }
+]

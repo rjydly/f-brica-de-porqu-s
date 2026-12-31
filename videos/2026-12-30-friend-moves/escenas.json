@@ -1,0 +1,142 @@
+[
+  {
+    "archivo": "01-amagat.js",
+    "empieza": 0,
+    "frases": [
+      1
+    ],
+    "que": "Samir se esconde detrás de una lámpara; al fondo, los demás cargan cajas.",
+    "desde": 0,
+    "hasta": 2.7266666666666666
+  },
+  {
+    "archivo": "02-broma.js",
+    "empieza": "a@2",
+    "frases": [
+      2
+    ],
+    "que": "Samir guiña el ojo; detrás, la torre de cajas se tambalea.",
+    "desde": 2.7266666666666666,
+    "hasta": 5.666666666666667
+  },
+  {
+    "archivo": "03-missatge.js",
+    "empieza": "read@3",
+    "frases": [
+      3
+    ],
+    "que": "La notificación en el móvil; al ir a abrirla, un sofá asoma de la pantalla.",
+    "desde": 5.666666666666667,
+    "hasta": 9.526666666666667
+  },
+  {
+    "archivo": "04-esquena.js",
+    "empieza": "step@4",
+    "frases": [
+      4
+    ],
+    "que": "Samir se agarra el lado izquierdo de la espalda, con mucho teatro.",
+    "desde": 9.526666666666667,
+    "hasta": 14.226666666666667
+  },
+  {
+    "archivo": "05-cafe.js",
+    "empieza": "step@5",
+    "frases": [
+      5
+    ],
+    "que": "Samir llega tardísimo con una bandeja de cafés; las caras de enfado se derriten.",
+    "desde": 14.226666666666667,
+    "hasta": 19.886666666666667
+  },
+  {
+    "archivo": "06-llum.js",
+    "empieza": "step@6",
+    "frases": [
+      6
+    ],
+    "que": "Samir sube y baja la escalera con la misma lámpara, todo el día.",
+    "desde": 19.886666666666667,
+    "hasta": 23.566666666666666
+  },
+  {
+    "archivo": "07-compte.js",
+    "empieza": "step@7",
+    "frases": [
+      7
+    ],
+    "que": "Teo e Iris sudan con el sofá en la escalera; Samir, arriba, señala.",
+    "desde": 23.566666666666666,
+    "hasta": 27.686666666666664
+  },
+  {
+    "archivo": "08-geni.js",
+    "empieza": "and@8",
+    "frases": [
+      8
+    ],
+    "que": "Camión vacío; Samir, con corona, levanta la lámpara como un trofeo.",
+    "desde": 27.686666666666664,
+    "hasta": 32.22666666666667
+  },
+  {
+    "archivo": "09-ai.js",
+    "empieza": "then@9",
+    "frases": [
+      9
+    ],
+    "que": "Teo abraza a Samir para darle las gracias; Samir se queja.",
+    "desde": 32.22666666666667,
+    "hasta": 35.72666666666667
+  },
+  {
+    "archivo": "10-dreta.js",
+    "empieza": "the@10",
+    "frases": [
+      10
+    ],
+    "que": "El lado derecho, señalado. El izquierdo, tachado de la memoria.",
+    "desde": 35.72666666666667,
+    "hasta": 36.74666666666667
+  },
+  {
+    "archivo": "11-giren.js",
+    "empieza": "and@11",
+    "frases": [
+      11
+    ],
+    "que": "Todos se giran; miran la espalda, miran la lámpara.",
+    "desde": 36.74666666666667,
+    "hasta": 40.06666666666667
+  },
+  {
+    "archivo": "12-piano.js",
+    "empieza": "and@12",
+    "frases": [
+      12
+    ],
+    "que": "Al fondo del camión, en la oscuridad, aparece un piano.",
+    "desde": 40.06666666666667,
+    "hasta": 44.00666666666667
+  },
+  {
+    "archivo": "13-tercer.js",
+    "empieza": "third@13",
+    "frases": [
+      13
+    ],
+    "que": "Samir, bajo el piano, en la escalera; Teo, arriba, con el café, señala.",
+    "desde": 44.00666666666667,
+    "hasta": 49.52666666666667
+  },
+  {
+    "archivo": "14-envia.js",
+    "empieza": "send@14",
+    "frases": [
+      14
+    ],
+    "que": "Bruno pasa silbando con una lámpara mientras los demás cargan.",
+    "desde": 49.52666666666667,
+    "hasta": 52.24
+  }
+]

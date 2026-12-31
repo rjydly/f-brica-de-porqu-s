@@ -1,0 +1,192 @@
+[
+  {
+    "archivo": "01-dins.js",
+    "empieza": 0,
+    "frases": [
+      1
+    ],
+    "que": "Teo, encogido en el maletero a oscuras, da patadas a la tapa.",
+    "desde": 0,
+    "hasta": 2.9266666666666667
+  },
+  {
+    "archivo": "02-clic.js",
+    "empieza": "it@2",
+    "frases": [
+      2
+    ],
+    "que": "Teo se mete en el maletero, encantado; la tapa cae. Clic.",
+    "desde": 2.9266666666666667,
+    "hasta": 8.526666666666667
+  },
+  {
+    "archivo": "03-fosc.js",
+    "empieza": "total@3",
+    "frases": [
+      3
+    ],
+    "que": "Oscuridad total: solo se ven los ojos de Teo.",
+    "desde": 8.526666666666667,
+    "hasta": 14.566666666666666
+  },
+  {
+    "archivo": "04-llumeta.js",
+    "empieza": "almost@4",
+    "frases": [
+      4
+    ],
+    "que": "Golpes por dentro; en una esquina, un puntito verde que nadie mira.",
+    "desde": 14.566666666666666,
+    "hasta": 19.946666666666665
+  },
+  {
+    "archivo": "05-respira.js",
+    "empieza": "first@5",
+    "frases": [
+      5
+    ],
+    "que": "Teo respira; el aire entra por las rendijas.",
+    "desde": 19.946666666666665,
+    "hasta": 24.486666666666665
+  },
+  {
+    "archivo": "06-ulls.js",
+    "empieza": "now@6",
+    "frases": [
+      6
+    ],
+    "que": "Los ojos se acostumbran: poco a poco aparece el maletero.",
+    "desde": 24.486666666666665,
+    "hasta": 27.866666666666664
+  },
+  {
+    "archivo": "07-brilla.js",
+    "empieza": "there@7",
+    "frases": [
+      7
+    ],
+    "que": "Junto a la cerradura, un tirador verde brilla en la oscuridad.",
+    "desde": 27.866666666666664,
+    "hasta": 31.446666666666665
+  },
+  {
+    "archivo": "08-dibuix.js",
+    "empieza": "it's@8",
+    "frases": [
+      8
+    ],
+    "que": "Primer plano del tirador: el muñequito salta de un maletero.",
+    "desde": 31.446666666666665,
+    "hasta": 35.946666666666665
+  },
+  {
+    "archivo": "09-mare.js",
+    "empieza": "in@9",
+    "frases": [
+      9
+    ],
+    "que": "1995: una pareja a oscuras en un maletero; no hay tirador.",
+    "desde": 35.946666666666665,
+    "hasta": 41.32666666666667
+  },
+  {
+    "archivo": "10-tots.js",
+    "empieza": "they@10",
+    "frases": [
+      10
+    ],
+    "que": "La madre con el tirador en alto; detrás, los coches se encienden uno a uno.",
+    "desde": 41.32666666666667,
+    "hasta": 45.946666666666665
+  },
+  {
+    "archivo": "11-2002.js",
+    "empieza": "so@11",
+    "frases": [
+      11
+    ],
+    "que": "Un calendario que pasa hasta 2002; el tirador se enciende.",
+    "desde": 45.946666666666665,
+    "hasta": 49.50666666666667
+  },
+  {
+    "archivo": "12-seient.js",
+    "empieza": "older@12",
+    "frases": [
+      12
+    ],
+    "que": "Coche viejo: Teo empuja el respaldo y aparece el asiento de delante.",
+    "desde": 49.50666666666667,
+    "hasta": 54.80666666666667
+  },
+  {
+    "archivo": "13-tira.js",
+    "empieza": "but@13",
+    "frases": [
+      13
+    ],
+    "que": "La mano agarra el tirador y tira.",
+    "desde": 54.80666666666667,
+    "hasta": 57.74666666666667
+  },
+  {
+    "archivo": "14-obre.js",
+    "empieza": "pop@14",
+    "frases": [
+      14
+    ],
+    "que": "La tapa se abre; entra la luz; el vecino mira con la bolsa de la compra.",
+    "desde": 57.74666666666667,
+    "hasta": 61.96666666666667
+  },
+  {
+    "archivo": "15-germa.js",
+    "empieza": "and@15",
+    "frases": [
+      15
+    ],
+    "que": "El hermano pequeño, con el helado de Teo.",
+    "desde": 61.96666666666667,
+    "hasta": 65.66666666666667
+  },
+  {
+    "archivo": "16-abracen.js",
+    "empieza": "you@16",
+    "frases": [
+      16
+    ],
+    "que": "Teo levanta al pequeño y lo abraza; el helado cae.",
+    "desde": 65.66666666666667,
+    "hasta": 68.62666666666667
+  },
+  {
+    "archivo": "17-tanca.js",
+    "empieza": "and@17",
+    "frases": [
+      17
+    ],
+    "que": "De noche: Teo cierra el coche con el mando; el pequeño ya mira el maletero.",
+    "desde": 68.62666666666667,
+    "hasta": 72.90666666666667
+  },
+  {
+    "archivo": "18-tres.js",
+    "empieza": "breathe@18",
+    "frases": [
+      18
+    ],
+    "que": "Tres fichas: respira, busca el brillo, tira.",
+    "desde": 72.90666666666667,
+    "hasta": 76.00666666666667
+  },
+  {
+    "archivo": "19-serio.js",
+    "empieza": "send@19",
+    "frases": [
+      19
+    ],
+    "que": "Samir, dentro de una lavadora de cartón, con casco y ramas; nadie lo busca ya.",
+    "desde": 76.00666666666667,
+    "hasta": 79.4
+  }
+]

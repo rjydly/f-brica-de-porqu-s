@@ -1,0 +1,192 @@
+[
+  {
+    "archivo": "01-apreta.js",
+    "empieza": 0,
+    "frases": [
+      1
+    ],
+    "que": "Iris y Lola en el concierto; la gente se cierra por todos lados.",
+    "desde": 0,
+    "hasta": 2.986666666666667
+  },
+  {
+    "archivo": "02-senyal.js",
+    "empieza": "it's@2",
+    "frases": [
+      2
+    ],
+    "que": "El escenario; las dos manos cogidas; el interrogante.",
+    "desde": 2.986666666666667,
+    "hasta": 8.306666666666667
+  },
+  {
+    "archivo": "03-quatre.js",
+    "empieza": "somebody@3",
+    "frases": [
+      3
+    ],
+    "que": "Desde arriba: Iris, y una persona pegada por cada lado.",
+    "desde": 8.306666666666667,
+    "hasta": 12.726666666666667
+  },
+  {
+    "archivo": "04-tornada.js",
+    "empieza": "but@4",
+    "frases": [
+      4
+    ],
+    "que": "Iris y Lola cantan el estribillo con los brazos arriba.",
+    "desde": 12.726666666666667,
+    "hasta": 14.206666666666667
+  },
+  {
+    "archivo": "05-dutxa.js",
+    "empieza": "now@5",
+    "frases": [
+      5
+    ],
+    "que": "Seis personas apretadas dentro de una ducha.",
+    "desde": 14.206666666666667,
+    "hasta": 17.046666666666663
+  },
+  {
+    "archivo": "06-ona.js",
+    "empieza": "and@6",
+    "frases": [
+      6
+    ],
+    "que": "Desde arriba: la multitud se mueve como el agua; llega una ola.",
+    "desde": 17.046666666666663,
+    "hasta": 21.486666666666665
+  },
+  {
+    "archivo": "07-empenyer.js",
+    "empieza": "you@7",
+    "frases": [
+      7
+    ],
+    "que": "Iris empuja una ola enorme de gente y agua; la ola, ni caso.",
+    "desde": 21.486666666666665,
+    "hasta": 25.346666666666664
+  },
+  {
+    "archivo": "08-peus.js",
+    "empieza": "so@8",
+    "frases": [
+      8
+    ],
+    "que": "Iris se balancea con la gente, con los pies bien plantados.",
+    "desde": 25.346666666666664,
+    "hasta": 27.486666666666665
+  },
+  {
+    "archivo": "09-boxa.js",
+    "empieza": "hands@9",
+    "frases": [
+      9
+    ],
+    "que": "Iris, en guardia de boxeador; un arco protege el espacio para los pulmones.",
+    "desde": 27.486666666666665,
+    "hasta": 32.16666666666667
+  },
+  {
+    "archivo": "10-aire.js",
+    "empieza": "don't@10",
+    "frases": [
+      10
+    ],
+    "que": "La boca que grita gasta el aire del medidor; la cierra y el medidor se para.",
+    "desde": 32.16666666666667,
+    "hasta": 33.96666666666667
+  },
+  {
+    "archivo": "11-mobil.js",
+    "empieza": "your@11",
+    "frases": [
+      11
+    ],
+    "que": "El móvil cae entre los zapatos de la gente; se queda ahí.",
+    "desde": 33.96666666666667,
+    "hasta": 37.78666666666667
+  },
+  {
+    "archivo": "12-pausa.js",
+    "empieza": "now@12",
+    "frases": [
+      12
+    ],
+    "que": "La gente se afloja un momento; el reloj cuenta un segundo, dos.",
+    "desde": 37.78666666666667,
+    "hasta": 42.34666666666667
+  },
+  {
+    "archivo": "13-diagonal.js",
+    "empieza": "that's@13",
+    "frases": [
+      13
+    ],
+    "que": "Desde arriba: un paso en diagonal, entre dos cabezas, hacia el borde.",
+    "desde": 42.34666666666667,
+    "hasta": 46.28666666666667
+  },
+  {
+    "archivo": "14-zigzag.js",
+    "empieza": "another@14",
+    "frases": [
+      14
+    ],
+    "que": "El rastro en zigzag: ola, pausa, paso; ola, pausa, paso.",
+    "desde": 46.28666666666667,
+    "hasta": 49.78666666666667
+  },
+  {
+    "archivo": "15-tanca.js",
+    "empieza": "and@15",
+    "frases": [
+      15
+    ],
+    "que": "La valla, a un lado, tachada: no cede.",
+    "desde": 49.78666666666667,
+    "hasta": 54.00666666666667
+  },
+  {
+    "archivo": "16-fora.js",
+    "empieza": "and@16",
+    "frases": [
+      16
+    ],
+    "que": "Las dos, fuera, de noche, respiran hondo.",
+    "desde": 54.00666666666667,
+    "hasta": 59.38666666666667
+  },
+  {
+    "archivo": "17-fora2.js",
+    "empieza": "your@17",
+    "frases": [
+      17
+    ],
+    "que": "Se abrazan; el concierto acaba al fondo.",
+    "desde": 59.38666666666667,
+    "hasta": 62.72666666666667
+  },
+  {
+    "archivo": "18-tres.js",
+    "empieza": "boxer@18",
+    "frases": [
+      18
+    ],
+    "que": "Tres fichas: boxeador, espera, diagonal.",
+    "desde": 62.72666666666667,
+    "hasta": 65.26666666666667
+  },
+  {
+    "archivo": "19-aprop.js",
+    "empieza": "send@19",
+    "frases": [
+      19
+    ],
+    "que": "Bruno tira de Teo hacia el escenario; Teo clava los talones.",
+    "desde": 65.26666666666667,
+    "hasta": 68.42
+  }
+]

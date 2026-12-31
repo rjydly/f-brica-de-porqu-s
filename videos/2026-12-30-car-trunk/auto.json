@@ -6,7 +6,13 @@
   "titulo": "LOCKED IN A CAR TRUNK? LOOK FOR THIS LIGHT",
   "hechos": [
     "tema",
-    "guion"
+    "guion",
+    "voz",
+    "plan",
+    "escenas",
+    "repaso",
+    "efectos",
+    "render"
   ],
   "intentos": 1,
   "notas": [],

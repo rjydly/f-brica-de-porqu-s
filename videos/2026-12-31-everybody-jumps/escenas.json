@@ -1,0 +1,142 @@
+[
+  {
+    "archivo": "01-salten.js",
+    "empieza": 0,
+    "frases": [
+      1
+    ],
+    "que": "La multitud salta a la vez en el prado; luego, el lío.",
+    "desde": 0,
+    "hasta": 5.566666666666666
+  },
+  {
+    "archivo": "02-rhode.js",
+    "empieza": "first@2",
+    "frases": [
+      2
+    ],
+    "que": "El mapa de Estados Unidos, el puntito de Rhode Island y todos apretados.",
+    "desde": 5.566666666666666,
+    "hasta": 10.426666666666668
+  },
+  {
+    "archivo": "03-salta.js",
+    "empieza": "three@3",
+    "frases": [
+      3
+    ],
+    "que": "Tres, dos, uno: todos en el aire.",
+    "desde": 10.426666666666668,
+    "hasta": 14.006666666666666
+  },
+  {
+    "archivo": "04-atom.js",
+    "empieza": "and@4",
+    "frases": [
+      4
+    ],
+    "que": "La Tierra en el espacio; la lupa baja hasta un átomo.",
+    "desde": 14.006666666666666,
+    "hasta": 17.366666666666664
+  },
+  {
+    "archivo": "05-pesa.js",
+    "empieza": "because@5",
+    "frases": [
+      5
+    ],
+    "que": "La balanza: la Tierra abajo, la humanidad por los aires.",
+    "desde": 17.366666666666664,
+    "hasta": 22.606666666666666
+  },
+  {
+    "archivo": "06-ja.js",
+    "empieza": "that's@6",
+    "frases": [
+      6
+    ],
+    "que": "La multitud en el prado, parada, mirando alrededor.",
+    "desde": 22.606666666666666,
+    "hasta": 25.146666666666665
+  },
+  {
+    "archivo": "07-casa.js",
+    "empieza": "now@7",
+    "frases": [
+      7
+    ],
+    "que": "Todos empujan, cada uno hacia un lado: quieren irse a casa.",
+    "desde": 25.146666666666665,
+    "hasta": 30.366666666666664
+  },
+  {
+    "archivo": "08-senyal.js",
+    "empieza": "minute@8",
+    "frases": [
+      8
+    ],
+    "que": "Minuto uno: todos levantan el móvil, sin señal.",
+    "desde": 30.366666666666664,
+    "hasta": 33.84666666666667
+  },
+  {
+    "archivo": "09-cua.js",
+    "empieza": "hour@9",
+    "frases": [
+      9
+    ],
+    "que": "Hora uno: el aeropuerto al fondo y la cola que no se acaba.",
+    "desde": 33.84666666666667,
+    "hasta": 38.98666666666667
+  },
+  {
+    "archivo": "10-rei.js",
+    "empieza": "hour@10",
+    "frases": [
+      10
+    ],
+    "que": "Hora dos: el hombre del carrito de perritos, coronado rey.",
+    "desde": 38.98666666666667,
+    "hasta": 43.18666666666667
+  },
+  {
+    "archivo": "11-ningu.js",
+    "empieza": "day@11",
+    "frases": [
+      11
+    ],
+    "que": "Día dos: panadería, oficina y hospital vacíos, con el cartel de Rhode Island.",
+    "desde": 43.18666666666667,
+    "hasta": 48.14666666666667
+  },
+  {
+    "archivo": "12-crit.js",
+    "empieza": "and@12",
+    "frases": [
+      12
+    ],
+    "que": "Desde el fondo, el abuelo levanta la mano: no estaba listo.",
+    "desde": 48.14666666666667,
+    "hasta": 51.46666666666667
+  },
+  {
+    "archivo": "13-vei.js",
+    "empieza": "so@13",
+    "frases": [
+      13
+    ],
+    "que": "El vecino de arriba salta; la lámpara de Teo, en la cama, tiembla.",
+    "desde": 51.46666666666667,
+    "hasta": 56.06666666666667
+  },
+  {
+    "archivo": "14-tard.js",
+    "empieza": "send@14",
+    "frases": [
+      14
+    ],
+    "que": "Tres amigos saltan; uno, siempre un segundo tarde.",
+    "desde": 56.06666666666667,
+    "hasta": 59.42
+  }
+]

@@ -1,0 +1,172 @@
+[
+  {
+    "archivo": "01-maniga.js",
+    "empieza": 0,
+    "frases": [
+      1
+    ],
+    "que": "Lola, con la manga ancha ardiendo; la llamita, con cara, encantada de estar allí.",
+    "desde": 0,
+    "hasta": 2.3066666666666666
+  },
+  {
+    "archivo": "02-cames.js",
+    "empieza": "everything@2",
+    "frases": [
+      2
+    ],
+    "que": "Dos piernas con cara hacen cola en la urna y votan RUN las dos.",
+    "desde": 2.3066666666666666,
+    "hasta": 5.386666666666667
+  },
+  {
+    "archivo": "03-sopar.js",
+    "empieza": "but@3",
+    "frases": [
+      3
+    ],
+    "que": "La llama, con babero y cubiertos, recibe platos de aire uno tras otro y crece con cada bocado.",
+    "desde": 5.386666666666667,
+    "hasta": 9.146666666666667
+  },
+  {
+    "archivo": "04-reparteix.js",
+    "empieza": "the@4",
+    "frases": [
+      4
+    ],
+    "que": "Lola corre con gorra de repartidora y mochila AIR; la llama, detrás, se hace más grande a cada zancada.",
+    "desde": 9.146666666666667,
+    "hasta": 13.286666666666667
+  },
+  {
+    "archivo": "05-copilot.js",
+    "empieza": "and@5",
+    "frases": [
+      5
+    ],
+    "que": "Lola se esconde detrás de una cortina de puntillas; a su lado, la llama con la misma camiseta.",
+    "desde": 13.286666666666667,
+    "hasta": 15.986666666666666
+  },
+  {
+    "archivo": "06-stop.js",
+    "empieza": "so@6",
+    "frases": [
+      6
+    ],
+    "que": "Lola se clava en seco; la llama sigue de largo, choca con una señal de STOP y ve estrellas.",
+    "desde": 15.986666666666666,
+    "hasta": 18.586666666666666
+  },
+  {
+    "archivo": "07-escala.js",
+    "empieza": "drop@7",
+    "frases": [
+      7
+    ],
+    "que": "Lola se deja caer plana; después, la llama trepa por una escalera con la cara de Lola arriba... hasta que la escalera se tumba.",
+    "desde": 18.586666666666666,
+    "hasta": 23.606666666666666
+  },
+  {
+    "archivo": "08-cara.js",
+    "empieza": "cover@8",
+    "frases": [
+      8
+    ],
+    "que": "Primer plano: Lola se tapa la cara con las dos manos; la llama se asoma y no encuentra a nadie.",
+    "desde": 23.606666666666666,
+    "hasta": 25.186666666666664
+  },
+  {
+    "archivo": "09-frankfurt.js",
+    "empieza": "and@9",
+    "frases": [
+      9
+    ],
+    "que": "Lola rueda en la plancha de una gasolinera, entre tres salchichas con mostaza que la saludan.",
+    "desde": 25.186666666666664,
+    "hasta": 29.366666666666664
+  },
+  {
+    "archivo": "10-aixafa.js",
+    "empieza": "every@10",
+    "frases": [
+      10
+    ],
+    "que": "La llama, aplastada debajo de Lola como un papel; el plato, vacío.",
+    "desde": 29.366666666666664,
+    "hasta": 33.46666666666667
+  },
+  {
+    "archivo": "11-compta.js",
+    "empieza": "don't@11",
+    "frases": [
+      11
+    ],
+    "que": "Un marcador cuenta vueltas; la llama encoge a cada una hasta quedar en un hilo de humo.",
+    "desde": 33.46666666666667,
+    "hasta": 36.766666666666666
+  },
+  {
+    "archivo": "12-manta.js",
+    "empieza": "can't@12",
+    "frases": [
+      12
+    ],
+    "que": "El abuelo, sentado, con una manta de superhéroe: la aprieta contra la manga y se acabó.",
+    "desde": 36.766666666666666,
+    "hasta": 39.82666666666667
+  },
+  {
+    "archivo": "13-amic.js",
+    "empieza": "and@13",
+    "frases": [
+      13
+    ],
+    "que": "Teo corre en círculos con la manga encendida; Iris lo para, lo tumba y le echa la manta encima.",
+    "desde": 39.82666666666667,
+    "hasta": 45.36666666666667
+  },
+  {
+    "archivo": "14-aigua.js",
+    "empieza": "fire's@14",
+    "frases": [
+      14
+    ],
+    "que": "El grifo, feliz, enfría la manga; la mantequilla se ofrece con un cuchillo y se queda chafada.",
+    "desde": 45.36666666666667,
+    "hasta": 49.766666666666666
+  },
+  {
+    "archivo": "15-enganxat.js",
+    "empieza": "clothes@15",
+    "frases": [
+      15
+    ],
+    "que": "Dos dedos van a tirar de un trozo de tela; una mano con guante de médico los para y saca el teléfono.",
+    "desde": 49.766666666666666,
+    "hasta": 52.74666666666667
+  },
+  {
+    "archivo": "16-alarma.js",
+    "empieza": "and@16",
+    "frases": [
+      16
+    ],
+    "que": "Suena la alarma de humo: todos salen andando hacia EXIT, y Bruno cruza el pasillo rodando.",
+    "desde": 52.74666666666667,
+    "hasta": 57.38666666666667
+  },
+  {
+    "archivo": "17-espelmes.js",
+    "empieza": "send@17",
+    "frases": [
+      17
+    ],
+    "que": "Lola, con unas mangas enormes, entre velas; todas las llamitas llevan babero y la miran.",
+    "desde": 57.38666666666667,
+    "hasta": 60.88
+  }
+]
