@@ -1,0 +1,92 @@
+{
+  "titulo": "WHOLE FAMILY HAS A HEADACHE? NEVER GO TO SLEEP",
+  "idioma": "en",
+  "estilo": "viva",
+  "subtitulos": "arriba",
+  "portada": {
+    "titular": "Wake them up"
+  },
+  "voz": {
+    "idioma": "en"
+  },
+  "frases": [
+    {
+      "dice": "Your whole family has a headache. Never go to sleep.",
+      "resalta": "Never",
+      "gancho": true
+    },
+    {
+      "dice": "It's late. It's freezing outside. And everybody feels a little sick. So you think, it's the flu.",
+      "resalta": "flu",
+      "gancho": true
+    },
+    {
+      "dice": "But nobody has a fever. And almost everyone forgets to ask one thing.",
+      "resalta": "one"
+    },
+    {
+      "dice": "Why did it start for everybody, at the same time?",
+      "resalta": "same"
+    },
+    {
+      "dice": "There's something in this house. You can't see it. And you can't smell it.",
+      "resalta": "smell"
+    },
+    {
+      "dice": "Carbon monoxide. It comes from anything that burns. A heater. A fireplace. A car in the garage.",
+      "resalta": "burns"
+    },
+    {
+      "dice": "First, it makes you dizzy. Then it does something worse. It makes you bad at deciding.",
+      "resalta": "worse"
+    },
+    {
+      "dice": "So right now, the bed looks perfect. Don't.",
+      "resalta": "bed"
+    },
+    {
+      "dice": "Get up. Wake everybody. Your dad. Your brother. The dog.",
+      "resalta": "Wake"
+    },
+    {
+      "dice": "Don't look for the leak. Don't get dressed. Don't pack anything.",
+      "resalta": "leak"
+    },
+    {
+      "dice": "Out. All of you. In pajamas. In the snow.",
+      "resalta": "Out"
+    },
+    {
+      "dice": "Now count. One. Two. Three. And the dog.",
+      "resalta": "count"
+    },
+    {
+      "dice": "And call nine one one. From outside. And nobody goes back in. Not even for the phone charger.",
+      "resalta": "outside"
+    },
+    {
+      "dice": "The firefighters walk in with a little machine. And it starts to scream.",
+      "resalta": "scream"
+    },
+    {
+      "dice": "He comes back out. He looks at the four of you. And he says, you did the right thing.",
+      "resalta": "right"
+    },
+    {
+      "dice": "That night, you all sleep at grandma's. And your dad holds the dog like a baby.",
+      "resalta": "grandma's"
+    },
+    {
+      "dice": "And tomorrow, you buy the alarm. Four beeps, and a pause. That one means, get out.",
+      "resalta": "Four"
+    },
+    {
+      "dice": "Everybody. Outside. Count.",
+      "resalta": "Count"
+    },
+    {
+      "dice": "Send this to the friend who sleeps next to a heater.",
+      "resalta": "heater"
+    }
+  ]
+}

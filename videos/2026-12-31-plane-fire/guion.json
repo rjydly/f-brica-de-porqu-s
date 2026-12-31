@@ -1,0 +1,92 @@
+{
+  "titulo": "PLANE ON FIRE? NEVER GRAB YOUR BAG",
+  "idioma": "en",
+  "estilo": "viva",
+  "subtitulos": "arriba",
+  "portada": {
+    "titular": "Leave it"
+  },
+  "voz": {
+    "idioma": "en"
+  },
+  "frases": [
+    {
+      "dice": "The plane is on fire. Never grab your bag.",
+      "resalta": "Never",
+      "gancho": true
+    },
+    {
+      "dice": "You just landed. Hard. And there's an orange light in the window that shouldn't be there.",
+      "resalta": "orange",
+      "gancho": true
+    },
+    {
+      "dice": "Almost everyone stands up and opens the bin. And almost everyone forgot to count one thing.",
+      "resalta": "count"
+    },
+    {
+      "dice": "Ninety seconds. That's the test every big plane has to pass. Everybody out.",
+      "resalta": "Ninety"
+    },
+    {
+      "dice": "But one suitcase in the aisle, and everybody behind it stops.",
+      "resalta": "suitcase"
+    },
+    {
+      "dice": "So leave it. The laptop. The passport. The gift for your mom.",
+      "resalta": "leave"
+    },
+    {
+      "dice": "Now, the smoke. It fills the cabin from the top. So stay low.",
+      "resalta": "low"
+    },
+    {
+      "dice": "You can't see the exit. But you don't need to. Because you counted.",
+      "resalta": "counted"
+    },
+    {
+      "dice": "Before takeoff. Eleven rows to the front. Four to the back.",
+      "resalta": "Four"
+    },
+    {
+      "dice": "So the closest door is behind you. Four. Three. Two. One.",
+      "resalta": "behind"
+    },
+    {
+      "dice": "The door. The slide. You don't think. You jump.",
+      "resalta": "jump"
+    },
+    {
+      "dice": "And you run. Away from the plane. And you don't stop to film it.",
+      "resalta": "run"
+    },
+    {
+      "dice": "In January twenty twenty-four, this really happened. In Tokyo. Three hundred and seventy-nine people on a burning plane.",
+      "resalta": "Tokyo"
+    },
+    {
+      "dice": "Eight exits. Only three were safe to use. So they left their bags behind.",
+      "resalta": "three"
+    },
+    {
+      "dice": "And everybody on that plane got out. All of them.",
+      "resalta": "everybody"
+    },
+    {
+      "dice": "And tonight, so do you. Your mom opens the door. No bag. No gift.",
+      "resalta": "mom"
+    },
+    {
+      "dice": "She doesn't even ask.",
+      "resalta": "ask"
+    },
+    {
+      "dice": "Count the rows. Stay low. Leave the bag.",
+      "resalta": "Count"
+    },
+    {
+      "dice": "Send this to the friend who stands up before the plane stops.",
+      "resalta": "stands"
+    }
+  ]
+}
