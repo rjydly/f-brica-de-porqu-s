@@ -6,7 +6,13 @@
   "titulo": "YOUR SLEEVE IS ON FIRE? NEVER RUN",
   "hechos": [
     "tema",
-    "guion"
+    "guion",
+    "voz",
+    "plan",
+    "escenas",
+    "repaso",
+    "efectos",
+    "render"
   ],
   "intentos": 1,
   "notas": [],

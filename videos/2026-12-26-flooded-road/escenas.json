@@ -1,0 +1,172 @@
+[
+  {
+    "archivo": "01-frena.js",
+    "empieza": 0,
+    "frases": [
+      1
+    ],
+    "que": "El coche, con cara, derrapa hasta el borde del agua que corre; un patito pasa.",
+    "desde": 0,
+    "hasta": 2.9266666666666667
+  },
+  {
+    "archivo": "02-tard.js",
+    "empieza": "i@2",
+    "frases": [
+      2
+    ],
+    "que": "La otra orilla, a un paso, con su casa; Bruno al volante mira un reloj enorme.",
+    "desde": 2.9266666666666667,
+    "hasta": 6.386666666666667
+  },
+  {
+    "archivo": "03-vaixell.js",
+    "empieza": "but@3",
+    "frases": [
+      3
+    ],
+    "que": "El coche confiesa: gorra de capitán, velita y un chorro que se le escapa por debajo.",
+    "desde": 6.386666666666667,
+    "hasta": 10.346666666666668
+  },
+  {
+    "archivo": "04-puja.js",
+    "empieza": "when@4",
+    "frases": [
+      4
+    ],
+    "que": "El río se mete debajo y levanta el coche a pulso; un metro de colores marca cada pie.",
+    "desde": 10.346666666666668,
+    "hasta": 15.106666666666667
+  },
+  {
+    "archivo": "05-balanca.js",
+    "empieza": "your@5",
+    "frases": [
+      5
+    ],
+    "que": "Una balanza: el coche sale por los aires; el cubo de agua baja, satisfecho.",
+    "desde": 15.106666666666667,
+    "hasta": 17.726666666666667
+  },
+  {
+    "archivo": "06-gira.js",
+    "empieza": "the@6",
+    "frases": [
+      6
+    ],
+    "que": "Las ruedas se despegan con flotador; Bruno gira el volante como un loco y no contesta nadie.",
+    "desde": 17.726666666666667,
+    "hasta": 21.146666666666665
+  },
+  {
+    "archivo": "07-riu.js",
+    "empieza": "the@7",
+    "frases": [
+      7
+    ],
+    "que": "El río al volante, con gafas de sol; Bruno, de copiloto, encogido; el carnet dice «none».",
+    "desde": 21.146666666666665,
+    "hasta": 24.526666666666664
+  },
+  {
+    "archivo": "08-suv.js",
+    "empieza": "but@8",
+    "frases": [
+      8
+    ],
+    "que": "Un 4x4 cuadrado saca músculo; la corriente se lo lleva con un patito encima.",
+    "desde": 24.526666666666664,
+    "hasta": 28.286666666666665
+  },
+  {
+    "archivo": "09-forat.js",
+    "empieza": "and@9",
+    "frases": [
+      9
+    ],
+    "que": "Un corte de la carretera: por encima, agua tranquila; por debajo, un agujero enorme donde se cae el asfalto.",
+    "desde": 28.286666666666665,
+    "hasta": 32.38666666666667
+  },
+  {
+    "archivo": "10-menja.js",
+    "empieza": "the@10",
+    "frases": [
+      10
+    ],
+    "que": "El río, con servilleta y tenedor, se come el asfalto; después, dos trozos de agua idénticos: «road» y «no road».",
+    "desde": 32.38666666666667,
+    "hasta": 36.22666666666667
+  },
+  {
+    "archivo": "11-gira.js",
+    "empieza": "so@11",
+    "frases": [
+      11
+    ],
+    "que": "El coche da media vuelta de golpe siguiendo una flecha enorme.",
+    "desde": 36.22666666666667,
+    "hasta": 40.04666666666667
+  },
+  {
+    "archivo": "12-rima.js",
+    "empieza": "that's@12",
+    "frases": [
+      12
+    ],
+    "que": "El coche y la señal amarilla cantan a dúo, con notas.",
+    "desde": 40.04666666666667,
+    "hasta": 43.20666666666667
+  },
+  {
+    "archivo": "13-barrera.js",
+    "empieza": "there's@13",
+    "frases": [
+      13
+    ],
+    "que": "Lola, empapada, con casco y botas, sujeta una barrera con cara; el coche, que quería colarse, disimula.",
+    "desde": 43.20666666666667,
+    "hasta": 47.42666666666667
+  },
+  {
+    "archivo": "14-nit.js",
+    "empieza": "at@14",
+    "frases": [
+      14
+    ],
+    "que": "De noche, los faros iluminan dos trozos negros iguales; uno parpadea y tiene ojos de agua.",
+    "desde": 47.42666666666667,
+    "hasta": 51.32666666666667
+  },
+  {
+    "archivo": "15-sostre.js",
+    "empieza": "already@15",
+    "frases": [
+      15
+    ],
+    "que": "Corriente rápida: Bruno se queda dentro; cuando entra agua, sale al techo y pide ayuda con el móvil.",
+    "desde": 51.32666666666667,
+    "hasta": 56.28666666666667
+  },
+  {
+    "archivo": "16-peix.js",
+    "empieza": "more@16",
+    "frases": [
+      16
+    ],
+    "que": "«It's not that deep», dice el conductor; debajo, un pez con gafas de buceo niega con la cabeza.",
+    "desde": 56.28666666666667,
+    "hasta": 60.84666666666667
+  },
+  {
+    "archivo": "17-amiga.js",
+    "empieza": "send@17",
+    "frases": [
+      17
+    ],
+    "que": "Lola, con botas y flotador, da un paso en un charquito... y se hunde hasta el cuello.",
+    "desde": 60.84666666666667,
+    "hasta": 65.12
+  }
+]

@@ -1,0 +1,152 @@
+[
+  {
+    "archivo": "01-salta.js",
+    "empieza": 0,
+    "frases": [
+      1
+    ],
+    "que": "Bruno en bañador al borde de un agujero en su jardín; salta; la bolita cruza la Tierra.",
+    "desde": 0,
+    "hasta": 4.786666666666667
+  },
+  {
+    "archivo": "02-india.js",
+    "empieza": "first@2",
+    "frases": [
+      2
+    ],
+    "que": "El globo atravesado por una flecha: no sale en China, sale en el océano Índico.",
+    "desde": 4.786666666666667,
+    "hasta": 9.846666666666668
+  },
+  {
+    "archivo": "03-banyador.js",
+    "empieza": "so@3",
+    "frases": [
+      3
+    ],
+    "que": "Bruno se ajusta el flotador de pato y salta de cabeza.",
+    "desde": 9.846666666666668,
+    "hasta": 12.266666666666667
+  },
+  {
+    "archivo": "04-avorrit.js",
+    "empieza": "minute@4",
+    "frases": [
+      4
+    ],
+    "que": "Minuto uno: cae gritando. Minuto dos: cae aburrido, tumbado, mirando el móvil del aburrimiento.",
+    "desde": 12.266666666666667,
+    "hasta": 15.946666666666667
+  },
+  {
+    "archivo": "05-centre.js",
+    "empieza": "minute@5",
+    "frases": [
+      5
+    ],
+    "que": "Corte de la Tierra: la bolita pasa por el centro como una bala.",
+    "desde": 15.946666666666667,
+    "hasta": 20.226666666666667
+  },
+  {
+    "archivo": "06-res.js",
+    "empieza": "and@6",
+    "frases": [
+      6
+    ],
+    "que": "Bruno flota sin peso; cuatro flechas de «up» en todas direcciones.",
+    "desde": 20.226666666666667,
+    "hasta": 23.686666666666664
+  },
+  {
+    "archivo": "07-calor.js",
+    "empieza": "it's@7",
+    "frases": [
+      7
+    ],
+    "que": "Todo brilla de calor; Bruno, sudando, con un ventilador diminuto.",
+    "desde": 23.686666666666664,
+    "hasta": 27.246666666666666
+  },
+  {
+    "archivo": "08-frena.js",
+    "empieza": "then@8",
+    "frases": [
+      8
+    ],
+    "que": "Bruno sube cada vez más despacio; una mano enorme, la Tierra, tira de él hacia abajo.",
+    "desde": 27.246666666666666,
+    "hasta": 30.546666666666663
+  },
+  {
+    "archivo": "09-agafa.js",
+    "empieza": "minute@9",
+    "frases": [
+      9
+    ],
+    "que": "Bruno asoma de un remolino en el mar; el pescador lo mira.",
+    "desde": 30.546666666666663,
+    "hasta": 35.80666666666667
+  },
+  {
+    "archivo": "10-saluda.js",
+    "empieza": "you@10",
+    "frases": [
+      10
+    ],
+    "que": "Bruno saluda al pescador... y cae.",
+    "desde": 35.80666666666667,
+    "hasta": 36.56666666666667
+  },
+  {
+    "archivo": "11-mare.js",
+    "empieza": "so@11",
+    "frases": [
+      11
+    ],
+    "que": "El jardín otra vez: la madre con un bocadillo; Bruno asoma, saluda y cae.",
+    "desde": 36.56666666666667,
+    "hasta": 41.126666666666665
+  },
+  {
+    "archivo": "12-ioio.js",
+    "empieza": "and@12",
+    "frases": [
+      12
+    ],
+    "que": "La bolita sube y baja por la Tierra como un yoyó; pasan los años.",
+    "desde": 41.126666666666665,
+    "hasta": 44.88666666666667
+  },
+  {
+    "archivo": "13-kola.js",
+    "empieza": "the@13",
+    "frases": [
+      13
+    ],
+    "que": "La Tierra entera y un pinchacito de nada en la superficie.",
+    "desde": 44.88666666666667,
+    "hasta": 49.86666666666667
+  },
+  {
+    "archivo": "14-nosaludis.js",
+    "empieza": "so@14",
+    "frases": [
+      14
+    ],
+    "que": "La señal de prohibido saludar, junto al agujero; Bruno aprende.",
+    "desde": 49.86666666666667,
+    "hasta": 53.92666666666667
+  },
+  {
+    "archivo": "15-primer.js",
+    "empieza": "send@15",
+    "frases": [
+      15
+    ],
+    "que": "Teo ya está en el aire; Iris todavía lee el cartel.",
+    "desde": 53.92666666666667,
+    "hasta": 57.06
+  }
+]

@@ -1,0 +1,172 @@
+[
+  {
+    "archivo": "01-calenta.js",
+    "empieza": 0,
+    "frases": [
+      1
+    ],
+    "que": "Una lata acalorada, con ventilador de mano; el cronómetro gira 2:30 y se vuelve helada.",
+    "desde": 0,
+    "hasta": 3.526666666666667
+  },
+  {
+    "archivo": "02-patates.js",
+    "empieza": "and@2",
+    "frases": [
+      2
+    ],
+    "que": "Al lado de unas patatas fritas, algo misterioso debajo de un paño.",
+    "desde": 3.526666666666667,
+    "hasta": 5.906666666666667
+  },
+  {
+    "archivo": "03-escala.js",
+    "empieza": "because@3",
+    "frases": [
+      3
+    ],
+    "que": "Los invitados suben la escalera; corte al maletero: latas tostándose desde el martes.",
+    "desde": 5.906666666666667,
+    "hasta": 10.106666666666667
+  },
+  {
+    "archivo": "04-majordom.js",
+    "empieza": "the@4",
+    "frases": [
+      4
+    ],
+    "que": "La nevera, de mayordomo, ofrece: 10 horas; los invitados aparecen en pijama.",
+    "desde": 10.106666666666667,
+    "hasta": 12.566666666666666
+  },
+  {
+    "archivo": "05-congelador.js",
+    "empieza": "the@5",
+    "frases": [
+      5
+    ],
+    "que": "El congelador guarda la lata; pasan hojas de calendario y Teo, de espaldas al asunto, silba.",
+    "desde": 12.566666666666666,
+    "hasta": 16.706666666666663
+  },
+  {
+    "archivo": "06-festa.js",
+    "empieza": "and@6",
+    "frases": [
+      6
+    ],
+    "que": "La lata olvidada, hinchada y con gorro de fiesta: cuenta atrás y ¡pum!, espuma y confeti.",
+    "desde": 16.706666666666663,
+    "hasta": 19.166666666666664
+  },
+  {
+    "archivo": "07-aire.js",
+    "empieza": "why@7",
+    "frases": [
+      7
+    ],
+    "que": "El aire frío, una nubecita en una tumbona, toca la lata con un dedo y vuelve a dormirse.",
+    "desde": 19.166666666666664,
+    "hasta": 23.306666666666665
+  },
+  {
+    "archivo": "08-abraca.js",
+    "empieza": "water@8",
+    "frases": [
+      8
+    ],
+    "que": "El agua, una gota enorme, abraza a la lata con todas sus fuerzas.",
+    "desde": 23.306666666666665,
+    "hasta": 24.546666666666663
+  },
+  {
+    "archivo": "09-bol.js",
+    "empieza": "so@9",
+    "frases": [
+      9
+    ],
+    "que": "Entran en el bol: hielo, y agua que saluda; marcador de 10 minutos.",
+    "desde": 24.546666666666663,
+    "hasta": 29.706666666666663
+  },
+  {
+    "archivo": "10-sal.js",
+    "empieza": "and@10",
+    "frases": [
+      10
+    ],
+    "que": "El salero, con capa, cae del cielo; un plato de sopa, furioso, ve cómo le echan sal como a un enemigo.",
+    "desde": 29.706666666666663,
+    "hasta": 33.86666666666667
+  },
+  {
+    "archivo": "11-separa.js",
+    "empieza": "salt@11",
+    "frases": [
+      11
+    ],
+    "que": "Dos gotas quieren darse la mano para hacerse hielo; un granito de sal se mete en medio. El termómetro baja de cero.",
+    "desde": 33.86666666666667,
+    "hasta": 38.086666666666666
+  },
+  {
+    "archivo": "12-jacuzzi.js",
+    "empieza": "can@12",
+    "frases": [
+      12
+    ],
+    "que": "La lata, en el bol como en un jacuzzi, con gorro de baño; una mano quiere meterse y un cartel la frena.",
+    "desde": 38.086666666666666,
+    "hasta": 42.22666666666667
+  },
+  {
+    "archivo": "13-noruec.js",
+    "empieza": "norwegian@13",
+    "frases": [
+      13
+    ],
+    "que": "Un científico noruego con gorro de lana escribe fórmulas de latas; al lado, el premio.",
+    "desde": 42.22666666666667,
+    "hasta": 44.70666666666667
+  },
+  {
+    "archivo": "14-timbre.js",
+    "empieza": "doorbell@14",
+    "frases": [
+      14
+    ],
+    "que": "Suena el timbre: los invitados levantan latas heladas y a Iris le sale una aureola de genio.",
+    "desde": 44.70666666666667,
+    "hasta": 48.126666666666665
+  },
+  {
+    "archivo": "15-salat.js",
+    "empieza": "one@15",
+    "frases": [
+      15
+    ],
+    "que": "Teo bebe sin enjuagar la lata: cara de sal; debajo del grifo, la lata se ducha.",
+    "desde": 48.126666666666665,
+    "hasta": 51.74666666666667
+  },
+  {
+    "archivo": "16-planejat.js",
+    "empieza": "and@16",
+    "frases": [
+      16
+    ],
+    "que": "Iris, tranquilísima con su lata; detrás, la cocina es un campo de batalla.",
+    "desde": 51.74666666666667,
+    "hasta": 54.18666666666667
+  },
+  {
+    "archivo": "17-bruno.js",
+    "empieza": "send@17",
+    "frases": [
+      17
+    ],
+    "que": "Bruno llega orgulloso con una caja de latas que echan humo.",
+    "desde": 54.18666666666667,
+    "hasta": 57.98
+  }
+]
