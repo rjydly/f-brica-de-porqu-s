@@ -1,0 +1,13 @@
+// «The door. The slide. You don't think. You jump.» La puerta abierta, la azafata grita, el tobogán y el salto.
+import * as p from "#pincel";
+import { estilo as e } from "#estilo";
+import { voz } from "#voz";
+import { gente, entra, JO, TCP, cabina, fum, nit, porta, exit, sombra, rayas, letrero } from "../comun.js";
+const f = voz.frase(11);
+export const empieza = "the@11", PORTA = f.en("door"), TOBO = f.en("slide"), SALTA = f.en("jump");
+export function pinta(c, t) {
+  const w = Math.sin(t * 6), FIN = f.hasta, zoom = p.recorrido([[f.desde, 1.0], [SALTA - 0.1, 1.0], [FIN + 0.4, 1.05]])(t);
+  p.pantalla(c, { x: 540, y: 1200, zoom }, () => {
+    const n = t > SALTA - 0.25; if (!n) { cabina(c, t, { fosc: 0.2 }); const m = t > TOBO - 0.15; porta(c, 620, 2100, 1.18, t, { oberta: 1 }); if (m) { const k = entra(t, TOBO - 0.15); c.fillStyle = "#1f1b3d"; p.poligono(c, [[448, 2110 - 330 * k], [792, 2110 - 330 * k], [740, 2110], [500, 2110]]); c.fill(); c.fillStyle = "#ffd23f"; p.poligono(c, [[460, 2110 - 320 * k], [780, 2110 - 320 * k], [728, 2110], [512, 2110]]); c.fill(); } fum(c, t, 1010, 0.7); exit(c, 620, 1180, 0.8); const g = 10 * Math.sin(t * 10); sombra(c, 930, 2136, 130); gente(c, TCP, { x: 930, suelo: 2130, alto: 900, pose: "quieto", cara: "grito", habla: true, mira: -0.8, t, manoI: [760 + g, 1700] }); sombra(c, 260, 2156, 170); gente(c, JO, { x: 260 + 60 * p.rango(t, f.desde, SALTA), suelo: 2150, alto: 960, pose: "quieto", cara: "susto", mira: 0.8, giro: 0.03 * Math.sin(t * 8), t }); letrero(c, 540, 850, t > f.en("you") - 0.1 ? "DON'T think" : m ? "the SLIDE" : "the DOOR", t > f.en("you") - 0.1 ? 138 : 160, { fondo: t > f.en("you") - 0.1 ? "#fff" : m ? "#ffd23f" : "#8fe05c", k: entra(t, t > f.en("you") - 0.1 ? f.en("you") - 0.1 : m ? TOBO - 0.1 : PORTA - 0.1), ang: -0.03 }); return; } nit(c, t); e.objeto(c, (c) => { e.caja(c, -400, 1050, 720, 420, 40, "#fff"); e.caja(c, 90, 1090, 200, 340, 40, "#ffb84a"); }); e.objeto(c, (c) => e.pieza(c, (g) => p.poligonoRedondo(g, [[170, 1400], [330, 1370], [1120, 2070], [860, 2130]], 24), "#ffd23f")); c.strokeStyle = "#e0ac1e"; c.lineWidth = 14; for (let i = 0; i < 6; i++) { const q = i / 6; c.beginPath(); c.moveTo(p.mezcla(230, 890, q), p.mezcla(1440, 2090, q)); c.lineTo(p.mezcla(370, 1090, q), p.mezcla(1410, 2030, q)); c.stroke(); } const u = p.rango(t, SALTA - 0.2, FIN), X = p.mezcla(230, 740, u), Y = p.mezcla(1370, 1830, u) - 230 * 4 * u * (1 - u) * 0.7; gente(c, JO, { x: X, suelo: Y + 180, alto: 800, pose: "salta", cara: "grito", mira: 0.6, giro: 0.15 + 0.2 * u, t }); rayas(c, t, { y0: 1100, y1: 1900, n: 10, dir: 1, color: "rgba(255,255,255,0.35)" }); letrero(c, 540, 850, "JUMP!", 220, { fondo: "#ff3b4e", color: "#fff", k: entra(t, SALTA - 0.1), ang: -0.04 });
+  });
+}

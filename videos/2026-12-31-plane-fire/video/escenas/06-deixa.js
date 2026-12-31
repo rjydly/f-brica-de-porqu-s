@@ -1,0 +1,13 @@
+// «So leave it. The laptop. The passport. The gift for your mom.» Portátil, pasaporte y el regalo para mamá: se quedan.
+import * as p from "#pincel";
+import { estilo as e } from "#estilo";
+import { voz } from "#voz";
+import { gente, fondo, entra, JO, cabina, seient, maleta, regal, sombra, texto, corazones, letrero, prohibido } from "../comun.js";
+const f = voz.frase(6);
+export const empieza = "so@6", DEIXA = f.en("leave"), ORDI = f.en("laptop"), PASS = f.en("passport"), REGAL = f.en("gift"), MAMA = f.en("mom");
+export function pinta(c, t) {
+  const w = Math.sin(t * 6), FIN = f.hasta, zoom = p.recorrido([[f.desde, 1.0], [REGAL - 0.2, 1.0], [FIN + 0.4, 1.1]])(t);
+  p.pantalla(c, { x: 540, y: 1200, zoom }, () => {
+    const n = t > REGAL - 0.3; if (!n) { cabina(c, t, { y: 0 }); c.fillStyle = "rgba(30,24,70,0.35)"; c.fillRect(-900, -900, 2900, 3800); [[ORDI, 300, 0], [PASS, 780, 1]].forEach(([T, x, i]) => { const k = entra(t, T - 0.2); if (k <= 0) return; c.save(); c.translate(x, 1600 + 14 * Math.sin(t * 4 + i)); c.rotate((i ? 0.08 : -0.08) + 0.03 * Math.sin(t * 5)); c.scale(k, k); if (!i) e.objeto(c, (c) => { e.caja(c, -190, -210, 380, 260, 24, "#565c86"); e.caja(c, -164, -186, 328, 210, 10, "#8fc3ff"); e.pieza(c, (g) => p.poligonoRedondo(g, [[-210, 50], [210, 50], [240, 110], [-240, 110]], 12), "#c9cfe6"); }); else { e.objeto(c, (c) => { e.caja(c, -140, -200, 280, 380, 24, "#2f4fa8"); e.bola(c, 0, -50, 72, "#ffd23f"); }); texto(c, 0, 90, "PASSPORT", 46, { color: "#ffd23f" }); } c.restore(); }); if (t < ORDI - 0.2) { const k = entra(t, f.desde); maleta(c, 540, 2030, 1.6 * k, t, "#ff5c8a", 0.05 * Math.sin(t * 6)); prohibido(c, 540, 1690, 290, entra(t, DEIXA)); } const i = t > PASS - 0.2 ? 2 : t > ORDI - 0.2 ? 1 : 0; letrero(c, 540, 850, ["LEAVE it", "the LAPTOP", "the PASSPORT"][i], [176, 144, 122][i], { fondo: i ? "#fff" : "#ff3b4e", color: i ? undefined : "#fff", k: entra(t, [DEIXA - 0.1, ORDI - 0.15, PASS - 0.15][i]), ang: i % 2 ? 0.03 : -0.03 }); return; } fondo(c, "#4a3f86", "#453a7e", 2060, "#352c66"); seient(c, 740, 2140, 1.5); regal(c, 740, 1930, 1.25 * entra(t, REGAL - 0.3), t); const u = p.suaviza(p.rango(t, MAMA - 0.1, FIN)); sombra(c, 290 - 40 * u, 2126, 170); gente(c, JO, { x: 290 - 40 * u, suelo: 2120, alto: 980, pose: "quieto", cara: "triste", mira: 0.8, miraY: 0.1, giro: -0.04 * u, t, manoD: [p.mezcla(500, 430, u), p.mezcla(1660, 1720, u)] }); letrero(c, 540, 850, t > MAMA - 0.2 ? "for MOM" : "the GIFT", 170, { fondo: "#ff9ec2", k: entra(t, t > MAMA - 0.2 ? MAMA - 0.15 : REGAL - 0.15), ang: -0.03 }); corazones(c, 740, 1500, t, { n: 3, ancho: 160, alto: 260 });
+  });
+}

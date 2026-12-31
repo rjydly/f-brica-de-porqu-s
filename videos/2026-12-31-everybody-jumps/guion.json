@@ -1,0 +1,72 @@
+{
+  "titulo": "What if everybody on Earth jumped at the same time?",
+  "idioma": "en",
+  "estilo": "viva",
+  "subtitulos": "arriba",
+  "portada": {
+    "titular": "3, 2, 1..."
+  },
+  "voz": {
+    "idioma": "en"
+  },
+  "frases": [
+    {
+      "dice": "Everybody on Earth jumps at the same time. The jump is fine. The problem is what comes after.",
+      "resalta": "after",
+      "gancho": true
+    },
+    {
+      "dice": "First, we all have to meet. Eight billion people. Shoulder to shoulder. We'd fit in Rhode Island.",
+      "resalta": "Rhode",
+      "gancho": true
+    },
+    {
+      "dice": "Three. Two. One. Jump.",
+      "resalta": "Jump"
+    },
+    {
+      "dice": "And the Earth moves. By less than the width of an atom.",
+      "resalta": "atom"
+    },
+    {
+      "dice": "Because the Earth weighs over ten trillion times more than all of us. It didn't even notice.",
+      "resalta": "notice"
+    },
+    {
+      "dice": "That's it. That's the whole experiment.",
+      "resalta": "whole"
+    },
+    {
+      "dice": "Now. There are eight billion people in Rhode Island. And everybody wants to go home.",
+      "resalta": "home"
+    },
+    {
+      "dice": "Minute one. Every phone on Earth says, no signal.",
+      "resalta": "signal"
+    },
+    {
+      "dice": "Hour one. There's one big airport. The line to get in is thousands of years long.",
+      "resalta": "thousands"
+    },
+    {
+      "dice": "Hour two. There's a guy with a hot dog cart. He is now the king.",
+      "resalta": "king"
+    },
+    {
+      "dice": "Day two. Nobody is working. Anywhere. Because everybody is here.",
+      "resalta": "Nobody"
+    },
+    {
+      "dice": "And from the back, somebody yells. Wait. I wasn't ready.",
+      "resalta": "ready"
+    },
+    {
+      "dice": "So no, we can't move the Earth. But your upstairs neighbor keeps trying.",
+      "resalta": "neighbor"
+    },
+    {
+      "dice": "Send this to the friend who always jumps one second late.",
+      "resalta": "late"
+    }
+  ]
+}
