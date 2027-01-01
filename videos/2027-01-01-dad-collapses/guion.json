@@ -1,0 +1,96 @@
+{
+  "titulo": "DAD COLLAPSES? NEVER JUST WAIT FOR THE AMBULANCE",
+  "idioma": "en",
+  "estilo": "viva",
+  "subtitulos": "arriba",
+  "portada": {
+    "titular": "Your hands"
+  },
+  "voz": {
+    "idioma": "en"
+  },
+  "frases": [
+    {
+      "dice": "Your dad just collapsed. Never just wait for the ambulance.",
+      "resalta": "Never",
+      "gancho": true
+    },
+    {
+      "dice": "It's Sunday. Pancakes. He's telling you his favorite joke. And he doesn't finish it.",
+      "resalta": "joke",
+      "gancho": true
+    },
+    {
+      "dice": "Almost everyone calls nine one one. And almost everyone forgets they already have the best tool.",
+      "resalta": "forgets"
+    },
+    {
+      "dice": "Two hands.",
+      "resalta": "hands"
+    },
+    {
+      "dice": "First, shake him. Shout. Dad? Nothing. And he's not breathing right.",
+      "resalta": "shake"
+    },
+    {
+      "dice": "So you call. Speaker on. Phone on the floor. You need both hands.",
+      "resalta": "both"
+    },
+    {
+      "dice": "Because his heart stopped moving the blood. So now, you are the heart.",
+      "resalta": "heart"
+    },
+    {
+      "dice": "Kneel next to him. One hand on top of the other. Center of the chest.",
+      "resalta": "Center"
+    },
+    {
+      "dice": "Arms straight. Push hard. Push fast. Let it come back up. Again.",
+      "resalta": "hard"
+    },
+    {
+      "dice": "How fast? You know the song. Stayin' Alive. That's the beat.",
+      "resalta": "Alive"
+    },
+    {
+      "dice": "It feels like too much. It isn't. Don't stop.",
+      "resalta": "stop"
+    },
+    {
+      "dice": "One minute. Your arms burn. Two minutes. Your brother takes over.",
+      "resalta": "brother"
+    },
+    {
+      "dice": "And somebody runs for the box on the wall. The one with the little heart. You open it, and it talks.",
+      "resalta": "box"
+    },
+    {
+      "dice": "Seven out of ten times, this happens at home. So the person who can help him, is you.",
+      "resalta": "Seven"
+    },
+    {
+      "dice": "And starting right away can double his chances. Even triple them.",
+      "resalta": "triple"
+    },
+    {
+      "dice": "Sirens. The door. Strong hands take over. And then, a little machine goes, beep. Beep. Beep.",
+      "resalta": "beep"
+    },
+    {
+      "dice": "A few Sundays later. Pancakes. And he finally finishes the joke.",
+      "resalta": "finishes"
+    },
+    {
+      "dice": "It's a terrible joke. Everybody cries.",
+      "resalta": "terrible"
+    },
+    {
+      "dice": "Call. Push. Don't stop.",
+      "resalta": "Push"
+    },
+    {
+      "dice": "Send this to the friend whose dad tells the same joke every Sunday.",
+      "resalta": "joke"
+    }
+  ]
+}

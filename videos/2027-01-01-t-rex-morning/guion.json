@@ -1,0 +1,76 @@
+{
+  "titulo": "What if you woke up next to a T. rex?",
+  "idioma": "en",
+  "estilo": "viva",
+  "subtitulos": "arriba",
+  "portada": {
+    "titular": "It sees you"
+  },
+  "voz": {
+    "idioma": "en"
+  },
+  "frases": [
+    {
+      "dice": "You wake up next to a T. rex. And you only have one advantage.",
+      "resalta": "one",
+      "gancho": true
+    },
+    {
+      "dice": "First. The movies lied. Don't stand still. It can see you.",
+      "resalta": "see",
+      "gancho": true
+    },
+    {
+      "dice": "One scientist says, maybe thirteen times better than you can see it.",
+      "resalta": "thirteen"
+    },
+    {
+      "dice": "It can read your T-shirt from across town.",
+      "resalta": "shirt"
+    },
+    {
+      "dice": "So you hide. Good idea. But it also has one of the best noses in history.",
+      "resalta": "noses"
+    },
+    {
+      "dice": "And last night, you had garlic bread.",
+      "resalta": "garlic"
+    },
+    {
+      "dice": "So you get in the car. It bites with eight thousand pounds. The car is now a convertible.",
+      "resalta": "convertible"
+    },
+    {
+      "dice": "But here's your advantage. It can't run.",
+      "resalta": "run"
+    },
+    {
+      "dice": "It's too heavy. Scientists think its own legs would break. So it just walks. About eleven miles an hour.",
+      "resalta": "walks"
+    },
+    {
+      "dice": "You can run faster than that. For almost twenty seconds.",
+      "resalta": "twenty"
+    },
+    {
+      "dice": "But it's okay. You don't have to be faster than the T. rex.",
+      "resalta": "okay"
+    },
+    {
+      "dice": "You only have to be faster than your friend.",
+      "resalta": "friend"
+    },
+    {
+      "dice": "Don't worry. He's fine. He had garlic bread too. They shared it.",
+      "resalta": "shared"
+    },
+    {
+      "dice": "Now it's his. It sleeps in his bed. And it snores.",
+      "resalta": "snores"
+    },
+    {
+      "dice": "Send this to the friend who would stop to take a picture.",
+      "resalta": "picture"
+    }
+  ]
+}
