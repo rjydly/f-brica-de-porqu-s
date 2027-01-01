@@ -1,0 +1,142 @@
+[
+  {
+    "archivo": "01-play.js",
+    "empieza": 0,
+    "frases": [
+      1
+    ],
+    "que": "Nora le da al play; del móvil sale otra Nora, pequeñita.",
+    "desde": 0,
+    "hasta": 4.6066666666666665
+  },
+  {
+    "archivo": "02-petita.js",
+    "empieza": "a@2",
+    "frases": [
+      2
+    ],
+    "que": "La voz desconocida: pequeña y resfriada.",
+    "desde": 4.6066666666666665,
+    "hasta": 6.1866666666666665
+  },
+  {
+    "archivo": "03-dues.js",
+    "empieza": "here's@3",
+    "frases": [
+      3
+    ],
+    "que": "Nora habla y se oye dos veces: dos ondas, una fuera y otra dentro.",
+    "desde": 6.1866666666666665,
+    "hasta": 9.466666666666667
+  },
+  {
+    "archivo": "04-aire.js",
+    "empieza": "once@4",
+    "frases": [
+      4
+    ],
+    "que": "La onda va por el aire hasta el oído, como a todos.",
+    "desde": 9.466666666666667,
+    "hasta": 11.206666666666667
+  },
+  {
+    "archivo": "05-crani.js",
+    "empieza": "and@5",
+    "frases": [
+      5
+    ],
+    "que": "El corte de la cabeza: el hueso vibra y las notas graves pasan.",
+    "desde": 11.206666666666667,
+    "hasta": 14.926666666666668
+  },
+  {
+    "archivo": "06-cinema.js",
+    "empieza": "so@6",
+    "frases": [
+      6
+    ],
+    "que": "En el cine, Nora se ve en el cartel de una película épica.",
+    "desde": 14.926666666666668,
+    "hasta": 17.446666666666665
+  },
+  {
+    "archivo": "07-mobil.js",
+    "empieza": "but@7",
+    "frases": [
+      7
+    ],
+    "que": "El móvil recibe el aire; el cráneo, tachado.",
+    "desde": 17.446666666666665,
+    "hasta": 20.246666666666666
+  },
+  {
+    "archivo": "08-tu.js",
+    "empieza": "so@8",
+    "frases": [
+      8
+    ],
+    "que": "Nora ante el espejo: en el reflejo, la pequeña. Era ella.",
+    "desde": 20.246666666666666,
+    "hasta": 25.006666666666664
+  },
+  {
+    "archivo": "09-estudi.js",
+    "empieza": "but@9",
+    "frases": [
+      9
+    ],
+    "que": "El laboratorio: voluntarios con cascos y una pared de voces; una es la suya.",
+    "desde": 25.006666666666664,
+    "hasta": 30.546666666666663
+  },
+  {
+    "archivo": "10-nota.js",
+    "empieza": "most@10",
+    "frases": [
+      10
+    ],
+    "que": "Nora no la reconoce y levanta un cartel con muy buena nota.",
+    "desde": 30.546666666666663,
+    "hasta": 34.30666666666667
+  },
+  {
+    "archivo": "11-saber.js",
+    "empieza": "so@11",
+    "frases": [
+      11
+    ],
+    "que": "Nora baila con la voz; aparece la etiqueta «TÚ» y la odia.",
+    "desde": 34.30666666666667,
+    "hasta": 37.24666666666667
+  },
+  {
+    "archivo": "12-estimen.js",
+    "empieza": "and@12",
+    "frases": [
+      12
+    ],
+    "que": "Todos los que la quieren escuchan esa voz, encantados.",
+    "desde": 37.24666666666667,
+    "hasta": 40.28666666666667
+  },
+  {
+    "archivo": "13-avia.js",
+    "empieza": "your@13",
+    "frases": [
+      13
+    ],
+    "que": "La abuela en el sofá con el móvil en la oreja: suena dos veces.",
+    "desde": 40.28666666666667,
+    "hasta": 44.02666666666667
+  },
+  {
+    "archivo": "14-text.js",
+    "empieza": "send@14",
+    "frases": [
+      14
+    ],
+    "que": "El teléfono suena; Bruno lo mira con horror y escribe.",
+    "desde": 44.02666666666667,
+    "hasta": 47.46
+  }
+]

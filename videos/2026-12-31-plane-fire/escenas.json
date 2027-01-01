@@ -1,0 +1,192 @@
+[
+  {
+    "archivo": "01-foc.js",
+    "empieza": 0,
+    "frases": [
+      1
+    ],
+    "que": "Nora en su asiento, fuego en las ventanillas; se le va la mano a la maleta: no.",
+    "desde": 0,
+    "hasta": 3.9866666666666664
+  },
+  {
+    "archivo": "02-llum.js",
+    "empieza": "you@2",
+    "frases": [
+      2
+    ],
+    "que": "El avión toca tierra de golpe; luz naranja en la ventanilla.",
+    "desde": 3.9866666666666664,
+    "hasta": 8.986666666666666
+  },
+  {
+    "archivo": "03-bodega.js",
+    "empieza": "almost@3",
+    "frases": [
+      3
+    ],
+    "que": "Todos de pie abriendo el maletero; Nora piensa en un número.",
+    "desde": 8.986666666666666,
+    "hasta": 14.926666666666668
+  },
+  {
+    "archivo": "04-noranta.js",
+    "empieza": "ninety@4",
+    "frases": [
+      4
+    ],
+    "que": "Un cronómetro de 90 segundos; la gente sale del avión.",
+    "desde": 14.926666666666668,
+    "hasta": 20.286666666666665
+  },
+  {
+    "archivo": "05-passadis.js",
+    "empieza": "but@5",
+    "frases": [
+      5
+    ],
+    "que": "El pasillo desde arriba: una maleta y la cola entera se para.",
+    "desde": 20.286666666666665,
+    "hasta": 24.326666666666664
+  },
+  {
+    "archivo": "06-deixa.js",
+    "empieza": "so@6",
+    "frases": [
+      6
+    ],
+    "que": "Portátil, pasaporte y el regalo para mamá: se quedan.",
+    "desde": 24.326666666666664,
+    "hasta": 29.166666666666664
+  },
+  {
+    "archivo": "07-fum.js",
+    "empieza": "now@7",
+    "frases": [
+      7
+    ],
+    "que": "El humo baja del techo; Nora se agacha por debajo.",
+    "desde": 29.166666666666664,
+    "hasta": 34.46666666666667
+  },
+  {
+    "archivo": "08-comptat.js",
+    "empieza": "you@8",
+    "frases": [
+      8
+    ],
+    "que": "Todo oscuro, EXIT se borra; Nora levanta dos dedos: lo tiene contado.",
+    "desde": 34.46666666666667,
+    "hasta": 38.946666666666665
+  },
+  {
+    "archivo": "09-files.js",
+    "empieza": "before@9",
+    "frases": [
+      9
+    ],
+    "que": "Antes de despegar: el esquema del avión, 11 filas adelante, 4 atrás.",
+    "desde": 38.946666666666665,
+    "hasta": 43.30666666666667
+  },
+  {
+    "archivo": "10-darrere.js",
+    "empieza": "so@10",
+    "frases": [
+      10
+    ],
+    "que": "Nora gatea hacia atrás por debajo del humo, contando asientos.",
+    "desde": 43.30666666666667,
+    "hasta": 49.32666666666667
+  },
+  {
+    "archivo": "11-salta.js",
+    "empieza": "the@11",
+    "frases": [
+      11
+    ],
+    "que": "La puerta abierta, la azafata grita, el tobogán y el salto.",
+    "desde": 49.32666666666667,
+    "hasta": 53.30666666666667
+  },
+  {
+    "archivo": "12-corre.js",
+    "empieza": "and@12",
+    "frases": [
+      12
+    ],
+    "que": "Corren por la pista; uno se para a grabar.",
+    "desde": 53.30666666666667,
+    "hasta": 57.946666666666665
+  },
+  {
+    "archivo": "13-tokio.js",
+    "empieza": "in@13",
+    "frases": [
+      13
+    ],
+    "que": "Tokio, enero de 2024: el avión en la pista y la cifra.",
+    "desde": 57.946666666666665,
+    "hasta": 66.68666666666667
+  },
+  {
+    "archivo": "14-sortides.js",
+    "empieza": "eight@14",
+    "frases": [
+      14
+    ],
+    "que": "Ocho puertas, cinco se tachan; las maletas se quedan en los asientos.",
+    "desde": 66.68666666666667,
+    "hasta": 71.14666666666668
+  },
+  {
+    "archivo": "15-tots.js",
+    "empieza": "and@15",
+    "frases": [
+      15
+    ],
+    "que": "Todos en la pista, abrazados, a salvo; 379 de 379.",
+    "desde": 71.14666666666668,
+    "hasta": 75.66666666666667
+  },
+  {
+    "archivo": "16-mare.js",
+    "empieza": "and@16",
+    "frases": [
+      16
+    ],
+    "que": "La puerta de casa: mamá abre, Nora sin maleta ni regalo.",
+    "desde": 75.66666666666667,
+    "hasta": 81.62666666666667
+  },
+  {
+    "archivo": "17-abraca.js",
+    "empieza": "she@17",
+    "frases": [
+      17
+    ],
+    "que": "Mamá la abraza y no la suelta.",
+    "desde": 81.62666666666667,
+    "hasta": 83.38666666666667
+  },
+  {
+    "archivo": "18-tres.js",
+    "empieza": "count@18",
+    "frases": [
+      18
+    ],
+    "que": "Tres fichas: cuenta, abajo, la maleta no.",
+    "desde": 83.38666666666667,
+    "hasta": 86.04666666666667
+  },
+  {
+    "archivo": "19-amic.js",
+    "empieza": "send@19",
+    "frases": [
+      19
+    ],
+    "que": "Samir ya de pie con la mochila, el avión todavía rodando.",
+    "desde": 86.04666666666667,
+    "hasta": 90.18
+  }
+]

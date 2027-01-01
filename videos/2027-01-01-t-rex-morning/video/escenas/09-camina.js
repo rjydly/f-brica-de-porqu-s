@@ -1,0 +1,13 @@
+// «It's too heavy. Scientists think its own legs would break. So it just walks. About eleven miles an hour.» El T. rex camina muy digno, con un velocímetro.
+import * as p from "#pincel";
+import { estilo as e } from "#estilo";
+import { voz } from "#voz";
+import { fondo, entra, trex, carrer, sombra, texto, tiembla, letrero } from "../comun.js";
+const f = voz.frase(9);
+export const empieza = "it's@9", PESA = f.en("heavy"), POTES = f.en("legs"), CAMINA = f.en("walks"), ONZE = f.en("eleven");
+export function pinta(c, t) {
+  const w = Math.sin(t * 6), FIN = f.hasta, zoom = p.recorrido([[f.desde, 1.0], [FIN + 0.4, 1.05]])(t);
+  p.pantalla(c, { x: 540, y: 1200, zoom }, () => {
+    const n = t > CAMINA - 0.35, v = n ? (t - CAMINA) * 210 : 0; if (!n) { fondo(c, "#ffc48a", "#fbbb7e", 2060, "#c98a5a"); const g = t > PESA - 0.1 ? p.latido(t, PESA, 0.4) : 0, m = t > POTES - 0.5; c.save(); const [sx, sy] = tiembla(t, PESA, 0.5, 16); c.translate(sx, sy); e.objeto(c, (c) => { e.caja(c, 160, 1990 + 16 * g, 760, 90, 30, "#5a5f7a"); e.caja(c, 440, 2010 + 16 * g, 200, 50, 12, "#fff"); }); texto(c, 540, 2036 + 16 * g, "ERROR", 42, { color: "#ff3b4e" }); trex(c, 480, 1990 + 16 * g, 1.0, t, { ulls: m ? "avall" : "normal", tremola: m, boca: m ? 0.25 : 0 }); c.restore(); if (m) for (const X of [350, 640]) { c.strokeStyle = "#ff3b4e"; c.lineWidth = 15; c.lineCap = c.lineJoin = "round"; const Y = 1830 + 8 * Math.sin(t * 20); c.beginPath(); c.moveTo(X, Y); c.lineTo(X + 36, Y + 34); c.lineTo(X + 4, Y + 66); c.lineTo(X + 44, Y + 104); c.stroke(); } letrero(c, 540, 850, m ? "its legs would BREAK" : "too HEAVY", m ? 88 : 160, { fondo: m ? "#ff3b4e" : "#fff", color: m ? "#fff" : undefined, k: entra(t, m ? POTES - 0.45 : PESA - 0.15), ang: 0.03 }); return; } carrer(c, t, { x: v }); sombra(c, 420, 2110, 330); trex(c, 400, 2100, 1.0, t, { pas: t * 4.2, ulls: "tancats", ang: -0.05 }); const k = p.rebota(p.rango(t, ONZE - 0.3, ONZE)); if (t > ONZE - 0.3) { c.save(); c.translate(900, 1830); c.scale(k, k); e.objeto(c, (c) => e.bola(c, 0, 0, 142, "#fff")); c.lineWidth = 22; c.strokeStyle = "#8fe05c"; c.beginPath(); c.arc(0, 0, 106, 2.5, 4.2); c.stroke(); c.strokeStyle = "#ff3b4e"; c.beginPath(); c.arc(0, 0, 106, 4.5, 6.9); c.stroke(); const a = 3.1 + 0.06 * Math.sin(t * 9); c.strokeStyle = "#1f1b3d"; c.lineWidth = 13; c.lineCap = "round"; c.beginPath(); c.moveTo(0, 0); c.lineTo(80 * Math.cos(a), 80 * Math.sin(a)); c.stroke(); texto(c, 0, 72, "11 mph", 46); c.restore(); } letrero(c, 540, 850, t > ONZE - 0.3 ? "about 11 MPH" : "it just WALKS", t > ONZE - 0.3 ? 136 : 126, { fondo: t > ONZE - 0.3 ? "#ffd23f" : "#8fe05c", k: entra(t, t > ONZE - 0.3 ? ONZE - 0.25 : CAMINA - 0.25), ang: -0.03 });
+  });
+}
