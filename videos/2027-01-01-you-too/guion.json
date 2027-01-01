@@ -1,0 +1,76 @@
+{
+  "titulo": "Why did you say \"you too\" to the waiter?",
+  "idioma": "en",
+  "estilo": "viva",
+  "subtitulos": "arriba",
+  "portada": {
+    "titular": "You too"
+  },
+  "voz": {
+    "idioma": "en"
+  },
+  "frases": [
+    {
+      "dice": "The waiter said, enjoy your meal. And you said, you too. Why?",
+      "resalta": "Why",
+      "gancho": true
+    },
+    {
+      "dice": "It's three in the morning now. And your brain is playing it again.",
+      "resalta": "again",
+      "gancho": true
+    },
+    {
+      "dice": "Here's what happened. Somebody says, have a nice day. You say, you too. You've done it ten thousand times.",
+      "resalta": "thousand"
+    },
+    {
+      "dice": "So your brain stopped listening. It hears a nice voice, and it just presses the button.",
+      "resalta": "button"
+    },
+    {
+      "dice": "That's why you did it at the airport. Have a good flight. You too.",
+      "resalta": "airport"
+    },
+    {
+      "dice": "And at the movies. Enjoy the movie. You too. He works there. He's seen it forty times.",
+      "resalta": "movies"
+    },
+    {
+      "dice": "And you think everybody heard. And everybody remembers.",
+      "resalta": "everybody"
+    },
+    {
+      "dice": "So here's the good part. In one study, students had to walk into a room with a very embarrassing T-shirt.",
+      "resalta": "study"
+    },
+    {
+      "dice": "They were sure that half the room noticed.",
+      "resalta": "half"
+    },
+    {
+      "dice": "It wasn't even a quarter.",
+      "resalta": "quarter"
+    },
+    {
+      "dice": "Everybody else was busy. Thinking about their own T-shirt.",
+      "resalta": "own"
+    },
+    {
+      "dice": "So the waiter forgot you before he got back to the kitchen.",
+      "resalta": "forgot"
+    },
+    {
+      "dice": "Also, he has his own problem. This morning, his boss said, happy birthday.",
+      "resalta": "birthday"
+    },
+    {
+      "dice": "And he said, you too.",
+      "resalta": "too"
+    },
+    {
+      "dice": "Send this to the friend who said love you, to their boss, on the phone.",
+      "resalta": "boss"
+    }
+  ]
+}

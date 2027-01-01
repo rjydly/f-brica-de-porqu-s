@@ -1,0 +1,96 @@
+{
+  "titulo": "STUCK ON A SKI LIFT? NEVER JUMP",
+  "idioma": "en",
+  "estilo": "viva",
+  "subtitulos": "arriba",
+  "portada": {
+    "titular": "Don't jump"
+  },
+  "voz": {
+    "idioma": "en"
+  },
+  "frases": [
+    {
+      "dice": "The ski lift just stopped. Never jump.",
+      "resalta": "Never",
+      "gancho": true
+    },
+    {
+      "dice": "It's the last ride of the day. The sun is going down. And it's very, very quiet.",
+      "resalta": "quiet",
+      "gancho": true
+    },
+    {
+      "dice": "Ten minutes. Almost everyone looks down and thinks, it's only snow. And almost everyone forgets one thing.",
+      "resalta": "snow"
+    },
+    {
+      "dice": "That's not a pillow. A thousand people skied on it today. It's packed hard, like a road.",
+      "resalta": "road"
+    },
+    {
+      "dice": "And you're as high as a house. Your legs would lose.",
+      "resalta": "legs"
+    },
+    {
+      "dice": "And when you jump, the chair jumps too. And your little brother is still on it.",
+      "resalta": "brother"
+    },
+    {
+      "dice": "So sit back. Bar down. No swinging.",
+      "resalta": "back"
+    },
+    {
+      "dice": "Most of the time, it starts again in a few minutes.",
+      "resalta": "minutes"
+    },
+    {
+      "dice": "But not today. So now, the real problem is the cold.",
+      "resalta": "cold"
+    },
+    {
+      "dice": "Zip up. Hoods on. Hands inside your jacket. And sit close. Very close.",
+      "resalta": "close"
+    },
+    {
+      "dice": "Call ski patrol. Then put the phone away. Somewhere warm.",
+      "resalta": "warm"
+    },
+    {
+      "dice": "It's dark now. And your brother asks, do they know we're here?",
+      "resalta": "dark"
+    },
+    {
+      "dice": "They know. And then you see it. One light. Then ten.",
+      "resalta": "light"
+    },
+    {
+      "dice": "A rope goes over the cable. A little seat comes up. Your brother goes first.",
+      "resalta": "rope"
+    },
+    {
+      "dice": "This really happened. In Colorado, in December twenty twenty-four. A lift cracked. A hundred and seventy-four people, stuck in the air.",
+      "resalta": "Colorado"
+    },
+    {
+      "dice": "Five hours. Ropes. One by one. And ski patrol got every single one of them down.",
+      "resalta": "one"
+    },
+    {
+      "dice": "Your boots touch the snow. And there's your brother. With two hot chocolates.",
+      "resalta": "chocolates"
+    },
+    {
+      "dice": "One of them is already empty.",
+      "resalta": "empty"
+    },
+    {
+      "dice": "Sit back. Stay warm. Wait.",
+      "resalta": "Wait"
+    },
+    {
+      "dice": "Send this to the friend who says, I could totally jump that.",
+      "resalta": "totally"
+    }
+  ]
+}
