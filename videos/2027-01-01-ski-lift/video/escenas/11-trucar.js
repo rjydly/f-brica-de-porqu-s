@@ -1,0 +1,13 @@
+// «Call ski patrol. Then put the phone away. Somewhere warm.» Llama a la patrulla y guarda el móvil dentro del abrigo.
+import * as p from "#pincel";
+import { estilo as e } from "#estilo";
+import { voz } from "#voz";
+import { ojos, gente, entra, GRAN, PATRULLA, neu, corazones, letrero } from "../comun.js";
+const f = voz.frase(11);
+export const empieza = "call@11", TRUCA = f.en("Call"), GUARDA = f.en("away"), CALENT = f.en("warm");
+export function pinta(c, t) {
+  const w = Math.sin(t * 6), FIN = f.hasta, zoom = p.recorrido([[f.desde, 1.0], [FIN + 0.4, 1.08]])(t);
+  p.pantalla(c, { x: 540, y: 1200, zoom }, () => {
+    const m = t > f.en("then") - 0.05, u = p.llega(p.rango(t, GUARDA - 0.2, CALENT - 0.2)); c.fillStyle = "#3d4aa0"; c.fillRect(-900, -900, 2900, 3900); neu(c, t, 30); if (!m) { gente(c, GRAN, { x: 330, suelo: 2260, alto: 1080, pose: "quieto", cara: "grito", habla: true, mira: 0.5, t, manoD: [505, 1560] }); c.save(); c.translate(520, 1500); c.rotate(0.12); e.objeto(c, (c) => e.caja(c, -48, -92, 96, 184, 20, "#2b2a45")); c.restore(); gente(c, PATRULLA, { x: 860, suelo: 2260, alto: 860, pose: "quieto", cara: "listo", habla: Math.sin(t * 3) > 0, mira: -0.5, t, manoD: [985, 1700] }); e.objeto(c, (c) => { e.caja(c, 950, 1600, 74, 150, 14, "#ffb52e"); e.caja(c, 1000, 1520, 14, 90, 6, "#2b2a45"); }); for (let i = 0; i < 3; i++) { const q = (t * 0.9 + i / 3) % 1; c.fillStyle = "rgba(255,210,63," + Math.sin(q * 3.14) + ")"; p.circulo(c, 590 + 150 * q, 1330, 16); c.fill(); } } else { e.objeto(c, (c) => { e.pieza(c, (g) => { g.beginPath(); g.moveTo(60, 2400); g.lineTo(130, 1380); g.quadraticCurveTo(540, 1240, 950, 1380); g.lineTo(1020, 2400); g.closePath(); }, "#2f6fd8"); }); c.fillStyle = "#1f1b3d"; c.fillRect(530, 1300, 20, 900); c.save(); c.translate(p.mezcla(860, 540, u), p.mezcla(1180, 1830, u)); c.rotate(0.5 * (1 - u)); e.objeto(c, (c) => e.caja(c, -90, -170, 180, 340, 34, "#2b2a45")); c.fillStyle = "#8fe05c"; c.beginPath(); c.roundRect(-74, -150, 148, 300, 22); c.fill(); ojos(c, 0, -20, 0.34, t, { boca: u > 0.9 ? "feliz" : "triste", cierra: 0 }); c.restore(); e.objeto(c, (c) => { e.caja(c, 330, 1830, 420, 340, 40, "#2a62c0"); e.caja(c, 320, 1810, 440, 60, 24, "#ffd23f"); }); if (u > 0.9) corazones(c, 540, 1560, t, { n: 4, ancho: 500, alto: 180 }); } letrero(c, 540, 850, m ? (t > CALENT - 0.3 ? "somewhere WARM" : "phone AWAY") : "ski PATROL", m ? (t > CALENT - 0.3 ? 104 : 144) : 156, { fondo: m ? "#ffd23f" : "#ff3b4e", color: m ? undefined : "#fff", k: entra(t, m ? (t > CALENT - 0.3 ? CALENT - 0.25 : GUARDA - 0.3) : TRUCA + 0.05), ang: -0.03 });
+  });
+}

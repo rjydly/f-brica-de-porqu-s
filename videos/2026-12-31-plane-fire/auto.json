@@ -6,7 +6,13 @@
   "titulo": "PLANE ON FIRE? NEVER GRAB YOUR BAG",
   "hechos": [
     "tema",
-    "guion"
+    "guion",
+    "voz",
+    "plan",
+    "escenas",
+    "repaso",
+    "efectos",
+    "render"
   ],
   "intentos": 1,
   "notas": [],

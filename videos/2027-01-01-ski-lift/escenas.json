@@ -1,0 +1,202 @@
+[
+  {
+    "archivo": "01-parat.js",
+    "empieza": 0,
+    "frases": [
+      1
+    ],
+    "que": "Los dos hermanos en la silla, que se para de golpe y se balancea.",
+    "desde": 0,
+    "hasta": 2.486666666666667
+  },
+  {
+    "archivo": "02-silenci.js",
+    "empieza": "it's@2",
+    "frases": [
+      2
+    ],
+    "que": "El sol baja; toda la fila de sillas, quieta y vacía.",
+    "desde": 2.486666666666667,
+    "hasta": 7.486666666666666
+  },
+  {
+    "archivo": "03-nomes.js",
+    "empieza": "ten@3",
+    "frases": [
+      3
+    ],
+    "que": "Bruno mira abajo: la nieve parece una almohada.",
+    "desde": 7.486666666666666,
+    "hasta": 13.406666666666666
+  },
+  {
+    "archivo": "04-carretera.js",
+    "empieza": "that's@4",
+    "frases": [
+      4
+    ],
+    "que": "La almohada se convierte en una pista durísima, como una carretera.",
+    "desde": 13.406666666666666,
+    "hasta": 17.826666666666664
+  },
+  {
+    "archivo": "05-casa.js",
+    "empieza": "and@5",
+    "frases": [
+      5
+    ],
+    "que": "Una casa al lado de la silla: la misma altura.",
+    "desde": 17.826666666666664,
+    "hasta": 21.226666666666667
+  },
+  {
+    "archivo": "06-rebota.js",
+    "empieza": "and@6",
+    "frases": [
+      6
+    ],
+    "que": "La silla rebota y el pequeño se agarra a la barra.",
+    "desde": 21.226666666666667,
+    "hasta": 24.726666666666667
+  },
+  {
+    "archivo": "07-barra.js",
+    "empieza": "so@7",
+    "frases": [
+      7
+    ],
+    "que": "Se sientan atrás y bajan la barra: quietos.",
+    "desde": 24.726666666666667,
+    "hasta": 27.446666666666665
+  },
+  {
+    "archivo": "08-roda.js",
+    "empieza": "most@8",
+    "frases": [
+      8
+    ],
+    "que": "En la sala de máquinas, el mecánico aprieta una tuerca; la rueda arranca.",
+    "desde": 27.446666666666665,
+    "hasta": 29.486666666666665
+  },
+  {
+    "archivo": "09-fred.js",
+    "empieza": "but@9",
+    "frases": [
+      9
+    ],
+    "que": "Hoy no: el termómetro baja y el aliento se hace blanco.",
+    "desde": 29.486666666666665,
+    "hasta": 32.86666666666667
+  },
+  {
+    "archivo": "10-junts.js",
+    "empieza": "zip@10",
+    "frases": [
+      10
+    ],
+    "que": "Cremalleras, capuchas, manos dentro; los dos muy pegados.",
+    "desde": 32.86666666666667,
+    "hasta": 37.36666666666667
+  },
+  {
+    "archivo": "11-trucar.js",
+    "empieza": "call@11",
+    "frases": [
+      11
+    ],
+    "que": "Llama a la patrulla y guarda el móvil dentro del abrigo.",
+    "desde": 37.36666666666667,
+    "hasta": 40.20666666666667
+  },
+  {
+    "archivo": "12-fosc.js",
+    "empieza": "it's@12",
+    "frases": [
+      12
+    ],
+    "que": "De noche; la silla pequeña, sola, bajo las estrellas.",
+    "desde": 40.20666666666667,
+    "hasta": 43.446666666666665
+  },
+  {
+    "archivo": "13-llums.js",
+    "empieza": "they@13",
+    "frases": [
+      13
+    ],
+    "que": "Una luz, y luego diez, suben por la montaña.",
+    "desde": 43.446666666666665,
+    "hasta": 46.80666666666667
+  },
+  {
+    "archivo": "14-corda.js",
+    "empieza": "a@14",
+    "frases": [
+      14
+    ],
+    "que": "La cuerda pasa por encima del cable; el pequeño baja sentado.",
+    "desde": 46.80666666666667,
+    "hasta": 50.88666666666667
+  },
+  {
+    "archivo": "15-colorado.js",
+    "empieza": "this@15",
+    "frases": [
+      15
+    ],
+    "que": "Las cabinas paradas de Colorado, con gente dentro: 174.",
+    "desde": 50.88666666666667,
+    "hasta": 58.34666666666667
+  },
+  {
+    "archivo": "16-compte.js",
+    "empieza": "five@16",
+    "frases": [
+      16
+    ],
+    "que": "El contador baja de 174 a cero; la gente baja por las cuerdas.",
+    "desde": 58.34666666666667,
+    "hasta": 63.86666666666667
+  },
+  {
+    "archivo": "17-xoco.js",
+    "empieza": "your@17",
+    "frases": [
+      17
+    ],
+    "que": "Las botas tocan la nieve; el pequeño espera con dos chocolates.",
+    "desde": 63.86666666666667,
+    "hasta": 67.94666666666667
+  },
+  {
+    "archivo": "18-buida.js",
+    "empieza": "one@18",
+    "frases": [
+      18
+    ],
+    "que": "Una taza está vacía; el pequeño, con bigote de chocolate.",
+    "desde": 67.94666666666667,
+    "hasta": 69.98666666666666
+  },
+  {
+    "archivo": "19-tres.js",
+    "empieza": "sit@19",
+    "frases": [
+      19
+    ],
+    "que": "Tres fichas: siéntate atrás, abrígate, espera.",
+    "desde": 69.98666666666666,
+    "hasta": 72.40666666666667
+  },
+  {
+    "archivo": "20-amic.js",
+    "empieza": "send@20",
+    "frases": [
+      20
+    ],
+    "que": "Samir, en la silla, con pose de héroe; su amiga lo sujeta del abrigo.",
+    "desde": 72.40666666666667,
+    "hasta": 75.78
+  }
+]

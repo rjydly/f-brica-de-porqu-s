@@ -1,0 +1,202 @@
+[
+  {
+    "archivo": "01-caigut.js",
+    "empieza": 0,
+    "frases": [
+      1
+    ],
+    "que": "El padre en el suelo de la cocina; Iris, con las manos en la boca.",
+    "desde": 0,
+    "hasta": 3.3266666666666667
+  },
+  {
+    "archivo": "02-acudit.js",
+    "empieza": "it's@2",
+    "frases": [
+      2
+    ],
+    "que": "Las tortitas del domingo; el padre cuenta el chiste y se para a medias.",
+    "desde": 3.3266666666666667,
+    "hasta": 8.346666666666668
+  },
+  {
+    "archivo": "03-eina.js",
+    "empieza": "almost@3",
+    "frases": [
+      3
+    ],
+    "que": "Iris llama; alrededor, anillos y una pregunta.",
+    "desde": 8.346666666666668,
+    "hasta": 13.006666666666666
+  },
+  {
+    "archivo": "04-mans.js",
+    "empieza": "two@4",
+    "frases": [
+      4
+    ],
+    "que": "Dos manos enormes, abiertas, sobre un fondo limpio.",
+    "desde": 13.006666666666666,
+    "hasta": 13.986666666666666
+  },
+  {
+    "archivo": "05-sacseja.js",
+    "empieza": "first@5",
+    "frases": [
+      5
+    ],
+    "que": "Iris le sacude el hombro y grita; no contesta.",
+    "desde": 13.986666666666666,
+    "hasta": 18.186666666666664
+  },
+  {
+    "archivo": "06-altaveu.js",
+    "empieza": "so@6",
+    "frases": [
+      6
+    ],
+    "que": "El móvil en el suelo, en altavoz, con el 911.",
+    "desde": 18.186666666666664,
+    "hasta": 21.846666666666664
+  },
+  {
+    "archivo": "07-cor.js",
+    "empieza": "because@7",
+    "frases": [
+      7
+    ],
+    "que": "El corazón se apaga; las manos ocupan su sitio.",
+    "desde": 21.846666666666664,
+    "hasta": 25.246666666666666
+  },
+  {
+    "archivo": "08-centre.js",
+    "empieza": "kneel@8",
+    "frases": [
+      8
+    ],
+    "que": "El pecho con una diana: una mano sobre la otra, en el centro.",
+    "desde": 25.246666666666666,
+    "hasta": 28.846666666666664
+  },
+  {
+    "archivo": "09-empeny.js",
+    "empieza": "arms@9",
+    "frases": [
+      9
+    ],
+    "que": "Iris aprieta: fuerte, rápido, y deja subir.",
+    "desde": 28.846666666666664,
+    "hasta": 33.24666666666667
+  },
+  {
+    "archivo": "10-disco.js",
+    "empieza": "how@10",
+    "frases": [
+      10
+    ],
+    "que": "La bola de discoteca marca el ritmo; las manos lo siguen.",
+    "desde": 33.24666666666667,
+    "hasta": 36.946666666666665
+  },
+  {
+    "archivo": "11-noparis.js",
+    "empieza": "it@11",
+    "frases": [
+      11
+    ],
+    "que": "Iris suda, le tiemblan los brazos y sigue.",
+    "desde": 36.946666666666665,
+    "hasta": 40.28666666666667
+  },
+  {
+    "archivo": "12-relleu.js",
+    "empieza": "one@12",
+    "frases": [
+      12
+    ],
+    "que": "El cronómetro: uno, dos minutos; el hermano la releva.",
+    "desde": 40.28666666666667,
+    "hasta": 44.00666666666667
+  },
+  {
+    "archivo": "13-capsa.js",
+    "empieza": "and@13",
+    "frases": [
+      13
+    ],
+    "que": "La vecina corre con el desfibrilador; al abrirlo, habla.",
+    "desde": 44.00666666666667,
+    "hasta": 48.98666666666667
+  },
+  {
+    "archivo": "14-set.js",
+    "empieza": "seven@14",
+    "frases": [
+      14
+    ],
+    "que": "Diez casitas en la noche; siete se encienden.",
+    "desde": 48.98666666666667,
+    "hasta": 53.50666666666667
+  },
+  {
+    "archivo": "15-doble.js",
+    "empieza": "and@15",
+    "frases": [
+      15
+    ],
+    "que": "Una barra que crece: x1, x2, x3.",
+    "desde": 53.50666666666667,
+    "hasta": 57.126666666666665
+  },
+  {
+    "archivo": "16-beep.js",
+    "empieza": "sirens@16",
+    "frases": [
+      16
+    ],
+    "que": "Llegan los sanitarios; en el monitor, la línea empieza a latir.",
+    "desde": 57.126666666666665,
+    "hasta": 64.98666666666666
+  },
+  {
+    "archivo": "17-acaba.js",
+    "empieza": "a@17",
+    "frases": [
+      17
+    ],
+    "que": "Otro domingo: el padre en la mesa, con manta, acaba el chiste.",
+    "desde": 64.98666666666666,
+    "hasta": 69.18666666666667
+  },
+  {
+    "archivo": "18-dolent.js",
+    "empieza": "it's@18",
+    "frases": [
+      18
+    ],
+    "que": "El chiste es malísimo: todos ríen, lloran y lo abrazan.",
+    "desde": 69.18666666666667,
+    "hasta": 71.94666666666667
+  },
+  {
+    "archivo": "19-tres.js",
+    "empieza": "call@19",
+    "frases": [
+      19
+    ],
+    "que": "Tres fichas: llama, aprieta, no pares.",
+    "desde": 71.94666666666667,
+    "hasta": 74.84666666666666
+  },
+  {
+    "archivo": "20-amic.js",
+    "empieza": "send@20",
+    "frases": [
+      20
+    ],
+    "que": "El padre de Bruno con una camiseta que dice HA; Bruno recita el chiste.",
+    "desde": 74.84666666666666,
+    "hasta": 78.84
+  }
+]

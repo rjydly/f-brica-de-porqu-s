@@ -1,0 +1,152 @@
+[
+  {
+    "archivo": "01-cambrer.js",
+    "empieza": 0,
+    "frases": [
+      1
+    ],
+    "que": "El camarero deja el plato; Teo, rojo como un tomate.",
+    "desde": 0,
+    "hasta": 4.1866666666666665
+  },
+  {
+    "archivo": "02-tres.js",
+    "empieza": "it's@2",
+    "frases": [
+      2
+    ],
+    "que": "Teo en la cama, a las tres; la escena da vueltas encima.",
+    "desde": 4.1866666666666665,
+    "hasta": 7.766666666666667
+  },
+  {
+    "archivo": "03-deumil.js",
+    "empieza": "here's@3",
+    "frases": [
+      3
+    ],
+    "que": "La vecina, la cajera, el conductor: a todos, «you too».",
+    "desde": 7.766666666666667,
+    "hasta": 13.026666666666667
+  },
+  {
+    "archivo": "04-boto.js",
+    "empieza": "so@4",
+    "frases": [
+      4
+    ],
+    "que": "Dentro de la cabeza: un botón enorme, YOU TOO.",
+    "desde": 13.026666666666667,
+    "hasta": 17.246666666666666
+  },
+  {
+    "archivo": "05-aeroport.js",
+    "empieza": "that's@5",
+    "frases": [
+      5
+    ],
+    "que": "El mostrador del aeropuerto: ella no va a ninguna parte.",
+    "desde": 17.246666666666666,
+    "hasta": 20.246666666666666
+  },
+  {
+    "archivo": "06-cine.js",
+    "empieza": "and@6",
+    "frases": [
+      6
+    ],
+    "que": "El chico de las entradas, con ojeras: la ha visto cuarenta veces.",
+    "desde": 20.246666666666666,
+    "hasta": 24.806666666666665
+  },
+  {
+    "archivo": "07-focus.js",
+    "empieza": "and@7",
+    "frases": [
+      7
+    ],
+    "que": "Un foco enorme sobre Teo; todos lo miran.",
+    "desde": 24.806666666666665,
+    "hasta": 28.126666666666665
+  },
+  {
+    "archivo": "08-estudi.js",
+    "empieza": "so@8",
+    "frases": [
+      8
+    ],
+    "que": "Un estudiante entra en el aula con una camiseta con una cara gigante.",
+    "desde": 28.126666666666665,
+    "hasta": 32.67866666666667
+  },
+  {
+    "archivo": "09-meitat.js",
+    "empieza": "they@9",
+    "frases": [
+      9
+    ],
+    "que": "Lo que él cree: media aula mirándolo.",
+    "desde": 32.67866666666667,
+    "hasta": 35.42666666666667
+  },
+  {
+    "archivo": "10-quart.js",
+    "empieza": "it@10",
+    "frases": [
+      10
+    ],
+    "que": "La verdad: solo unos pocos lo han visto.",
+    "desde": 35.42666666666667,
+    "hasta": 36.96666666666667
+  },
+  {
+    "archivo": "11-seva.js",
+    "empieza": "everybody@11",
+    "frases": [
+      11
+    ],
+    "que": "Cada uno se tapa su propia mancha.",
+    "desde": 36.96666666666667,
+    "hasta": 39.96666666666667
+  },
+  {
+    "archivo": "12-oblida.js",
+    "empieza": "so@12",
+    "frases": [
+      12
+    ],
+    "que": "El camarero cruza la puerta de la cocina y el recuerdo se le cae.",
+    "desde": 39.96666666666667,
+    "hasta": 42.72666666666667
+  },
+  {
+    "archivo": "13-aniversari.js",
+    "empieza": "also@13",
+    "frases": [
+      13
+    ],
+    "que": "El jefe con una tarta; el camarero sonríe.",
+    "desde": 42.72666666666667,
+    "hasta": 45.906666666666666
+  },
+  {
+    "archivo": "14-tambe.js",
+    "empieza": "and@14",
+    "frases": [
+      14
+    ],
+    "que": "El camarero, en su cama, a las tres de la mañana.",
+    "desde": 45.906666666666666,
+    "hasta": 47.68666666666667
+  },
+  {
+    "archivo": "15-amic.js",
+    "empieza": "send@15",
+    "frases": [
+      15
+    ],
+    "que": "Bruno mira el teléfono, horrorizado: «love you».",
+    "desde": 47.68666666666667,
+    "hasta": 51.26
+  }
+]
