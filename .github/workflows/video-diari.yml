@@ -137,7 +137,10 @@ jobs:
       - name: Hi ha res per publicar?
         id: llest
         if: always() && steps.fes.outcome != 'skipped'
-        run: if ls salida/*/publicar.json >/dev/null 2>&1; then echo "publicable=true" >> "$GITHUB_OUTPUT"; fi
+        run: |
+          # fora del mode «publica», només si produccio.json ho permet: la variable PUBLICA sola no n'hi ha prou
+          [ "$MODE" = "publica" ] || [ "$(node -p "require('./produccio.json').publica === true")" = "true" ] || exit 0
+          if ls salida/*/publicar.json >/dev/null 2>&1; then echo "publicable=true" >> "$GITHUB_OUTPUT"; fi
 
   # A part, en una altra màquina: aquí hi ha les claus de les xarxes i no s'executa res del que ha escrit Gemini.
   # De moment no es publica res: es guarden i es planifiquen a videos/CALENDARI.md. Amb la variable PUBLICA = «si», cada vídeo sortiria sol en acabar. Amb el mode «publica», el que demanes; amb «prova», només mira els comptes.

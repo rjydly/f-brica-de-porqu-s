@@ -58,7 +58,7 @@ YouTube ha d'estar verificat amb el telèfon (<https://www.youtube.com/verify>) 
 
 **Com es fa servir:** amb el mode `prova` t'arriba per Telegram quins comptes hi ha connectats. **Ara mateix no es
 publica res sol.** Per publicar un vídeo, *Run workflow* amb el mode `publica` i el nom de la seva carpeta. Si crees la variable
-`PUBLICA` amb el valor `si`, cada vídeo nou sortirà en acabar, menys els que tinguin dades sense comprovar.
+`PUBLICA` amb el valor `si` i poses `"publica": true` a `produccio.json`, cada vídeo nou sortirà en acabar, menys els que tinguin dades sense comprovar.
 
 ## Els temes de cada xarxa
 
@@ -135,7 +135,7 @@ projecte diferent a AI Studio, cadascun té la seva. La teva es veu a <https://a
 | `CIERRE` | «Send this to someone who...» | L'última frase |
 | `GEMINI_VOZ` | `Puck` | La mateixa que a Oops History. N'hi ha més: `Charon`, `Kore`, `Fenrir`, `Aoede`, `Leda`, `Orus`, `Zephyr`... |
 | `GEMINI_TONO` | el de `nucleo/voz-gemini.mjs` | El prompt de la veu: ràpida i regular, sense pauses llargues, amb humor sec. Aquí en pots posar un altre |
-| `PUBLICA` | no | `si`: cada vídeo es publica sol en acabar. Si no, t'arriben per Telegram i els publiques amb el mode `publica` |
+| `PUBLICA` | no | `si` (i `"publica": true` a `produccio.json`): cada vídeo es publica sol en acabar. Si no, t'arriben per Telegram i els publiques amb el mode `publica` |
 | `COMPTE` | `Panic for a Minute` | Només es publica als comptes que porten aquest nom; els altres que hi hagi amb la mateixa clau no es toquen |
 | `BUFFER_XARXES` | `youtube` | A quines xarxes es pot publicar amb Buffer (`youtube, tiktok, facebook, threads`). La resta de canals d'aquell compte no es toquen mai |
 | `BUFFER_CANAL_YOUTUBE` | `Panic for a Minute` | El nom, o l'id a Buffer, del canal de YouTube on es publica |
