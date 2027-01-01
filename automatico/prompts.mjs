@@ -209,7 +209,7 @@ const LISTA = `# La lista de calidad
 9. CONTINUIDAD: la misma cosa tiene siempre la misma forma, los mismos colores y las mismas piezas.
 10. DETALLE: el sitio está dibujado, con lo de lejos y lo de cerca. Ninguna zona grande vacía.
 11. RECONOCIBLE: cada cosa se reconoce sin rótulo, por sus piezas y sus proporciones de verdad.
-12. MOVIMIENTO: siempre se mueve algo, sin saltos ni parpadeos.`;
+12. MOVIMIENTO: falta de movimiento es el fallo que más le molesta al creador. En cada escena hay una acción grande que empieza en el primer fotograma y no acaba hasta que acaba la frase: alguien corre, empuja, cae, abre, tira de algo o se gira y cambia de cara, y el sitio también vive (gente que reacciona, lluvia, humo, luces, coches que pasan). Respirar y parpadear no cuenta. Dos fotogramas separados medio segundo se distinguen a simple vista. Sin saltos ni parpadeos.`;
 
 export const pidePlan = () => `La lámina es el ejemplo terminado (el principio, el medio y el final de cada escena), para que veas el nivel.
 
