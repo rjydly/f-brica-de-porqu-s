@@ -1,0 +1,1827 @@
+{
+  "firma": "cf4afe3def847b90",
+  "dura": 78.84,
+  "frases": [
+    {
+      "n": 1,
+      "dice": "Your dad just collapsed. Never just wait for the ambulance.",
+      "resalta": "Never",
+      "gancho": true,
+      "desde": 0.16,
+      "hasta": 2.8
+    },
+    {
+      "n": 2,
+      "dice": "It's Sunday. Pancakes. He's telling you his favorite joke. And he doesn't finish it.",
+      "resalta": "joke",
+      "gancho": true,
+      "desde": 3.36,
+      "hasta": 7.78
+    },
+    {
+      "n": 3,
+      "dice": "Almost everyone calls nine one one. And almost everyone forgets they already have the best tool.",
+      "resalta": "forgets",
+      "gancho": false,
+      "desde": 8.38,
+      "hasta": 12.62
+    },
+    {
+      "n": 4,
+      "dice": "Two hands.",
+      "resalta": "hands",
+      "gancho": false,
+      "desde": 13.04,
+      "hasta": 13.42
+    },
+    {
+      "n": 5,
+      "dice": "First, shake him. Shout. Dad? Nothing. And he's not breathing right.",
+      "resalta": "shake",
+      "gancho": false,
+      "desde": 14.02,
+      "hasta": 17.96
+    },
+    {
+      "n": 6,
+      "dice": "So you call. Speaker on. Phone on the floor. You need both hands.",
+      "resalta": "both",
+      "gancho": false,
+      "desde": 18.22,
+      "hasta": 21.42
+    },
+    {
+      "n": 7,
+      "dice": "Because his heart stopped moving the blood. So now, you are the heart.",
+      "resalta": "heart",
+      "gancho": false,
+      "desde": 21.88,
+      "hasta": 24.86
+    },
+    {
+      "n": 8,
+      "dice": "Kneel next to him. One hand on top of the other. Center of the chest.",
+      "resalta": "Center",
+      "gancho": false,
+      "desde": 25.28,
+      "hasta": 28.4
+    },
+    {
+      "n": 9,
+      "dice": "Arms straight. Push hard. Push fast. Let it come back up. Again.",
+      "resalta": "hard",
+      "gancho": false,
+      "desde": 28.88,
+      "hasta": 32.58
+    },
+    {
+      "n": 10,
+      "dice": "How fast? You know the song. Stayin' Alive. That's the beat.",
+      "resalta": "Alive",
+      "gancho": false,
+      "desde": 33.28,
+      "hasta": 36.42
+    },
+    {
+      "n": 11,
+      "dice": "It feels like too much. It isn't. Don't stop.",
+      "resalta": "stop",
+      "gancho": false,
+      "desde": 36.98,
+      "hasta": 39.58
+    },
+    {
+      "n": 12,
+      "dice": "One minute. Your arms burn. Two minutes. Your brother takes over.",
+      "resalta": "brother",
+      "gancho": false,
+      "desde": 40.32,
+      "hasta": 43.64
+    },
+    {
+      "n": 13,
+      "dice": "And somebody runs for the box on the wall. The one with the little heart. You open it, and it talks.",
+      "resalta": "box",
+      "gancho": false,
+      "desde": 44.04,
+      "hasta": 48.24
+    },
+    {
+      "n": 14,
+      "dice": "Seven out of ten times, this happens at home. So the person who can help him, is you.",
+      "resalta": "Seven",
+      "gancho": false,
+      "desde": 49.02,
+      "hasta": 52.98
+    },
+    {
+      "n": 15,
+      "dice": "And starting right away can double his chances. Even triple them.",
+      "resalta": "triple",
+      "gancho": false,
+      "desde": 53.54,
+      "hasta": 56.44
+    },
+    {
+      "n": 16,
+      "dice": "Sirens. The door. Strong hands take over. And then, a little machine goes, beep. Beep. Beep.",
+      "resalta": "beep",
+      "gancho": false,
+      "desde": 57.16,
+      "hasta": 64.6
+    },
+    {
+      "n": 17,
+      "dice": "A few Sundays later. Pancakes. And he finally finishes the joke.",
+      "resalta": "finishes",
+      "gancho": false,
+      "desde": 65.02,
+      "hasta": 68.6
+    },
+    {
+      "n": 18,
+      "dice": "It's a terrible joke. Everybody cries.",
+      "resalta": "terrible",
+      "gancho": false,
+      "desde": 69.22,
+      "hasta": 71.18
+    },
+    {
+      "n": 19,
+      "dice": "Call. Push. Don't stop.",
+      "resalta": "Push",
+      "gancho": false,
+      "desde": 71.98,
+      "hasta": 74.2
+    },
+    {
+      "n": 20,
+      "dice": "Send this to the friend whose dad tells the same joke every Sunday.",
+      "resalta": "joke",
+      "gancho": false,
+      "desde": 74.88,
+      "hasta": 77.94
+    }
+  ],
+  "palabras": [
+    {
+      "dice": "Your",
+      "desde": 0.16,
+      "hasta": 0.2,
+      "frase": 1,
+      "resaltada": false
+    },
+    {
+      "dice": "dad",
+      "desde": 0.18,
+      "hasta": 0.32,
+      "frase": 1,
+      "resaltada": false
+    },
+    {
+      "dice": "just",
+      "desde": 0.32,
+      "hasta": 0.54,
+      "frase": 1,
+      "resaltada": false
+    },
+    {
+      "dice": "collapsed.",
+      "desde": 0.54,
+      "hasta": 0.94,
+      "frase": 1,
+      "resaltada": false
+    },
+    {
+      "dice": "Never",
+      "desde": 1.42,
+      "hasta": 1.7,
+      "frase": 1,
+      "resaltada": true
+    },
+    {
+      "dice": "just",
+      "desde": 1.7,
+      "hasta": 2.02,
+      "frase": 1,
+      "resaltada": false
+    },
+    {
+      "dice": "wait",
+      "desde": 2.02,
+      "hasta": 2.22,
+      "frase": 1,
+      "resaltada": false
+    },
+    {
+      "dice": "for",
+      "desde": 2.22,
+      "hasta": 2.36,
+      "frase": 1,
+      "resaltada": false
+    },
+    {
+      "dice": "the",
+      "desde": 2.36,
+      "hasta": 2.44,
+      "frase": 1,
+      "resaltada": false
+    },
+    {
+      "dice": "ambulance.",
+      "desde": 2.44,
+      "hasta": 2.8,
+      "frase": 1,
+      "resaltada": false
+    },
+    {
+      "dice": "It's",
+      "desde": 3.36,
+      "hasta": 3.72,
+      "frase": 2,
+      "resaltada": false
+    },
+    {
+      "dice": "Sunday.",
+      "desde": 3.72,
+      "hasta": 3.88,
+      "frase": 2,
+      "resaltada": false
+    },
+    {
+      "dice": "Pancakes.",
+      "desde": 4.34,
+      "hasta": 4.76,
+      "frase": 2,
+      "resaltada": false
+    },
+    {
+      "dice": "He's",
+      "desde": 5.06,
+      "hasta": 5.22,
+      "frase": 2,
+      "resaltada": false
+    },
+    {
+      "dice": "telling",
+      "desde": 5.22,
+      "hasta": 5.36,
+      "frase": 2,
+      "resaltada": false
+    },
+    {
+      "dice": "you",
+      "desde": 5.36,
+      "hasta": 5.5,
+      "frase": 2,
+      "resaltada": false
+    },
+    {
+      "dice": "his",
+      "desde": 5.5,
+      "hasta": 5.6,
+      "frase": 2,
+      "resaltada": false
+    },
+    {
+      "dice": "favorite",
+      "desde": 5.6,
+      "hasta": 5.78,
+      "frase": 2,
+      "resaltada": false
+    },
+    {
+      "dice": "joke.",
+      "desde": 5.78,
+      "hasta": 6.1,
+      "frase": 2,
+      "resaltada": true
+    },
+    {
+      "dice": "And",
+      "desde": 6.34,
+      "hasta": 6.68,
+      "frase": 2,
+      "resaltada": false
+    },
+    {
+      "dice": "he",
+      "desde": 6.68,
+      "hasta": 6.92,
+      "frase": 2,
+      "resaltada": false
+    },
+    {
+      "dice": "doesn't",
+      "desde": 6.92,
+      "hasta": 7.32,
+      "frase": 2,
+      "resaltada": false
+    },
+    {
+      "dice": "finish",
+      "desde": 7.32,
+      "hasta": 7.56,
+      "frase": 2,
+      "resaltada": false
+    },
+    {
+      "dice": "it.",
+      "desde": 7.56,
+      "hasta": 7.78,
+      "frase": 2,
+      "resaltada": false
+    },
+    {
+      "dice": "Almost",
+      "desde": 8.38,
+      "hasta": 8.58,
+      "frase": 3,
+      "resaltada": false
+    },
+    {
+      "dice": "everyone",
+      "desde": 8.58,
+      "hasta": 8.84,
+      "frase": 3,
+      "resaltada": false
+    },
+    {
+      "dice": "calls",
+      "desde": 8.84,
+      "hasta": 9.1,
+      "frase": 3,
+      "resaltada": false
+    },
+    {
+      "dice": "nine",
+      "desde": 9.1,
+      "hasta": 9.32,
+      "frase": 3,
+      "resaltada": false
+    },
+    {
+      "dice": "one",
+      "desde": 9.32,
+      "hasta": 9.44,
+      "frase": 3,
+      "resaltada": false
+    },
+    {
+      "dice": "one.",
+      "desde": 9.44,
+      "hasta": 9.64,
+      "frase": 3,
+      "resaltada": false
+    },
+    {
+      "dice": "And",
+      "desde": 9.94,
+      "hasta": 10.12,
+      "frase": 3,
+      "resaltada": false
+    },
+    {
+      "dice": "almost",
+      "desde": 10.12,
+      "hasta": 10.4,
+      "frase": 3,
+      "resaltada": false
+    },
+    {
+      "dice": "everyone",
+      "desde": 10.4,
+      "hasta": 10.68,
+      "frase": 3,
+      "resaltada": false
+    },
+    {
+      "dice": "forgets",
+      "desde": 10.68,
+      "hasta": 11.32,
+      "frase": 3,
+      "resaltada": true
+    },
+    {
+      "dice": "they",
+      "desde": 11.32,
+      "hasta": 11.4,
+      "frase": 3,
+      "resaltada": false
+    },
+    {
+      "dice": "already",
+      "desde": 11.4,
+      "hasta": 11.72,
+      "frase": 3,
+      "resaltada": false
+    },
+    {
+      "dice": "have",
+      "desde": 11.72,
+      "hasta": 11.98,
+      "frase": 3,
+      "resaltada": false
+    },
+    {
+      "dice": "the",
+      "desde": 11.98,
+      "hasta": 12.12,
+      "frase": 3,
+      "resaltada": false
+    },
+    {
+      "dice": "best",
+      "desde": 12.12,
+      "hasta": 12.36,
+      "frase": 3,
+      "resaltada": false
+    },
+    {
+      "dice": "tool.",
+      "desde": 12.36,
+      "hasta": 12.62,
+      "frase": 3,
+      "resaltada": false
+    },
+    {
+      "dice": "Two",
+      "desde": 13.04,
+      "hasta": 13.14,
+      "frase": 4,
+      "resaltada": false
+    },
+    {
+      "dice": "hands.",
+      "desde": 13.14,
+      "hasta": 13.42,
+      "frase": 4,
+      "resaltada": true
+    },
+    {
+      "dice": "First,",
+      "desde": 14.02,
+      "hasta": 14.26,
+      "frase": 5,
+      "resaltada": false
+    },
+    {
+      "dice": "shake",
+      "desde": 14.56,
+      "hasta": 14.7,
+      "frase": 5,
+      "resaltada": true
+    },
+    {
+      "dice": "him.",
+      "desde": 14.7,
+      "hasta": 14.86,
+      "frase": 5,
+      "resaltada": false
+    },
+    {
+      "dice": "Shout.",
+      "desde": 15.24,
+      "hasta": 15.36,
+      "frase": 5,
+      "resaltada": false
+    },
+    {
+      "dice": "Dad?",
+      "desde": 15.7,
+      "hasta": 15.84,
+      "frase": 5,
+      "resaltada": false
+    },
+    {
+      "dice": "Nothing.",
+      "desde": 16.42,
+      "hasta": 16.64,
+      "frase": 5,
+      "resaltada": false
+    },
+    {
+      "dice": "And",
+      "desde": 17.16,
+      "hasta": 17.36,
+      "frase": 5,
+      "resaltada": false
+    },
+    {
+      "dice": "he's",
+      "desde": 17.36,
+      "hasta": 17.44,
+      "frase": 5,
+      "resaltada": false
+    },
+    {
+      "dice": "not",
+      "desde": 17.44,
+      "hasta": 17.54,
+      "frase": 5,
+      "resaltada": false
+    },
+    {
+      "dice": "breathing",
+      "desde": 17.54,
+      "hasta": 17.74,
+      "frase": 5,
+      "resaltada": false
+    },
+    {
+      "dice": "right.",
+      "desde": 17.74,
+      "hasta": 17.96,
+      "frase": 5,
+      "resaltada": false
+    },
+    {
+      "dice": "So",
+      "desde": 18.22,
+      "hasta": 18.42,
+      "frase": 6,
+      "resaltada": false
+    },
+    {
+      "dice": "you",
+      "desde": 18.42,
+      "hasta": 18.62,
+      "frase": 6,
+      "resaltada": false
+    },
+    {
+      "dice": "call.",
+      "desde": 18.62,
+      "hasta": 18.82,
+      "frase": 6,
+      "resaltada": false
+    },
+    {
+      "dice": "Speaker",
+      "desde": 19.14,
+      "hasta": 19.36,
+      "frase": 6,
+      "resaltada": false
+    },
+    {
+      "dice": "on.",
+      "desde": 19.36,
+      "hasta": 19.64,
+      "frase": 6,
+      "resaltada": false
+    },
+    {
+      "dice": "Phone",
+      "desde": 19.94,
+      "hasta": 20.04,
+      "frase": 6,
+      "resaltada": false
+    },
+    {
+      "dice": "on",
+      "desde": 20.04,
+      "hasta": 20.18,
+      "frase": 6,
+      "resaltada": false
+    },
+    {
+      "dice": "the",
+      "desde": 20.18,
+      "hasta": 20.24,
+      "frase": 6,
+      "resaltada": false
+    },
+    {
+      "dice": "floor.",
+      "desde": 20.24,
+      "hasta": 20.4,
+      "frase": 6,
+      "resaltada": false
+    },
+    {
+      "dice": "You",
+      "desde": 20.76,
+      "hasta": 20.88,
+      "frase": 6,
+      "resaltada": false
+    },
+    {
+      "dice": "need",
+      "desde": 20.88,
+      "hasta": 20.98,
+      "frase": 6,
+      "resaltada": false
+    },
+    {
+      "dice": "both",
+      "desde": 20.98,
+      "hasta": 21.14,
+      "frase": 6,
+      "resaltada": true
+    },
+    {
+      "dice": "hands.",
+      "desde": 21.14,
+      "hasta": 21.42,
+      "frase": 6,
+      "resaltada": false
+    },
+    {
+      "dice": "Because",
+      "desde": 21.88,
+      "hasta": 22.18,
+      "frase": 7,
+      "resaltada": false
+    },
+    {
+      "dice": "his",
+      "desde": 22.18,
+      "hasta": 22.36,
+      "frase": 7,
+      "resaltada": false
+    },
+    {
+      "dice": "heart",
+      "desde": 22.36,
+      "hasta": 22.54,
+      "frase": 7,
+      "resaltada": true
+    },
+    {
+      "dice": "stopped",
+      "desde": 22.54,
+      "hasta": 22.74,
+      "frase": 7,
+      "resaltada": false
+    },
+    {
+      "dice": "moving",
+      "desde": 22.74,
+      "hasta": 23.02,
+      "frase": 7,
+      "resaltada": false
+    },
+    {
+      "dice": "the",
+      "desde": 23.02,
+      "hasta": 23.2,
+      "frase": 7,
+      "resaltada": false
+    },
+    {
+      "dice": "blood.",
+      "desde": 23.2,
+      "hasta": 23.42,
+      "frase": 7,
+      "resaltada": false
+    },
+    {
+      "dice": "So",
+      "desde": 23.62,
+      "hasta": 23.76,
+      "frase": 7,
+      "resaltada": false
+    },
+    {
+      "dice": "now,",
+      "desde": 23.76,
+      "hasta": 23.9,
+      "frase": 7,
+      "resaltada": false
+    },
+    {
+      "dice": "you",
+      "desde": 24.02,
+      "hasta": 24.2,
+      "frase": 7,
+      "resaltada": false
+    },
+    {
+      "dice": "are",
+      "desde": 24.2,
+      "hasta": 24.56,
+      "frase": 7,
+      "resaltada": false
+    },
+    {
+      "dice": "the",
+      "desde": 24.56,
+      "hasta": 24.68,
+      "frase": 7,
+      "resaltada": false
+    },
+    {
+      "dice": "heart.",
+      "desde": 24.68,
+      "hasta": 24.86,
+      "frase": 7,
+      "resaltada": true
+    },
+    {
+      "dice": "Kneel",
+      "desde": 25.28,
+      "hasta": 25.6,
+      "frase": 8,
+      "resaltada": false
+    },
+    {
+      "dice": "next",
+      "desde": 25.6,
+      "hasta": 25.78,
+      "frase": 8,
+      "resaltada": false
+    },
+    {
+      "dice": "to",
+      "desde": 25.78,
+      "hasta": 25.94,
+      "frase": 8,
+      "resaltada": false
+    },
+    {
+      "dice": "him.",
+      "desde": 25.94,
+      "hasta": 26.02,
+      "frase": 8,
+      "resaltada": false
+    },
+    {
+      "dice": "One",
+      "desde": 26.4,
+      "hasta": 26.5,
+      "frase": 8,
+      "resaltada": false
+    },
+    {
+      "dice": "hand",
+      "desde": 26.5,
+      "hasta": 26.66,
+      "frase": 8,
+      "resaltada": false
+    },
+    {
+      "dice": "on",
+      "desde": 26.66,
+      "hasta": 26.82,
+      "frase": 8,
+      "resaltada": false
+    },
+    {
+      "dice": "top",
+      "desde": 26.82,
+      "hasta": 26.94,
+      "frase": 8,
+      "resaltada": false
+    },
+    {
+      "dice": "of",
+      "desde": 26.94,
+      "hasta": 27.06,
+      "frase": 8,
+      "resaltada": false
+    },
+    {
+      "dice": "the",
+      "desde": 27.06,
+      "hasta": 27.14,
+      "frase": 8,
+      "resaltada": false
+    },
+    {
+      "dice": "other.",
+      "desde": 27.14,
+      "hasta": 27.32,
+      "frase": 8,
+      "resaltada": false
+    },
+    {
+      "dice": "Center",
+      "desde": 27.68,
+      "hasta": 27.92,
+      "frase": 8,
+      "resaltada": true
+    },
+    {
+      "dice": "of",
+      "desde": 27.92,
+      "hasta": 28.08,
+      "frase": 8,
+      "resaltada": false
+    },
+    {
+      "dice": "the",
+      "desde": 28.08,
+      "hasta": 28.14,
+      "frase": 8,
+      "resaltada": false
+    },
+    {
+      "dice": "chest.",
+      "desde": 28.14,
+      "hasta": 28.4,
+      "frase": 8,
+      "resaltada": false
+    },
+    {
+      "dice": "Arms",
+      "desde": 28.88,
+      "hasta": 29.1,
+      "frase": 9,
+      "resaltada": false
+    },
+    {
+      "dice": "straight.",
+      "desde": 29.1,
+      "hasta": 29.34,
+      "frase": 9,
+      "resaltada": false
+    },
+    {
+      "dice": "Push",
+      "desde": 29.56,
+      "hasta": 29.8,
+      "frase": 9,
+      "resaltada": false
+    },
+    {
+      "dice": "hard.",
+      "desde": 29.8,
+      "hasta": 30.06,
+      "frase": 9,
+      "resaltada": true
+    },
+    {
+      "dice": "Push",
+      "desde": 30.28,
+      "hasta": 30.46,
+      "frase": 9,
+      "resaltada": false
+    },
+    {
+      "dice": "fast.",
+      "desde": 30.46,
+      "hasta": 30.78,
+      "frase": 9,
+      "resaltada": false
+    },
+    {
+      "dice": "Let",
+      "desde": 31.1,
+      "hasta": 31.24,
+      "frase": 9,
+      "resaltada": false
+    },
+    {
+      "dice": "it",
+      "desde": 31.24,
+      "hasta": 31.34,
+      "frase": 9,
+      "resaltada": false
+    },
+    {
+      "dice": "come",
+      "desde": 31.34,
+      "hasta": 31.52,
+      "frase": 9,
+      "resaltada": false
+    },
+    {
+      "dice": "back",
+      "desde": 31.52,
+      "hasta": 31.7,
+      "frase": 9,
+      "resaltada": false
+    },
+    {
+      "dice": "up.",
+      "desde": 31.7,
+      "hasta": 31.96,
+      "frase": 9,
+      "resaltada": false
+    },
+    {
+      "dice": "Again.",
+      "desde": 32.36,
+      "hasta": 32.58,
+      "frase": 9,
+      "resaltada": false
+    },
+    {
+      "dice": "How",
+      "desde": 33.28,
+      "hasta": 33.4,
+      "frase": 10,
+      "resaltada": false
+    },
+    {
+      "dice": "fast?",
+      "desde": 33.4,
+      "hasta": 33.64,
+      "frase": 10,
+      "resaltada": false
+    },
+    {
+      "dice": "You",
+      "desde": 34.16,
+      "hasta": 34.26,
+      "frase": 10,
+      "resaltada": false
+    },
+    {
+      "dice": "know",
+      "desde": 34.26,
+      "hasta": 34.38,
+      "frase": 10,
+      "resaltada": false
+    },
+    {
+      "dice": "the",
+      "desde": 34.38,
+      "hasta": 34.44,
+      "frase": 10,
+      "resaltada": false
+    },
+    {
+      "dice": "song.",
+      "desde": 34.44,
+      "hasta": 34.66,
+      "frase": 10,
+      "resaltada": false
+    },
+    {
+      "dice": "Stayin'",
+      "desde": 35.08,
+      "hasta": 35.3,
+      "frase": 10,
+      "resaltada": false
+    },
+    {
+      "dice": "Alive.",
+      "desde": 35.3,
+      "hasta": 35.52,
+      "frase": 10,
+      "resaltada": true
+    },
+    {
+      "dice": "That's",
+      "desde": 36.02,
+      "hasta": 36.2,
+      "frase": 10,
+      "resaltada": false
+    },
+    {
+      "dice": "the",
+      "desde": 36.2,
+      "hasta": 36.28,
+      "frase": 10,
+      "resaltada": false
+    },
+    {
+      "dice": "beat.",
+      "desde": 36.28,
+      "hasta": 36.42,
+      "frase": 10,
+      "resaltada": false
+    },
+    {
+      "dice": "It",
+      "desde": 36.98,
+      "hasta": 37.18,
+      "frase": 11,
+      "resaltada": false
+    },
+    {
+      "dice": "feels",
+      "desde": 37.18,
+      "hasta": 37.4,
+      "frase": 11,
+      "resaltada": false
+    },
+    {
+      "dice": "like",
+      "desde": 37.4,
+      "hasta": 37.58,
+      "frase": 11,
+      "resaltada": false
+    },
+    {
+      "dice": "too",
+      "desde": 37.58,
+      "hasta": 37.72,
+      "frase": 11,
+      "resaltada": false
+    },
+    {
+      "dice": "much.",
+      "desde": 37.72,
+      "hasta": 37.94,
+      "frase": 11,
+      "resaltada": false
+    },
+    {
+      "dice": "It",
+      "desde": 38.44,
+      "hasta": 38.54,
+      "frase": 11,
+      "resaltada": false
+    },
+    {
+      "dice": "isn't.",
+      "desde": 38.54,
+      "hasta": 38.82,
+      "frase": 11,
+      "resaltada": false
+    },
+    {
+      "dice": "Don't",
+      "desde": 39.28,
+      "hasta": 39.38,
+      "frase": 11,
+      "resaltada": false
+    },
+    {
+      "dice": "stop.",
+      "desde": 39.38,
+      "hasta": 39.58,
+      "frase": 11,
+      "resaltada": true
+    },
+    {
+      "dice": "One",
+      "desde": 40.32,
+      "hasta": 40.52,
+      "frase": 12,
+      "resaltada": false
+    },
+    {
+      "dice": "minute.",
+      "desde": 40.52,
+      "hasta": 40.72,
+      "frase": 12,
+      "resaltada": false
+    },
+    {
+      "dice": "Your",
+      "desde": 41.08,
+      "hasta": 41.14,
+      "frase": 12,
+      "resaltada": false
+    },
+    {
+      "dice": "arms",
+      "desde": 41.14,
+      "hasta": 41.5,
+      "frase": 12,
+      "resaltada": false
+    },
+    {
+      "dice": "burn.",
+      "desde": 41.5,
+      "hasta": 41.84,
+      "frase": 12,
+      "resaltada": false
+    },
+    {
+      "dice": "Two",
+      "desde": 42.22,
+      "hasta": 42.38,
+      "frase": 12,
+      "resaltada": false
+    },
+    {
+      "dice": "minutes.",
+      "desde": 42.38,
+      "hasta": 42.58,
+      "frase": 12,
+      "resaltada": false
+    },
+    {
+      "dice": "Your",
+      "desde": 42.92,
+      "hasta": 43,
+      "frase": 12,
+      "resaltada": false
+    },
+    {
+      "dice": "brother",
+      "desde": 43,
+      "hasta": 43.16,
+      "frase": 12,
+      "resaltada": true
+    },
+    {
+      "dice": "takes",
+      "desde": 43.16,
+      "hasta": 43.4,
+      "frase": 12,
+      "resaltada": false
+    },
+    {
+      "dice": "over.",
+      "desde": 43.4,
+      "hasta": 43.64,
+      "frase": 12,
+      "resaltada": false
+    },
+    {
+      "dice": "And",
+      "desde": 44.04,
+      "hasta": 44.2,
+      "frase": 13,
+      "resaltada": false
+    },
+    {
+      "dice": "somebody",
+      "desde": 44.2,
+      "hasta": 44.44,
+      "frase": 13,
+      "resaltada": false
+    },
+    {
+      "dice": "runs",
+      "desde": 44.44,
+      "hasta": 44.7,
+      "frase": 13,
+      "resaltada": false
+    },
+    {
+      "dice": "for",
+      "desde": 44.7,
+      "hasta": 44.88,
+      "frase": 13,
+      "resaltada": false
+    },
+    {
+      "dice": "the",
+      "desde": 44.88,
+      "hasta": 44.96,
+      "frase": 13,
+      "resaltada": false
+    },
+    {
+      "dice": "box",
+      "desde": 44.96,
+      "hasta": 45.16,
+      "frase": 13,
+      "resaltada": true
+    },
+    {
+      "dice": "on",
+      "desde": 45.16,
+      "hasta": 45.28,
+      "frase": 13,
+      "resaltada": false
+    },
+    {
+      "dice": "the",
+      "desde": 45.28,
+      "hasta": 45.36,
+      "frase": 13,
+      "resaltada": false
+    },
+    {
+      "dice": "wall.",
+      "desde": 45.36,
+      "hasta": 45.56,
+      "frase": 13,
+      "resaltada": false
+    },
+    {
+      "dice": "The",
+      "desde": 45.82,
+      "hasta": 45.92,
+      "frase": 13,
+      "resaltada": false
+    },
+    {
+      "dice": "one",
+      "desde": 45.92,
+      "hasta": 46.1,
+      "frase": 13,
+      "resaltada": false
+    },
+    {
+      "dice": "with",
+      "desde": 46.1,
+      "hasta": 46.26,
+      "frase": 13,
+      "resaltada": false
+    },
+    {
+      "dice": "the",
+      "desde": 46.26,
+      "hasta": 46.36,
+      "frase": 13,
+      "resaltada": false
+    },
+    {
+      "dice": "little",
+      "desde": 46.36,
+      "hasta": 46.5,
+      "frase": 13,
+      "resaltada": false
+    },
+    {
+      "dice": "heart.",
+      "desde": 46.5,
+      "hasta": 46.72,
+      "frase": 13,
+      "resaltada": false
+    },
+    {
+      "dice": "You",
+      "desde": 47.18,
+      "hasta": 47.3,
+      "frase": 13,
+      "resaltada": false
+    },
+    {
+      "dice": "open",
+      "desde": 47.3,
+      "hasta": 47.48,
+      "frase": 13,
+      "resaltada": false
+    },
+    {
+      "dice": "it,",
+      "desde": 47.48,
+      "hasta": 47.64,
+      "frase": 13,
+      "resaltada": false
+    },
+    {
+      "dice": "and",
+      "desde": 47.84,
+      "hasta": 47.92,
+      "frase": 13,
+      "resaltada": false
+    },
+    {
+      "dice": "it",
+      "desde": 47.92,
+      "hasta": 48.02,
+      "frase": 13,
+      "resaltada": false
+    },
+    {
+      "dice": "talks.",
+      "desde": 48.02,
+      "hasta": 48.24,
+      "frase": 13,
+      "resaltada": false
+    },
+    {
+      "dice": "Seven",
+      "desde": 49.02,
+      "hasta": 49.28,
+      "frase": 14,
+      "resaltada": true
+    },
+    {
+      "dice": "out",
+      "desde": 49.28,
+      "hasta": 49.42,
+      "frase": 14,
+      "resaltada": false
+    },
+    {
+      "dice": "of",
+      "desde": 49.42,
+      "hasta": 49.5,
+      "frase": 14,
+      "resaltada": false
+    },
+    {
+      "dice": "ten",
+      "desde": 49.5,
+      "hasta": 49.66,
+      "frase": 14,
+      "resaltada": false
+    },
+    {
+      "dice": "times,",
+      "desde": 49.66,
+      "hasta": 49.96,
+      "frase": 14,
+      "resaltada": false
+    },
+    {
+      "dice": "this",
+      "desde": 49.96,
+      "hasta": 50.12,
+      "frase": 14,
+      "resaltada": false
+    },
+    {
+      "dice": "happens",
+      "desde": 50.12,
+      "hasta": 50.38,
+      "frase": 14,
+      "resaltada": false
+    },
+    {
+      "dice": "at",
+      "desde": 50.38,
+      "hasta": 50.54,
+      "frase": 14,
+      "resaltada": false
+    },
+    {
+      "dice": "home.",
+      "desde": 50.54,
+      "hasta": 50.82,
+      "frase": 14,
+      "resaltada": false
+    },
+    {
+      "dice": "So",
+      "desde": 51.06,
+      "hasta": 51.3,
+      "frase": 14,
+      "resaltada": false
+    },
+    {
+      "dice": "the",
+      "desde": 51.3,
+      "hasta": 51.4,
+      "frase": 14,
+      "resaltada": false
+    },
+    {
+      "dice": "person",
+      "desde": 51.4,
+      "hasta": 51.62,
+      "frase": 14,
+      "resaltada": false
+    },
+    {
+      "dice": "who",
+      "desde": 51.62,
+      "hasta": 51.76,
+      "frase": 14,
+      "resaltada": false
+    },
+    {
+      "dice": "can",
+      "desde": 51.76,
+      "hasta": 51.88,
+      "frase": 14,
+      "resaltada": false
+    },
+    {
+      "dice": "help",
+      "desde": 51.88,
+      "hasta": 52.1,
+      "frase": 14,
+      "resaltada": false
+    },
+    {
+      "dice": "him,",
+      "desde": 52.1,
+      "hasta": 52.26,
+      "frase": 14,
+      "resaltada": false
+    },
+    {
+      "dice": "is",
+      "desde": 52.26,
+      "hasta": 52.78,
+      "frase": 14,
+      "resaltada": false
+    },
+    {
+      "dice": "you.",
+      "desde": 52.78,
+      "hasta": 52.98,
+      "frase": 14,
+      "resaltada": false
+    },
+    {
+      "dice": "And",
+      "desde": 53.54,
+      "hasta": 53.74,
+      "frase": 15,
+      "resaltada": false
+    },
+    {
+      "dice": "starting",
+      "desde": 53.74,
+      "hasta": 53.98,
+      "frase": 15,
+      "resaltada": false
+    },
+    {
+      "dice": "right",
+      "desde": 53.98,
+      "hasta": 54.2,
+      "frase": 15,
+      "resaltada": false
+    },
+    {
+      "dice": "away",
+      "desde": 54.2,
+      "hasta": 54.4,
+      "frase": 15,
+      "resaltada": false
+    },
+    {
+      "dice": "can",
+      "desde": 54.4,
+      "hasta": 54.6,
+      "frase": 15,
+      "resaltada": false
+    },
+    {
+      "dice": "double",
+      "desde": 54.6,
+      "hasta": 54.84,
+      "frase": 15,
+      "resaltada": false
+    },
+    {
+      "dice": "his",
+      "desde": 54.84,
+      "hasta": 55.04,
+      "frase": 15,
+      "resaltada": false
+    },
+    {
+      "dice": "chances.",
+      "desde": 55.04,
+      "hasta": 55.38,
+      "frase": 15,
+      "resaltada": false
+    },
+    {
+      "dice": "Even",
+      "desde": 55.86,
+      "hasta": 55.98,
+      "frase": 15,
+      "resaltada": false
+    },
+    {
+      "dice": "triple",
+      "desde": 55.98,
+      "hasta": 56.24,
+      "frase": 15,
+      "resaltada": true
+    },
+    {
+      "dice": "them.",
+      "desde": 56.24,
+      "hasta": 56.44,
+      "frase": 15,
+      "resaltada": false
+    },
+    {
+      "dice": "Sirens.",
+      "desde": 57.16,
+      "hasta": 57.62,
+      "frase": 16,
+      "resaltada": false
+    },
+    {
+      "dice": "The",
+      "desde": 58.24,
+      "hasta": 58.32,
+      "frase": 16,
+      "resaltada": false
+    },
+    {
+      "dice": "door.",
+      "desde": 58.32,
+      "hasta": 58.52,
+      "frase": 16,
+      "resaltada": false
+    },
+    {
+      "dice": "Strong",
+      "desde": 59.08,
+      "hasta": 59.26,
+      "frase": 16,
+      "resaltada": false
+    },
+    {
+      "dice": "hands",
+      "desde": 59.26,
+      "hasta": 59.52,
+      "frase": 16,
+      "resaltada": false
+    },
+    {
+      "dice": "take",
+      "desde": 59.52,
+      "hasta": 59.68,
+      "frase": 16,
+      "resaltada": false
+    },
+    {
+      "dice": "over.",
+      "desde": 59.68,
+      "hasta": 59.92,
+      "frase": 16,
+      "resaltada": false
+    },
+    {
+      "dice": "And",
+      "desde": 60.58,
+      "hasta": 60.66,
+      "frase": 16,
+      "resaltada": false
+    },
+    {
+      "dice": "then,",
+      "desde": 60.66,
+      "hasta": 60.82,
+      "frase": 16,
+      "resaltada": false
+    },
+    {
+      "dice": "a",
+      "desde": 60.82,
+      "hasta": 61.1,
+      "frase": 16,
+      "resaltada": false
+    },
+    {
+      "dice": "little",
+      "desde": 61.1,
+      "hasta": 61.24,
+      "frase": 16,
+      "resaltada": false
+    },
+    {
+      "dice": "machine",
+      "desde": 61.24,
+      "hasta": 61.52,
+      "frase": 16,
+      "resaltada": false
+    },
+    {
+      "dice": "goes,",
+      "desde": 61.52,
+      "hasta": 61.76,
+      "frase": 16,
+      "resaltada": false
+    },
+    {
+      "dice": "beep.",
+      "desde": 61.76,
+      "hasta": 62.707,
+      "frase": 16,
+      "resaltada": true
+    },
+    {
+      "dice": "Beep.",
+      "desde": 62.707,
+      "hasta": 63.653,
+      "frase": 16,
+      "resaltada": true
+    },
+    {
+      "dice": "Beep.",
+      "desde": 63.653,
+      "hasta": 64.6,
+      "frase": 16,
+      "resaltada": true
+    },
+    {
+      "dice": "A",
+      "desde": 65.02,
+      "hasta": 65.26,
+      "frase": 17,
+      "resaltada": false
+    },
+    {
+      "dice": "few",
+      "desde": 65.26,
+      "hasta": 65.4,
+      "frase": 17,
+      "resaltada": false
+    },
+    {
+      "dice": "Sundays",
+      "desde": 65.4,
+      "hasta": 65.58,
+      "frase": 17,
+      "resaltada": false
+    },
+    {
+      "dice": "later.",
+      "desde": 65.58,
+      "hasta": 65.96,
+      "frase": 17,
+      "resaltada": false
+    },
+    {
+      "dice": "Pancakes.",
+      "desde": 66.34,
+      "hasta": 66.72,
+      "frase": 17,
+      "resaltada": false
+    },
+    {
+      "dice": "And",
+      "desde": 67.36,
+      "hasta": 67.46,
+      "frase": 17,
+      "resaltada": false
+    },
+    {
+      "dice": "he",
+      "desde": 67.46,
+      "hasta": 67.54,
+      "frase": 17,
+      "resaltada": false
+    },
+    {
+      "dice": "finally",
+      "desde": 67.54,
+      "hasta": 67.82,
+      "frase": 17,
+      "resaltada": false
+    },
+    {
+      "dice": "finishes",
+      "desde": 67.82,
+      "hasta": 68.16,
+      "frase": 17,
+      "resaltada": true
+    },
+    {
+      "dice": "the",
+      "desde": 68.16,
+      "hasta": 68.38,
+      "frase": 17,
+      "resaltada": false
+    },
+    {
+      "dice": "joke.",
+      "desde": 68.38,
+      "hasta": 68.6,
+      "frase": 17,
+      "resaltada": false
+    },
+    {
+      "dice": "It's",
+      "desde": 69.22,
+      "hasta": 69.4,
+      "frase": 18,
+      "resaltada": false
+    },
+    {
+      "dice": "a",
+      "desde": 69.4,
+      "hasta": 69.44,
+      "frase": 18,
+      "resaltada": false
+    },
+    {
+      "dice": "terrible",
+      "desde": 69.44,
+      "hasta": 69.66,
+      "frase": 18,
+      "resaltada": true
+    },
+    {
+      "dice": "joke.",
+      "desde": 69.66,
+      "hasta": 69.98,
+      "frase": 18,
+      "resaltada": false
+    },
+    {
+      "dice": "Everybody",
+      "desde": 70.64,
+      "hasta": 70.92,
+      "frase": 18,
+      "resaltada": false
+    },
+    {
+      "dice": "cries.",
+      "desde": 70.92,
+      "hasta": 71.18,
+      "frase": 18,
+      "resaltada": false
+    },
+    {
+      "dice": "Call.",
+      "desde": 71.98,
+      "hasta": 72.26,
+      "frase": 19,
+      "resaltada": false
+    },
+    {
+      "dice": "Push.",
+      "desde": 72.8,
+      "hasta": 73.16,
+      "frase": 19,
+      "resaltada": true
+    },
+    {
+      "dice": "Don't",
+      "desde": 73.84,
+      "hasta": 74,
+      "frase": 19,
+      "resaltada": false
+    },
+    {
+      "dice": "stop.",
+      "desde": 74,
+      "hasta": 74.2,
+      "frase": 19,
+      "resaltada": false
+    },
+    {
+      "dice": "Send",
+      "desde": 74.88,
+      "hasta": 75.06,
+      "frase": 20,
+      "resaltada": false
+    },
+    {
+      "dice": "this",
+      "desde": 75.06,
+      "hasta": 75.2,
+      "frase": 20,
+      "resaltada": false
+    },
+    {
+      "dice": "to",
+      "desde": 75.2,
+      "hasta": 75.32,
+      "frase": 20,
+      "resaltada": false
+    },
+    {
+      "dice": "the",
+      "desde": 75.32,
+      "hasta": 75.4,
+      "frase": 20,
+      "resaltada": false
+    },
+    {
+      "dice": "friend",
+      "desde": 75.4,
+      "hasta": 75.62,
+      "frase": 20,
+      "resaltada": false
+    },
+    {
+      "dice": "whose",
+      "desde": 75.62,
+      "hasta": 75.84,
+      "frase": 20,
+      "resaltada": false
+    },
+    {
+      "dice": "dad",
+      "desde": 75.84,
+      "hasta": 76.12,
+      "frase": 20,
+      "resaltada": false
+    },
+    {
+      "dice": "tells",
+      "desde": 76.12,
+      "hasta": 76.5,
+      "frase": 20,
+      "resaltada": false
+    },
+    {
+      "dice": "the",
+      "desde": 76.5,
+      "hasta": 76.74,
+      "frase": 20,
+      "resaltada": false
+    },
+    {
+      "dice": "same",
+      "desde": 76.74,
+      "hasta": 77,
+      "frase": 20,
+      "resaltada": false
+    },
+    {
+      "dice": "joke",
+      "desde": 77,
+      "hasta": 77.3,
+      "frase": 20,
+      "resaltada": true
+    },
+    {
+      "dice": "every",
+      "desde": 77.3,
+      "hasta": 77.7,
+      "frase": 20,
+      "resaltada": false
+    },
+    {
+      "dice": "Sunday.",
+      "desde": 77.7,
+      "hasta": 77.94,
+      "frase": 20,
+      "resaltada": false
+    }
+  ]
+}
