@@ -1,0 +1,152 @@
+[
+  {
+    "archivo": "01-llit.js",
+    "empieza": 0,
+    "frases": [
+      1
+    ],
+    "que": "Nora en la cama; al lado, bajo la misma manta, el T. rex ronca.",
+    "desde": 0,
+    "hasta": 3.8266666666666667
+  },
+  {
+    "archivo": "02-estatua.js",
+    "empieza": "first@2",
+    "frases": [
+      2
+    ],
+    "que": "Nora, quieta como una estatua; el T. rex la mira de cerca.",
+    "desde": 3.8266666666666667,
+    "hasta": 7.1466666666666665
+  },
+  {
+    "archivo": "03-ull.js",
+    "empieza": "one@3",
+    "frases": [
+      3
+    ],
+    "que": "El ojo enorme del T. rex; Nora, al lado, con gafas.",
+    "desde": 7.1466666666666665,
+    "hasta": 10.166666666666666
+  },
+  {
+    "archivo": "04-samarreta.js",
+    "empieza": "it@4",
+    "frases": [
+      4
+    ],
+    "que": "El T. rex, muy lejos, lee la camiseta de Nora.",
+    "desde": 10.166666666666666,
+    "hasta": 12.286666666666667
+  },
+  {
+    "archivo": "05-nas.js",
+    "empieza": "so@5",
+    "frases": [
+      5
+    ],
+    "que": "Nora se esconde en el armario; entra una nariz enorme.",
+    "desde": 12.286666666666667,
+    "hasta": 16.486666666666665
+  },
+  {
+    "archivo": "06-pa.js",
+    "empieza": "and@6",
+    "frases": [
+      6
+    ],
+    "que": "El pan de ajo de anoche: un olor verde sale del armario.",
+    "desde": 16.486666666666665,
+    "hasta": 18.686666666666664
+  },
+  {
+    "archivo": "07-cotxe.js",
+    "empieza": "so@7",
+    "frases": [
+      7
+    ],
+    "que": "El T. rex arranca el techo del coche; ahora es un descapotable.",
+    "desde": 18.686666666666664,
+    "hasta": 24.106666666666666
+  },
+  {
+    "archivo": "08-corre.js",
+    "empieza": "but@8",
+    "frases": [
+      8
+    ],
+    "que": "El T. rex intenta correr; las patas le tiemblan.",
+    "desde": 24.106666666666666,
+    "hasta": 26.446666666666665
+  },
+  {
+    "archivo": "09-camina.js",
+    "empieza": "it's@9",
+    "frases": [
+      9
+    ],
+    "que": "El T. rex camina muy digno, con un velocímetro.",
+    "desde": 26.446666666666665,
+    "hasta": 32.88666666666667
+  },
+  {
+    "archivo": "10-vint.js",
+    "empieza": "you@10",
+    "frases": [
+      10
+    ],
+    "que": "Nora corre como nunca; a los veinte segundos se ahoga.",
+    "desde": 32.88666666666667,
+    "hasta": 36.28666666666667
+  },
+  {
+    "archivo": "11-tranqui.js",
+    "empieza": "but@11",
+    "frases": [
+      11
+    ],
+    "que": "Nora, sin aire, sonríe: no hace falta ganar al T. rex.",
+    "desde": 36.28666666666667,
+    "hasta": 39.04666666666667
+  },
+  {
+    "archivo": "12-amic.js",
+    "empieza": "you@12",
+    "frases": [
+      12
+    ],
+    "que": "Bruno, detrás, haciéndose un selfie.",
+    "desde": 39.04666666666667,
+    "hasta": 41.14666666666667
+  },
+  {
+    "archivo": "13-pa.js",
+    "empieza": "don't@13",
+    "frases": [
+      13
+    ],
+    "que": "Bruno y el T. rex comparten el pan de ajo.",
+    "desde": 41.14666666666667,
+    "hasta": 44.626666666666665
+  },
+  {
+    "archivo": "14-ronca.js",
+    "empieza": "now@14",
+    "frases": [
+      14
+    ],
+    "que": "El T. rex en la cama de Bruno; a él le queda la orilla.",
+    "desde": 44.626666666666665,
+    "hasta": 48.086666666666666
+  },
+  {
+    "archivo": "15-foto.js",
+    "empieza": "send@15",
+    "frases": [
+      15
+    ],
+    "que": "Bruno con el palo de selfie; el T. rex posa.",
+    "desde": 48.086666666666666,
+    "hasta": 50.9
+  }
+]
