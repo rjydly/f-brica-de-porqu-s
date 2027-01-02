@@ -21,6 +21,9 @@ on:
       video:
         description: "Només amb el mode «publica»: el nom de la carpeta de videos/, per exemple 2026-12-22-tornado-overpass. Diversos, separats per espais. Per programar-lo, amb l'hora UTC: 2026-12-22-tornado-overpass@2026-12-26T09:11Z"
         required: false
+      destins:
+        description: "Només amb el mode «publica»: a quines xarxes va, per exemple youtube,instagram. Buit, les de sempre segons la xarxa del vídeo"
+        required: false
       nou:
         description: "Comença un vídeo nou encara que n'hi hagi un a mitges"
         type: boolean
@@ -176,8 +179,8 @@ jobs:
           BUFFER_CANAL_YOUTUBE: ${{ vars.BUFFER_CANAL_YOUTUBE }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          XARXES_YOUTUBE: ${{ vars.XARXES_YOUTUBE }}
-          XARXES_INSTAGRAM: ${{ vars.XARXES_INSTAGRAM }}
+          XARXES_YOUTUBE: ${{ inputs.destins || vars.XARXES_YOUTUBE }}
+          XARXES_INSTAGRAM: ${{ inputs.destins || vars.XARXES_INSTAGRAM }}
           PINTEREST_TAULER: ${{ vars.PINTEREST_TAULER }}
           VIDEO: ${{ inputs.video }}
         run: |

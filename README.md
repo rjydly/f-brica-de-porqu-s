@@ -55,7 +55,7 @@ miniatura com a primer fotograma, i a Instagram i TikTok es tria aquell. Threads
 YouTube ha d'estar verificat amb el telèfon (<https://www.youtube.com/verify>) o no accepta miniatures.
 
 **Com es fa servir:** amb el mode `prova` t'arriba per Telegram quins comptes hi ha connectats. **Ara mateix no es
-publica res sol.** Per publicar un vídeo, *Run workflow* amb el mode `publica` i el nom de la seva carpeta. Si crees la variable
+publica res sol.** Per publicar un vídeo, *Run workflow* amb el mode `publica` i el nom de la seva carpeta. A `destins` hi pots dir a quines xarxes va (`youtube,instagram`). Si crees la variable
 `PUBLICA` amb el valor `si` i poses `"publica": true` a `produccio.json`, cada vídeo nou sortirà en acabar, menys els que tinguin dades sense comprovar.
 
 ## Els temes de cada xarxa
