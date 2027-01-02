@@ -56,3 +56,9 @@ export function fichas(c, t, lista, { y0 = 610, tam = 430, hueco = 36 } = {}) {
 export function prohibido(c, x, y, r, k) { if (k <= 0) return; c.save(); c.translate(x, y); c.scale(k, k); for (const [col, w] of [["#1f1b3d", r * 0.34], ["#ff3b4e", r * 0.22]]) { c.strokeStyle = col; c.lineWidth = w; c.lineCap = "round"; c.beginPath(); c.arc(0, 0, r, 0, 6.283); c.moveTo(-r * 0.7, -r * 0.7); c.lineTo(r * 0.7, r * 0.7); c.stroke(); } c.restore(); }
 // Una flecha gorda de (x, y) hacia ang, de largo L.
 export function flecha(c, x, y, L, ang, color, { ancho = 60, k = 1 } = {}) { if (k <= 0) return; c.save(); c.translate(x, y); c.rotate(ang); const l = L * k, a = ancho; e.objeto(c, (c) => e.pieza(c, (g) => p.poligonoRedondo(g, [[0, -a / 2], [l - a, -a / 2], [l - a, -a * 1.1], [l + a * 0.4, 0], [l - a, a * 1.1], [l - a, a / 2], [0, a / 2]], 12), color)); c.restore(); }
+// Los letreros de una escena, uno detrás de otro: [[T, "TEXTO", "#fondo", "#color"], …]. Sale el último que ya ha entrado, del tamaño más grande que cabe.
+export function rot(c, t, lista, { y = 850, max = 176, ancho = 940 } = {}) {
+  let i = -1; lista.forEach((q, j) => { if (t > q[0]) i = j; }); if (i < 0 || !lista[i][1]) return;
+  const [T, s, fondo = "#ffffff", color] = lista[i]; c.save(); c.font = e.letra("fuerte", 100); const w = c.measureText(s).width / 100; c.restore();
+  letrero(c, 540, y, s, Math.min(max, ancho / (w + 0.9)), { fondo, color, k: p.rebota(p.rango(t, T, T + 0.18)), ang: i % 2 ? 0.03 : -0.03 });
+}

@@ -1,0 +1,192 @@
+[
+  {
+    "archivo": "01-manta.js",
+    "empieza": 0,
+    "frases": [
+      1
+    ],
+    "que": "El gatito tiembla en el escalón; Nora trae la manta y un aspa la para.",
+    "desde": 0,
+    "hasta": 3.4266666666666667
+  },
+  {
+    "archivo": "02-tothom.js",
+    "empieza": "almost@2",
+    "frases": [
+      2
+    ],
+    "que": "Tres vecinos con su manta, tres aspas; después, un coche y el sol que sale.",
+    "desde": 3.4266666666666667,
+    "hasta": 9.046666666666667
+  },
+  {
+    "archivo": "03-finestra.js",
+    "empieza": "nine@3",
+    "frases": [
+      3
+    ],
+    "que": "Nora en la sala; al otro lado del cristal, el gatito. Primer plano de sus ojos.",
+    "desde": 9.046666666666667,
+    "hasta": 13.506666666666666
+  },
+  {
+    "archivo": "04-heroina.js",
+    "empieza": "so@4",
+    "frases": [
+      4
+    ],
+    "que": "Nora deja la manta, el gato se enrosca; capa de heroína.",
+    "desde": 13.506666666666666,
+    "hasta": 17.726666666666667
+  },
+  {
+    "archivo": "05-neva.js",
+    "empieza": "then@5",
+    "frases": [
+      5
+    ],
+    "que": "Copos enormes caen sobre el gato y su manta.",
+    "desde": 17.726666666666667,
+    "hasta": 19.806666666666665
+  },
+  {
+    "archivo": "06-esponja.js",
+    "empieza": "and@6",
+    "frases": [
+      6
+    ],
+    "que": "La manta bebe la nieve, se hincha y chorrea; el calor del gato se escapa hacia ella.",
+    "desde": 19.806666666666665,
+    "hasta": 25.626666666666665
+  },
+  {
+    "archivo": "07-palla.js",
+    "empieza": "what@7",
+    "frases": [
+      7
+    ],
+    "que": "Una etiqueta de precio casi a cero; Nora levanta la bala de paja.",
+    "desde": 25.626666666666665,
+    "hasta": 28.586666666666666
+  },
+  {
+    "archivo": "08-fenc.js",
+    "empieza": "not@8",
+    "frases": [
+      8
+    ],
+    "que": "El heno mojado se hunde; en la paja el agua rebota y el gato se mete dentro.",
+    "desde": 28.586666666666666,
+    "hasta": 33.98666666666667
+  },
+  {
+    "archivo": "09-caixa.js",
+    "empieza": "now@9",
+    "frases": [
+      9
+    ],
+    "que": "Cae una caja enorme, se encoge; en la grande, el calor se pierde.",
+    "desde": 33.98666666666667,
+    "hasta": 38.82666666666667
+  },
+  {
+    "archivo": "10-porta.js",
+    "empieza": "cut@10",
+    "frases": [
+      10
+    ],
+    "que": "Un círculo se recorta; el gato asoma; el perrazo mira la puerta y no cabe.",
+    "desde": 38.82666666666667,
+    "hasta": 43.96666666666667
+  },
+  {
+    "archivo": "11-munta.js",
+    "empieza": "lift@11",
+    "frases": [
+      11
+    ],
+    "que": "Ladrillos, la caja gira de espaldas al viento, cae la paja, y la tapa.",
+    "desde": 43.96666666666667,
+    "hasta": 49.20666666666667
+  },
+  {
+    "archivo": "12-espera.js",
+    "empieza": "and@12",
+    "frases": [
+      12
+    ],
+    "que": "Nora en la ventana, con una taza; el reloj corre y no viene nadie.",
+    "desde": 49.20666666666667,
+    "hasta": 53.946666666666665
+  },
+  {
+    "archivo": "13-dins.js",
+    "empieza": "midnight@13",
+    "frases": [
+      13
+    ],
+    "que": "Dos ojos en la oscuridad, una pata, y dentro.",
+    "desde": 53.946666666666665,
+    "hasta": 59.34666666666667
+  },
+  {
+    "archivo": "14-tard.js",
+    "empieza": "morning@14",
+    "frases": [
+      14
+    ],
+    "que": "Nora corre con las llaves; la caja está vacía.",
+    "desde": 59.34666666666667,
+    "hasta": 63.266666666666666
+  },
+  {
+    "archivo": "15-motor.js",
+    "empieza": "stop@15",
+    "frases": [
+      15
+    ],
+    "que": "Nora, con la llave en el aire; dentro del capó, el gato duerme junto al motor.",
+    "desde": 63.266666666666666,
+    "hasta": 68.24666666666667
+  },
+  {
+    "archivo": "16-cops.js",
+    "empieza": "so@16",
+    "frases": [
+      16
+    ],
+    "que": "Nora golpea el capó tres veces; el coche bota y dentro se despiertan dos ojos.",
+    "desde": 68.24666666666667,
+    "hasta": 73.58666666666667
+  },
+  {
+    "archivo": "17-dos.js",
+    "empieza": "and@17",
+    "frases": [
+      17
+    ],
+    "que": "Sale el gatito de debajo del coche; detrás, otro gordo y gris. Dos cajas.",
+    "desde": 73.58666666666667,
+    "hasta": 79.46666666666667
+  },
+  {
+    "archivo": "18-fitxes.js",
+    "empieza": "box@18",
+    "frases": [
+      18
+    ],
+    "que": "Tres fichas: caja, paja y capó.",
+    "desde": 79.46666666666667,
+    "hasta": 82.14666666666668
+  },
+  {
+    "archivo": "19-amic.js",
+    "empieza": "send@19",
+    "frases": [
+      19
+    ],
+    "que": "Samir en el sofá, muy serio, cubierto de gatos; al final, sonríe.",
+    "desde": 82.14666666666668,
+    "hasta": 85.68
+  }
+]
