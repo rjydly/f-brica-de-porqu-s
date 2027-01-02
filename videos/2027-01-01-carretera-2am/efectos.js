@@ -94,8 +94,8 @@ suena("pitido", LLAMA + 0.41, { nivel: -16, que: "tono de llamada" });
 suena("desliza", CINTA + 0.04, { nivel: -13, tono: 0.9, que: "la cinta métrica se desenrolla" });
 suena("clic", PIES + 0.04, { nivel: -13, que: "rótulo 40 FEET" });
 
-// 10 · Iowa: cambian de carril
-suena("clic", IOWA + 0.02, { nivel: -13, que: "rótulo IOWA" });
+// 10 · las emergencias puestas: cambian de carril
+suena("clic", IOWA + 0.02, { nivel: -13, que: "rótulo HAZARDS ON" });
 suena("zas", IOWA + 0.46, { nivel: -17, que: "pasan los coches por la autopista" });
 suena("desliza", MUEVE + 0.04, { nivel: -14, tono: 1.2, que: "la flecha dibuja el arco" });
 suena("roce", FRENA + 0.06, { nivel: -15, tono: 0.85, que: "el coche frena junto a las luces" });

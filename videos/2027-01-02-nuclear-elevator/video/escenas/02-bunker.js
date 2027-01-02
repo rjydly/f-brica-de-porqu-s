@@ -1,4 +1,4 @@
-// «It feels like a metal bunker. You have about 10 minutes, and the box is a trap.»
+// «It feels like a metal bunker. You may only have minutes, and the box is a trap.»
 // Teo se apoya tranquilo y sonriente; crecen placas gruesas de blindaje que luego se despegan como papel
 // dejando ver la ciudad muy abajo; el reloj baja a 9:41 y en «trap» las paredes se vuelven transparentes.
 import * as p from "#pincel";
@@ -11,7 +11,7 @@ const F2 = voz.frase(2);
 const F3 = voz.frase(3);
 export const BLINDAJE = F2.en("metal");
 export const BUNKER = F2.en("bunker");
-export const DIEZ = F3.en("10");
+export const DIEZ = F3.en("only");
 export const DESPEGA = F3.en("box");
 export const TRAMPA = F3.en("trap");
 

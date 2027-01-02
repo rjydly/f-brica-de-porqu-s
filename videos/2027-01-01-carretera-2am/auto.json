@@ -159,5 +159,7 @@
     "AAA car breaks down at night get out passenger side stand behind guardrail distance from vehicle",
     "how far a stopped car is pushed forward when rear-ended at highway speed"
   ],
-  "dudas": false
+  "dudas": false,
+  "aMano": true,
+  "pronto": true
 }

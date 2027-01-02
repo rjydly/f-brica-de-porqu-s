@@ -1,5 +1,5 @@
 // «That car comes straight through the spot where you're standing and shoves yours down the shoulder.»
-// Los faros de Bruno vienen derechos al hueco rojo tras el maletero; Nora se lanza hacia delante en el último instante,
+// Los faros de Bruno vienen derechos al hueco rojo tras el maletero; Nora salta la barrera en el último instante,
 // el escudo dorado se rompe en pedazos y el choque empuja ambos coches con chispas doblando la barrera hasta parar justo sobre su hueco.
 import * as p from "#pincel";
 import { estilo as e } from "#estilo";
@@ -9,6 +9,7 @@ import {
   COLOR_BRUNO,
   COLOR_NORA,
   NORA,
+  barrera,
   chispas,
   coche,
   escenaArcen,
@@ -169,11 +170,11 @@ export function pinta(c, t) {
       ? 0.78 + 0.22 * Math.sin(t * 28) * p.rango(t, VIENE, ESCUDO_ROMPE)
       : 1;
 
-  // Nora: en el hueco, se lanza hacia abajo-izquierda (sin contacto) y cae a salvo en primer plano.
+  // Nora: en el hueco, salta la barrera (sin contacto) y cae a salvo en la hierba.
   const uSalta = p.rango(t, ESQUIVA, ESQUIVA + 0.5);
-  const noraX = p.mezcla(X_SPOT, 185, p.suaviza(uSalta));
-  const noraSuelo = p.mezcla(ARCEN.sueloPersona, 1690, p.llega(uSalta)) - 85 * Math.sin(Math.PI * uSalta);
-  const noraAlto = p.mezcla(700, 620, p.suaviza(uSalta));
+  const noraX = p.mezcla(X_SPOT, 190, p.suaviza(uSalta));
+  const noraSuelo = p.mezcla(ARCEN.sueloPersona, ARCEN.barreraY + 48, p.llega(uSalta)) - 150 * Math.sin(Math.PI * uSalta);
+  const noraAlto = p.mezcla(700, 560, p.suaviza(uSalta));
   const noraGiro = -0.44 * Math.sin(Math.PI * uSalta);
   const noraPose =
     t < 20.15
@@ -196,6 +197,29 @@ export function pinta(c, t) {
       brilloFaro,
       dobla: doblaU > 0.01 ? { x: 860, u: doblaU } : null,
     });
+
+    // Nora: delante de todo hasta que salta; después, detrás de la barrera y de los coches.
+    const nora = () => {
+    sombra(c, noraX, noraSuelo + 4, 120, 22, 0.34);
+    e.objeto(c, (g) => {
+      p.persona(g, e, {
+        x: noraX,
+        suelo: noraSuelo,
+        alto: noraAlto,
+        quien: NORA,
+        pose: noraPose,
+        cara: noraCara,
+        mira: noraMira,
+        giro: noraGiro,
+        sudor: t > 20.4,
+        t,
+      });
+    });
+    };
+    if (t >= ESQUIVA + 0.3) {
+      nora();
+      barrera(c, ARCEN.barreraY, { dobla: doblaU > 0.01 ? { x: 860, u: doblaU } : null });
+    }
 
     // Óvalo rojo del hueco exacto donde estaba Nora (queda visible bajo el coche gris tras el impacto).
     const pulsoOval = t < PARA ? 0.65 + 0.35 * Math.sin(t * 14) : 0.92;
@@ -308,22 +332,7 @@ export function pinta(c, t) {
       c.restore();
     }
 
-    // Nora en primer plano: siempre delante de los coches al lanzarse a salvo hacia la cámara.
-    sombra(c, noraX, noraSuelo + 4, 120, 22, 0.34);
-    e.objeto(c, (g) => {
-      p.persona(g, e, {
-        x: noraX,
-        suelo: noraSuelo,
-        alto: noraAlto,
-        quien: NORA,
-        pose: noraPose,
-        cara: noraCara,
-        mira: noraMira,
-        giro: noraGiro,
-        sudor: t > 20.4,
-        t,
-      });
-    });
+    if (t < ESQUIVA + 0.3) nora();
   });
 
   // Reloj de esquina manteniendo la cuenta atrás continua.
