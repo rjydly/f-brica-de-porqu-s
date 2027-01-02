@@ -1,0 +1,76 @@
+{
+  "titulo": "Your brain is hiding three things from you",
+  "idioma": "en",
+  "estilo": "viva",
+  "subtitulos": "arriba",
+  "portada": {
+    "titular": "3 hidden things"
+  },
+  "voz": {
+    "idioma": "en"
+  },
+  "frases": [
+    {
+      "dice": "Your brain is hiding three things from you. Right now.",
+      "resalta": "hiding",
+      "gancho": true
+    },
+    {
+      "dice": "Let's catch it. Number one. Close one eye.",
+      "resalta": "Close",
+      "gancho": true
+    },
+    {
+      "dice": "Now look down, toward the middle. That big blurry thing? That's your nose.",
+      "resalta": "nose"
+    },
+    {
+      "dice": "It's been in the picture your whole life. Your brain just cuts it out.",
+      "resalta": "cuts"
+    },
+    {
+      "dice": "And now you can't stop seeing it. Sorry.",
+      "resalta": "Sorry"
+    },
+    {
+      "dice": "Number two. Don't move. Feel your socks.",
+      "resalta": "socks"
+    },
+    {
+      "dice": "A minute ago, you weren't feeling them at all. They were there the whole time.",
+      "resalta": "whole"
+    },
+    {
+      "dice": "But they send the same message all day. Sock. Sock. Sock. So your brain stops reading it.",
+      "resalta": "stops"
+    },
+    {
+      "dice": "Number three. Go to a mirror. Look at your left eye. Now the right one. Left. Right.",
+      "resalta": "mirror"
+    },
+    {
+      "dice": "Your eyes are moving. And you can't catch them. Not even once.",
+      "resalta": "catch"
+    },
+    {
+      "dice": "Now try it with your selfie camera. There they are.",
+      "resalta": "selfie"
+    },
+    {
+      "dice": "The phone is a tiny bit late. So you finally see it.",
+      "resalta": "late"
+    },
+    {
+      "dice": "Because every time your eyes jump, your brain hides the blur. That's why the world doesn't shake.",
+      "resalta": "blur"
+    },
+    {
+      "dice": "So, which one got you? One, two, or three?",
+      "resalta": "one"
+    },
+    {
+      "dice": "Send this to the friend who's staring at their own nose right now.",
+      "resalta": "staring"
+    }
+  ]
+}
