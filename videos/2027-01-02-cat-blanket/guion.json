@@ -1,0 +1,92 @@
+{
+  "titulo": "CAT FREEZING OUTSIDE? NEVER GIVE IT A BLANKET",
+  "idioma": "en",
+  "estilo": "viva",
+  "subtitulos": "arriba",
+  "portada": {
+    "titular": "Not a blanket"
+  },
+  "voz": {
+    "idioma": "en"
+  },
+  "frases": [
+    {
+      "dice": "There's a cat freezing outside your door. Never give it a blanket.",
+      "resalta": "Never",
+      "gancho": true
+    },
+    {
+      "dice": "Almost everyone gets this wrong. And almost everyone forgets one last thing. It happens in the morning.",
+      "resalta": "morning",
+      "gancho": true
+    },
+    {
+      "dice": "Nine p.m. It's tiny. It's shaking. And it's looking right at you.",
+      "resalta": "shaking"
+    },
+    {
+      "dice": "So you bring out your softest blanket. It curls up. You feel like a hero.",
+      "resalta": "hero"
+    },
+    {
+      "dice": "Then, it snows.",
+      "resalta": "snows"
+    },
+    {
+      "dice": "And the blanket drinks the snow. Like a sponge. Now it's wet. And it's stealing the cat's heat.",
+      "resalta": "stealing"
+    },
+    {
+      "dice": "What it really needs costs almost nothing. Straw.",
+      "resalta": "Straw"
+    },
+    {
+      "dice": "Not hay. Hay gets soggy too. Straw pushes the water away, and the cat can dig right in.",
+      "resalta": "away"
+    },
+    {
+      "dice": "Now, grab a plastic box. A small one. In a big box, the heat just gets lost.",
+      "resalta": "small"
+    },
+    {
+      "dice": "Cut a door. Six inches. Big enough for a cat. Too small for that guy.",
+      "resalta": "guy"
+    },
+    {
+      "dice": "Lift it off the ground. Turn the door away from the wind. Fill it with straw. Lid on.",
+      "resalta": "wind"
+    },
+    {
+      "dice": "And then you wait. Ten o'clock. Eleven. Nothing.",
+      "resalta": "Nothing"
+    },
+    {
+      "dice": "Midnight. Two little eyes. One paw. And it's in.",
+      "resalta": "in"
+    },
+    {
+      "dice": "Morning. You're late. You grab your keys, and the box is empty.",
+      "resalta": "empty"
+    },
+    {
+      "dice": "Stop. This is the thing everyone forgets. A warm engine is a bed, too.",
+      "resalta": "engine"
+    },
+    {
+      "dice": "So before you start the car, bang on the hood. Bang. Bang. Bang.",
+      "resalta": "hood"
+    },
+    {
+      "dice": "And out comes the cat. And, another cat. You're going to need a second box.",
+      "resalta": "another"
+    },
+    {
+      "dice": "Box. Straw. Knock.",
+      "resalta": "Knock"
+    },
+    {
+      "dice": "Send this to the friend who says they don't even like cats.",
+      "resalta": "like"
+    }
+  ]
+}
