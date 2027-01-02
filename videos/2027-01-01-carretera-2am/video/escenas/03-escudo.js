@@ -76,23 +76,23 @@ export function pinta(c, t) {
   const escudoU = p.rango(t, SEGURO - 0.14, SEGURO + 0.42);
   const escudoEsc = p.rebota(escudoU);
   const brillo = p.entre(t, SEGURO + 0.25, ESCUDO_EN + 0.2, 0.25, 0.9) + 0.45 * p.latido(t, ESCUDO_EN, 0.24);
-  const pausaFinal = 1 - 0.4 * p.rango(t, 9.75, 10.06);
+  const pausaFinal = 1 - 0.4 * p.rango(t, 10.11, 10.51);
 
   const zoom = p.recorrido([
     [F.desde - 0.05, 1.0],
     [SEGURO, 1.03],
     [ESCUDO_EN + 0.15, 1.12],
-    [9.8, 1.12],
+    [10.18, 1.12],
   ])(t);
   const camX = p.recorrido([
     [F.desde - 0.05, 540],
     [ESCUDO_EN + 0.15, 555],
-    [9.8, 555],
+    [10.18, 555],
   ])(t);
   const camY = p.recorrido([
     [F.desde - 0.05, 975],
     [ESCUDO_EN + 0.15, 965],
-    [9.8, 965],
+    [10.18, 965],
   ])(t);
 
   p.pantalla(c, { x: camX, y: camY, zoom }, () => {

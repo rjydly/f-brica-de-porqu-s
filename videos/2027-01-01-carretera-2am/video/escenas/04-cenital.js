@@ -8,7 +8,7 @@ import { chispas, cocheCenital, nubePolvo } from "../comun.js";
 export const empieza = "but@5";
 
 const F = voz.frase(5);
-export const CHOQUES = [10.62, 11.32, 12.18, 12.98];
+export const CHOQUES = [10.95, 11.60, 12.67, 13.68];
 export const PORCENTAJE = F.en("29");
 
 const LANE_Y = [755, 1015, 1275];

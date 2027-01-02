@@ -20,15 +20,15 @@ export function pinta(c, t) {
     [F.desde, 535],
     [QUITA + 0.2, 550],
     [BOLSA + 0.15, 580],
-    [34.62, 565],
-    [34.93, 565],
+    [35.85, 565],
+    [36.31, 565],
   ])(t);
   const zoom = p.recorrido([
     [F.desde, 1.0],
     [POLVO + 0.15, 1.04],
     [BOLSA + 0.1, 1.07],
-    [34.62, 1.03],
-    [34.93, 1.03],
+    [35.85, 1.03],
+    [36.31, 1.03],
   ])(t);
 
   // Tiempos de acción continua: quitar -> trasladar despacio -> meter -> anudar

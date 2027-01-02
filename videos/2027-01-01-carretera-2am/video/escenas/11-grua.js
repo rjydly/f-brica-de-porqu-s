@@ -44,7 +44,7 @@ export function pinta(c, t) {
   const emerg = hazardsPulso(t - 0.5);
 
   // Grúa entrando desde la izquierda por el arcén y frenando justo detrás del coche rojo en «pulls up».
-  const llegaU = p.llega(p.rango(t, 32.68, GRUA_PARA + 0.08));
+  const llegaU = p.llega(p.rango(t, 33.04, GRUA_PARA + 0.08));
   const gruaX = p.mezcla(-440, 315, llegaU);
   const giroRueda = (gruaX + 440) / 52;
 
@@ -55,13 +55,13 @@ export function pinta(c, t) {
   const zoom = p.mezcla(1.0, 1.12, bajaCam);
 
   // Estados de Iris: se incorpora -> tirita con frío -> mohín -> sonrisa tranquila en «fine».
-  const levantaU = p.suaviza(p.rango(t, 33.9, 34.45));
+  const levantaU = p.suaviza(p.rango(t, 34.26, 34.77));
   const frioU = p.rango(t, FRIO - 0.18, FRIO + 0.12) * (1 - p.rango(t, BIEN - 0.05, BIEN + 0.35));
   const bienU = p.rango(t, BIEN - 0.04, BIEN + 0.38);
   const tirita = frioU * 7 * Math.sin(t * 17); // 2.7 Hz suave
 
   const irisPose =
-    t < 34.45
+    t < 34.77
       ? ["agachado", "tiembla", levantaU]
       : t < BIEN - 0.04
         ? "tiembla"
@@ -70,7 +70,7 @@ export function pinta(c, t) {
 
   // Nora se levanta al llegar la grúa, la saluda contenta y mira luego a Iris en «fine».
   const noraPose =
-    t < 34.45
+    t < 34.77
       ? ["agachado", "saluda", levantaU]
       : t < BIEN + 0.08
         ? "saluda"
@@ -139,7 +139,7 @@ export function pinta(c, t) {
         alto: 695,
         quien: NORA,
         pose: noraPose,
-        cara: t < 33.9 ? "contento" : "feliz",
+        cara: t < 34.26 ? "contento" : "feliz",
         mira: noraMira,
         t,
       })

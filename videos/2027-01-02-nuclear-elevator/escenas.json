@@ -18,7 +18,7 @@
     ],
     "que": "Teo, confiado, con placas de blindaje que crecen y se despegan: tras ellas, la ciudad; el reloj baja a 9:41 y en «trap» las paredes se vuelven transparentes.",
     "desde": 2.767,
-    "hasta": 6.687
+    "hasta": 6.967
   },
   {
     "archivo": "03-freno.js",
@@ -27,8 +27,8 @@
       4
     ],
     "que": "El destello por la rendija mata la luz; la pinza del freno, sostenida por su rayito, se cierra de golpe en «slams» con chispa y Teo se agarra a la barra.",
-    "desde": 6.687,
-    "hasta": 10.687
+    "desde": 6.967,
+    "hasta": 10.807
   },
   {
     "archivo": "04-chapa.js",
@@ -37,8 +37,8 @@
       5
     ],
     "que": "El hueco en corte: la cabina parada entre dos pisos; la cámara se mete en la chapa, finísima como papel de aluminio, con Teo encogido detrás; reloj 5:00.",
-    "desde": 10.687,
-    "hasta": 14.467
+    "desde": 10.807,
+    "hasta": 14.627
   },
   {
     "archivo": "05-arena.js",
@@ -47,8 +47,8 @@
       6
     ],
     "que": "La calle bajo un cielo verdoso: arena radiactiva que brilla cae y se apila sobre coches y asfalto; Samir corre al portal; reloj 2:00.",
-    "desde": 14.467,
-    "hasta": 17.807
+    "desde": 14.627,
+    "hasta": 17.967
   },
   {
     "archivo": "06-escalera.js",
@@ -57,8 +57,8 @@
       7
     ],
     "que": "Rebobinado hasta el momento de la alerta: Teo fuerza las puertas, baja la escalera adelantando a una vecina y empuja la puerta del BASEMENT.",
-    "desde": 17.807,
-    "hasta": 21.347
+    "desde": 17.967,
+    "hasta": 21.867
   },
   {
     "archivo": "07-ventana.js",
@@ -68,8 +68,8 @@
       9
     ],
     "que": "En el sótano, Teo se agacha tras las estanterías mientras por la ventanita alta entran rayos verdes; en «forgets one person» asoma la cabeza.",
-    "desde": 21.347,
-    "hasta": 24.247
+    "desde": 21.867,
+    "hasta": 25.107
   },
   {
     "archivo": "08-casa.js",
@@ -78,8 +78,8 @@
       9
     ],
     "que": "Junto a la escalera, un paso y se para: globo de pensamiento con su casa y su mamá en la cocina; niega con la cabeza y retrocede.",
-    "desde": 24.247,
-    "hasta": 27.407
+    "desde": 25.107,
+    "hasta": 27.907
   },
   {
     "archivo": "09-mama.js",
@@ -88,8 +88,8 @@
       10
     ],
     "que": "A oscuras, el móvil zumba una última vez y ilumina su cara: mensaje de Mom con corazón e «I am inside»; alivio y se deja caer sentado.",
-    "desde": 27.407,
-    "hasta": 31.147
+    "desde": 27.907,
+    "hasta": 32.367
   },
   {
     "archivo": "10-chaqueta.js",
@@ -98,8 +98,8 @@
       11
     ],
     "que": "Conteniendo la respiración, se quita la chaqueta con motitas brillantes y la mete en una bolsa de basura; en «percent», 90% gigante.",
-    "desde": 31.147,
-    "hasta": 34.927
+    "desde": 32.367,
+    "hasta": 36.327
   },
   {
     "archivo": "11-radio.js",
@@ -108,8 +108,8 @@
       12
     ],
     "que": "Horas después, con una manta y una lámpara cálida, da a la manivela de la radio junto a botellas y galletas; el reloj ya cuenta horas.",
-    "desde": 34.927,
-    "hasta": 37.347
+    "desde": 36.327,
+    "hasta": 38.587
   },
   {
     "archivo": "12-portal.js",
@@ -118,7 +118,7 @@
       13
     ],
     "que": "El portal de día: Bruno entra al ascensor bostezando; Teo lo coge del brazo, señala la escalera y Bruno se despide de la cabina.",
-    "desde": 37.347,
-    "hasta": 39.96
+    "desde": 38.587,
+    "hasta": 41.12
   }
 ]

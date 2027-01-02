@@ -36,15 +36,15 @@ export function pinta(c, t) {
     [TOMA + 0.05, 1520],
     [ESCALERA + 0.35, 1660],
     [SOTANO + 0.1, 1940],
-    [21.05, 1965],
-    [21.35, 1965],
+    [21.44, 1965],
+    [21.86, 1965],
   ])(t);
   const camY = p.recorrido([
     [F.desde, 980],
     [TOMA, 960],
     [ESCALERA + 0.35, 1005],
     [SOTANO + 0.15, 1020],
-    [21.35, 1020],
+    [21.86, 1020],
   ])(t);
 
   // Apertura forzada de las puertas del ascensor
@@ -113,12 +113,12 @@ export function pinta(c, t) {
     }
 
     // Personas en la escalera ordenadas por profundidad (suelo más arriba se pinta antes)
-    const lolaU = p.rango(t, TOMA - 0.1, 20.6);
+    const lolaU = p.rango(t, TOMA - 0.1, 20.89);
     const lolaX = p.mezcla(1740, 1480, lolaU);
     const lolaY = p.mezcla(1495, 1345, lolaU);
 
     const teoCorre = p.rango(t, TOMA - 0.05, SOTANO + 0.08);
-    const teoEntra = p.suaviza(p.rango(t, SOTANO + 0.15, 21.08));
+    const teoEntra = p.suaviza(p.rango(t, SOTANO + 0.15, 21.47));
     const teoEscX = p.mezcla(1250, 1930, teoCorre) + 100 * teoEntra;
     const teoEscY =
       teoEscX < 1840
@@ -149,7 +149,7 @@ export function pinta(c, t) {
     ];
 
     if (t >= TOMA - 0.06) {
-      const empujaPuerta = t >= SOTANO - 0.06 && t < 20.9;
+      const empujaPuerta = t >= SOTANO - 0.06 && t < 21.28;
       actores.push({
         z: -teoEscY,
         pinta: () => {
@@ -241,7 +241,7 @@ export function pinta(c, t) {
 
   // El reloj rebobina de 2:00 a 10:00 en medio segundo y se queda firme en 10:00
   const seg = t < ABRE ? p.cuenta(t, REBOBINA, ABRE - 0.06, 120, 600) : 600;
-  const relojOp = 1 - p.rango(t, SOTANO + 0.15, 20.65);
+  const relojOp = 1 - p.rango(t, SOTANO + 0.15, 20.96);
   if (relojOp > 0.02) {
     c.save();
     c.globalAlpha = relojOp;

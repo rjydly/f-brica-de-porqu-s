@@ -105,18 +105,18 @@ export function pinta(c, t) {
     [0.92, 1.02],
     [NUNCA, 1.02],
     [FAROS_GOLPE + 0.15, 1.04],
-    [3.0, 1.03],
+    [3.06, 1.03],
   ])(t);
   const camX = p.recorrido([
     [0, 500],
     [0.95, 540],
     [NUNCA, 535],
-    [3.0, 525],
+    [3.06, 525],
   ])(t);
   const camY = p.recorrido([
     [0, 1015],
     [0.95, 990],
-    [3.0, 990],
+    [3.06, 990],
   ])(t);
 
   // Barrido cálido en el asfalto al cruzar los dos muros de faros.

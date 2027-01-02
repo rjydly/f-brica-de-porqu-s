@@ -23,7 +23,7 @@ const F = voz.frase(13);
 export const ABRE = F.en("pops");
 export const CAPO = F.en("hood");
 export const DOS = F.en("2");
-export const FAROS_FIN = 38.58;
+export const FAROS_FIN = 39.13;
 
 const CAR_X = 500;
 const CAR_W = 520;
@@ -90,7 +90,7 @@ export function pinta(c, t) {
   const zoom = p.recorrido([
     [F.desde - 0.04, 1.0],
     [CAPO + 0.25, 1.05],
-    [39.32, 1.05],
+    [39.90, 1.05],
   ])(t);
 
   p.pantalla(c, { x: 540 + shakeX, y: 1000 + shakeY, zoom }, () => {
@@ -151,7 +151,7 @@ export function pinta(c, t) {
       escala: 1.35,
       semilla: "s12-lanes",
     });
-    muroFinal(c, t, 38.28, 38.94, ARCEN.carril1Y + 75, { escala: 1.95 });
+    muroFinal(c, t, 38.76, 39.52, ARCEN.carril1Y + 75, { escala: 1.95 });
   });
 
   // Reloj de esquina en 2:00 a la izquierda (libre de Teo y enlazando con la escena 1).

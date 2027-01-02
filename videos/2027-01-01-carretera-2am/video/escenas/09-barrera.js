@@ -23,8 +23,8 @@ import {
 export const empieza = "over@10";
 
 const F = voz.frase(10);
-export const SALTA_IRIS = 25.66;
-export const SALTA_NORA = 25.78;
+export const SALTA_IRIS = 27.12;
+export const SALTA_NORA = 27.24;
 export const LLAMA = F.en("call");
 export const CINTA = F.en("stay");
 export const PIES = F.en("40");
@@ -68,8 +68,8 @@ function estadoCruce(t, t0, tSalto, tFin, x0, xSalto, xFin, sueloFin, altoIni, a
 export function pinta(c, t) {
   const emerg = hazardsPulso(t - 0.5);
 
-  const iris = estadoCruce(t, 25.17, SALTA_IRIS, 26.35, 695, 495, 165, 1435, 470, 595);
-  const nora = estadoCruce(t, 25.24, SALTA_NORA, 26.52, 745, 575, 415, 1525, 490, 690);
+  const iris = estadoCruce(t, 26.61, SALTA_IRIS, 27.83, 695, 495, 165, 1435, 470, 595);
+  const nora = estadoCruce(t, 26.68, SALTA_NORA, 27.91, 745, 575, 415, 1525, 490, 690);
 
   // Teléfono a la oreja derecha de Nora desde «call».
   const uCall = p.suaviza(p.rango(t, LLAMA - 0.12, LLAMA + 0.22));
@@ -79,13 +79,13 @@ export function pinta(c, t) {
     [F.desde - 0.04, 1.07],
     [SALTA_NORA + 0.35, 1.0],
     [PIES + 0.3, 0.97],
-    [28.6, 0.97],
+    [29.82, 0.97],
   ])(t);
   const camY = p.recorrido([
     [F.desde - 0.04, 1065],
     [SALTA_NORA + 0.35, 1110],
     [PIES + 0.3, 1125],
-    [28.6, 1125],
+    [29.82, 1125],
   ])(t);
 
   const pintaIris = (g) => {

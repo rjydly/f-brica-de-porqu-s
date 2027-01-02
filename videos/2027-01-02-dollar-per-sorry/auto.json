@@ -16,8 +16,7 @@
   ],
   "intentos": 1,
   "notas": [
-    "Repàs 1, corregit: 7.76 s, 9.13 s, Nora tapa todo el respaldo y la cara de la silla (parece un taburete) y al final se corta por el borde izquierdo → giro la silla (`mira: -1`) separándola de Nora y la mesa para que su cara se vea entera, bajo la mano de Nora al asiento y ajusto el encuadre final · 15.82 s, la burbuja \"sorry!\" de la izquierda pisa el ojo de Lola → separo ligeramente las burbujas hacia fuera y arriba para que despejen su cara · 20.72 s, 21.94 s, la mano de Nora le tapa su propio ojo, su cabeza tapa media cara de Teo y las manos de Teo tapan su boca → los separo ligeramente en el sofá con menos inclinación, bajo las manos de Teo a los lados de la almohada y la mano de Nora al hombro/brazo de Teo · 24.51 s, un billete cae justo encima del ojo derecho de Nora y un corazón le cae dentro del ojo izquierdo → paso las hojas de billete detrás de Nora y el sillón y desplazo los corazones sobre el sillón",
-    "Sense efectes de so: Node.js v22.24.0"
+    "Repàs 1, corregit: 7.76 s, 9.13 s, Nora tapa todo el respaldo y la cara de la silla (parece un taburete) y al final se corta por el borde izquierdo → giro la silla (`mira: -1`) separándola de Nora y la mesa para que su cara se vea entera, bajo la mano de Nora al asiento y ajusto el encuadre final · 15.82 s, la burbuja \"sorry!\" de la izquierda pisa el ojo de Lola → separo ligeramente las burbujas hacia fuera y arriba para que despejen su cara · 20.72 s, 21.94 s, la mano de Nora le tapa su propio ojo, su cabeza tapa media cara de Teo y las manos de Teo tapan su boca → los separo ligeramente en el sofá con menos inclinación, bajo las manos de Teo a los lados de la almohada y la mano de Nora al hombro/brazo de Teo · 24.51 s, un billete cae justo encima del ojo derecho de Nora y un corazón le cae dentro del ojo izquierdo → paso las hojas de billete detrás de Nora y el sillón y desplazo los corazones sobre el sillón"
   ],
   "uso": [
     {
@@ -168,5 +167,6 @@
     "Karina Schumann study women apologize more than men everyday offenses",
     "average number of times a person says sorry in a lifetime poll"
   ],
-  "dudas": false
+  "dudas": false,
+  "pronto": true
 }

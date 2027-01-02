@@ -18,8 +18,8 @@ import {
 export const empieza = "wake@9";
 
 const F = voz.frase(9);
-export const REBOBINA = 23.07;
-export const PUERTA = 23.32;
+export const REBOBINA = 24.30;
+export const PUERTA = 24.60;
 export const DESPIERTA = F.en("sister");
 export const LADO = F.en("passenger");
 
@@ -45,39 +45,39 @@ function rayasSusto(c, x, y, r, s) {
 
 export function pinta(c, t) {
   const emerg = hazardsPulso(t - 0.5);
-  const rebU = p.rango(t, 23.067, 23.39);
+  const rebU = p.rango(t, 24.29, 24.67);
 
   // Puerta abriéndose de par en par hacia la izquierda (para no tapar nunca la cara de Iris).
-  const abreU = p.llega(p.rango(t, 23.07, 23.62));
+  const abreU = p.llega(p.rango(t, 24.30, 24.90));
   const zoom = p.recorrido([
     [F.desde - 0.04, 1.0],
     [DESPIERTA + 0.12, 1.06],
     [LADO + 0.25, 1.02],
-    [24.95, 1.02],
+    [26.40, 1.02],
   ])(t);
 
   // Nora sacude el hombro de Iris (2.2 Hz, dentro del límite suave).
-  const sacudeActivo = p.rango(t, 23.16, 23.28) * (1 - p.rango(t, 23.82, 24.08));
-  const sacudeX = 16 * Math.sin((t - 23.16) * 14) * sacudeActivo;
+  const sacudeActivo = p.rango(t, 24.41, 24.56) * (1 - p.rango(t, 25.10, 25.52));
+  const sacudeX = 16 * Math.sin((t - 24.41) * 14) * sacudeActivo;
   const despiertaU = p.rango(t, DESPIERTA, DESPIERTA + 0.24);
-  const frotaU = p.rango(t, 23.78, 24.16);
-  const saleU = p.suaviza(p.rango(t, LADO - 0.08, 24.92));
+  const frotaU = p.rango(t, 25.06, 25.61);
+  const saleU = p.suaviza(p.rango(t, LADO - 0.08, 26.38));
 
   // Posiciones de Iris (dentro -> saliendo) y Nora (inclinada -> retrocediendo para dejar paso).
-  const irisX = p.mezcla(305, 405, saleU) + 10 * Math.sin((t - 23.16) * 14) * sacudeActivo;
+  const irisX = p.mezcla(305, 405, saleU) + 10 * Math.sin((t - 24.41) * 14) * sacudeActivo;
   const irisSuelo = 1660 - 32 * p.latido(t, DESPIERTA + 0.06, 0.14) - 26 * saleU;
   const irisGiro = p.mezcla(-0.14, 0.02, p.llega(despiertaU));
   const irisPose =
-    t < 23.78
+    t < 25.06
       ? "sentado"
       : t < LADO + 0.05
         ? ["sentado", "boca", frotaU]
-        : ["boca", "quieto", p.rango(t, LADO + 0.05, 24.85)];
-  const irisCara = t < DESPIERTA ? "dormido" : t < 24.08 ? "susto" : "duda";
+        : ["boca", "quieto", p.rango(t, LADO + 0.05, 26.31)];
+  const irisCara = t < DESPIERTA ? "dormido" : t < 25.52 ? "susto" : "duda";
 
   const noraX = p.mezcla(745, 815, saleU);
   const noraSuelo = 1680;
-  const manoActiva = 1 - p.rango(t, 23.82, 24.18);
+  const manoActiva = 1 - p.rango(t, 25.10, 25.64);
   const manoI = [
     p.mezcla(noraX - 180, 442 + sacudeX, manoActiva),
     p.mezcla(1365, 1355, manoActiva),
@@ -247,10 +247,10 @@ export function pinta(c, t) {
         suelo: noraSuelo,
         alto: 920,
         quien: NORA,
-        pose: t < 24.0 ? "quieto" : ["quieto", "saluda", p.rango(t, 24.0, 24.4)],
+        pose: t < 25.33 ? "quieto" : ["quieto", "saluda", p.rango(t, 25.33, 25.88)],
         cara: t < DESPIERTA ? "preocupado" : "listo",
         mira: -0.9,
-        habla: t < 24.45,
+        habla: t < 25.93,
         t,
         ...(manoActiva > 0.04 ? { manoI } : {}),
       })
