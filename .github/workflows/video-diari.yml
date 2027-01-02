@@ -1,11 +1,8 @@
 name: Vídeo diari
 
 on:
-  schedule:
-    # Vídeos sense parar, mentre quedi quota: primer el que ha quedat a mitges i la cua, i després de nous. S'atura amb
-    # «activa»: false a produccio.json. GitHub llança els horaris amb hores de retard, o se'ls salta: per això es mira
-    # sovint, i si no toca res (automatico/toca.mjs) acaba en uns segons.
-    - cron: "13,43 * * * *"
+  # Sense horari des del 2 de gener de 2027: els vídeos els fa Claude en una tasca programada (taller/LEEME.md). Aquí, només a mà:
+  # publicar, mirar l'estat i, si mai es vol, fer-ne un amb Gemini.
   workflow_dispatch:
     inputs:
       mode:

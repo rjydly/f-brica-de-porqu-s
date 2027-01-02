@@ -12,7 +12,7 @@ export const LIMITES = {
   detras: -65,         // de perfil, lo que va el hombro hacia atrás
   delante: 175,        // de perfil, lo que sube por delante
   dentro: 105,         // de frente, lo que el codo cruza hacia el pecho (el pecho mide 104 de hombro a centro)
-  pausa: 0.25,         // segundos que tarda una mano en llegar cuando la escena la cambia de sitio de golpe
+  pausa: 0.3,         // segundos que tarda una mano en llegar cuando la escena la cambia de sitio de golpe
 };
 const RAD = Math.PI / 180, L = LIMITES.largo, S = Math.sin, C = Math.cos;
 const alcance = (codo) => 2 * L * C((codo * RAD) / 2), LEJOS = alcance(LIMITES.codo[0]), CERCA = alcance(LIMITES.codo[1]), SENALA = alcance(LIMITES.senala);
@@ -34,7 +34,8 @@ const porFuera = (a, b) => [a, b].reduce((w, m) => { const g = hacia(...m); retu
 export function arco(a, b, k, fuera = porFuera(a, b)) {
   const ga = hacia(...a), gb = hacia(...b), borde = (g) => suave((g + 150) / 40) * suave((210 - g) / 15), w = fuera * borde(ga) * borde(gb), r = [mez(a[0], b[0], k), mez(a[1], b[1], k)];
   if (!w) return r;
-  const g = mez(ga, gb, k) * RAD, d = mez(Math.hypot(...a), Math.hypot(...b), k);
+  // si el brazo sube o baja mucho, por el camino se encoge: nadie pasa por la cruz con el brazo estirado
+  const g = mez(ga, gb, k) * RAD, d = mez(Math.hypot(...a), Math.hypot(...b), k) * (1 - 0.38 * S(Math.PI * k) * suave((Math.abs(gb - ga) - 50) / 70));
   return [mez(r[0], d * S(g), w), mez(r[1], d * C(g), w)];
 }
 
@@ -73,8 +74,12 @@ export function codoDe([u, v], lado, { perfil = 1 } = {}) {
   let s = Math.max(-1, Math.min(1, lado));
   // de frente, el codo no cruza el pecho: el brazo se dobla hacia la cámara
   const cruza = s * h * n[0], cabe = -LIMITES.dentro - u / 2;
-  if (perfil <= 0.5 && cruza < 0 && cruza < cabe) s *= Math.max(0, cabe < 0 ? cabe / cruza : 0);
-  return [[u / 2 + s * h * n[0], v / 2 + s * h * n[1]], [u, v]];
+  if (cruza < 0 && cruza < cabe) s *= mez(Math.max(0, cabe < 0 ? cabe / cruza : 0), 1, suave(perfil * 2));
+  const co = [u / 2 + s * h * n[0], v / 2 + s * h * n[1]];
+  // de frente, con la mano cerca de la cara, el codo cuelga hacia delante: el antebrazo sube casi recto hasta la mano
+  const cerca = (1 - suave((d - 165) / 50)) * suave(-v / 60) * (1 - suave((u - 20) / 60)), dentro = suave((-u - 10) / 60) * suave((20 - v) / 80) * (1 - suave((d - 205) / 45)), w = Math.max(cerca, dentro) * (1 - suave(perfil * 2));
+  if (w) { const k = mez(45, 68, suave((u + 60) / 90)), y = Math.sqrt(L * L - k * k); co[0] = mez(co[0], Math.max(-LIMITES.dentro, u + k), w); co[1] = mez(co[1], v + y, w); const z = Math.hypot(...co) / L; if (z > 1) { co[0] /= z; co[1] /= z; } }
+  return [co, [u, v]];
 }
 
 // ---------------------------------------------------------------- la memoria

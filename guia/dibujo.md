@@ -178,8 +178,13 @@ del centro, hacia su lado:
 | De frente | el codo no cruza el pecho, y la mano llega como mucho al otro hombro |
 | De perfil (`corre`, `camina`, `empuja`) | el hombro va de 65° hacia atrás a 175° por delante, y el codo solo se dobla hacia delante |
 | Al señalar (`senala`) | casi recto, con el codo a 60° como mucho, y sin pasar por delante de la cara. Lo señalado, a 0,24 · alto del hombro o más lejos: si está más cerca, separa a la persona |
-| De un sitio a otro | en 0,25 s como mínimo. Si la escena cambia de `pose` o de `manoD` de golpe, el motor reparte el salto |
+| De un sitio a otro | en 0,3 s como mínimo, y si sube o baja mucho, con el codo doblado por el camino. Si la escena cambia de `pose` o de `manoD` de golpe, el motor reparte el salto |
 
+- La postura dice algo: `jarras` es orgullo o enfado, `cabeza` es desastre, `boca` es susto. Para hablar o escuchar, `quieto`, `senala` o una
+  mano que hace lo que dice la frase. Nada de brazos en cruz ni de cambiar de postura más de una vez por frase.
+- Sentado en una silla, un sofá o un coche, `quieto` con el asiento tapándole las piernas; `sentado` es en el suelo, con las piernas cruzadas.
+- Antes de dar un vídeo por bueno se mira cada escena con gente: manos en su sitio, codos hacia abajo o hacia fuera, pies en el suelo,
+  nadie flotando ni atravesando un mueble, y la cosa que lleva en la mano, en la mano.
 - Una mano quieta se queda quieta. Que tiemble o golpee, con menos de 0,05 · alto de recorrido y no más de tres veces por segundo.
 - Lo que lleva en la mano se dibuja en `delante`, en `r.manoD`, y nunca en unas coordenadas aparte: así va siempre con ella.
 - Una tarjeta, un cartel o una libreta con letras se dibuja después de la persona, no en `delante`,
