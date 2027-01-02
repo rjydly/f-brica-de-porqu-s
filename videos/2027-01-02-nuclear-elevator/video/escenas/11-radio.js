@@ -26,8 +26,8 @@ export function pinta(c, t) {
   const zoom = p.recorrido([
     [F.desde, 1.06],
     [VEINTICUATRO + 0.1, 1.03],
-    [37.05, 1.0],
-    [37.35, 1.0],
+    [38.29, 1.0],
+    [38.59, 1.0],
   ])(t);
 
   // Manivela girando de forma continua (~1.8 vueltas/s para ritmo vivo y brazo natural)
@@ -44,7 +44,7 @@ export function pinta(c, t) {
   const pulso24 = p.latido(t, VEINTICUATRO + 0.06, 0.14);
 
   // Cabeceo tranquilo al escuchar la radio en «stay tuned»
-  const asiente = p.visible(t, SINTONIZA - 0.25, 37.25, 0.2) * 0.16 * Math.sin((t - SINTONIZA) * 8.5);
+  const asiente = p.visible(t, SINTONIZA - 0.25, 38.49, 0.2) * 0.16 * Math.sin((t - SINTONIZA) * 8.5);
 
   p.pantalla(c, { x: 540, y: 1015, zoom }, () => {
     sotano(c, t, {

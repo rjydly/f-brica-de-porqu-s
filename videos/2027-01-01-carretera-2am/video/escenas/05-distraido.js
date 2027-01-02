@@ -148,7 +148,7 @@ export function pinta(c, t) {
   const drift = p.entre(t, DERIVA - 0.12, F.en("over") + 0.45, 0, 1, p.suaviza);
   const rumble =
     p.rango(t, DERIVA + 0.08, DERIVA + 0.28) *
-    (1 - p.rango(t, 15.82, 16.02));
+    (1 - p.rango(t, 16.73, 16.96));
   const shakeX = rumble * 9 * Math.sin(t * 72);
   const shakeY = rumble * 11 * Math.cos(t * 86);
 

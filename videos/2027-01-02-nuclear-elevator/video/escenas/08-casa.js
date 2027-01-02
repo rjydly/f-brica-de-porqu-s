@@ -19,13 +19,13 @@ export function pinta(c, t) {
     [F.desde, 1.0],
     [CASA + 0.25, 1.04],
     [REUNE + 0.2, 1.02],
-    [27.15, 1.0],
-    [27.41, 1.0],
+    [27.94, 1.0],
+    [27.94, 1.0],
   ])(t);
 
   // Teo avanza un paso hacia la escalera, se detiene sujetando el pasamanos y luego retrocede
   const paso = p.suaviza(p.rango(t, F.desde, CORRE + 0.22));
-  const vuelve = p.suaviza(p.rango(t, REUNE - 0.14, 27.0));
+  const vuelve = p.suaviza(p.rango(t, REUNE - 0.14, 27.92));
   const tx = 265 + 90 * paso - 95 * vuelve;
   const ty = SUELO_SOTANO - 16 * paso + 16 * vuelve;
   const agarra = p.suaviza(p.rango(t, F.desde + 0.15, CORRE + 0.1)) * (1 - p.suaviza(p.rango(t, REUNE - 0.2, REUNE + 0.15)));
@@ -35,7 +35,7 @@ export function pinta(c, t) {
   const niega = niegaU * Math.sin((t - QUIETO) * 11.5) * 0.48;
 
   // Globo de pensamiento: nace en «home» y se desinfla limpiamente antes del cambio
-  const globoK = p.rango(t, CASA - 0.14, CASA + 0.28) * (1 - p.suaviza(p.rango(t, 26.86, 27.24)));
+  const globoK = p.rango(t, CASA - 0.14, CASA + 0.28) * (1 - p.suaviza(p.rango(t, 27.74, 27.94)));
 
   p.pantalla(c, { x: 540, y: 985, zoom }, () => {
     sotano(c, t, {
@@ -83,11 +83,11 @@ export function pinta(c, t) {
     }
 
     // Teo junto al pasamanos de la escalera (alto=900 -> hombroD ~(tx+90, ty-459), alcance max=252)
-    const caminando = t < CORRE + 0.25 ? 1 - p.rango(t, CORRE + 0.05, CORRE + 0.25) : t > REUNE - 0.14 && t < 27.02 ? 1 : 0;
-    const pose = t < CORRE + 0.25 ? ["camina", "quieto", p.rango(t, CORRE + 0.02, CORRE + 0.26)] : t < REUNE - 0.12 ? "quieto" : ["quieto", "camina", p.rango(t, REUNE - 0.12, REUNE + 0.18) * (1 - p.rango(t, 26.86, 27.1))];
+    const caminando = t < CORRE + 0.25 ? 1 - p.rango(t, CORRE + 0.05, CORRE + 0.25) : t > REUNE - 0.14 && t < 27.94 ? 1 : 0;
+    const pose = t < CORRE + 0.25 ? ["camina", "quieto", p.rango(t, CORRE + 0.02, CORRE + 0.26)] : t < REUNE - 0.12 ? "quieto" : ["quieto", "camina", p.rango(t, REUNE - 0.12, REUNE + 0.18) * (1 - p.rango(t, 27.74, 27.94))];
     const cara = t < QUIETO - 0.1 ? "preocupado" : t < REUNE ? "normal" : "contento";
     const mira = t < CASA ? 0.85 : t < QUIETO - 0.15 ? 0.72 : t < REUNE + 0.05 ? p.limita(0.15 + niega, -1, 1) : 0.48;
-    const miraY = p.mezcla(0.0, -0.45, p.visible(t, CASA - 0.1, 26.9, 0.2));
+    const miraY = p.mezcla(0.0, -0.45, p.visible(t, CASA - 0.1, 27.79, 0.2));
 
     sombra(c, tx, ty + 8, 165, 0.28);
     e.objeto(c, (c) =>
@@ -116,7 +116,7 @@ export function pinta(c, t) {
 
       // Corazón cálido en la esquina del globo cuando dice «reunites later»
       if (t > REUNE - 0.06) {
-        const hk = p.rebota(p.rango(t, REUNE - 0.06, REUNE + 0.22)) * (1 - p.rango(t, 26.86, 27.18));
+        const hk = p.rebota(p.rango(t, REUNE - 0.06, REUNE + 0.22)) * (1 - p.rango(t, 27.74, 27.94));
         if (hk > 0.02) {
           c.save();
           c.translate(892, 625);
@@ -128,9 +128,9 @@ export function pinta(c, t) {
     }
 
     // Placa breve «STAY PUT» debajo del globo al recordar quedarse
-    if (t > QUIETO - 0.04 && t < 27.22) {
+    if (t > QUIETO - 0.04 && t < 27.94) {
       const spS = p.rebota(p.rango(t, QUIETO - 0.04, QUIETO + 0.22));
-      const spOp = 1 - p.rango(t, 26.9, 27.2);
+      const spOp = 1 - p.rango(t, 27.79, 27.94);
       c.save();
       c.globalAlpha = spOp;
       c.translate(745, 1085);

@@ -202,7 +202,7 @@ export function pinta(c, t) {
     [F.desde - 0.04, -360],
     [FRENA - 0.1, 145],
     [FRENA + 0.85, 315],
-    [32.55, 495],
+    [32.93, 495],
   ])(t);
   coche(c, brakeX, LANE_NEAR, 235, t, {
     color: "#9aa5be",

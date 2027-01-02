@@ -86,7 +86,7 @@ export function pinta(c, t) {
 
     // Pulso de las flechas verdes empujando la chapa desde fuera
     const flechasU = p.llega(p.rango(t, CHAPA + 0.02, CUBRE - 0.1));
-    const empujar = t < 14.22 ? Math.abs(Math.sin(t * 3.8)) * flechasU * 14 : 4 * flechasU;
+    const empujar = t < 14.16 ? Math.abs(Math.sin(t * 3.8)) * flechasU * 14 : 4 * flechasU;
 
     // Teo encogido dentro de la cabina (x=285, suelo=1545, alto=820 -> cabeza top ~725)
     const cubierto = p.suaviza(p.rango(t, F.en("wall") - 0.1, CUBRE + 0.12));
@@ -112,7 +112,7 @@ export function pinta(c, t) {
       y: 720,
       w: 270,
       h: 810,
-      ondulacion: t < 14.22 ? 1.35 : 0.45,
+      ondulacion: t < 14.16 ? 1.35 : 0.45,
       flechas: flechasU,
     });
 
@@ -122,7 +122,7 @@ export function pinta(c, t) {
       e.rotulo(c, 340, 620, "THIN WALL", {
         tam: 44,
         apunta: [cantoX + 4, 780],
-        opacidad: p.visible(t, CHAPA - 0.05, 14.47, 0.15),
+        opacidad: p.visible(t, CHAPA - 0.05, 14.61, 0.15),
       });
     }
 
@@ -131,7 +131,7 @@ export function pinta(c, t) {
 
   // Reloj rojo marcando 5:00 (entra de golpe en «cab» y baja despacio)
   const relS = p.rebota(p.rango(t, F.desde, F.desde + 0.24));
-  const seg = 300 - Math.floor(p.rango(t, F.desde + 0.8, 14.45) * 3.1);
+  const seg = 300 - Math.floor(p.rango(t, F.desde + 0.8, 14.57) * 3.1);
   reloj(c, 800, 635, formatoReloj(seg), {
     t,
     escala: 0.9 * relS,

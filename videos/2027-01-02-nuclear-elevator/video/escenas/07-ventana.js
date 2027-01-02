@@ -30,14 +30,14 @@ export function pinta(c, t) {
     [F8.desde, 1.0],
     [VENTANAS + 0.15, 1.06],
     [OLVIDA + 0.15, 1.04],
-    [23.95, 1.02],
-    [24.25, 1.02],
+    [24.79, 1.02],
+    [25.11, 1.02],
   ])(t);
   const camX = p.recorrido([
     [F8.desde, 545],
     [VENTANAS + 0.15, 535],
     [OLVIDA + 0.2, 520],
-    [24.25, 520],
+    [25.11, 520],
   ])(t);
 
   // Intensidad de los rayos verdes entrando por la ventanita

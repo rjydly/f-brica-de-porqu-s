@@ -28,11 +28,11 @@ const TREINTA = voz.frase(3).en("30");
 export const VIENE = F.en("through");
 export const HUECO = F.en("spot");
 export const DE_PIE = F.en("standing");
-export const ESQUIVA = 20.98;
-export const ESCUDO_ROMPE = 21.36;
+export const ESQUIVA = 21.96;
+export const ESCUDO_ROMPE = 22.33;
 export const CHOQUE = F.en("shoves");
-export const BARRERA = 21.74;
-export const PARA = 22.52;
+export const BARRERA = 22.66;
+export const PARA = 23.53;
 
 const X_SPOT = 355;
 const W_COCHE = 480;
@@ -121,7 +121,7 @@ export function pinta(c, t) {
   const emerg = hazardsPulso(t - 0.5);
 
   // Recorrido del coche de Bruno: llega acelerando por la izquierda y patina junto al coche rojo hasta cubrir el hueco.
-  const uEntra = p.rango(t, 20.28, CHOQUE);
+  const uEntra = p.rango(t, 21.32, CHOQUE);
   const kEntra = uEntra ** 1.6;
   const skid = p.llega(p.rango(t, CHOQUE, PARA));
   const brunoX = t < CHOQUE ? p.mezcla(-360, X_BRUNO_HIT, kEntra) : p.mezcla(X_BRUNO_HIT, X_BRUNO_FIN, skid);
@@ -129,7 +129,7 @@ export function pinta(c, t) {
 
   const golpeFrente = p.llega(p.rango(t, CHOQUE, CHOQUE + 0.16));
   const golpeTras = p.llega(p.rango(t, CHOQUE, CHOQUE + 0.18));
-  const doblaU = p.llega(p.rango(t, BARRERA, 22.4));
+  const doblaU = p.llega(p.rango(t, BARRERA, 23.39));
 
   // Vibración fuerte en el impacto que se apaga antes del reposo final.
   const hitShake = p.latido(t, CHOQUE + 0.05, 0.17);
@@ -140,20 +140,20 @@ export function pinta(c, t) {
   const camX = p.recorrido([
     [F.desde - 0.04, 520],
     [CHOQUE, 535],
-    [22.45, 575],
-    [22.85, 575],
+    [23.45, 575],
+    [23.98, 575],
   ])(t);
   const camY = p.recorrido([
     [F.desde - 0.04, 995],
     [CHOQUE, 1005],
-    [22.45, 1015],
-    [22.85, 1015],
+    [23.45, 1015],
+    [23.98, 1015],
   ])(t);
   const zoom = p.recorrido([
     [F.desde - 0.04, 0.92],
     [CHOQUE, 0.90],
-    [22.45, 0.85],
-    [22.85, 0.85],
+    [23.45, 0.85],
+    [23.98, 0.85],
   ])(t);
 
   // Intensidad de los faros frontales de amenaza.
@@ -177,14 +177,14 @@ export function pinta(c, t) {
   const noraAlto = p.mezcla(700, 560, p.suaviza(uSalta));
   const noraGiro = -0.44 * Math.sin(Math.PI * uSalta);
   const noraPose =
-    t < 20.15
+    t < 21.13
       ? "quieto"
       : t < ESQUIVA
-        ? ["quieto", "tiembla", p.rango(t, 20.15, 20.5)]
+        ? ["quieto", "tiembla", p.rango(t, 21.13, 21.57)]
         : t < ESQUIVA + 0.42
           ? ["tiembla", "cae", p.rango(t, ESQUIVA, ESQUIVA + 0.2)]
           : ["cae", "agachado", p.rango(t, ESQUIVA + 0.42, ESQUIVA + 0.74)];
-  const noraCara = t < 20.0 ? "preocupado" : t < 21.85 ? "grito" : "susto";
+  const noraCara = t < 20.95 ? "preocupado" : t < 22.75 ? "grito" : "susto";
   const noraMira = t < ESQUIVA + 0.45 ? -1 : p.mezcla(-1, 1, p.rango(t, ESQUIVA + 0.45, ESQUIVA + 0.8));
 
   const giroBruno = t < CHOQUE ? (brunoX + 360) / 42 : (X_BRUNO_HIT + 360) / 42 + skid * 1.4;
@@ -211,7 +211,7 @@ export function pinta(c, t) {
         cara: noraCara,
         mira: noraMira,
         giro: noraGiro,
-        sudor: t > 20.4,
+        sudor: t > 21.48,
         t,
       });
     });

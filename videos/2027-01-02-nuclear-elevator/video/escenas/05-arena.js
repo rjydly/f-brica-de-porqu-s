@@ -19,21 +19,21 @@ export function pinta(c, t) {
     [ARENA, 0.48],
     [PELIGRO, 0.78],
     [HORAS + 0.25, 1.0],
-    [17.81, 1.0],
+    [17.97, 1.0],
   ])(t);
 
   // Acercamiento leve siguiendo la carrera de Samir hacia la izquierda
   const camX = p.recorrido([
     [F.desde, 560],
     [PELIGRO, 530],
-    [17.55, 520],
-    [17.81, 520],
+    [17.75, 520],
+    [17.97, 520],
   ])(t);
   const zoom = p.recorrido([
     [F.desde, 1.0],
     [ARENA + 0.2, 1.04],
-    [17.55, 1.06],
-    [17.81, 1.06],
+    [17.75, 1.06],
+    [17.97, 1.06],
   ])(t);
 
   p.pantalla(c, { x: camX, y: 1000, zoom }, () => {
@@ -49,8 +49,8 @@ export function pinta(c, t) {
 
     // Samir corriendo por el asfalto delante de los coches hacia el portal, cubriéndose la cabeza
     // suelo=1680, alto=680 -> hombroY=1333, hombroI=sx-68, alcance max=190 px -> manoI [sx-50, 1152] (~182 px)
-    const sx = p.entre(t, F.desde, 17.28, 990, 185, (u) => u);
-    const sOp = 1 - p.rango(t, 17.12, 17.42);
+    const sx = p.entre(t, F.desde, 17.49, 990, 185, (u) => u);
+    const sOp = 1 - p.rango(t, 17.32, 17.64);
     if (sOp > 0.02) {
       sombra(c, sx, 1690, 130, 0.3 * sOp);
       e.objeto(
@@ -78,7 +78,7 @@ export function pinta(c, t) {
   });
 
   // Rótulo corto "FALLOUT" arriba a la izquierda (sin tapar la calle ni los subtítulos)
-  const rotOp = p.visible(t, F.desde, 16.55, 0.16);
+  const rotOp = p.visible(t, F.desde, 16.64, 0.16);
   if (rotOp > 0.01) {
     c.save();
     c.globalAlpha = rotOp;
@@ -88,7 +88,7 @@ export function pinta(c, t) {
 
   // Reloj rojo marcando 2:00, late fuerte en «hours»
   const lateHoras = p.latido(t, HORAS + 0.08, 0.22);
-  const seg = 120 - Math.floor(p.rango(t, ARENA, 17.75) * 1.1);
+  const seg = 120 - Math.floor(p.rango(t, ARENA, 17.92) * 1.1);
   reloj(c, 800, 635, formatoReloj(seg), {
     t,
     escala: 0.92 * (1 + 0.12 * lateHoras),

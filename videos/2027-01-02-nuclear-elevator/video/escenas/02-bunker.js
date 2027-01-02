@@ -27,7 +27,7 @@ export function pinta(c, t) {
     [DESPEGA - 0.3, 0],
     [DESPEGA + 0.18, 0.72],
     [TRAMPA + 0.16, 0.92],
-    [6.69, 0.92],
+    [6.91, 0.92],
   ])(t);
 
   // Sacudidas breves al encajar el blindaje y al revelarse la trampa
@@ -40,18 +40,18 @@ export function pinta(c, t) {
     [DIEZ + 0.3, 1.08],
     [DESPEGA + 0.1, 0.98],
     [TRAMPA + 0.25, 0.92],
-    [6.69, 0.92],
+    [6.91, 0.92],
   ])(t);
   const camX = p.recorrido([
     [F2.desde, 470],
     [DESPEGA, 515],
     [TRAMPA + 0.25, 540],
-    [6.69, 540],
+    [6.91, 540],
   ])(t);
   const camY = p.recorrido([
     [F2.desde, 1020],
     [TRAMPA + 0.25, 995],
-    [6.69, 995],
+    [6.91, 995],
   ])(t);
 
   const piso = t < DIEZ ? "13" : "14";

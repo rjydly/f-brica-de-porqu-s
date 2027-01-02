@@ -64,7 +64,7 @@ export function pinta(c, t) {
     [F.desde - 0.05, 1.07],
     [F.en("and"), 1.04],
     [AYUDA + 0.22, 1.0],
-    [7.0, 1.0],
+    [7.10, 1.0],
   ])(t);
 
   p.pantalla(c, { x: 540, y: 1020, zoom }, () => {
@@ -149,7 +149,7 @@ export function pinta(c, t) {
     // Móvil enorme dibujado después de Nora para que su brazo nunca tape el texto.
     if (entraMovil > 0.01) {
       const sc = Math.max(0.01, entraMovil);
-      const progreso = p.entre(t, AYUDA, 6.75, 0.14, 0.24);
+      const progreso = p.entre(t, AYUDA, 6.85, 0.14, 0.24);
       c.save();
       c.translate(720, 1085);
       c.scale(sc, sc);

@@ -64,17 +64,17 @@ export function pinta(c, t) {
     [F.desde - 0.05, 500],
     [IMPACTO - 0.1, 560],
     [IMPACTO + 0.28, 540],
-    [19.0, 540],
+    [19.95, 540],
   ])(t);
   const zoom = p.recorrido([
     [F.desde - 0.05, 1.03],
     [IMPACTO - 0.05, 1.08],
     [IMPACTO + 0.25, 1.0],
-    [19.0, 1.0],
+    [19.95, 1.0],
   ])(t);
 
   // Fondo morado de rayos del estilo (único fondo sin sitio en todo el vídeo).
-  e.fondo(c, { rayos: t * (1 - 0.4 * p.rango(t, 18.85, 19.22)) });
+  e.fondo(c, { rayos: t * (1 - 0.4 * p.rango(t, 19.81, 20.16)) });
 
   p.pantalla(c, { x: camX + sx, y: 960 + sy, zoom }, () => {
     // Suelo de asfalto de pista de pruebas con borde de franjas amarillas/negras.

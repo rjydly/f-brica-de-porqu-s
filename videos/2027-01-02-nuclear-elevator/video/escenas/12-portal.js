@@ -15,7 +15,7 @@ export const CADA = F.en("every");
 export function pinta(c, t) {
   // Apertura inicial de las puertas que luego se cierran despacio al final (enlaza con el inicio)
   const abreIni = p.llega(p.rango(t, F.desde - 0.15, F.desde + 0.4));
-  const cierraFin = p.suaviza(p.rango(t, CADA + 0.02, 39.5));
+  const cierraFin = p.suaviza(p.rango(t, CADA + 0.02, 40.66));
   const puertas = p.limita((0.45 + 0.55 * abreIni) * (1 - 0.96 * cierraFin), 0.02, 1);
 
   // Plano abierto luminoso que se abre levemente para lucir ascensor y escalera juntos
@@ -23,12 +23,12 @@ export function pinta(c, t) {
     [F.desde, 1.05],
     [ALGUIEN + 0.15, 1.02],
     [ASCENSOR + 0.2, 1.0],
-    [39.96, 1.0],
+    [41.12, 1.0],
   ])(t);
 
   // Bruno camina dormido hacia la cabina, se para y luego despide la cabina con la mano
   const bEntra = p.suaviza(p.rango(t, F.desde, ALGUIEN + 0.05));
-  const bGira = p.suaviza(p.rango(t, CADA - 0.08, 39.4));
+  const bGira = p.suaviza(p.rango(t, CADA - 0.08, 40.56));
   const bx = 385 - 60 * bEntra + 15 * bGira;
   const bSuelo = SUELO_PORTAL - 28;
 
@@ -63,7 +63,7 @@ export function pinta(c, t) {
     // Flecha dorada viva invitando hacia la escalera cuando Teo dice «elevator»
     if (t > ASCENSOR - 0.1) {
       const aS = p.rebota(p.rango(t, ASCENSOR - 0.1, ASCENSOR + 0.18));
-      const empuje = 10 * Math.sin(t * 7) * (1 - p.rango(t, 39.4, 39.75));
+      const empuje = 10 * Math.sin(t * 7) * (1 - p.rango(t, 40.56, 40.91));
       c.save();
       c.translate(890 + empuje, 738);
       c.scale(aS, aS);
