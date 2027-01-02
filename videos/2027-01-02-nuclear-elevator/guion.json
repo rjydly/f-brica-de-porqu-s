@@ -1,0 +1,70 @@
+{
+  "titulo": "NUCLEAR ALERT IN AN ELEVATOR? NEVER STAY INSIDE",
+  "idioma": "en",
+  "estilo": "viva",
+  "subtitulos": "arriba",
+  "frases": [
+    {
+      "dice": "Nuclear alert in an elevator? Never stay inside.",
+      "resalta": "inside",
+      "gancho": true
+    },
+    {
+      "dice": "It feels like a metal bunker.",
+      "resalta": "bunker",
+      "gancho": true
+    },
+    {
+      "dice": "You have about 10 minutes, and the box is a trap.",
+      "resalta": "trap",
+      "gancho": true
+    },
+    {
+      "dice": "The blast can cut the power, and the brake, held open by electricity, slams shut.",
+      "resalta": "slams"
+    },
+    {
+      "dice": "The cab stops between floors, and one thin metal wall is all that covers you.",
+      "resalta": "thin"
+    },
+    {
+      "dice": "Fallout is radioactive sand, most dangerous in its first hours.",
+      "resalta": "sand"
+    },
+    {
+      "dice": "At the alert, get off, take the stairs, and go to the basement or the center of the building.",
+      "resalta": "stairs"
+    },
+    {
+      "dice": "Away from the windows.",
+      "resalta": "windows"
+    },
+    {
+      "dice": "Almost everyone forgets one person. Do not run home. Family stays put and reunites later.",
+      "resalta": "home"
+    },
+    {
+      "dice": "In the basement, your phone buzzes one last time. Mom is sheltering at her office.",
+      "resalta": "Mom"
+    },
+    {
+      "dice": "If that sand touched you, take off that outer layer. It holds up to 90 percent of it.",
+      "resalta": "percent"
+    },
+    {
+      "dice": "Then stay inside for 24 hours and stay tuned.",
+      "resalta": "tuned"
+    },
+    {
+      "dice": "Send this to someone who rides the elevator every day.",
+      "resalta": "elevator"
+    }
+  ],
+  "portada": {
+    "titular": "Never trust the elevator",
+    "segundo": 0.76
+  },
+  "voz": {
+    "idioma": "en"
+  }
+}

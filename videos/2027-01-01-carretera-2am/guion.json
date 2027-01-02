@@ -1,0 +1,70 @@
+{
+  "titulo": "CAR DIES ON THE HIGHWAY AT 2 AM? NEVER STAND BEHIND IT",
+  "idioma": "en",
+  "estilo": "viva",
+  "subtitulos": "arriba",
+  "frases": [
+    {
+      "dice": "Car dies on the highway at 2 AM?",
+      "resalta": "dies",
+      "gancho": true
+    },
+    {
+      "dice": "Never stand behind it.",
+      "resalta": "behind",
+      "gancho": true
+    },
+    {
+      "dice": "Your sister is asleep in the passenger seat, and help is about 30 minutes away.",
+      "resalta": "30",
+      "gancho": true
+    },
+    {
+      "dice": "Behind the trunk feels safe, because your car looks like a shield.",
+      "resalta": "shield"
+    },
+    {
+      "dice": "But rear-end crashes are 29 percent of all crashes in the country.",
+      "resalta": "29"
+    },
+    {
+      "dice": "One driver looks down and drifts over at 60.",
+      "resalta": "drifts"
+    },
+    {
+      "dice": "Your parked car takes it like a crash into a wall at 30.",
+      "resalta": "wall"
+    },
+    {
+      "dice": "That car comes straight through the spot where you're standing and shoves yours down the shoulder.",
+      "resalta": "through"
+    },
+    {
+      "dice": "Wake your sister and get out on the passenger side.",
+      "resalta": "passenger"
+    },
+    {
+      "dice": "Over the guardrail, call from there, and stay at least 40 feet away.",
+      "resalta": "40"
+    },
+    {
+      "dice": "In Iowa, drivers must move over or slow down for flashing hazard lights.",
+      "resalta": "Iowa"
+    },
+    {
+      "dice": "At 2:34, the tow truck pulls up, and your sister is cold, grumpy, and fine.",
+      "resalta": "fine"
+    },
+    {
+      "dice": "Send this to someone who pops the hood at 2 in the morning.",
+      "resalta": "hood"
+    }
+  ],
+  "portada": {
+    "titular": "NEVER STAND BEHIND IT",
+    "segundo": 9.38
+  },
+  "voz": {
+    "idioma": "en"
+  }
+}

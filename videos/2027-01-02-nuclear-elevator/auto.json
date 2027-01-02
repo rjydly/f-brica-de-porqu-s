@@ -1,0 +1,152 @@
+{
+  "idea": "Nuclear alert while you are in an elevator? Never stay inside. A tense second-person story with a clock counting the minutes, a loved one, almost no jokes and a relief ending. Every instruction comes from official advice (ready.gov: get inside, stay inside, stay tuned): search for it; if an official source contradicts this title, change the title. It must read as a what-if, never as a real alert.",
+  "red": "youtube",
+  "creado": "2027-01-02",
+  "dia": "2027-01-01",
+  "hechos": [
+    "tema",
+    "guion",
+    "voz",
+    "plan",
+    "escenas",
+    "repaso",
+    "efectos",
+    "render"
+  ],
+  "intentos": 1,
+  "notas": [
+    "Repàs 1, corregit: 0.76 s, la mano de Teo tapa las letras «ALE» de «ALERT» en la pantalla del móvil → dibujar el móvil justo después de `p.persona` usando `rTeo.manoD` para que la mano quede detrás sujetándolo hacia cámara · 11.73 s, `huecoCorte` dejaba `textAlign = \"center\"` y descuadraba el rótulo «NO EXIT» fuera de su placa y bajo el reloj 5:00; además en 38.07 s y 39.37 s la cabeza de Teo tapa «STAI» del letrero «STAIRS» → encerrar `huecoCorte` en `c.save()/c.restore()` y subir el letrero «STAIRS» a `y = 635` en `portal · 11.73 s, el rótulo «NO EXIT» se mete bajo el reloj 5:00 → bajarlo a `(530, 815 · 17.06 s, Samir se pasa de largo del portal abierto y queda cortado por el borde izquierdo → hacerlo correr hacia el centro del portal (`185`) y desvanecerse al entrar · 18.78 s, Teo queda partido por la barra divisoria al saltar; 20.55 s, la puerta BASEMENT es diminuta y la cabeza de Teo tapa «BASE» del cartel → dibujar a Teo saltando fuera del recorte y después de la barra, subir la puerta BASEMENT a altura real (`270×700` en `y = 860`) y situar a Teo algo más bajo y a la izquierda para leer «BASEMENT» entero · 28.44 s y 30.31 s, la mano de Teo tapa «insi» de «I am inside» en la pantalla del móvil → dibujar el móvil justo después de `p.persona` usando `rTeo.manoD` para que la mano quede detrás · 34.08 s, el cartel «90%» tapa el ojo derecho de Teo → desplazarlo a la derecha (`bx + 35, 975`) y reducirlo ligeramente (`tam: 124`) para despejar toda la cara · 35.59 s y 36.8 s, el reloj 10:00 / 24:00 HOURS se monta encima de la ventanita verde → moverlo al paño libre de la pared izquierda (`265, 615`, `escala: 0.86 · 38.07 s y 39.37 s, las cabezas de Bruno y Teo se solapan, tapan la flecha de la escalera y Bruno saluda hacia atrás de Teo en vez de despedirse de la cabina → separar ligeramente a los dos, ajustar sus alturas (`830`/`860`), subir la flecha bajo «STAIRS» y hacer que Bruno se despida con la mano izquierda mirando hacia el ascensor",
+    "Possibles salts d'imatge als segons 7.53, 12.47, 21.65, 32.35."
+  ],
+  "uso": [
+    {
+      "etapa": "tema",
+      "modelo": "glm-5.3:free",
+      "entrada": 9959,
+      "salida": 792,
+      "piensa": 3993,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "guion",
+      "modelo": "glm-5.3:free",
+      "entrada": 26699,
+      "salida": 2463,
+      "piensa": 14670,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "guion · repaso",
+      "modelo": "glm-5.3:free",
+      "entrada": 29502,
+      "salida": 2571,
+      "piensa": 8814,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "guion · arreglo",
+      "modelo": "glm-5.3:free",
+      "entrada": 32583,
+      "salida": 2593,
+      "piensa": 4396,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "voz",
+      "modelo": "gemini-3.8-flash-tts",
+      "entrada": 193,
+      "salida": 979,
+      "piensa": 0,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "plan",
+      "modelo": "glm-5.3:free",
+      "entrada": 41739,
+      "salida": 4961,
+      "piensa": 11306,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "piezas",
+      "modelo": "gemini-4-helium",
+      "entrada": 52210,
+      "salida": 34049,
+      "piensa": 7778,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "escenas 01-06",
+      "modelo": "gemini-4-helium",
+      "entrada": 85045,
+      "salida": 13511,
+      "piensa": 28093,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "escenas 01-06 · arreglo",
+      "modelo": "gemini-4-helium",
+      "entrada": 127087,
+      "salida": 65,
+      "piensa": 587,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "escenas 07-12",
+      "modelo": "gemini-4-helium",
+      "entrada": 99633,
+      "salida": 13967,
+      "piensa": 26877,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "repaso 1",
+      "modelo": "gemini-4-helium",
+      "entrada": 120994,
+      "salida": 8724,
+      "piensa": 28807,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "efectos",
+      "modelo": "glm-5.3:free",
+      "entrada": 65881,
+      "salida": 2610,
+      "piensa": 13387,
+      "fin": "STOP"
+    }
+  ],
+  "deCola": true,
+  "pregunta": "Nuclear alert in an elevator? Never stay inside.",
+  "titulo": "NUCLEAR ALERT IN AN ELEVATOR? NEVER STAY INSIDE",
+  "busquedas": [
+    {
+      "idioma": "en",
+      "texto": "Nuclear fallout"
+    },
+    {
+      "idioma": "en",
+      "texto": "Fallout shelter"
+    },
+    {
+      "idioma": "en",
+      "texto": "Effects of nuclear explosions"
+    },
+    {
+      "idioma": "en",
+      "texto": "Elevator safety"
+    }
+  ],
+  "paginas": [
+    "https://www.ready.gov/nuclear-explosion",
+    "https://emergency.cdc.gov/radiation/emergencies/index.asp",
+    "https://www.cdc.gov/radiation-emergencies/",
+    "https://www.nrc.gov/about-nrc/emerg-preparedness.html"
+  ],
+  "web": [
+    "ready.gov nuclear explosion get inside stay inside elevator what to do",
+    "how long after a nuclear detonation does fallout arrive minutes distance",
+    "nuclear explosion EMP power grid failure elevator trapped shaft"
+  ],
+  "dudas": false
+}

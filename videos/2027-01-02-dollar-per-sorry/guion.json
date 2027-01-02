@@ -1,0 +1,54 @@
+{
+  "titulo": "A dollar for every sorry you say",
+  "idioma": "en",
+  "estilo": "viva",
+  "subtitulos": "arriba",
+  "frases": [
+    {
+      "dice": "What if you got one dollar every time you said sorry?",
+      "resalta": "dollar",
+      "gancho": true
+    },
+    {
+      "dice": "Sorry to the door you bumped into. One dollar.",
+      "resalta": "door",
+      "gancho": true
+    },
+    {
+      "dice": "Sorry to the guy who stepped on you. Two dollars.",
+      "resalta": "you",
+      "gancho": true
+    },
+    {
+      "dice": "Sorry to the chair. Three dollars before breakfast.",
+      "resalta": "chair"
+    },
+    {
+      "dice": "The average person says sorry about 8 times a day.",
+      "resalta": "8"
+    },
+    {
+      "dice": "That's 2,920 dollars a year.",
+      "resalta": "2,920"
+    },
+    {
+      "dice": "And one in eight says sorry up to 20 times a day. That's 7,300 dollars.",
+      "resalta": "7,300"
+    },
+    {
+      "dice": "But the sorry that matters, you'd say it for free.",
+      "resalta": "free"
+    },
+    {
+      "dice": "Send this to someone who apologizes to furniture.",
+      "resalta": "furniture"
+    }
+  ],
+  "portada": {
+    "titular": "SORRY IS A SALARY",
+    "segundo": 19.54
+  },
+  "voz": {
+    "idioma": "en"
+  }
+}

@@ -1,0 +1,163 @@
+{
+  "idea": "Car broke down on the highway at 2 AM? Never stand behind it. A tense second-person story with a clock counting the minutes, a loved one in the passenger seat, almost no jokes and a relief ending. What to do, in order, comes from official road-safety advice (NHTSA, AAA, state police): search for it and do not go beyond it.",
+  "red": "youtube",
+  "creado": "2027-01-01",
+  "dia": "2027-01-01",
+  "hechos": [
+    "tema",
+    "guion",
+    "voz",
+    "plan",
+    "escenas",
+    "repaso",
+    "efectos",
+    "render"
+  ],
+  "intentos": 1,
+  "notas": [
+    "Repàs 1, corregit: 14.34 s, el móvil queda pegado al ojo de Bruno y su mano izquierda junto a la mejilla → bajamos el móvil y las manos al regazo y al volante, debajo de la barbilla · 22.2 s, la cabeza de Nora tapa la «Y» de «YOUR SPOT» y se lee «OUR SPOT» → desplazamos el rótulo a la derecha, libre de Nora · 23.64 s y 24.69 s, la mano de Nora golpea el ojo de Iris y la moldura de la puerta corta las piernas de Iris por delante de la chapa → llevamos la mano al hombro y bajamos el marco del umbral al suelo de la puerta detrás de Iris al salir · 26.18 s y 28.03 s, el reloj de 2:00 tapa la cabeza de Iris → lo movemos a la esquina superior derecha vacía"
+  ],
+  "uso": [
+    {
+      "etapa": "tema",
+      "modelo": "glm-5.3:free",
+      "entrada": 9949,
+      "salida": 748,
+      "piensa": 3867,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "guion",
+      "modelo": "glm-5.3:free",
+      "entrada": 25165,
+      "salida": 2247,
+      "piensa": 8220,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "guion · repaso",
+      "modelo": "glm-5.3:free",
+      "entrada": 27807,
+      "salida": 2545,
+      "piensa": 32697,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "guion · arreglo",
+      "modelo": "glm-5.3:free",
+      "entrada": 30769,
+      "salida": 2562,
+      "piensa": 1836,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "voz",
+      "modelo": "gemini-3.8-flash-tts",
+      "entrada": 198,
+      "salida": 970,
+      "piensa": 0,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "plan",
+      "modelo": "glm-5.3:free",
+      "entrada": 41832,
+      "salida": 5367,
+      "piensa": 28523,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "piezas",
+      "modelo": "gemini-4-helium",
+      "entrada": 52984,
+      "salida": 34126,
+      "piensa": 14585,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "escenas 01-06",
+      "modelo": "gemini-4-helium",
+      "entrada": 85857,
+      "salida": 20428,
+      "piensa": 35781,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "escenas 07-12",
+      "modelo": "gemini-4-helium",
+      "entrada": 107388,
+      "salida": 20835,
+      "piensa": 34358,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "escenas 07-12 · arreglo",
+      "modelo": "gemini-4-helium",
+      "entrada": 161781,
+      "salida": 71,
+      "piensa": 65,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "repaso 1",
+      "modelo": "gemini-4-hydrogen",
+      "entrada": 135741,
+      "salida": 0,
+      "piensa": 65536,
+      "fin": "MAX_TOKENS"
+    },
+    {
+      "etapa": "repaso 1",
+      "modelo": "gemini-4-hydrogen",
+      "entrada": 135741,
+      "salida": 3251,
+      "piensa": 13581,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "efectos",
+      "modelo": "glm-5.3:free",
+      "entrada": 78082,
+      "salida": 3472,
+      "piensa": 17378,
+      "fin": "STOP"
+    }
+  ],
+  "deCola": true,
+  "pregunta": "Car dies on the highway at 2 AM? Never stand behind it.",
+  "titulo": "CAR DIES ON THE HIGHWAY AT 2 AM? NEVER STAND BEHIND IT",
+  "busquedas": [
+    {
+      "idioma": "en",
+      "texto": "Rear-end collision"
+    },
+    {
+      "idioma": "en",
+      "texto": "Move over law"
+    },
+    {
+      "idioma": "en",
+      "texto": "Hard shoulder"
+    },
+    {
+      "idioma": "en",
+      "texto": "Traffic collision"
+    },
+    {
+      "idioma": "es",
+      "texto": "Arcén"
+    }
+  ],
+  "paginas": [
+    "https://www.aaa.com/autorepair/articles/what-to-do-when-your-car-breaks-down",
+    "https://www.nhtsa.gov/road-safety",
+    "https://www.flhsmv.gov/safety-center/driving-safety/what-to-do-if-your-car-breaks-down/",
+    "https://www.ghsa.org/state-laws"
+  ],
+  "web": [
+    "NHTSA what to do if your car breaks down on the highway stay in car or exit",
+    "AAA car breaks down at night get out passenger side stand behind guardrail distance from vehicle",
+    "how far a stopped car is pushed forward when rear-ended at highway speed"
+  ],
+  "dudas": false
+}

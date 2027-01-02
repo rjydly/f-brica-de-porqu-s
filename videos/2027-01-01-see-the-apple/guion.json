@@ -1,0 +1,77 @@
+{
+  "titulo": "Can you see the apple?",
+  "idioma": "en",
+  "estilo": "viva",
+  "subtitulos": "arriba",
+  "frases": [
+    {
+      "dice": "Close your eyes and picture an apple.",
+      "resalta": "apple",
+      "gancho": true
+    },
+    {
+      "dice": "Can you actually see it?",
+      "resalta": "actually",
+      "gancho": true
+    },
+    {
+      "dice": "Rate it from 1, nothing at all, to 5, like a photo.",
+      "resalta": "Rate"
+    },
+    {
+      "dice": "Got your number? Keep it.",
+      "resalta": "Keep"
+    },
+    {
+      "dice": "Your number is not everyone's number.",
+      "resalta": "everyone's"
+    },
+    {
+      "dice": "In one 2022 study, 0.8 percent of people saw nothing at all.",
+      "resalta": "nothing"
+    },
+    {
+      "dice": "Almost 4 percent saw nothing, or just a dim blur.",
+      "resalta": "blur"
+    },
+    {
+      "dice": "It got a name in 2015. Aphantasia.",
+      "resalta": "Aphantasia"
+    },
+    {
+      "dice": "Francis Galton spotted it in 1880. Science forgot it for over a century.",
+      "resalta": "century"
+    },
+    {
+      "dice": "Many people who have it only find out as adults.",
+      "resalta": "adults"
+    },
+    {
+      "dice": "They know it's red. They can describe the stem. They just never see it.",
+      "resalta": "never"
+    },
+    {
+      "dice": "It's not an illness. It's just one more way a brain can work.",
+      "resalta": "way"
+    },
+    {
+      "dice": "So comment your number, then ask your friends for theirs.",
+      "resalta": "comment"
+    },
+    {
+      "dice": "Someone in your group chat is about to learn their head has been on dark mode all along.",
+      "resalta": "dark"
+    },
+    {
+      "dice": "Send this to someone who always says picture this.",
+      "resalta": "picture"
+    }
+  ],
+  "portada": {
+    "titular": "Can you see the apple",
+    "segundo": 0.97
+  },
+  "voz": {
+    "idioma": "en"
+  }
+}

@@ -1,0 +1,102 @@
+[
+  {
+    "archivo": "01-pasillo.js",
+    "empieza": 0,
+    "frases": [
+      1
+    ],
+    "que": "El contador se enciende sobre Nora en el pasillo ($0) y las monedas botan a sus pies",
+    "desde": 0,
+    "hasta": 2.667
+  },
+  {
+    "archivo": "02-puerta.js",
+    "empieza": "sorry@2",
+    "frases": [
+      2
+    ],
+    "que": "Nora choca con la puerta, se disculpa y una moneda sube el contador a $1",
+    "desde": 2.667,
+    "hasta": 4.927
+  },
+  {
+    "archivo": "03-metro.js",
+    "empieza": "sorry@3",
+    "frases": [
+      3
+    ],
+    "que": "En el vagón lleno le pisan el pie y Nora es la que pide perdón: $2",
+    "desde": 4.927,
+    "hasta": 7.007
+  },
+  {
+    "archivo": "04-cocina.js",
+    "empieza": "sorry@4",
+    "frases": [
+      4
+    ],
+    "que": "Amanecer en la cocina: choca con la silla, se inclina y el contador llega a $3",
+    "desde": 7.007,
+    "hasta": 9.747
+  },
+  {
+    "archivo": "05-acera.js",
+    "empieza": "average@5",
+    "frases": [
+      5
+    ],
+    "que": "El contador crece hasta llenar el cielo de la acera; burbujas de sorry y un 8 enorme",
+    "desde": 9.747,
+    "hasta": 12.407
+  },
+  {
+    "archivo": "06-ano.js",
+    "empieza": "thats@6",
+    "frases": [
+      6
+    ],
+    "que": "El calendario pasa el año entero y los billetes se apilan hasta el hombro: 2,920",
+    "desde": 12.407,
+    "hasta": 15.067
+  },
+  {
+    "archivo": "07-corredora.js",
+    "empieza": "and@7",
+    "frases": [
+      7
+    ],
+    "que": "Lola pasa trotando bajo su propio contador mientras sube hasta 20",
+    "desde": 15.067,
+    "hasta": 17.807
+  },
+  {
+    "archivo": "08-torre.js",
+    "empieza": "thats@7",
+    "frases": [
+      7
+    ],
+    "que": "Las monedas estallan en una torre de billetes más alta que las dos: 7,300",
+    "desde": 17.807,
+    "hasta": 20.047
+  },
+  {
+    "archivo": "09-sofa.js",
+    "empieza": "but@8",
+    "frases": [
+      8
+    ],
+    "que": "De noche, Nora abraza a su amigo triste y el contador se derrite en corazones: gratis",
+    "desde": 20.047,
+    "hasta": 22.487
+  },
+  {
+    "archivo": "10-sillon.js",
+    "empieza": "send@9",
+    "frases": [
+      9
+    ],
+    "que": "De día, Nora abraza el sillón sonriente entre billetes que caen como hojas",
+    "desde": 22.487,
+    "hasta": 25.1
+  }
+]

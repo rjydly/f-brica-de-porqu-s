@@ -1,0 +1,172 @@
+{
+  "idea": "What if you got one dollar every time you said sorry? Build it up with a counter on screen: sorry to the door you bumped into, sorry to the person who stepped on you, sorry to the chair. Any real figure needs a source; the sums are worked out correctly on screen. End with a warm twist about the one sorry that matters.",
+  "formato": "D",
+  "red": "instagram",
+  "creado": "2027-01-02",
+  "dia": "2027-01-01",
+  "hechos": [
+    "tema",
+    "guion",
+    "voz",
+    "plan",
+    "escenas",
+    "repaso",
+    "efectos",
+    "render"
+  ],
+  "intentos": 1,
+  "notas": [
+    "Repàs 1, corregit: 7.76 s, 9.13 s, Nora tapa todo el respaldo y la cara de la silla (parece un taburete) y al final se corta por el borde izquierdo → giro la silla (`mira: -1`) separándola de Nora y la mesa para que su cara se vea entera, bajo la mano de Nora al asiento y ajusto el encuadre final · 15.82 s, la burbuja \"sorry!\" de la izquierda pisa el ojo de Lola → separo ligeramente las burbujas hacia fuera y arriba para que despejen su cara · 20.72 s, 21.94 s, la mano de Nora le tapa su propio ojo, su cabeza tapa media cara de Teo y las manos de Teo tapan su boca → los separo ligeramente en el sofá con menos inclinación, bajo las manos de Teo a los lados de la almohada y la mano de Nora al hombro/brazo de Teo · 24.51 s, un billete cae justo encima del ojo derecho de Nora y un corazón le cae dentro del ojo izquierdo → paso las hojas de billete detrás de Nora y el sillón y desplazo los corazones sobre el sillón",
+    "Sense efectes de so: Node.js v22.24.0"
+  ],
+  "uso": [
+    {
+      "etapa": "tema",
+      "modelo": "glm-5.3:free",
+      "entrada": 11149,
+      "salida": 473,
+      "piensa": 1490,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "guion",
+      "modelo": "glm-5.3:free",
+      "entrada": 24928,
+      "salida": 1436,
+      "piensa": 8825,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "guion · repaso",
+      "modelo": "glm-5.3:free",
+      "entrada": 26704,
+      "salida": 1319,
+      "piensa": 4683,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "voz",
+      "modelo": "gemini-3.8-flash-tts",
+      "entrada": 121,
+      "salida": 611,
+      "piensa": 0,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "plan",
+      "modelo": "glm-5.3:free",
+      "entrada": 40744,
+      "salida": 3508,
+      "piensa": 11787,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "plan · arreglo",
+      "modelo": "glm-5.3:free",
+      "entrada": 44322,
+      "salida": 586,
+      "piensa": 213,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "plan · arreglo",
+      "modelo": "glm-5.3:free",
+      "entrada": 44978,
+      "salida": 584,
+      "piensa": 1469,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "piezas",
+      "modelo": "gemini-4-helium",
+      "entrada": 49838,
+      "salida": 32604,
+      "piensa": 9644,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "escenas 01-05",
+      "modelo": "gemini-4-helium",
+      "entrada": 80951,
+      "salida": 14492,
+      "piensa": 28800,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "escenas 06-10",
+      "modelo": "gemini-4-helium",
+      "entrada": 96529,
+      "salida": 16504,
+      "piensa": 25418,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "escenas 06-10 · arreglo",
+      "modelo": "gemini-4-helium",
+      "entrada": 138164,
+      "salida": 206,
+      "piensa": 204,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "repaso 1",
+      "modelo": "gemini-4-helium",
+      "entrada": 115979,
+      "salida": 4461,
+      "piensa": 30410,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "efectos",
+      "modelo": "glm-5.3:free",
+      "entrada": 65344,
+      "salida": 3670,
+      "piensa": 29329,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "efectos · arreglo",
+      "modelo": "glm-5.3:free",
+      "entrada": 69406,
+      "salida": 51,
+      "piensa": 996,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "efectos · arreglo",
+      "modelo": "glm-5.3:free",
+      "entrada": 69525,
+      "salida": 3670,
+      "piensa": 203,
+      "fin": "STOP"
+    }
+  ],
+  "deCola": true,
+  "pregunta": "What if you got one dollar every time you said sorry?",
+  "titulo": "A dollar for every sorry you say",
+  "busquedas": [
+    {
+      "idioma": "en",
+      "texto": "Apology"
+    },
+    {
+      "idioma": "en",
+      "texto": "Politeness"
+    },
+    {
+      "idioma": "en",
+      "texto": "Etiquette in Canada"
+    },
+    {
+      "idioma": "es",
+      "texto": "Disculpa"
+    }
+  ],
+  "paginas": [],
+  "web": [
+    "average person says sorry how many times a day survey OnePoll",
+    "Karina Schumann study women apologize more than men everyday offenses",
+    "average number of times a person says sorry in a lifetime poll"
+  ],
+  "dudas": false
+}

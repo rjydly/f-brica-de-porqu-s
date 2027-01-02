@@ -1,0 +1,143 @@
+{
+  "idea": "Close your eyes and picture an apple. Can you see it? The viewer plays along: picture it, rate it from 1 (nothing at all) to 5 (like a photo), and comment the number. Then the surprise: some people see nothing, it is called aphantasia, and many find out as adults. It is a normal difference, not an illness. No medical advice.",
+  "formato": "B",
+  "red": "instagram",
+  "creado": "2027-01-01",
+  "dia": "2027-01-01",
+  "hechos": [
+    "tema",
+    "guion",
+    "voz",
+    "plan",
+    "escenas",
+    "repaso",
+    "efectos",
+    "render"
+  ],
+  "intentos": 1,
+  "notas": [
+    "Repàs 1, corregit: 15.18 s, 16.62 s, la cifra ~4% tapa las dos burbujas centrales con las manzanas borrosas → bajar la cámara y subir ~4% más pequeño para dejar aire libre entre la cifra y las burbujas · 18.06 s, el sello tapa «2015» justo cuando lo dice la voz → entrar el sello más a la derecha y retrasar su subida para que 2015 quede legible · 23.36 s, la placa 1880 transparenta el marco del cuadro detrás y la telaraña apenas se ve → mantener opaca la placa y empezar antes la telaraña · 29.35 s, Teo queda cortado por el borde izquierdo y sonríe al decir never see it → suavizar el zoom final para encuadrar enteros a Teo y su burbuja y poner cara triste en never · 30.99 s y 32.52 s, el icono de enfermedad tachada se monta encima del cuadro de la manzana y la taza tapa el ojo de Teo → mover la señal a la pared limpia sobre Teo y bajar la mano del caf · 33.92 s y 35.22 s, los bocadillos de 5, 5 y 4 cortan los nombres Nora, Iris y Lola → subir los nombres encima de cada bocadillo y espaciar ligeramente las filas · 40.78 s y 42.48 s, F15.en(\"this\") coge el primer «this» (40.06 s) haciendo que Nora sude y reaccione al revés, y el marco cruza la boca de Teo → usar IMAGINA + 0.3 para el segundo «this» y bajar el marco sobre el pecho"
+  ],
+  "uso": [
+    {
+      "etapa": "tema",
+      "modelo": "glm-5.3:free",
+      "entrada": 11154,
+      "salida": 739,
+      "piensa": 1061,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "guion",
+      "modelo": "glm-5.3:free",
+      "entrada": 26037,
+      "salida": 2123,
+      "piensa": 14562,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "guion · repaso",
+      "modelo": "glm-5.3:free",
+      "entrada": 28499,
+      "salida": 2177,
+      "piensa": 2345,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "voz",
+      "modelo": "gemini-3.8-flash-tts",
+      "entrada": 208,
+      "salida": 1066,
+      "piensa": 0,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "plan",
+      "modelo": "glm-5.3:free",
+      "entrada": 41621,
+      "salida": 4919,
+      "piensa": 19304,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "piezas",
+      "modelo": "gemini-4-hydrogen",
+      "entrada": 52153,
+      "salida": 31277,
+      "piensa": 33907,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "escenas 01-07",
+      "modelo": "gemini-4-helium",
+      "entrada": 82274,
+      "salida": 19603,
+      "piensa": 38212,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "escenas 01-07 · arreglo",
+      "modelo": "gemini-4-helium",
+      "entrada": 140342,
+      "salida": 249,
+      "piensa": 1501,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "escenas 08-13",
+      "modelo": "gemini-4-helium",
+      "entrada": 102914,
+      "salida": 20500,
+      "piensa": 35882,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "repaso 1",
+      "modelo": "gemini-4-helium",
+      "entrada": 133210,
+      "salida": 3277,
+      "piensa": 27275,
+      "fin": "STOP"
+    },
+    {
+      "etapa": "efectos",
+      "modelo": "glm-5.3:free",
+      "entrada": 74482,
+      "salida": 3312,
+      "piensa": 18391,
+      "fin": "STOP"
+    }
+  ],
+  "deCola": true,
+  "pregunta": "Close your eyes and picture an apple. Can you actually see it?",
+  "titulo": "Can you see the apple?",
+  "busquedas": [
+    {
+      "idioma": "en",
+      "texto": "Aphantasia"
+    },
+    {
+      "idioma": "en",
+      "texto": "Mental image"
+    },
+    {
+      "idioma": "en",
+      "texto": "Vividness of Visual Imagery Questionnaire"
+    },
+    {
+      "idioma": "en",
+      "texto": "Francis Galton"
+    },
+    {
+      "idioma": "es",
+      "texto": "Afantasia"
+    }
+  ],
+  "paginas": [],
+  "web": [
+    "aphantasia how common percentage of population study",
+    "aphantasia Adam Zeman 2015 named the condition discovery",
+    "do people with aphantasia still dream in images"
+  ],
+  "dudas": false
+}

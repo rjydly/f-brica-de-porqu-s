@@ -1,0 +1,123 @@
+[
+  {
+    "archivo": "01-para.js",
+    "empieza": 0,
+    "frases": [
+      1,
+      2
+    ],
+    "que": "El coche se para en el arcén de noche con las emergencias; Nora baja y se planta detrás del maletero, donde parpadea NEVER mientras pasa un muro de faros.",
+    "desde": 0,
+    "hasta": 3.247
+  },
+  {
+    "archivo": "02-hermana.js",
+    "empieza": "your@3",
+    "frases": [
+      3
+    ],
+    "que": "Iris dormida tras la ventanilla mojada; Nora mira el móvil con la grúa a 30 minutos y el reloj se vuelve una cuenta atrás de 30:00.",
+    "desde": 3.247,
+    "hasta": 7.027
+  },
+  {
+    "archivo": "03-escudo.js",
+    "empieza": "behind@4",
+    "frases": [
+      4
+    ],
+    "que": "Nora apoyada en el maletero y el escudo dorado que crece sobre el coche mientras los faros se deslizan por él sin tocarla.",
+    "desde": 7.027,
+    "hasta": 10.067
+  },
+  {
+    "archivo": "04-cenital.js",
+    "empieza": "but@5",
+    "frases": [
+      5
+    ],
+    "que": "La autopista desde arriba: los coches pasan y cada pocos uno se estrella contra la trasera de otro; se estampa el 29%.",
+    "desde": 10.067,
+    "hasta": 13.627
+  },
+  {
+    "archivo": "05-distraido.js",
+    "empieza": "one@6",
+    "frases": [
+      6
+    ],
+    "que": "Dentro del otro coche: Bruno mira el móvil del regazo con los ojos caídos y cruza la línea hasta el arcén; se estampa el 60.",
+    "desde": 13.627,
+    "hasta": 16.207
+  },
+  {
+    "archivo": "06-muro.js",
+    "empieza": "your@7",
+    "frases": [
+      7
+    ],
+    "que": "El coche parado se lanza de frente contra un muro de ladrillo enorme, lo agrieta y echa humo; se estampa el 30.",
+    "desde": 16.207,
+    "hasta": 19.227
+  },
+  {
+    "archivo": "07-esquiva.js",
+    "empieza": "that@8",
+    "frases": [
+      8
+    ],
+    "que": "Los faros vienen rectos al hueco donde está Nora; se lanza a un lado, el escudo se rompe y los dos coches patinan con chispas hasta pararse en su sitio.",
+    "desde": 19.227,
+    "hasta": 23.067
+  },
+  {
+    "archivo": "08-despierta.js",
+    "empieza": "wake@9",
+    "frases": [
+      9
+    ],
+    "que": "Rebobinado a la parada: Nora abre la puerta del acompañante y sacude a Iris, que se incorpora de un sobresalto.",
+    "desde": 23.067,
+    "hasta": 25.167
+  },
+  {
+    "archivo": "09-barrera.js",
+    "empieza": "over@10",
+    "frases": [
+      10
+    ],
+    "que": "Los dos cruzan la barrera a la hierba; la cinta métrica desenrolla los 40 feet hasta el coche y Nora llama por teléfono.",
+    "desde": 25.167,
+    "hasta": 28.867
+  },
+  {
+    "archivo": "10-iowa.js",
+    "empieza": "in@11",
+    "frases": [
+      11
+    ],
+    "que": "Desde la hierba, los coches cambian de carril al pasar junto a las luces rojas; la flecha curva dibuja el arco y se estampa IOWA.",
+    "desde": 28.867,
+    "hasta": 32.547
+  },
+  {
+    "archivo": "11-grua.js",
+    "empieza": "at@12",
+    "frases": [
+      12
+    ],
+    "que": "La grúa se detiene detrás del coche a las 2:34; Iris baja a la hierba helada y enfadada y Nora saluda aliviada.",
+    "desde": 32.547,
+    "hasta": 36.867
+  },
+  {
+    "archivo": "12-capo.js",
+    "empieza": "send@13",
+    "frases": [
+      13
+    ],
+    "que": "En otro arcén, Teo levanta el capó sin mirar la carretera mientras los faros pasan a toda velocidad detrás.",
+    "desde": 36.867,
+    "hasta": 39.58
+  }
+]

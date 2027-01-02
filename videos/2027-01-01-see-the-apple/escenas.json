@@ -1,0 +1,134 @@
+[
+  {
+    "archivo": "01-cara.js",
+    "empieza": 0,
+    "frases": [
+      1,
+      2
+    ],
+    "que": "La cara gigante de Nora cierra los ojos y en su burbuja estalla una manzana roja que crece hasta llenar media pantalla.",
+    "desde": 0,
+    "hasta": 3.527
+  },
+  {
+    "archivo": "02-regla.js",
+    "empieza": "rate@3",
+    "frases": [
+      3,
+      4
+    ],
+    "que": "Cae del techo la regla del 1 al 5 con la nube negra y la manzana de foto; Nora duda, arranca el 5 y se lo guarda en el bolsillo.",
+    "desde": 3.527,
+    "hasta": 8.687
+  },
+  {
+    "archivo": "03-numeros.js",
+    "empieza": "your@5",
+    "frases": [
+      5
+    ],
+    "que": "En la calle, Nora con un 5 gigante y Teo con un 1 sobre sus cabezas laten al decir everyone's.",
+    "desde": 8.687,
+    "hasta": 10.747
+  },
+  {
+    "archivo": "04-multitud.js",
+    "empieza": "in@6",
+    "frases": [
+      6
+    ],
+    "que": "Una multitud de siluetas iguales: una sola se enciende con su burbuja negra y el rótulo 0.8%.",
+    "desde": 10.747,
+    "hasta": 14.387
+  },
+  {
+    "archivo": "05-borroso.js",
+    "empieza": "almost@7",
+    "frases": [
+      7
+    ],
+    "que": "Cuatro siluetas en primer plano: una con burbuja negra y tres con manzanas grises que aparecen y desaparecen.",
+    "desde": 14.387,
+    "hasta": 17.267
+  },
+  {
+    "archivo": "06-sello.js",
+    "empieza": "it@8",
+    "frases": [
+      8
+    ],
+    "que": "Un sello gigante cae sobre la burbuja negra del escritorio y estampa APHANTASIA con confeti de letras.",
+    "desde": 17.267,
+    "hasta": 20.167
+  },
+  {
+    "archivo": "07-galton.js",
+    "empieza": "francis@9",
+    "frases": [
+      9
+    ],
+    "que": "Galton señala la burbuja asombrado en 1880, se duerme sobre la mesa y la burbuja se cubre de polvo y telarañas.",
+    "desde": 20.167,
+    "hasta": 24.287
+  },
+  {
+    "archivo": "08-sofa.js",
+    "empieza": "many@10",
+    "frases": [
+      10
+    ],
+    "que": "Teo lee el móvil en el sofá, se lleva las manos a la cabeza y su burbuja negra tiembla.",
+    "desde": 24.287,
+    "hasta": 26.627
+  },
+  {
+    "archivo": "09-palabras.js",
+    "empieza": "they@11",
+    "frases": [
+      11
+    ],
+    "que": "Teo dibuja una manzana en el aire con las dos manos; en su burbuja solo aparecen los rótulos RED y STEM y luego se apaga en negro.",
+    "desde": 26.627,
+    "hasta": 30.147
+  },
+  {
+    "archivo": "10-cerebro.js",
+    "empieza": "its@12",
+    "frases": [
+      12
+    ],
+    "que": "La cabeza de Teo se abre: dentro, un cerebro tranquilo junto a una pantalla apagada, mientras toma café relajado.",
+    "desde": 30.147,
+    "hasta": 33.207
+  },
+  {
+    "archivo": "11-chat.js",
+    "empieza": "so@13",
+    "frases": [
+      13
+    ],
+    "que": "En el móvil llegan bocadillos con 5, 5 y 4; el pulgar escribe 1 y se queda quieto mirándolo.",
+    "desde": 33.207,
+    "hasta": 35.807
+  },
+  {
+    "archivo": "12-dark.js",
+    "empieza": "someone@14",
+    "frases": [
+      14
+    ],
+    "que": "En el chat, la cámara se acerca al avatar callado: su burbuja aparece negra y vacía y los demás tienen manzanas rojas.",
+    "desde": 35.807,
+    "hasta": 39.847
+  },
+  {
+    "archivo": "13-bar.js",
+    "empieza": "send@15",
+    "frases": [
+      15
+    ],
+    "que": "Teo enmarca el aire con las manos en el bar diciendo picture this, con su burbuja negra vacía detrás.",
+    "desde": 39.847,
+    "hasta": 43.24
+  }
+]
