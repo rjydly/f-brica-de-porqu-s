@@ -1,6 +1,6 @@
-// «In Iowa, drivers must move over or slow down for flashing hazard lights.»
+// «Leave the hazards on, so drivers can move over or slow down.»
 // Vista alta desde la hierba: Nora e Iris miran seguras tras la barrera mientras los coches cambian de carril
-// o frenan junto a las luces rojas parpadeantes; una flecha curva dibuja el arco y se estampa IOWA.
+// o frenan junto a las luces rojas parpadeantes; una flecha curva dibuja el arco y se estampa HAZARDS ON.
 import * as p from "#pincel";
 import { estilo as e } from "#estilo";
 import { voz } from "#voz";
@@ -15,13 +15,13 @@ import {
   sombra,
 } from "../comun.js";
 
-export const empieza = "in@11";
+export const empieza = "leave@11";
 
 const F = voz.frase(11);
-export const IOWA = F.en("iowa");
+export const IOWA = F.en("hazards");
 export const MUEVE = F.en("move");
 export const FRENA = F.en("slow");
-export const LUCES = F.en("flashing");
+export const LUCES = F.en("hazards") + 0.3;
 
 const LANE_FAR = 770;
 const LANE_NEAR = 965;
@@ -229,7 +229,7 @@ export function pinta(c, t) {
     });
   });
 
-  // Ondas rojas marcando las luces de emergencia en «flashing hazard lights».
+  // Ondas rojas marcando las luces de emergencia en «hazards».
   if (t > LUCES - 0.1) {
     e.ondas(c, PARKED_X - 170, ARCEN_Y - 76, t, {
       n: 3,
@@ -279,13 +279,13 @@ export function pinta(c, t) {
     })
   );
 
-  // Sello «IOWA» encima de la autopista (bajo la franja de subtítulos).
+  // Sello «HAZARDS ON» encima de la autopista (bajo la franja de subtítulos).
   if (t >= IOWA - 0.04) {
     const s = p.rebota(p.rango(t, IOWA - 0.04, IOWA + 0.22));
     c.save();
     c.translate(540, 594);
     c.scale(Math.max(0.01, s), Math.max(0.01, s));
-    e.cifra(c, 0, 0, "IOWA", { tam: 96, papel: "acento" });
+    e.cifra(c, 0, 0, "HAZARDS ON", { tam: 92, papel: "acento" });
     c.restore();
   }
 }

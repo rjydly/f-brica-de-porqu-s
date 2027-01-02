@@ -148,5 +148,7 @@
     "how long after a nuclear detonation does fallout arrive minutes distance",
     "nuclear explosion EMP power grid failure elevator trapped shaft"
   ],
-  "dudas": false
+  "dudas": false,
+  "aMano": true,
+  "pronto": true
 }

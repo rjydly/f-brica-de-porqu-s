@@ -15,7 +15,7 @@
       "gancho": true
     },
     {
-      "dice": "You have about 10 minutes, and the box is a trap.",
+      "dice": "You may only have minutes, and the box is a trap.",
       "resalta": "trap",
       "gancho": true
     },
