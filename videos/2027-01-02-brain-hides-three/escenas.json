@@ -1,0 +1,152 @@
+[
+  {
+    "archivo": "01-amaga.js",
+    "empieza": 0,
+    "frases": [
+      1
+    ],
+    "que": "El cerebro, pillado por una linterna, esconde tres bultos bajo una sábana.",
+    "desde": 0,
+    "hasta": 2.646666666666667
+  },
+  {
+    "archivo": "02-ull.js",
+    "empieza": "let's@2",
+    "frases": [
+      2
+    ],
+    "que": "Teo, en primer plano, cierra un ojo.",
+    "desde": 2.646666666666667,
+    "hasta": 4.986666666666666
+  },
+  {
+    "archivo": "03-nas.js",
+    "empieza": "now@3",
+    "frases": [
+      3
+    ],
+    "que": "Lo que ve un solo ojo: el parque, y una nariz enorme y borrosa abajo.",
+    "desde": 4.986666666666666,
+    "hasta": 9.086666666666666
+  },
+  {
+    "archivo": "04-tall.js",
+    "empieza": "it's@4",
+    "frases": [
+      4
+    ],
+    "que": "Tres fotos de toda la vida, las tres con una nariz; el cerebro las recorta.",
+    "desde": 9.086666666666666,
+    "hasta": 12.526666666666667
+  },
+  {
+    "archivo": "05-perdo.js",
+    "empieza": "and@5",
+    "frases": [
+      5
+    ],
+    "que": "La cena con Nora, y la nariz en medio de todo; el cerebro pide perdón.",
+    "desde": 12.526666666666667,
+    "hasta": 15.366666666666667
+  },
+  {
+    "archivo": "06-mitjons.js",
+    "empieza": "number@6",
+    "frases": [
+      6
+    ],
+    "que": "Dos pies quietos; los calcetines abren los ojos.",
+    "desde": 15.366666666666667,
+    "hasta": 17.846666666666664
+  },
+  {
+    "archivo": "07-hola.js",
+    "empieza": "a@7",
+    "frases": [
+      7
+    ],
+    "que": "El cerebro, con auriculares, baila; abajo, los calcetines gritan.",
+    "desde": 17.846666666666664,
+    "hasta": 20.726666666666667
+  },
+  {
+    "archivo": "08-correu.js",
+    "empieza": "but@8",
+    "frases": [
+      8
+    ],
+    "que": "El cerebro en su mesa; la montaña de cartas «SOCK»; baja la persiana.",
+    "desde": 20.726666666666667,
+    "hasta": 25.386666666666667
+  },
+  {
+    "archivo": "09-mirall.js",
+    "empieza": "number@9",
+    "frases": [
+      9
+    ],
+    "que": "Lola en el espejo; un círculo salta de un ojo al otro.",
+    "desde": 25.386666666666667,
+    "hasta": 30.226666666666667
+  },
+  {
+    "archivo": "10-enxampa.js",
+    "empieza": "your@10",
+    "frases": [
+      10
+    ],
+    "que": "Lola se acerca de golpe al espejo; su reflejo, inocente.",
+    "desde": 30.226666666666667,
+    "hasta": 33.74666666666667
+  },
+  {
+    "archivo": "11-selfie.js",
+    "empieza": "now@11",
+    "frases": [
+      11
+    ],
+    "que": "El móvil enorme con la cara de Lola: ahí los ojos sí saltan.",
+    "desde": 33.74666666666667,
+    "hasta": 36.626666666666665
+  },
+  {
+    "archivo": "12-tard.js",
+    "empieza": "the@12",
+    "frases": [
+      12
+    ],
+    "que": "Arriba, tus ojos; abajo, los del móvil, que llegan siempre un poco tarde.",
+    "desde": 36.626666666666665,
+    "hasta": 39.46666666666667
+  },
+  {
+    "archivo": "13-telo.js",
+    "empieza": "because@13",
+    "frases": [
+      13
+    ],
+    "que": "El mundo, sacudido; el cerebro baja un telón en cada salto, y al levantarlo está quieto.",
+    "desde": 39.46666666666667,
+    "hasta": 44.14666666666667
+  },
+  {
+    "archivo": "14-quina.js",
+    "empieza": "so@14",
+    "frases": [
+      14
+    ],
+    "que": "Tres fichas: nariz, calcetín y ojo.",
+    "desde": 44.14666666666667,
+    "hasta": 46.80666666666667
+  },
+  {
+    "archivo": "15-bizco.js",
+    "empieza": "send@15",
+    "frases": [
+      15
+    ],
+    "que": "Bruno, en la cena, bizco, mirándose la nariz; Nora no entiende nada.",
+    "desde": 46.80666666666667,
+    "hasta": 49.72
+  }
+]

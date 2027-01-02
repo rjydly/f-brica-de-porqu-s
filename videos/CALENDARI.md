@@ -3,7 +3,7 @@
 Ho escriu la fàbrica sola (`automatico/calendario.mjs`). És només un pla: **de la taula, res no està programat ni publicat.** Si passa un
 dia sense publicar, tot es corre un dia. ⚠️ vol dir que hi ha alguna dada per comprovar.
 
-Vídeos a punt: 25 de YouTube i 29 d'Instagram.
+Vídeos a punt: 26 de YouTube i 30 d'Instagram.
 
 | Dia | YouTube 1 | YouTube 2 | Instagram 1 | Instagram 2 |
 |---|---|---|---|---|
@@ -15,13 +15,13 @@ Vídeos a punt: 25 de YouTube i 29 d'Instagram.
 | divendres, 8 de gener | [CROWD GETTING TOO TIGHT? NEVER PUSH BACK](2026-12-30-crowd-crush/) | [WHOLE FAMILY HAS A HEADACHE? NEVER GO TO SLEEP](2026-12-31-family-headache/) | [The sun just went out. You have eight minutes.](2026-12-29-sun-goes-out/) | [How to never help a friend move again, in five steps](2026-12-30-friend-moves/) |
 | dissabte, 9 de gener | [PLANE ON FIRE? NEVER GRAB YOUR BAG](2026-12-31-plane-fire/) | [CAR DIES ON THE HIGHWAY AT 2 AM? NEVER STAND BEHIND IT](2027-01-01-carretera-2am/) | [What if you jumped into a hole through the Earth?](2026-12-30-hole-earth/) | [What if everybody on Earth jumped at the same time?](2026-12-31-everybody-jumps/) |
 | diumenge, 10 de gener | [DAD COLLAPSES? NEVER JUST WAIT FOR THE AMBULANCE](2027-01-01-dad-collapses/) | [STUCK ON A SKI LIFT? NEVER JUMP](2027-01-01-ski-lift/) | [Why do you hate your own voice in recordings?](2026-12-31-own-voice/) | [Can you see the apple?](2027-01-01-see-the-apple/) |
-| dilluns, 11 de gener | [NUCLEAR ALERT IN AN ELEVATOR? NEVER STAY INSIDE](2027-01-02-nuclear-elevator/) | [JELLYFISH STING? NEVER PEE ON IT](2026-12-25-jellyfish-pee/) | [What if you woke up next to a T. rex?](2027-01-01-t-rex-morning/) | [Why did you say "you too" to the waiter?](2027-01-01-you-too/) |
-| dimarts, 12 de gener | [AVALANCHE? NEVER TRY TO OUTRUN IT](2026-12-25-avalanche/) | [CHOKING? NEVER GO TO THE BATHROOM](2026-12-25-choking-bathroom/) | [A dollar for every sorry you say](2027-01-02-dollar-per-sorry/) | [Why does everyone stare at the stain on your shirt?](2026-12-25-stain-stare/) |
-| dimecres, 13 de gener | [LOST IN THE WOODS? NEVER KEEP WALKING](2026-12-25-lost-woods/) | [MOOSE CHARGING? NEVER STAND STILL](2026-12-25-moose-charge/) | [The sun sneezes and you have eighteen hours](2026-12-25-sun-sneeze/) | [How to find out who's secretly watching you](2026-12-25-yawn-spy/) |
-| dijous, 14 de gener | [POWER OUT? NEVER GRILL INDOORS](2026-12-25-power-out-grill/) | [FLOODED ROAD? NEVER DRIVE THROUGH IT](2026-12-26-flooded-road/) | [If you miss someone, just say hey](2026-12-25-just-say-hey/) | [How to become a morning person in five easy steps](2026-12-25-morning-person/) |
-| divendres, 15 de gener | [YOUR SLEEVE IS ON FIRE? NEVER RUN](2026-12-26-sleeve-fire/) | — | [January 18 is the saddest day of the year. Says who?](2026-12-25-saddest-monday/) | [How to get a song out of your head](2026-12-25-stuck-song/) |
-| dissabte, 16 de gener | — | — | [What if the supervolcano erupted while you're in the shower?](2026-12-25-supervolcano-shower/) | [How to wake someone up nicely](2026-12-25-wake-up-nicely/) |
-| diumenge, 17 de gener | — | — | [How to get a can ice cold in two and a half minutes](2026-12-26-cold-can/) | — |
+| dilluns, 11 de gener | [CAT FREEZING OUTSIDE? NEVER GIVE IT A BLANKET](2027-01-02-cat-blanket/) | [NUCLEAR ALERT IN AN ELEVATOR? NEVER STAY INSIDE](2027-01-02-nuclear-elevator/) | [What if you woke up next to a T. rex?](2027-01-01-t-rex-morning/) | [Why did you say "you too" to the waiter?](2027-01-01-you-too/) |
+| dimarts, 12 de gener | [JELLYFISH STING? NEVER PEE ON IT](2026-12-25-jellyfish-pee/) | [AVALANCHE? NEVER TRY TO OUTRUN IT](2026-12-25-avalanche/) | [Your brain is hiding three things from you](2027-01-02-brain-hides-three/) | [A dollar for every sorry you say](2027-01-02-dollar-per-sorry/) |
+| dimecres, 13 de gener | [CHOKING? NEVER GO TO THE BATHROOM](2026-12-25-choking-bathroom/) | [LOST IN THE WOODS? NEVER KEEP WALKING](2026-12-25-lost-woods/) | [Why does everyone stare at the stain on your shirt?](2026-12-25-stain-stare/) | [The sun sneezes and you have eighteen hours](2026-12-25-sun-sneeze/) |
+| dijous, 14 de gener | [MOOSE CHARGING? NEVER STAND STILL](2026-12-25-moose-charge/) | [POWER OUT? NEVER GRILL INDOORS](2026-12-25-power-out-grill/) | [How to find out who's secretly watching you](2026-12-25-yawn-spy/) | [If you miss someone, just say hey](2026-12-25-just-say-hey/) |
+| divendres, 15 de gener | [FLOODED ROAD? NEVER DRIVE THROUGH IT](2026-12-26-flooded-road/) | [YOUR SLEEVE IS ON FIRE? NEVER RUN](2026-12-26-sleeve-fire/) | [How to become a morning person in five easy steps](2026-12-25-morning-person/) | [January 18 is the saddest day of the year. Says who?](2026-12-25-saddest-monday/) |
+| dissabte, 16 de gener | — | — | [How to get a song out of your head](2026-12-25-stuck-song/) | [What if the supervolcano erupted while you're in the shower?](2026-12-25-supervolcano-shower/) |
+| diumenge, 17 de gener | — | — | [How to wake someone up nicely](2026-12-25-wake-up-nicely/) | [How to get a can ice cold in two and a half minutes](2026-12-26-cold-can/) |
 
 ## Ja no hi arriben a temps
 

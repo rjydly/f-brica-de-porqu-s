@@ -16,6 +16,15 @@ lo hecho. Se aprende el tema y el mecanismo; el guion, los chistes y los dibujos
 | @SurvivalManual3D, @hey_cal, @eureka.xplained | Gas pimienta 1,1 M, canguro 1,5 M, el cajero se traga tu tarjeta 0,9 M |
 | Cielo de 2027 | Varios canales, entre 0,8 y 2 M esta semana |
 
+Añadido el mismo día, por la tarde:
+
+- @thewhysfactory: «tres segundos de su risa, y ahora te llama llorando» (voz clonada) 0,26 M; «tu móvil convierte un círculo en una palabra» 0,29 M.
+- @WhatKidsRememberTV: la madre que finge irse y la que espera 7,7 M; «prometo no enfadarme» 7,1 M; la que contesta por ti 5,3 M; **el padre que dice «pregúntale a ella» y el que se levanta 2,5 M**.
+- @AfterMindClips: un coche te sigue 1,7 M; destello en la ventanilla del avión 1,6 M. De «alguien te sigue de noche» hay ya demasiados.
+- @eureka.xplained: «nunca has besado a nadie» 2,6 M; por qué tu perro te mira comer 1,4 M.
+- @timetknow: «no puedes comentar sin esta letra» 1,9 M; los poderes secretos de tu madre 0,54 M. @BrainboxAnimated: «todo se volverá morado» 0,79 M; «nunca has oído tu voz» 0,53 M.
+- Las alertas nucleares de canales pequeños (@captainrivet, @BriefStorieX) se quedan en 0,12-0,15 M.
+
 Conclusiones: 1) el peligro que le puede pasar a cualquiera esta noche gana al peligro exótico; 2) lo que se puede hacer **ahora
 mismo**, con el cuerpo o el móvil, gana a lo que solo se mira, porque la gente lo prueba y lo comenta; 3) lo tierno de la familia
 se comparte tanto como el miedo.
@@ -36,17 +45,15 @@ Antes de escribir se comprueban los datos en la fuente oficial. Si no se puede a
 **YouTube**
 - [ ] BLINDING FLASH WHILE YOU DRIVE? NEVER LOOK AT IT · parar, agacharse, no mirar, dentro de un edificio (ready.gov, CDC)
 - [ ] WILDFIRE AROUND YOUR CAR? NEVER GET OUT AND RUN · ventanas y ventilación cerradas, al suelo, mantas de lana (ready.gov, Cal Fire, NWS)
-- [ ] CAT FREEZING OUTSIDE? NEVER GIVE IT A BLANKET · la manta se moja y roba calor; la paja no (Alley Cat Allies, Humane World)
 - [ ] KNOCK AT 3 AM? NEVER STAY SILENT · quien llama comprueba si hay alguien; hablar sin abrir (policía)
 - [ ] PEPPER SPRAY IN YOUR EYES? NEVER RUB THEM (poison.org, CDC)
 - [ ] DRIVER PASSES OUT? NEVER TURN OFF THE ENGINE · desde el asiento del copiloto (AAA, NHTSA)
 - [ ] THE ATM ATE YOUR CARD? NEVER WALK AWAY (FTC, FBI)
 - [ ] TICK ON YOUR SKIN? NEVER BURN IT (CDC)
 - [ ] G · YOUR ARMS WILL FLOAT ON THEIR OWN · el efecto Kohnstamm, con el marco de una puerta
-- [ ] G · YOUR BRAIN IS HIDING YOUR NOSE · lo que el cerebro borra de lo que ves
 
 **Instagram**
-- [ ] H · The dad who says «ask your mom» and the dad who gets up
+- [ ] H · ~~The dad who says «ask your mom» and the dad who gets up~~ · ya existe casi igual en @WhatKidsRememberTV: no hacerla
 - [ ] H · Two teachers, one wrong answer
 - [ ] H · The friend who says «let me know if you need anything» and the friend who shows up with soup
 - [ ] G · Let your keyboard write your 2027 · el texto predictivo acaba «In 2027 I will…»; comenta el resultado
@@ -59,3 +66,6 @@ Antes de escribir se comprueban los datos en la fuente oficial. Si no se puede a
 ## Hecho
 
 (la idea, la carpeta y la fecha; antes del 2 de enero de 2027, mira `videos/`)
+
+- CAT FREEZING OUTSIDE? NEVER GIVE IT A BLANKET (YouTube) · `videos/2027-01-02-cat-blanket` · 2 de enero de 2027
+- G · Your brain is hiding three things from you: la nariz, los calcetines y los ojos en el espejo (Instagram) · `videos/2027-01-02-brain-hides-three` · 2 de enero de 2027

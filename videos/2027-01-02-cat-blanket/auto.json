@@ -7,7 +7,13 @@
   "titulo": "CAT FREEZING OUTSIDE? NEVER GIVE IT A BLANKET",
   "hechos": [
     "tema",
-    "guion"
+    "guion",
+    "voz",
+    "plan",
+    "escenas",
+    "repaso",
+    "efectos",
+    "render"
   ],
   "intentos": 1,
   "notas": [],

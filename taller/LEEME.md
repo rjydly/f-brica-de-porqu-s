@@ -15,7 +15,7 @@ npm ci        # y ffmpeg, si falta: apt-get install -y ffmpeg
 ```
 
 Lee `temas/youtube.md`, `temas/instagram.md`, `taller/IDEAS.md`, `guia/dibujo.md` y un vídeo de muestra entero: `taller/muestras/specs/rcp.mjs`
-con `taller/muestras/vid/rcp.mjs` (peligro) o `trex.mjs` y `cambrer.mjs` (Instagram). Mira si ayer quedó algo a medias: `auto.json` con `aMano`,
+con `taller/muestras/vid/rcp.mjs` (peligro) o `trex.mjs` y `cambrer.mjs` (Instagram). De los más nuevos, `gat.mjs` (gatos, coche, nieve, caja) y `cervell.mjs` (cerebro, nariz, calcetines, espejo). Mira si ayer quedó algo a medias: `auto.json` con `aMano`,
 sin `descartado` y sin `"render"` en `hechos`. Eso va primero.
 
 ## 2. Elegir las ideas
@@ -23,6 +23,8 @@ sin `descartado` y sin `"render"` en `hechos`. Eso va primero.
 `node taller/canales.mjs semana`, `node taller/canales.mjs canal thewhysfactory AfterMindClips BrainboxAnimated timetknow WhatKidsRememberTV` y los
 canales nuevos que salgan. Apunta lo nuevo en `IDEAS.md`. Elige 2 + 2: nada que ya esté en `videos/` ni casi igual a un vídeo de otro canal, y al menos
 uno del formato G (pruébalo ahora). Comprueba cada dato en la fuente oficial, abriéndola; si no se puede abrir, busca otra que lo diga o no lo digas.
+La red de la nube bloquea muchas webs oficiales (ASPCA, AVMA, PMC…): entonces vale el extracto del buscador, si el dato sale tal cual y en dos
+fuentes serias; se apunta en `idea.md` y se dice al creador que la página no se ha abierto.
 
 ## 3. Escribir los guiones
 
@@ -72,16 +74,20 @@ export default { video: "nombre-sin-fecha", que: "…", copia: { "friend-moves":
 - `e.pieza`, `e.caja` y `e.bola` quieren colores hexadecimales. El camino de `e.pieza` empieza con `g.beginPath()`. `f.en("word")` es la primera vez que
   sale en la frase. `p.rebota(0)` no es 0: guarda el tiempo antes. Nada de parpadeos rápidos.
 - En `accio.js` y `base.js` están `texto`, `letrero`, `estallido`, `polvo`, `rayas`, `corazones`, `confeti`, `fichas`, `prohibido`, `flecha`, `ojos`, `bocadillo`, `entra`,
-  `fondo`, `sombra`, `baila`, `tiembla` y `gente`. Los sonidos, en `guia/sonido.md`.
+  `fondo`, `sombra`, `baila`, `tiembla`, `gente` y `rot` (los letreros de una escena, uno tras otro, del tamaño que cabe: no hay que calcularlo). Los sonidos, en `guia/sonido.md`.
 
 **El cuerpo de los personajes** es lo que el creador más mira: lee «Los brazos» en `guia/dibujo.md`. El motor evita los brazos imposibles, pero la
 postura la eliges tú. Pide la mano a menos de 0,28 · alto del hombro, lo que sujeta va en `delante`, una sola postura por idea, y para andar `camina`
 con `x` que avanza de verdad (si no avanza, patina).
 
+Lo que más se ha tenido que rehacer: cosas que llegan al borde de la pantalla y se ven cortadas en recto (alárgalas 1000 más allá), gente tan a un lado que
+el zoom final le corta la mano (x entre 270 y 810), dos manos que sujetan una tela con los brazos cruzados (cada mano, a su lado), y primeros fotogramas
+vacíos porque todo entra a la vez (algo tiene que estar ya en el sitio). Lo borroso se pinta en una hoja pequeña (`p.hoja`) y se amplía: a tamaño real tarda diez veces más.
+
 ## 5. Revisar
 
 ```bash
-taller/mira.sh <video>                  # errores, sonidos y hojas de todas las escenas
+taller/mira.sh <video>                  # errores, sonidos y hojas de todas las escenas (unos 15 segundos)
 taller/mira.sh <video> 03-x,07-y        # solo esas
 ```
 
