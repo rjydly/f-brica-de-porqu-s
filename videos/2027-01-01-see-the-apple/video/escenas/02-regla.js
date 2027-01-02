@@ -64,7 +64,7 @@ export function pinta(c, t) {
     // Caída de la regla del techo en «Rate» y salida suave al bajar al bolsillo en «Keep»
     const cae = p.rebota(p.rango(t, CAE - 0.05, CAE + 0.38), 1.4);
     const saleRegla = p.suaviza(p.rango(t, GUARDA - 0.02, GUARDA + 0.32));
-    const reglaY = p.mezcla(-260, REGLA_Y0, cae) - 420 * saleRegla;
+    const reglaY = p.mezcla(-260, REGLA_Y0, cae) - 900 * saleRegla;
 
     // Selección activa a lo largo de la regla
     const activo = p.recorrido([
@@ -191,7 +191,7 @@ export function pinta(c, t) {
     // Progreso del disco 5 volando desde su hueco a la mano derecha y encogiéndose dentro del bolsillo
     const vuelo = p.llega(p.rango(t, GUARDA, GUARDA + 0.22));
     const meteBolsillo = p.suaviza(p.rango(t, GUARDA + 0.28, GUARDA + 0.56));
-    const s5Inicio = reglaSlot(REGLA_X, reglaY, REGLA_W, 5);
+    const s5Inicio = reglaSlot(REGLA_X, REGLA_Y0, REGLA_W, 5);
 
     e.objeto(c, (g) => {
       const r = p.persona(g, e, {

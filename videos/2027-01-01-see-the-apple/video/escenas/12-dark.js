@@ -237,8 +237,15 @@ export function pinta(c, t) {
     fondoChat(c, darkU, t);
 
     // 2. Tarjetas de las tres amigas con sus manzanas rojas brillantes
-    for (const card of TARJETAS.slice(0, 3)) {
-      tarjetaAmiga(c, card, t, darkU);
+    // (se apagan al acercarse a Teo: si no, el subtítulo cae encima de Iris)
+    const quedan = 1 - p.rango(zoomU, 0.1, 0.7);
+    if (quedan > 0.01) {
+      c.save();
+      c.globalAlpha *= quedan;
+      for (const card of TARJETAS.slice(0, 3)) {
+        tarjetaAmiga(c, card, t, darkU);
+      }
+      c.restore();
     }
 
     // 3. Tarjeta de Teo (en primer plano al hacer zoom)
