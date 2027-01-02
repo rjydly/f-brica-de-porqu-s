@@ -35,27 +35,27 @@ const M = { cadera: 300, hombro: 535, cabeza: 765, rx: 190, ry: 198, ancho: 118,
 const S = Math.sin, C = Math.cos, TAU = Math.PI * 2;
 
 // Cada pose: manos y pies respecto a su sitio (los hombros y el suelo). cx, cy mueven la cadera; ladea, el tronco; cab, la cabeza.
-const base = (f) => ({ cx: 0, cy: 7 * S(f * 2.2), ladea: 0, cab: 0.02 * S(f * 1.3), giro: 0, sube: 0, manoI: [-62, 252 + 5 * S(f * 2.2)], manoD: [62, 252 + 5 * S(f * 2.2)], pieI: [-66, 0], pieD: [66, 0], codo: 1, perfil: 0 });
+const base = (f) => ({ cx: 0, cy: 7 * S(f * 2.2), ladea: 0, cab: 0.02 * S(f * 1.3), giro: 0, sube: 0, manoI: [-50, 268 + 4 * S(f * 2.2)], manoD: [50, 268 + 4 * S(f * 2.2)], pieI: [-66, 0], pieD: [66, 0], codo: 1, perfil: 0 });
 export const POSES = {
   quieto: (f) => base(f),
   camina: (f, m) => { const w = f * 6.5, z = (k) => [S(w + k) * 105 * m, -Math.max(0, C(w + k)) * 55]; return { ...base(f), cy: -10 * Math.abs(C(w)), ladea: 0.04 * m, manoI: porAngulos(-4 - 26 * S(w), 32 - 8 * S(w), m), manoD: porAngulos(-4 + 26 * S(w), 32 + 8 * S(w), m), pieI: z(0), pieD: z(Math.PI), perfil: 0.7 }; },
   corre: (f, m) => { const w = f * 12.5, z = (k) => [(S(w + k) * 175 - 10) * m, -Math.max(0, C(w + k)) * 135]; return { ...base(f), cy: -26 * Math.abs(C(w)), ladea: 0.17 * m, cab: 0.05 * m, manoI: porAngulos(-8 - 48 * S(w), 98 - 12 * S(w), m), manoD: porAngulos(-8 + 48 * S(w), 98 + 12 * S(w), m), pieI: z(0), pieD: z(Math.PI), perfil: 1 }; },
-  agachado: (f, m) => ({ ...base(f), cy: 165, ladea: 0.16 * m, manoI: [-15, 190], manoD: [55, 190], pieI: [-105, 0], pieD: [105, 0] }),
-  cubierto: (f) => ({ ...base(f), cy: 178 + 3 * S(f * 21), ladea: 0, cab: 0.03 * S(f * 23), manoI: [10, -272], manoD: [-10, -272], pieI: [-115, 0], pieD: [115, 0], codo: -1, encima: true, hunde: 128 }), // de rodillas, con las manos sobre la cabeza
-  sentado: (f) => ({ ...base(f), cy: 232 + 3 * S(f * 2.2), manoI: [-6, 255], manoD: [6, 255], pieI: [-92, 0], pieD: [92, 0], rodillas: true }),
-  tumbado: (f, m) => ({ ...base(f), giro: (-Math.PI / 2) * m, manoI: [-60, 200], manoD: [60, 200], pieI: [-60, 0], pieD: [60, 0] }),
+  agachado: (f, m) => ({ ...base(f), cy: 165, ladea: 0.1 * m, manoI: [-62, 196 - 12 * m], manoD: [62, 196 + 12 * m], pieI: [-105, 0], pieD: [105, 0], encima: true }), // las manos, en las rodillas,
+  cubierto: (f) => ({ ...base(f), cy: 178 + 3 * S(f * 21), ladea: 0, cab: 0.03 * S(f * 23), manoI: [-6, -226], manoD: [6, -226], pieI: [-115, 0], pieD: [115, 0], codo: -1, encima: true, hunde: 128 }), // de rodillas, con las manos sobre la cabeza
+  sentado: (f) => ({ ...base(f), cy: 226 + 2 * S(f * 2.2), manoI: [-52, 190], manoD: [52, 190], pieI: [-52, 0], pieD: [52, 0], rodillas: true, encima: true }), // en el suelo, con las piernas cruzadas y las manos en las rodillas
+  tumbado: (f, m) => ({ ...base(f), giro: (-Math.PI / 2) * m, manoI: [-44, 262], manoD: [44, 262], pieI: [-60, 0], pieD: [60, 0] }),
   senala: (f, m) => ({ ...base(f), cab: 0.05 * m, ...(m >= 0 ? { manoD: [268, -8 + 6 * S(f * 3)], codoD: -1, senalaD: true } : { manoI: [-268, -8 + 6 * S(f * 3)], codoI: -1, senalaI: true }) }),
   arriba: (f) => ({ ...base(f), manoI: [-150, -242 + 10 * S(f * 9)], manoD: [150, -242 - 10 * S(f * 9)], codo: -1 }),
-  saluda: (f) => ({ ...base(f), manoD: [178 + 38 * S(f * 9), -215], codo: 1, codoD: -1 }),
+  saluda: (f) => ({ ...base(f), manoD: [144 + 146 * S(2.88 - 0.3 * S(f * 9)), -25 + 146 * C(2.88 - 0.3 * S(f * 9))], codo: 1, codoD: -1 }),
   cuello: (f) => ({ ...base(f), cy: 14 + 5 * S(f * 14), ladea: 0.05 * S(f * 3), cab: 0.05 * S(f * 11), manoI: [72, 6], manoD: [-72, 6], codo: 1, encima: true }), // se lleva las manos a la garganta
   cabeza: (f) => ({ ...base(f), cab: 0.05 * S(f * 9), manoI: [-108, -205], manoD: [108, -205], codo: -1, encima: true }), // las manos a la cabeza
   boca: (f) => ({ ...base(f), manoI: [92, -108], manoD: [-92, -108], encima: true }), // se tapa la boca
   piensa: (f) => ({ ...base(f), cab: 0.07, manoI: [90, 95], manoD: [-62, -48], encima: true }),
-  jarras: (f) => ({ ...base(f), manoI: [8, 175], manoD: [-8, 175], abre: 1 }),
+  jarras: (f) => ({ ...base(f), manoI: [-16, 158], manoD: [16, 158] }),
   tiembla: (f) => ({ ...base(f), cx: 5 * S(f * 47), cy: 12, cab: 0.03 * S(f * 41), manoI: [150, 85], manoD: [-150, 110], pieI: [-48, 0], pieD: [48, 0], encima: true }), // abrazado a sí mismo
   empuja: (f, m) => ({ ...base(f), cx: -40 * m, cy: 35, ladea: 0.24 * m, manoI: porAngulos(66, 34, m), manoD: porAngulos(54, 46, m), pieI: [-120 * m - 20, 0], pieD: [60 * m + 20, 0], perfil: 0.7 }),
-  salta: (f) => ({ ...base(f), sube: 120, manoI: [-165, -150], manoD: [165, -150], pieI: [-120, -40], pieD: [120, -70], codo: -1 }),
-  cae: (f) => ({ ...base(f), sube: 60, giro: 0.25 * S(f * 3), manoI: [-190, -120 + 45 * S(f * 17)], manoD: [190, -120 - 45 * S(f * 17)], pieI: [-120 + 25 * S(f * 13), -70], pieD: [120, -40 + 25 * S(f * 15)], codo: -1 }),
+  salta: (f) => ({ ...base(f), sube: 120, manoI: [-186, -186], manoD: [186, -186], pieI: [-120, -40], pieD: [120, -70], codo: -1 }),
+  cae: (f) => ({ ...base(f), sube: 60, giro: 0.25 * S(f * 3), manoI: [-214, -120 + 45 * S(f * 17)], manoD: [214, -120 - 45 * S(f * 17)], pieI: [-120 + 25 * S(f * 13), -70], pieD: [120, -40 + 25 * S(f * 15)], codo: -1 }),
   nada: (f) => ({ ...base(f), cy: 8 * S(f * 3), manoI: [-215, -40 + 55 * S(f * 6)], manoD: [215, -40 - 55 * S(f * 6)], pieI: [-60 + 35 * S(f * 7), -20], pieD: [60 + 35 * S(f * 7), -20], codo: -1 }),
 };
 
@@ -131,7 +131,7 @@ export function persona(c, e, { x = 540, suelo = 1400, alto = 800, quien = "nora
   // ---- el esqueleto
   const cad = [P.cx, -M.cadera + P.cy], tron = M.hombro - M.cadera;
   const gira = ([dx, dy], a) => [cad[0] + dx * C(a) - dy * S(a), cad[1] + dx * S(a) + dy * C(a)];
-  const estrecha = 1 - 0.3 * P.perfil, homI = gira([-(M.ancho - 14) * estrecha, -tron + 28], P.ladea), homD = gira([(M.ancho - 14) * estrecha, -tron + 28], P.ladea);
+  const estrecha = 1 - 0.3 * P.perfil, hx = (M.ancho - 14) * (1 - 0.5 * P.perfil), homI = gira([-hx, -tron + 28], P.ladea), homD = gira([hx, -tron + 28], P.ladea);
   const cuello = gira([0, -tron], P.ladea), cen = gira([0, -tron - (M.cabeza - M.hombro) + (P.hunde || 0)], P.ladea * 0.6);
   // cada brazo, medido desde su hombro y hacia fuera del cuerpo: la mano que se pide, la que puede ser y el codo que le toca
   const deLado = Math.max(0, Math.min(1, (P.perfil - 0.2) / 0.4)), frente = mira < 0 ? -1 : 1;
@@ -146,7 +146,7 @@ export function persona(c, e, { x = 540, suelo = 1400, alto = 800, quien = "nora
   const [coI, maI] = pideBrazo("I", homI, manoI), [coD, maD] = pideBrazo("D", homD, manoD);
   const pi = [P.pieI[0], P.pieI[1] - 26], pd = [P.pieD[0], P.pieD[1] - 26];
   const caI = [cad[0] - 54 * estrecha, cad[1] - 10], caD = [cad[0] + 54 * estrecha, cad[1] - 10], ml = P.perfil > 0.5 ? (mira < 0 ? 1 : -1) : 0;
-  const [roI, toI] = P.rodillas ? [[-128, -188], pi] : dobla(caI, pi, M.pierna, ml || 1), [roD, toD] = P.rodillas ? [[128, -188], pd] : dobla(caD, pd, M.pierna, ml || -1);
+  const [roI, toI] = P.rodillas ? [[-168, -52], [-pi[0], pi[1]]] : dobla(caI, pi, M.pierna, ml || 1), [roD, toD] = P.rodillas ? [[168, -52], [-pd[0], pd[1]]] : dobla(caD, pd, M.pierna, ml || -1);
 
   // ---- las piernas
   const pierna = (ca, ro, to, lejos) => {
@@ -177,7 +177,8 @@ export function persona(c, e, { x = 540, suelo = 1400, alto = 800, quien = "nora
   if (q.pelo === "largo") conCabeza(() => rel((h) => { h.beginPath(); h.moveTo(-rx - 22, -30); h.bezierCurveTo(-rx - 30, -ry * 1.45, rx + 30, -ry * 1.45, rx + 22, -30); h.lineTo(rx + 14, 205); h.quadraticCurveTo(rx - 10, 238, rx - 60, 226); h.lineTo(-rx + 60, 226); h.quadraticCurveTo(-rx + 10, 238, -rx - 14, 205); h.closePath(); }, oscurece(pelo, 0.12)));
   if (q.pelo === "afro") conCabeza(() => { const b = (h, k) => { h.beginPath(); for (let i = 0; i < 11; i++) { const a = Math.PI * (0.86 + (1.28 * i) / 10), px = C(a) * 172, py = S(a) * 172 - 24; h.moveTo(px + 92 * k, py); h.arc(px, py, 92 * k, 0, TAU); } }; rel((h) => b(h, 1), pelo); });
   if (q.pelo === "mono") conCabeza(() => rel((h) => circulo(h, -mx * 0.35, -ry - 62, 66), pelo));
-  if (detras) { { const l = mira < 0 ? "D" : "I"; if (!fijo[l]) pon(l, true); } mira < 0 ? pierna(caD, roD, toD, true) : pierna(caI, roI, toI, true); mira < 0 ? pierna(caI, roI, toI) : pierna(caD, roD, toD); }
+  // de lado se ve el costado de la espalda: ese brazo y esa pierna van por delante del cuerpo, y los otros, por detrás
+  if (detras) { { const l = mira < 0 ? "I" : "D"; if (!fijo[l]) pon(l, true); } mira < 0 ? pierna(caI, roI, toI, true) : pierna(caD, roD, toD, true); mira < 0 ? pierna(caD, roD, toD) : pierna(caI, roI, toI); }
   else if (!P.rodillas) { pierna(caI, roI, toI); pierna(caD, roD, toD); }
 
   // ---- el cuello y el tronco

@@ -9,8 +9,11 @@ El nivel es el del ejemplo (`ejemplo/`). El aspecto lo pone el estilo elegido (`
 
 ## La fábrica automática
 
-`node fabrica.mjs auto` hace un vídeo entero sin nadie delante, con la API gratuita de Gemini: es lo que lanza
-`.github/workflows/video-diari.yml`, sin parar mientras queda cuota (se para con `produccio.json`; el plan de días, en `videos/CALENDARI.md`). Cómo se pone en marcha y qué se puede ajustar, en `README.md`. El código está en
+**Desde el 2 de enero de 2027 los vídeos los hace Claude, cada día, en una tarea programada en la nube: el encargo entero está en
+`taller/LEEME.md`.** La producción automática con Gemini está parada (sin horario, y `"activa": false` en `produccio.json`): no se vuelve a poner en marcha si el creador no lo pide.
+
+`node fabrica.mjs auto` hace un vídeo entero sin nadie delante, con la API gratuita de Gemini; se puede lanzar a mano con
+`.github/workflows/video-diari.yml`. El plan de días, en `videos/CALENDARI.md`. Cómo se pone en marcha y qué se puede ajustar, en `README.md`. El código está en
 `ordenes/auto.mjs` y `automatico/`; lo que se le dice a Gemini, en `automatico/prompts.mjs`, que lee `METODO.md`, `guia/`,
 `pinceles/`, `estilos/`, los temas de cada red (`temas/`) y el ejemplo de su estilo (`viva`: `ejemplo/aceite`; los demás: `ejemplo/palomitas`) y los dos guiones de muestra (`ejemplo/palomitas` y `ejemplo/elfos`, el que aprobó el creador): un cambio ahí cambia también sus vídeos. Después de tocarlo:
 `node automatico/pruebas/auto.mjs`. Sus vídeos se guardan y no se publican hasta que el creador lo diga (`automatico/publica.mjs`). Lo de abajo es para hacer un vídeo aquí, con el creador delante.
@@ -93,6 +96,7 @@ nucleo/ ordenes/    el motor (no se toca al hacer un vídeo)
 sonidos/            los efectos de sonido (sonidos/LEEME.md)
 letra/              las letras (licencia OFL)
 ejemplo/            un vídeo hecho con este método, entero: para ver el nivel y cómo se construye
+taller/             lo que usa Claude para hacer los vídeos de cada día: el encargo, las ideas y sus herramientas
 videos/             un vídeo por carpeta (guion.md, guion.json, plan.md, escenas...)
 salida/             los vídeos terminados, con su portada y el texto del post
 tendencias/         lo que funciona ahora en su nicho (node fabrica.mjs tendencias), para sacar ideas

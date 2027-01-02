@@ -1,6 +1,6 @@
 # Fábrica de Porqués, automàtica i gratuïta
 
-GitHub Actions fa vídeos sense parar, verticals, dibuixats, de 40-60 segons i amb personatges, mentre queda quota gratuïta: per a
+GitHub Actions pot fer vídeos sols, verticals, dibuixats, de 40-60 segons i amb personatges, mentre queda quota gratuïta: per a
 YouTube i per a Instagram, cadascun amb els temes que funcionen a la seva xarxa: tria el tema, busca les
 fonts, escriu el guió, hi posa la veu, el dibuixa amb codi, se'l mira, el corregeix i te l'envia per Telegram. Tot surt
 de les API gratuïtes de Google AI Studio i, si vols, d'OpenRouter.
@@ -24,12 +24,10 @@ També es pot continuar fent servir a l'ordinador amb Claude Code, com abans: ai
 3. **Prova-ho:** *Actions → Vídeo diari → Run workflow*, amb el mode `prova`. Comprova les claus i renderitza l'exemple
    sense gastar quota. Després, el mode `video`, amb una idea si vols.
 
-A partir d'aquí, es fan vídeos sense parar: primer s'acaba el que hagi quedat a mitges i la cua, i després se'n fa un de nou
-rere l'altre, sempre per a la xarxa que en té menys de guardats. Quan s'acaba la quota del dia, continua l'endemà (es renova a les
-9 del matí, hora de Barcelona). **S'engega i s'atura** amb `"activa"` a
-`produccio.json`. Ara és a `false`: els vídeos els fa Claude Code a mà (`"aMano"` a l'`auto.json`), i Gemini només hi posa la veu,
-amb *Actions → Fer les veus*. Perquè GitHub mostri el botó i faci servir l'horari, el
-workflow ha d'estar a la branca principal.
+**Des del 2 de gener de 2027 la producció automàtica amb Gemini està aturada:** el workflow *Vídeo diari* ja no té horari i `"activa"` és `false`
+a `produccio.json`. Els vídeos els fa Claude cada dia en una tasca programada al núvol (`taller/LEEME.md`), i Gemini només hi posa la veu, amb
+*Actions → Fer les veus*. *Actions → Entregar vídeos* en torna a fer el render i els envia per Telegram. Amb *Run workflow* encara es pot fer un vídeo amb
+Gemini a mà. Per tornar a l'automàtic caldria un `schedule` al workflow i `"activa": true`.
 
 **El calendari** és a `videos/CALENDARI.md`: quin dia sortiria cada vídeo acabat, a 2 al dia per xarxa (`alDia`, a
 `produccio.json`). És un pla, no programa res: si passa un dia sense publicar, tot es corre un dia. A l'`auto.json` d'un vídeo,
